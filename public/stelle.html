@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Werkstudentenstelle bei Werkstudia – mit Stunden pro Woche, Ort und allem, was du vor der Bewerbung wissen musst.">
+    <meta name="robots" content="noindex, follow">
+    <title>Stelle | Werkstudia</title>
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="96x96" href="favicon-96.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="manifest" href="site.webmanifest">
+    <!-- Damit die installierte App auf dem iPhone im Vollbild startet
+         und oben nicht weiss blitzt. Ohne diese Zeilen sieht die App
+         auf dem Home-Bildschirm aus wie ein Lesezeichen. -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Werkstudia">
+    <meta name="mobile-web-app-capable" content="yes">
+    <!-- STARTBILDER: Ohne diese Zeilen zeigt das iPhone beim Start der
+         installierten App eine weisse Flaeche. Apple nimmt genau das
+         Bild, dessen Groesse exakt passt - fehlt sie, bleibt es weiss.
+         Erzeugt von intern/werkzeuge/startbilder-bauen.py -->
+    <link rel="apple-touch-startup-image" href="/start/start-750x1334.png" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
+    <link rel="apple-touch-startup-image" href="/start/start-1242x2208.png" media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+    <link rel="apple-touch-startup-image" href="/start/start-1125x2436.png" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+    <link rel="apple-touch-startup-image" href="/start/start-828x1792.png" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
+    <link rel="apple-touch-startup-image" href="/start/start-1242x2688.png" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+    <link rel="apple-touch-startup-image" href="/start/start-1170x2532.png" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+    <link rel="apple-touch-startup-image" href="/start/start-1284x2778.png" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+    <link rel="apple-touch-startup-image" href="/start/start-1179x2556.png" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+    <link rel="apple-touch-startup-image" href="/start/start-1290x2796.png" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+    <link rel="apple-touch-startup-image" href="/start/start-1206x2622.png" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+    <link rel="apple-touch-startup-image" href="/start/start-1320x2868.png" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+    <meta name="theme-color" content="#0C1A2C" data-vorher="#031b26">
+    <link rel="stylesheet" href="style.css">
+    <!-- design: Anfang -->
+    <link rel="preload" href="/schrift/bricolage.woff" as="font" type="font/woff" crossorigin>
+    <link rel="preload" href="/schrift/figtree.woff" as="font" type="font/woff" crossorigin>
+    <link rel="stylesheet" href="/design.css">
+    <link rel="stylesheet" href="/design-app.css">
+    <link rel="stylesheet" href="/design-stellen.css">
+    <!-- design: Ende -->
+    <script src="/vorab-app.js"></script>
+</head>
+
+<body class="ws-body" id="top" data-seite="stellen">
+
+    <header class="site-header">
+        <a href="/" class="logo-link" aria-label="Zur Startseite">
+            <img class="logo" src="logo.png" alt="Werkstudia Logo">
+        </a>
+        <button class="menu-button" type="button" aria-label="Menü öffnen">
+            <span></span><span></span><span></span>
+        </button>
+    </header>
+
+    <header class="sticky-header">
+        <a href="/" class="logo-link" aria-label="Zur Startseite">
+            <img class="logo" src="logo.png" alt="Werkstudia Logo">
+        </a>
+        <button class="menu-button" type="button" aria-label="Menü öffnen">
+            <span></span><span></span><span></span>
+        </button>
+    </header>
+
+    <aside class="side-menu" aria-label="Seitennavigation">
+        <div class="menu-header">
+            <a class="menu-logo" href="/" aria-label="Zur Startseite"><img src="logo.png" alt="Werkstudia Logo"></a>
+            <button class="menu-close" type="button" aria-label="Menü schließen">×</button>
+        </div>
+        <nav>
+            <div class="menu-gruppe">
+                <p class="menu-titel">Finden</p>
+                <a href="/stellen?ansicht=gast" data-nav="stellen" aria-current="page">Stellen</a>
+                <a href="/beruf/" data-nav="berufe">Berufe</a>
+            </div>
+            <div class="menu-gruppe">
+                <p class="menu-titel">Wissen</p>
+                <a href="/ratgeber" data-nav="ratgeber">Ratgeber</a>
+                <a href="/faq" data-nav="faq">FAQ</a>
+                <a href="/neuigkeiten" data-nav="neuigkeiten" data-neu="2026-11-30">Neuigkeiten</a>
+            </div>
+            <div class="menu-gruppe">
+                <p class="menu-titel">Werkstudia</p>
+                <a href="/handy" data-nav="handy">App aufs Handy</a>
+                <a href="/studenten" data-nav="studenten">Für Studenten</a>
+                <a href="/preise" data-nav="preise">Preise</a>
+                <a href="/unternehmen" data-nav="unternehmen">Für Unternehmen</a>
+                <a href="/kontakt" data-nav="kontakt">Kontakt</a>
+            </div>
+            <a href="/login" data-nav="login">Anmelden</a>
+        </nav>
+        <div class="menu-footer">
+            <a class="ws-btn ws-btn-primary" href="/warteliste" data-start="vorher">Auf die Warteliste</a>
+            <a class="ws-btn ws-btn-primary" href="/login?zugang=neu" data-start="offen" hidden>Zugang anlegen</a>
+            <p class="menu-meta">
+                <a href="/impressum">Impressum</a> · <a href="/datenschutz">Datenschutz</a>
+                · <a href="/agb">AGB &amp; Nutzung</a> · <a href="/widerruf">Widerruf</a>
+                · <a href="/kuendigen">Verträge hier kündigen</a>
+                · <a href="/widerrufen">Vertrag widerrufen</a>
+                <span data-start="vorher">Kostenlos. Start am 1. Februar 2027.</span>
+                <span data-start="offen" hidden>Kostenlos. In zwei Minuten eingerichtet.</span>
+            </p>
+        </div>
+    </aside>
+
+    <div class="menu-overlay"></div>
+
+    <!-- Menüleiste: gebaut von konto.js, damit sie nur an einer Stelle steht -->
+    <div id="ws-leiste"></div>
+
+    <main class="ws-page">
+
+        <section class="ws-hero ws-hero-compact ws-hero-titel-lang">
+            <div class="ws-shell ws-hero-content">
+                <p class="ws-kicker" id="ws-kicker">Werkstudentenstelle</p>
+                <h1 id="ws-titel">Wird geladen <span>…</span></h1>
+                <p class="ws-hero-text" id="ws-untertitel">Einen Moment, wir holen die Stelle.</p>
+            </div>
+        </section>
+
+        <!-- APP-BAND: wird von pwa.js gefuellt, passend zum Geraet.
+             Steht bewusst NACH dem ersten Bildschirm - davor schiebt es
+             auf dem Handy den eigentlichen Einstieg nach unten. Unsichtbar,
+             wenn die Seite als App vom Home-Bildschirm laeuft.
+             Gesetzt von intern/werkzeuge/band-einbauen.py -->
+        <section class="ws-app-band" id="ws-app-band" hidden></section>
+
+        <section class="ws-section-tight">
+            <div class="ws-shell">
+
+                <div id="ws-inhalt">
+                    <div class="ws-skel" style="height:320px"></div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ERKLAERFENSTER: Woher kommt die Prozentzahl? -->
+    <dialog class="ws-erklaer" id="ws-dialog-passung" aria-labelledby="ws-dialog-passung-titel">
+        <div class="ws-erklaer-kopf">
+            <div>
+                <p class="ws-eyebrow" style="margin:0">Transparenz</p>
+                <h2 id="ws-dialog-passung-titel">Wie die Prozentzahl entsteht</h2>
+            </div>
+            <button class="ws-erklaer-zu" type="button" data-zu aria-label="Schließen">&times;</button>
+        </div>
+
+        <div class="ws-erklaer-inhalt">
+            <p>
+                Werkstudia vergleicht bis zu sechs Dinge aus deinem Profil mit dem, was in der
+                Anzeige wirklich steht. Nichts davon ist geraten – jeder Punkt lässt sich
+                oben nachlesen. Neben der Zahl siehst du, wie viele Punkte sich mit der
+                Anzeige wirklich abgleichen ließen.
+            </p>
+
+            <ul class="ws-erklaer-liste">
+                <li><strong>Ort · Gewicht 30</strong>
+                    Liegt die Stelle in deiner Suchregion? Remote zählt ebenfalls als
+                    Treffer, weil der Ort dann keine Rolle spielt.</li>
+                <li><strong>Stunden · Gewicht 25</strong>
+                    Passt die Wochenstundenzahl in das, was du angegeben hast? Nennt die
+                    Anzeige eine Spanne wie „10–20 Stunden“, reicht es, wenn du in diesem
+                    Rahmen liegst. Bis zu 5 Stunden mehr zählen halb – das ist oft
+                    verhandelbar, aber nicht sicher.</li>
+                <li><strong>Fach · Gewicht 25</strong>
+                    Wenn die Anzeige einen Studiengang <em>vorschreibt</em>, lesen wir ihn aus
+                    dem Text heraus und vergleichen ihn direkt mit deinem. Steht dein Fach
+                    dabei, gibt es volle Punkte. Ist es ein verwandtes Fach und die Anzeige
+                    lässt „oder vergleichbar“ zu, gibt es halbe. Nennt die Anzeige keinen
+                    Studiengang, prüfen wir wie bisher, ob das Fachgebiet der Stelle zu
+                    deinem passt.</li>
+                <li><strong>Interesse · Gewicht 15</strong>
+                    Gehört der Bereich zu dem, was du im Profil angekreuzt hast?</li>
+                <li><strong>Semester · Gewicht 10</strong>
+                    Nur wenn die Anzeige ein Mindestsemester nennt, etwa „ab dem 3. Semester“:
+                    Bist du schon so weit? Nennt sie keins, gibt es auch keine Einschränkung.</li>
+                <li><strong>Arbeitsmodell · Gewicht 5</strong>
+                    Vor Ort, hybrid oder remote – so, wie du arbeiten willst?</li>
+            </ul>
+            <p>
+                Dazu kommt ein Hinweis zu <strong>deiner Erfahrung</strong>: Hast du einen
+                <a href="/lebenslauf">Lebenslauf</a> angelegt, zeigen wir, welche deiner Fähigkeiten
+                im Text der Anzeige vorkommen. Das fließt bewusst nicht in die Zahl ein, damit
+                in der Liste und auf dieser Seite für dieselbe Stelle dieselbe Zahl steht.
+            </p>
+
+            <h3>Was die Anzeige nicht verrät, zählt halb</h3>
+            <p>
+                Viele Arbeitgeber nennen zum Beispiel keine Stundenzahl. Solche Punkte zählen
+                <strong>halb</strong> – weder als Treffer noch als Mangel. So kann eine Stelle,
+                über die wir wenig wissen, nicht „100 %“ bekommen. 100 % gibt es nur, wenn
+                wirklich alles geprüft ist und alles passt. „Passt sehr gut“ sagen wir nur,
+                wenn Ort, Stunden und Fach geprüft sind.
+            </p>
+            <p>
+                Was <strong>in deinem Profil</strong> fehlt, zählt dagegen gar nicht mit – das
+                hast du selbst in der Hand. Steht in der Anzeige fast nichts Prüfbares, zeigen
+                wir keine Zahl, sondern sagen das.
+            </p>
+
+            <h3>Eine Grenze, die über allem steht</h3>
+            <p>
+                Wenn das Fachgebiet erkennbar <strong>nicht</strong> zu deinem Studium passt,
+                deckeln wir die Zahl – egal wie gut Ort und Stunden sind. Eine Stelle um die
+                Ecke ist nicht automatisch eine gute Stelle.
+            </p>
+            <p>
+                Am härtesten deckeln wir dort, wo die Anzeige einen Studiengang ausdrücklich
+                vorschreibt und <strong>kein</strong> „oder vergleichbar“ danebensteht. Dann ist
+                das keine Geschmacksfrage mehr, sondern eine Bedingung – und wir zeigen
+                höchstens 20 %, statt dir Hoffnung zu machen.
+            </p>
+
+            <h3>Und trotzdem</h3>
+            <p>
+                Die Zahl ist eine Vorsortierung, kein Urteil über dich. Werkstudia liest
+                Stellenanzeigen, keine Menschen. Wenn dich etwas anzieht, das nur 40 %
+                hat – bewirb dich trotzdem.
+            </p>
+        </div>
+    </dialog>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-brand"><img src="logo.png" alt="Werkstudia Logo"></div>
+            <div class="footer-links">
+                <a href="/ratgeber">Ratgeber</a>
+                <a href="/beruf/">Berufe</a>
+                <a href="/stadt/">Städte</a>
+                <a href="/datenschutz">Datenschutz</a>
+                <a href="/impressum">Impressum</a>
+                <a href="/agb">AGB &amp; Nutzung</a>
+                <a href="/widerruf">Widerruf</a>
+                <a href="/kuendigen">Verträge hier kündigen</a>
+                <a href="/widerrufen">Vertrag widerrufen</a>
+                <a href="/kontakt">Kontakt</a>
+            </div>
+            <div class="footer-copy">© 2026 Werkstudia. Alle Rechte vorbehalten.</div>
+        </div>
+    </footer>
+
+<script src="/vendor/supabase-js-2.117.3.js"></script>
+<script src="config.js"></script>
+<script src="zaehler.js"></script>
+<script src="start.js"></script>
+<script src="auth.js"></script>
+<script src="jobs.js"></script>
+<script src="konto.js"></script>
+<script src="script.js"></script>
+<script src="pwa.js"></script>
+<script src="stelle.js"></script>
+<script src="funktionen.js"></script>
+
+<script src="push.js"></script>
+<script src="/design.js" defer data-design></script>
+<script src="/design-app.js" defer data-design></script>
+<script src="/design-stellen.js" defer data-design></script>
+</body>
+</html>

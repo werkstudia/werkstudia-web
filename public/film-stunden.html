@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Die 20-Stunden-Grenze · Werkstudia</title>
+<!--
+  Film (01.11.2026), läuft als iframe auf einer Seite. Eigenes Aussehen,
+  deshalb in design-einbauen.py ausgenommen.
+  Umsetzung der Fliki-Prompts „How the TV yellow line works“ (@blueoctopusai)
+  und „Token bucket rate limiter“ (@ParkerRex): einen Mechanismus erklären,
+  nur Zeichenfläche (canvas), keine Bibliotheken, jedes Bild eine reine
+  Funktion der Zeit (seek(t)). Thema: die 20-Stunden-Grenze für Werkstudenten.
+  Alle Aussagen und Zahlen aus /werkstudent-stunden (Stand September 2026,
+  Ferienwochen und 26-Wochen-Grenze nach Fund 149 vom 01.11.2026).
+  15.11.2026: Szene „Stunden-Wächter“ (28,5–36,5 s) vor dem Schluss ergänzt
+  (Jan: Filme wachsen mit den Funktionen mit). Zwei eigene Jobs, eine Stelle
+  kommt dazu, Satz wie in der App (funktionen.js). Beispieldaten erfunden.
+  Zurück: Block „Stunden-Wächter“ entfernen, D wieder 34, Schluss-Zeiten
+  und K um 8 s zurück, Standbild wieder 31.5.
+-->
+<style>
+@font-face{font-family:"BG";src:url("/schrift/bricolage.woff") format("woff");font-weight:200 800;font-stretch:75% 100%}
+@font-face{font-family:"FT";src:url("/schrift/figtree.woff") format("woff");font-weight:300 900}
+html,body{margin:0;height:100%;background:#F1F3F6;overflow:hidden}
+canvas{position:absolute;left:0;top:0;transform-origin:0 0}
+</style>
+<script>/* 05.12.2026 (Jans Fund): Film läuft erst, wenn er zur Hälfte im Bild ist; war er über 3 s weg, beginnt er von vorn. Zurück: dieses Skript löschen und die Uhr in los() zurücksetzen (Git). */
+window.__wsSicht=false;(function(){var weg=0;if(window.parent===window||!('IntersectionObserver' in window)){window.__wsSicht=true;return}
+new IntersectionObserver(function(e){var an=e[e.length-1].intersectionRatio>=.45;if(an&&!window.__wsSicht&&weg&&Date.now()-weg>3000)window.__wsNeu=1;if(!an&&window.__wsSicht)weg=Date.now();window.__wsSicht=an},{threshold:[0,.45,.6]}).observe(document.documentElement)})();</script>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080" role="img" aria-label="Erklärfilm ohne Ton: In der Vorlesungszeit höchstens 20 Stunden pro Woche. Ausnahmen: Semesterferien bis 40 Stunden, Arbeit abends und am Wochenende, und kurze Überschreitungen. Läuft der Job das ganze Jahr, zählen alle Wochen über 20 Stunden zusammen, auch in den Ferien: höchstens 26 Wochen in zwölf Monaten. Mit mehreren Jobs zählt Werkstudia deine Stunden zusammen und sagt bei jeder Stelle, ob sie noch passt oder nur in den Ferien. Die Rentenversicherung zahlst du immer."></canvas>
+<script>
+(function(){
+var D=42, cv=document.getElementById('c'), x=cv.getContext('2d');
+var C={paper:'#F1F3F6',white:'#FFFFFF',ink:'#0C1A2C',muted:'#4F5D6E',line:'#CDD5DF',lect:'#DCE2EA',job:'#2EDDA4',jobInk:'#05301F',limit:'#2350F5',stop:'#C8402F'};
+function cl(v,a,b){return Math.max(a,Math.min(b,v))}
+function pr(t,a,d){return cl((t-a)/d,0,1)}
+function eio(u){u=cl(u,0,1);return u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2}
+function step(dt,w,z){if(dt<=0)return 0;w=w||17;z=Math.min(z||.8,.97);var wd=w*Math.sqrt(1-z*z);return 1-Math.exp(-z*w*dt)*(Math.cos(wd*dt)+(z*w/wd)*Math.sin(wd*dt))}
+function win(t,a,b,f){return Math.min(pr(t,a,f||.35),1-pr(t,b-(f||.35),f||.35))}
+function rr(X,Y,W,H,R){R=Math.min(R,W/2,H/2);x.beginPath();x.moveTo(X+R,Y);x.arcTo(X+W,Y,X+W,Y+H,R);x.arcTo(X+W,Y+H,X,Y+H,R);x.arcTo(X,Y+H,X,Y,R);x.arcTo(X,Y,X+W,Y,R);x.closePath()}
+
+// Zwei Fassungen: breit (1920x1080) und hoch fürs Handy (1080x1350)
+var L,P=false;
+var BREIT={w:1920,h:1080,m:200,top:150,head:320,hf:72,lh:84,cntY:410,cntS:120,bY:560,bH:120,sY:860,sF:40,
+  t1:'800 120px BG',t2:'400 120px BG',tY:[500,630],tTxt:['Wie viel darfst du','als Werkstudent arbeiten?'],
+  gY:470,gCols:13,gW:100,gH:72,gGap:12,gLab:true,eY:500,eW:480,eH:200,eStack:false,fY:900,fF:30};
+var HOCH={w:1080,h:1350,m:70,top:120,head:280,hf:72,lh:82,cntY:560,cntS:120,bY:690,bH:120,sY:1000,sF:44,
+  t1:'800 104px BG',t2:'400 104px BG',tY:[560,670,780],tTxt:['Wie viel darfst du','als Werkstudent','arbeiten?'],
+  gY:620,gCols:13,gW:64,gH:64,gGap:6,gLab:false,eY:440,eW:940,eH:170,eStack:true,fY:1060,fF:30};
+function layout(){var hoch=innerWidth/innerHeight<1.2;if(L&&P===hoch)return;P=hoch;L=hoch?HOCH:BREIT;cv.width=L.w;cv.height=L.h}
+
+// Text mit Umbruch, Wort für Wort
+function zeilen(s,font,maxW){x.font=font;var ws=s.split(' '),out=[],z='';ws.forEach(function(w){var p=z?z+' '+w:w;if(x.measureText(p).width>maxW&&z){out.push(z);z=w}else z=p});if(z)out.push(z);return out}
+function satz(s,X,Y,font,col,t0,t,lh,maxW){x.save();x.font=font;var sp=x.measureText(' ').width,i=0;
+ zeilen(s,font,maxW||9999).forEach(function(z,zi){var cx=X;z.split(' ').forEach(function(w){var o=step(t-(t0+i*.07),16,.9);i++;x.globalAlpha=cl(o*1.4,0,1)*(x.__a||1);x.fillStyle=col;x.textAlign='left';x.fillText(w,cx,Y+zi*(lh||0)+(1-o)*22);cx+=x.measureText(w).width+sp})});x.restore()}
+function txt(s,X,Y,font,col,o,maxW,lh){if(o<=0)return;x.save();x.globalAlpha=o;x.font=font;x.fillStyle=col;x.textAlign='left';zeilen(s,font,maxW).forEach(function(z,i){x.fillText(z,X,Y+i*lh+(1-o)*18)});x.restore()}
+function pille(s,X,Y,o,dot){if(o<=0)return;x.save();x.globalAlpha=o;x.font='700 26px FT';var w=x.measureText(s).width+78;rr(X,Y,w,52,26);x.fillStyle=C.white;x.fill();x.lineWidth=2;x.strokeStyle=C.line;x.stroke();
+ x.beginPath();x.arc(X+30,Y+26,8,0,7);x.fillStyle=dot||C.job;x.fill();x.fillStyle=C.ink;x.textBaseline='middle';x.fillText(s,X+50,Y+27);x.restore()}
+function mitA(o,f){if(o<=0)return;x.save();x.globalAlpha=o;f();x.restore()}
+
+var TAGE=['Mo','Di','Mi','Do','Fr','Sa','So'];
+
+window.seek=function(T){
+ layout();
+ var t=((T%D)+D)%D, W=L.w, M=L.m, BW=W-2*M, PX=BW/40, BX=M, BY=L.bY, BH=L.bH;
+ function hx(h){return BX+h*PX}
+ x.setTransform(1,0,0,1,0,0);x.fillStyle=C.paper;x.fillRect(0,0,W,L.h);
+
+ // --- Titel ---
+ var o0=win(t,0,3.4,.4);
+ if(o0>0){pille('Ratgeber · Stunden',M,L.tY[0]-170,o0);
+   L.tTxt.forEach(function(z,i){mitA(o0,function(){satz(z,M,L.tY[i],i?L.t2:L.t1,C.ink,.2+i*.4,t)})});
+   if(t>2.9){x.fillStyle=C.paper;x.globalAlpha=pr(t,2.9,.5);x.fillRect(0,0,W,L.h);x.globalAlpha=1}}
+
+ var K=[[3.2,10,'Vorlesungszeit','Höchstens 20 Stunden pro Woche.',C.job],
+        [10,15.5,'Ausnahme 1 · Semesterferien','Bis zu 40 Stunden pro Woche.',C.job],
+        [15.5,21.5,P?'Ausnahme 2 · Abends, Wochenende':'Ausnahme 2 · Abends und am Wochenende','Mehr erlaubt, wenn keine Vorlesung leidet.',C.limit],
+        [21.5,28.5,'Die 26-Wochen-Regel','Höchstens 26 Wochen über 20 Stunden.',C.limit],
+        [28.5,36.5,'Mehrere Jobs · Stunden-Wächter','Werkstudia zählt deine Jobs zusammen.',C.job],
+        [36.5,42,'Was immer gilt','Die Rentenversicherung zahlst du in jedem Fall.',C.job]];
+ K.forEach(function(k){var o=win(t,k[0],k[1],.4);if(o<=0)return;pille(k[2],M,L.top,o,k[4]);mitA(o,function(){satz(k[3],M,L.head,'800 '+L.hf+'px BG',C.ink,k[0]+.15,t,L.lh,P?BW:BW-560)})});
+
+ function unter(s,a,b,col){var o=win(t,a,b,.3);if(o<=0)return;mitA(o,function(){satz(s,M,L.sY,'600 '+L.sF+'px FT',col,a,t,L.sF*1.3,BW)})}
+
+ // --- Balken ---
+ var ob=win(t,3.4,21.6,.45);
+ if(ob>0){x.save();x.globalAlpha=ob;
+  rr(BX,BY,BW,BH,22);x.fillStyle=C.white;x.fill();x.lineWidth=2;x.strokeStyle=C.line;x.stroke();
+  x.font='600 24px FT';x.fillStyle=C.muted;x.textAlign='center';
+  for(var h=0;h<=40;h+=5){x.fillRect(hx(h)-1,BY+BH+14,2,h%10?8:16);if(h%10===0)x.fillText(P?h+'':h+' Std.',hx(h),BY+BH+60)}
+  var g=20+20*eio(pr(t,10.6,1))-20*eio(pr(t,15.6,.9));
+  var BL=[];
+  [[0,4],[1,4],[2,6],[3,4]].forEach(function(b,i){BL.push([b[0],b[1],4.0+i*.55,10.1,'ink'])});
+  BL.push([4,5,7.1,8.9,'over']);
+  [[0,8],[1,8],[2,8],[3,8],[4,6]].forEach(function(b,i){BL.push([b[0],b[1],11.4+i*.45,15.55,'ink'])});
+  [[0,4],[1,4],[2,4],[3,4]].forEach(function(b,i){BL.push([b[0],b[1],16.4+i*.4,21.6,'ink'])});
+  [[1,3,'abends'],[3,3,'abends'],[5,6,'Sa']].forEach(function(b,i){BL.push([b[0],b[1],18.2+i*.55,21.6,'blau',b[2]])});
+  var acc=0;
+  BL.forEach(function(b){var s=step(t-b[2],15,.7),e=1-eio(pr(t,b[3]-.35,.35));var v=s*e;if(v<=0.001)return;
+    var w=b[1]*PX*cl(v,0,1.2),X0=hx(acc);var drop=(1-cl(s,0,1))*-140;
+    var col=b[4]==='blau'?C.limit:(b[4]==='over'?C.stop:C.ink);
+    rr(X0+3,BY+10+drop,Math.max(0,w-6),BH-20,14);x.fillStyle=col;x.globalAlpha=ob*cl(v*1.5,0,1);x.fill();x.globalAlpha=ob;
+    if(w>50){x.font='700 24px FT';x.fillStyle='#fff';x.textAlign='center';x.fillText(w>150?(b[5]||TAGE[b[0]])+' · '+b[1]:(b[5]==='abends'?'+':'')+b[1],X0+w/2,BY+BH/2+9+drop)}
+    acc+=b[1]*cl(v,0,1)});
+  var gx=hx(g),gc=(t>7.4&&t<9)?C.stop:C.ink;
+  x.fillStyle=gc;x.fillRect(gx-3,BY-70,6,BH+90);
+  x.font='800 30px FT';x.textAlign=g>36?'right':'center';x.fillText(Math.round(g)+' Std.',g>36?gx-16:gx,g>36?BY-30:BY-86);
+  var sum=Math.round(acc);x.font='800 '+L.cntS+'px BG';x.textAlign=P?'left':'right';x.fillStyle=(sum>g+.4&&t<10)?C.stop:C.ink;
+  var cX=P?M:W-M;x.fillText(sum,cX,L.cntY);var sw=P?x.measureText(sum+'').width+20:0;
+  x.font='600 30px FT';x.fillStyle=C.muted;x.fillText('Stunden diese Woche',P?cX+sw:cX,P?L.cntY:L.cntY+38);
+  x.restore();
+  unter('18 Stunden: alles gut. Du bleibst Werkstudent.',5.6,7.2,C.jobInk);
+  unter('Drüber? Dann zahlst du Kranken-, Pflege- und Arbeitslosenversicherung wie alle.',7.4,9.9,C.stop);
+  unter('Läuft dein Job das ganze Jahr, zählen diese Wochen zur 26-Wochen-Grenze.',12.6,15.4,C.muted);
+  unter('Liegen die Stunden außerhalb der Vorlesungen, ist mehr erlaubt. Aber nicht dauerhaft.',19.2,21.4,C.muted);
+ }
+
+ // --- 26-Wochen-Regel ---
+ var oy=win(t,21.7,28.6,.45);
+ if(oy>0){x.save();x.globalAlpha=oy;
+  var cw=L.gW,chh=L.gH,gp=L.gGap,X0=M+(BW-(L.gCols*cw+(L.gCols-1)*gp))/2,Y0=L.gY,cnt=0;
+  var VOR=[1,2,3,4,5,9,10,11,12,13,14,22,23,24,25,26,27,28,29,30,31,40,41,42,43,44,45];
+  for(var i=0;i<52;i++){var r=Math.floor(i/L.gCols),c2=i%L.gCols,X=X0+c2*(cw+gp),Y=Y0+r*(chh+gp);
+    var vor=VOR.indexOf(i),lit=vor>=0?step(t-(22.6+vor*.17),18,.8):0;
+    rr(X,Y,cw,chh,P?10:14);x.fillStyle=C.white;x.fill();x.lineWidth=2;x.strokeStyle=C.line;x.stroke();
+    if(lit>0.01){var col=vor===26?C.stop:C.limit;rr(X+(1-cl(lit,0,1))*cw/2,Y,cw*cl(lit,0,1.05),chh,P?10:14);x.fillStyle=col;x.fill();if(lit>.5)cnt=Math.max(cnt,vor+1)}
+    x.font=(P?'600 18px':'600 20px')+' FT';x.fillStyle=lit>.5?'#fff':C.muted;x.textAlign='center';x.fillText((L.gLab?'KW ':'')+(i+1),X+cw/2,Y+chh/2+7)}
+  var shown=Math.min(cnt,26);
+  x.font='800 '+(P?120:104)+'px BG';x.textAlign=P?'left':'right';x.fillStyle=cnt>26?C.stop:C.ink;x.fillText(shown+' / 26',P?M:W-M,P?L.cntY:420);
+  x.restore();
+  unter('Ferien, abends, Wochenende, Mehrarbeit: Jede Woche über 20 Stunden zählt mit.',22.7,26.9,C.muted);
+  unter('Woche 27? Dann ist das Privileg weg. Vorher mit der Krankenkasse sprechen.',27,28.5,C.stop);
+ }
+
+ // --- Stunden-Wächter (15.11.2026) ---
+ // Zwei eigene Jobs (Farben wie das Band in der App: Tinte, Grau), eine
+ // Stelle kommt dazu: erst 16 Std. (zusammen 28, über der Grenze rot),
+ // dann „ab 8 Std.“ (zusammen 20, passt, grün). Schrift nach den
+ // Mindestgrößen: breit ab 34, hoch ab 40.
+ var ow=win(t,28.7,36.6,.45);
+ if(ow>0){x.save();x.globalAlpha=ow;
+  var fs=P?40:34;
+  rr(BX,BY,BW,BH,22);x.fillStyle=C.white;x.fill();x.lineWidth=2;x.strokeStyle=C.line;x.stroke();
+  x.fillStyle=C.muted;for(var h2=0;h2<=40;h2+=5)x.fillRect(hx(h2)-1,BY+BH+14,2,h2%10?8:16);
+  var JOBS=[[8,29.2,C.ink],[4,29.6,C.muted]],acc2=0;
+  JOBS.forEach(function(j){var s=step(t-j[1],15,.7);var v=cl(s,0,1.2);if(v<=0.001)return;
+    var w=j[0]*PX*v,X0=hx(acc2),drop=(1-cl(s,0,1))*-140;
+    rr(X0+3,BY+10+drop,Math.max(0,w-6),BH-20,14);x.fillStyle=j[2];x.globalAlpha=ow*cl(v*1.5,0,1);x.fill();x.globalAlpha=ow;
+    if(w>60){x.font='700 '+fs+'px FT';x.fillStyle='#fff';x.textAlign='center';x.fillText(j[0],X0+w/2,BY+BH/2+fs*.36+drop)}
+    acc2+=j[0]*cl(v,0,1)});
+  // Die Stelle: fällt mit 16 Std. hinein, schrumpft dann auf 8 Std.
+  var sA=step(t-30.4,15,.7),hS=16-8*eio(pr(t,34,.7)),passt=pr(t,34.5,.4);
+  if(sA>0.001){var vS=cl(sA,0,1.2),wS=hS*PX*vS,XS=hx(12),dS=(1-cl(sA,0,1))*-140;
+    x.globalAlpha=ow*cl(vS*1.5,0,1);
+    rr(XS+3,BY+10+dS,Math.max(0,wS-6),BH-20,14);x.fillStyle=C.limit;x.fill();
+    if(passt>0){x.globalAlpha=ow*passt;x.fillStyle=C.job;x.fill()}
+    x.globalAlpha=ow*cl(vS*1.5,0,1);
+    if(XS+wS>hx(20)){x.save();x.beginPath();x.rect(hx(20),0,W,L.h);x.clip();rr(XS+3,BY+10+dS,Math.max(0,wS-6),BH-20,14);x.fillStyle=C.stop;x.fill();x.restore()}
+    if(wS>60){x.font='700 '+fs+'px FT';x.fillStyle=passt>.5?C.jobInk:'#fff';x.textAlign='center';x.fillText(Math.round(hS),(XS+Math.min(XS+wS,hx(20)))/2,BY+BH/2+fs*.36+dS)}
+    x.globalAlpha=ow;acc2+=hS*cl(vS,0,1)}
+  // Grenze 20
+  var sum2=Math.round(acc2),zu=sum2>20,gx2=hx(20);
+  x.fillStyle=zu?C.stop:C.ink;x.fillRect(gx2-3,BY-70,6,BH+90);
+  x.font='800 '+fs+'px FT';x.textAlign='center';x.fillText('Grenze 20',gx2,BY-86);
+  // Zähler wie das Band „Deine Stunden diese Woche“
+  x.font='800 '+L.cntS+'px BG';x.textAlign=P?'left':'right';x.fillStyle=zu?C.stop:(passt>.5?C.jobInk:C.ink);
+  var cX2=P?M:W-M;x.fillText(sum2,cX2,L.cntY);var sw2=P?x.measureText(sum2+'').width+20:0;
+  x.font='600 '+fs+'px FT';x.fillStyle=C.muted;x.fillText(P?'von 20 diese Woche':'Deine Stunden diese Woche · von 20',P?cX2+sw2:cX2,P?L.cntY:L.cntY+46);
+  // Legende unter dem Band
+  var LEG=[['Café am Ring · 8',C.ink,29.2],['Uni-Bibliothek · 4',C.muted,29.6],['Stelle: Beispiel Logistik GmbH · '+Math.round(hS),passt>.5?C.job:C.limit,30.4]];
+  var lx=M,ly=BY+BH+(P?82:76);x.font='600 '+fs+'px FT';x.textAlign='left';
+  LEG.forEach(function(l){var o=pr(t,l[2]+.1,.4);if(o<=0)return;var lw=x.measureText(l[0]).width+fs*1.6;
+    if(lx+lw>W-M&&lx>M){lx=M;ly+=fs*1.4}
+    x.globalAlpha=ow*o;rr(lx,ly-fs*.72,fs*.72,fs*.72,6);x.fillStyle=l[1];x.fill();x.fillStyle=C.ink;x.fillText(l[0],lx+fs*1.05,ly);lx+=lw});
+  x.restore();
+  var uY=L.sY+(P?40:20);
+  [['Mit deinen 12 Stunden bei Café am Ring und Uni-Bibliothek wären es 28 – nur in den Ferien möglich.',30.8,33.9,C.stop],
+   ['Die Anzeige nennt ab 8 Stunden: Damit wären es 20 – das passt auch in die Vorlesungszeit.',34.3,36.4,C.jobInk]].forEach(function(u){
+    var o=win(t,u[1],u[2],.3);if(o<=0)return;mitA(o*ow,function(){satz(u[0],M,uY,'600 '+L.sF+'px FT',u[3],u[1],t,L.sF*1.3,BW)})});
+ }
+
+ // --- Schluss ---
+ var oe=win(t,36.8,42.2,.45);
+ if(oe>0){x.save();x.globalAlpha=oe;
+  var items=[['Vorlesungszeit','höchstens 20 Std.'],['Semesterferien','bis zu 40 Std.'],['Über 20 Std., auch in den Ferien','höchstens 26 Wochen']];
+  items.forEach(function(it,i){var s=step(t-(37.2+i*.35),15,.8);var X=L.eStack?M:M+i*520,Y=(L.eStack?L.eY+i*(L.eH+20):L.eY)+(1-s)*40;x.globalAlpha=oe*cl(s*1.4,0,1);
+    rr(X,Y,L.eW,L.eH,28);x.fillStyle=i===2?C.ink:C.white;x.fill();if(i<2){x.lineWidth=2;x.strokeStyle=C.line;x.stroke()}
+    x.font='700 26px FT';x.fillStyle=i===2?'#B9C5D3':C.muted;x.textAlign='left';x.fillText(it[0],X+34,Y+(L.eStack?58:66));
+    x.font='800 '+(L.eStack?50:38)+'px BG';x.fillStyle=i===2?'#fff':C.ink;x.fillText(it[1],X+34,Y+(L.eStack?128:140))});
+  x.restore();
+  txt('Stand: September 2026 · Orientierung, keine Rechtsberatung. Mehr unter werkstudia.de/werkstudent-stunden',M,L.fY,'500 '+L.fF+'px FT',C.muted,oe*pr(t,38.4,.5),BW,L.fF*1.35);
+ }
+ x.fillStyle=C.job;x.fillRect(0,L.h-6,W*(t/D),6);
+};
+function fit(){layout();var s=Math.min(innerWidth/L.w,innerHeight/L.h);cv.style.transform='translate('+((innerWidth-L.w*s)/2)+'px,'+((innerHeight-L.h*s)/2)+'px) scale('+s+')'}
+addEventListener('resize',function(){fit();if(window.__render||stand)seek(stand||0)});
+var stand=0;
+function los(){if(window.__render)return;if(matchMedia('(prefers-reduced-motion: reduce)').matches){stand=39.5;seek(stand);return}
+ var __st=0,__l=null;(function f(n){if(window.__wsNeu){window.__wsNeu=0;__st=0}if(window.__wsSicht&&!document.hidden&&__l!==null)__st+=Math.min(.1,(n-__l)/1000);__l=n;seek(__st);requestAnimationFrame(f)})(performance.now())}
+Promise.all([document.fonts.load('800 40px BG'),document.fonts.load('400 40px BG'),document.fonts.load('600 40px FT'),document.fonts.load('800 40px FT')]).then(function(){fit();seek(0);los()});
+window.DAUER=D;
+})();
+</script>
+</body>
+</html>

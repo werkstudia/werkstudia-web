@@ -1,0 +1,15 @@
+{
+  // Cloudflare Workers configuration: static site from ./public,
+  // plus a small worker for /kurse (ECB exchange rates) and /kalender/* (ICS feed).
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "werkstudia",
+  "compatibility_date": "2026-08-22",
+  "main": "worker/index.js",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/kurse", "/kalender/*"]
+  }
+}

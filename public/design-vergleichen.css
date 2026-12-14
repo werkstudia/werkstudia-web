@@ -1,0 +1,99 @@
+/* ============================================================
+   Werkstudia · Stellen vergleichen (Pro) – Design „Wochenplan“
+   Pro-Welt: dunkle Tinte, Grün = vorn. Free: graue Blöcke.
+   Gebaut am 31.10.2026. Zurück: Datei, vergleichen.html und
+   vergleichen.js entfernen (siehe cloud-protokoll.md).
+   ============================================================ */
+
+/* ---------- Auswahl ---------- */
+.d-vgl-wahl{margin:0 0 22px}
+.d-vgl-wahl-text{margin:0 0 10px;color:var(--muted);font:500 15px/1.4 var(--f-body)}
+.d-vgl-wahl-knoepfe{display:flex;flex-wrap:wrap;gap:8px}
+.d-vgl-chip{display:inline-flex;align-items:center;gap:8px;max-width:100%;min-height:42px;padding:6px 16px 6px 7px;border:0;border-radius:999px;background:var(--white);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line);font:600 14.5px/1.2 var(--f-body);cursor:pointer;text-align:left;transition:background .2s var(--glide),color .2s var(--glide),box-shadow .2s var(--glide)}
+.d-vgl-chip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.d-vgl-chip:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.d-vgl-chip[aria-pressed="true"]{background:var(--ink);color:#fff;box-shadow:none}
+.d-vgl-chip:disabled{opacity:.45;cursor:not-allowed}
+.d-vgl-chip .d-vgl-b{background:var(--job);color:var(--job-ink)}
+.d-vgl-chip .d-vgl-b-leer{background:transparent;box-shadow:inset 0 0 0 1.5px var(--line)}
+.d-vgl-hinweis{margin:0;color:var(--muted)}
+
+/* ---------- Buchstabe A/B/C ---------- */
+.d-vgl-b{flex:none;display:inline-grid;place-items:center;width:26px;height:26px;border-radius:8px;background:var(--line-dark);color:#fff;font:800 13px/1 var(--f-display)}
+
+/* ---------- Die Tafel ---------- */
+.d-vgl{position:relative;overflow:hidden;border-radius:24px;padding:8px 22px 14px;background:radial-gradient(90% 120% at 100% 0,rgba(46,221,164,.14),transparent 55%),var(--ink);color:#fff;box-shadow:inset 0 0 0 1px var(--line-dark),0 30px 60px -40px rgba(12,26,44,.7)}
+.d-vgl-reihe{display:grid;grid-template-columns:minmax(150px,210px) repeat(var(--spalten,2),minmax(0,1fr));gap:0 18px;padding:16px 0;border-top:1px solid var(--line-dark)}
+.d-vgl-reihe-kopf{border-top:0;align-items:start;padding:18px 0 18px}
+.d-vgl-name{color:#B9C5D3;font:600 14px/1.35 var(--f-body);padding-top:3px}
+.d-vgl-ecke{align-self:start}
+
+.d-vgl-kopf{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;align-content:start;min-width:0}
+.d-vgl-kopf .d-vgl-b{grid-row:span 2;background:var(--job);color:var(--job-ink)}
+.d-vgl-kopf-titel{font:700 17px/1.2 var(--f-display);letter-spacing:-.01em;min-width:0;overflow-wrap:anywhere}
+.d-vgl-kopf-titel a{color:#fff;text-decoration:none}
+.d-vgl-kopf-titel a:hover{text-decoration:underline;text-underline-offset:3px}
+.d-vgl-kopf-firma{color:#B9C5D3;font:500 13.5px/1.3 var(--f-body);min-width:0;overflow-wrap:anywhere}
+.d-vgl-weg{grid-column:2;color:#F2A296;font:600 12.5px/1.3 var(--f-body)}
+.d-vgl-woche{grid-column:1 / -1;display:flex;gap:4px;margin-top:12px}
+.d-vgl-woche i{flex:1;max-width:30px;height:7px;border-radius:3px;background:var(--line-dark)}
+.d-vgl-woche i.d-an{background:var(--job)}
+.d-vgl-woche-text{grid-column:1 / -1;color:#B9C5D3;font:500 12.5px/1.2 var(--f-body);font-variant-numeric:tabular-nums}
+
+.d-vgl-zelle{display:flex;flex-direction:column;gap:3px;min-width:0}
+.d-vgl-zelle > .d-vgl-b{display:none}
+.d-vgl-wert{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font:700 16px/1.3 var(--f-body);font-variant-numeric:tabular-nums;overflow-wrap:anywhere;min-width:0}
+.d-vgl-unter{color:#B9C5D3;font:500 13px/1.35 var(--f-body)}
+.d-vgl-leer .d-vgl-wert{color:#7D8DA1}
+.d-vorn .d-vgl-wert{color:var(--job)}
+.d-vgl-marke{display:inline-flex;align-items:center;gap:5px;padding:2px 8px;border-radius:999px;background:rgba(46,221,164,.14);color:var(--job);font:700 11px/1.3 var(--f-body);letter-spacing:.05em;text-transform:uppercase}
+.d-vgl-marke::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--job)}
+.d-vgl-balken{display:block;height:6px;margin:4px 0 2px;border-radius:3px;background:var(--line-dark);overflow:hidden;max-width:220px}
+.d-vgl-balken i{display:block;height:100%;width:var(--w);border-radius:3px;background:#7D8DA1}
+.d-vorn .d-vgl-balken i{background:var(--job)}
+
+.d-vgl-fuss{margin:14px 4px 0;max-width:70ch;color:var(--muted);font:500 14px/1.5 var(--f-body)}
+
+/* ---------- Free: graue Blöcke, Pro-Karte darüber ---------- */
+.d-vgl-grau{display:block;height:14px;width:min(160px,80%);border-radius:5px;background:var(--line-dark)}
+.d-vgl-free .d-vgl-reihe:not(.d-vgl-reihe-kopf){opacity:.75}
+.d-vgl-schloss{position:absolute;left:50%;top:58%;transform:translate(-50%,-50%);width:min(480px,calc(100% - 32px));box-sizing:border-box;padding:24px 24px 22px;border-radius:20px;background:var(--ink-3);box-shadow:inset 0 0 0 1.5px var(--job),0 24px 50px -20px rgba(0,0,0,.6);text-align:left}
+.d-vgl-schloss h3{margin:14px 0 8px;font:800 22px/1.15 var(--f-display);letter-spacing:-.02em;color:#fff}
+.d-vgl-schloss p{margin:0 0 18px;color:#B9C5D3;font:500 15px/1.5 var(--f-body)}
+.d-vgl-pro-knopf{background:var(--job)!important;color:var(--job-ink)!important;border:0!important}
+.d-vgl-pro-knopf:hover{background:#4BE6B3!important}
+
+/* ---------- Bewegung: eine pro Abschnitt ----------
+   Die Vorn-Blöcke im Kopf füllen sich wie eine Woche, die Balken
+   wachsen. Mit "Bewegung reduzieren" sofort fertig.  */
+@media (prefers-reduced-motion:no-preference){
+  .d-vgl-woche i.d-an{transform:scaleX(.2);opacity:0;transform-origin:left;transition:transform .5s var(--glide),opacity .3s}
+  .d-vgl.d-da .d-vgl-woche i.d-an{transform:none;opacity:1}
+  .d-vgl.d-da .d-vgl-woche i:nth-child(2){transition-delay:.08s}
+  .d-vgl.d-da .d-vgl-woche i:nth-child(3){transition-delay:.16s}
+  .d-vgl.d-da .d-vgl-woche i:nth-child(4){transition-delay:.24s}
+  .d-vgl.d-da .d-vgl-woche i:nth-child(5){transition-delay:.32s}
+  .d-vgl.d-da .d-vgl-woche i:nth-child(6){transition-delay:.40s}
+  .d-vgl-balken i{transform:scaleX(0);transform-origin:left;transition:transform .7s var(--glide) .15s}
+  .d-vgl.d-da .d-vgl-balken i{transform:none}
+}
+@media (prefers-reduced-motion:reduce){.d-vgl-chip{transition:none}}
+
+/* ---------- Handy: Zeile für Zeile, Buchstaben statt Spalten ---------- */
+@media (max-width:760px){
+  .d-vgl{padding:4px 16px 10px;border-radius:20px}
+  .d-vgl-reihe{grid-template-columns:1fr;gap:10px;padding:14px 0}
+  .d-vgl-name{padding:0;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase}
+  .d-vgl-reihe-kopf{gap:14px;padding:16px 0}
+  .d-vgl-ecke:empty{display:none}
+  .d-vgl-zelle{display:grid;grid-template-columns:26px 1fr;gap:2px 10px;align-items:start}
+  .d-vgl-zelle > .d-vgl-b{display:inline-grid;grid-row:span 3;width:22px;height:22px;font-size:12px;border-radius:7px}
+  .d-vgl-zelle > :not(.d-vgl-b){grid-column:2}
+  .d-vgl-wert{font-size:15.5px}
+  .d-vgl-woche{margin-top:8px}
+  .d-vgl-free .d-vgl-reihe:not(.d-vgl-reihe-kopf){opacity:.6}
+  /* Free am Handy: Pro-Karte gleich unter den Stellen, darunter nur drei graue Zeilen */
+  .d-vgl-schloss{position:static;transform:none;width:auto;margin:4px 0 14px;padding:20px 18px 18px}
+  .d-vgl-free .d-vgl-reihe:nth-child(n+6){display:none}
+  .d-vgl-schloss h3{font-size:19px}
+}

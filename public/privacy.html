@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Werkstudia privacy policy – what data we collect, why, and what rights you have.">
+    <meta name="robots" content="index, follow">
+    <title>Privacy policy | Werkstudia</title>
+    <!-- Die eine gueltige Adresse dieser Seite -->
+    <link rel="canonical" href="https://werkstudia.de/privacy">
+    <link rel="alternate" hreflang="de" href="https://werkstudia.de/datenschutz">
+    <link rel="alternate" hreflang="en" href="https://werkstudia.de/privacy">
+    <link rel="alternate" hreflang="x-default" href="https://werkstudia.de/datenschutz">
+    <!-- Wie der Link in WhatsApp, Instagram, LinkedIn und Co. aussieht -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Werkstudia">
+    <meta property="og:locale" content="en_GB">
+    <meta property="og:title" content="Privacy policy | Werkstudia">
+    <meta property="og:description" content="Werkstudia privacy policy – what data we collect, why, and what rights you have.">
+    <meta property="og:url" content="https://werkstudia.de/privacy">
+    <meta property="og:image" content="https://werkstudia.de/og.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:alt" content="Werkstudia – Werkstudentenstellen, die wirklich zu dir passen">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Privacy policy | Werkstudia">
+    <meta name="twitter:description" content="Werkstudia privacy policy – what data we collect, why, and what rights you have.">
+    <meta name="twitter:image" content="https://werkstudia.de/og.jpg">
+
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="96x96" href="favicon-96.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="manifest" href="site.webmanifest">
+    <meta name="theme-color" content="#0C1A2C" data-vorher="#031b26">
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Seiten-spezifische Optik für Rechtstexte -->
+    <style>
+        .legal-body { background: #f4f8f9; }
+        .legal-body .site-header .logo { width: min(280px, 56vw); height: auto; }
+        .legal-body .sticky-header .logo { width: min(220px, 48vw); }
+        .legal-body .side-menu nav a[aria-current="page"] { color: #43e6a8; }
+
+        .legal-page { color: #06151d; overflow: hidden; }
+
+        /*  Der Kopfbereich benutzt dieselbe Bildsprache wie die
+            Hauptseiten: gleicher Verlauf, die beiden weichen
+            Lichtkreise links und rechts unten, und der Kicker als
+            Pille mit leuchtendem Punkt. Vorher fehlten die Kreise
+            und der Kicker war nackter Text - dadurch wirkte der
+            Kopf flach und wie von einer anderen Seite.  */
+        .legal-hero {
+            position: relative;
+            isolation: isolate;
+            overflow: hidden;
+            display: grid;
+            /*  Ohne diese Zeile darf die Spalte im Raster nicht
+                schmaler werden als der laengste Textbrocken. Auf
+                schmalen Handys wuchs der Block dadurch ueber den
+                Bildschirm hinaus und der Kopf schnitt ihn ab.  */
+            grid-template-columns: minmax(0, 1fr);
+            /*  Oben verankert statt mittig: So bleibt der Abstand zwischen
+                Logo und Ueberschrift bei jeder Fenstergroesse gleich. Bei
+                mittiger Ausrichtung wuchs er auf hohen Bildschirmen mit
+                und der Block sackte unter die Mitte.  */
+            justify-items: center;
+            align-items: start;
+            /*  Der Kopf fuellt den Bildschirm ganz aus. Bei 90vh blitzte
+                am unteren Rand schon die helle Flaeche durch.  */
+            min-height: 100vh;
+            min-height: 100svh;
+            background:
+                radial-gradient(circle at 50% -10%, rgba(57,230,190,.28), transparent 32%),
+                radial-gradient(circle at 14% 88%, rgba(25,211,232,.17), transparent 25%),
+                linear-gradient(145deg, #092d3b 0%, #031b26 58%, #02141d 100%);
+            padding: clamp(160px, 24vh, 300px) 0 clamp(60px, 8vw, 100px);
+            text-align: center;
+            color: #fff;
+        }
+
+        .legal-hero::before,
+        .legal-hero::after {
+            position: absolute;
+            z-index: -1;
+            width: 420px;
+            height: 420px;
+            content: "";
+            border-radius: 50%;
+            filter: blur(22px);
+            opacity: .46;
+        }
+
+        .legal-hero::before { top: 23%; left: -190px; background: rgba(25, 211, 232, .18); }
+        .legal-hero::after { right: -190px; bottom: -185px; background: rgba(67, 230, 168, .18); }
+        .legal-shell { width: min(930px, calc(100% - 48px)); margin: 0 auto; }
+        .legal-kicker {
+            display: inline-flex; align-items: center; gap: 9px;
+            margin: 0 0 26px; padding: 9px 15px;
+            border: 1px solid rgba(219, 255, 249, .25); border-radius: 999px;
+            background: rgba(255, 255, 255, .08);
+            color: #d9fff5; font-size: .84rem; font-weight: 700;
+            letter-spacing: .11em; text-transform: uppercase;
+        }
+
+        .legal-kicker::before {
+            width: 8px; height: 8px; content: ""; border-radius: 50%;
+            background: #43e6a8; box-shadow: 0 0 16px #43e6a8;
+        }
+        /*  Gleiche Schriftgroesse, gleicher Zeilenfall und der gleiche
+            mintgruene zweite Teil wie im Kopf der Startseite.  */
+        .legal-hero h1 {
+            max-width: 890px; margin: 0 auto;
+            font-size: clamp(2.9rem, 6.6vw, 5.8rem); font-weight: 750;
+            letter-spacing: -.065em; line-height: .99;
+            overflow-wrap: break-word; hyphens: auto;
+        }
+
+        .legal-hero h1 span { display: block; margin-top: .11em; color: #a5f6e0; }
+        /*  Gemessen am 09.09.2026: Diese Regel galt auch fuer die
+            Kicker-Pille - sie ist ja ebenfalls ein <p> im Kopf und
+            .legal-hero p sticht .legal-kicker aus. Ergebnis: der
+            Abstand zur Ueberschrift fiel von 26 px auf 0, und die
+            Pille wuchs von 35 px auf 53 px Hoehe. Deshalb sind die
+            beiden Kicker hier ausgenommen.  */
+        .legal-hero p:not(.legal-kicker):not(.ws-kicker) {
+            margin: 30px auto 0; max-width: 660px; color: #c7e4ea;
+            font-size: clamp(1.05rem, 2vw, 1.3rem); line-height: 1.6;
+        }
+
+        .legal-content { padding: clamp(52px, 7vw, 88px) 0 clamp(70px, 9vw, 120px); }
+
+        .legal-card {
+            background: #fff; border: 1px solid rgba(4,48,61,.1);
+            border-radius: 28px; padding: clamp(28px, 4.5vw, 52px);
+            box-shadow: 0 26px 60px -40px rgba(4,48,61,.5);
+        }
+        .legal-card + .legal-card { margin-top: 22px; }
+
+        .legal-card h2 {
+            font-size: clamp(1.35rem, 2.6vw, 1.75rem); font-weight: 750;
+            letter-spacing: -.03em; line-height: 1.2; margin: 0 0 16px; color: #06151d;
+        }
+        .legal-card h3 {
+            font-size: 1.02rem; font-weight: 750; letter-spacing: -.012em;
+            margin: 26px 0 8px; color: #06151d;
+        }
+        .legal-card > h3:first-child { margin-top: 0; }
+        .legal-card p, .legal-card li {
+            color: #526c75; font-size: .99rem; line-height: 1.68; margin: 0;
+        }
+        .legal-card p + p { margin-top: 12px; }
+        .legal-card ul { margin: 12px 0 0; padding-left: 1.25em; }
+        .legal-card li { margin-bottom: 8px; }
+        .legal-card li::marker { color: #0b6f7f; }
+        .legal-card a { color: #0b6f7f; font-weight: 600; }
+        .legal-card strong { color: #06151d; font-weight: 700; }
+
+        .legal-address {
+            background: #f4f8f9; border: 1px solid rgba(4,48,61,.1);
+            border-radius: 18px; padding: 22px 26px; margin-top: 6px;
+        }
+        .legal-address p { color: #06151d; font-weight: 600; }
+
+        .legal-note {
+            border-left: 4px solid #19d3e8; background: rgba(25,211,232,.08);
+            border-radius: 0 16px 16px 0; padding: 18px 24px; margin-top: 20px;
+        }
+        .legal-note p { color: #06151d; }
+
+        .legal-toc {
+            display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px;
+        }
+        .legal-toc a {
+            display: inline-block; padding: 9px 16px; border-radius: 999px;
+            background: #f4f8f9; border: 1px solid rgba(4,48,61,.1);
+            font-size: .86rem; font-weight: 700; color: #0b6f7f; text-decoration: none;
+            transition: transform .25s ease, background .25s ease;
+        }
+        .legal-toc a:hover { transform: translateY(-2px); background: #eaf3f5; }
+
+        .legal-meta {
+            margin-top: 26px; text-align: center;
+            font-size: .86rem; color: #526c75;
+        }
+
+        @media (max-width: 800px) {
+            .legal-shell { width: min(100% - 36px, 820px); }
+            .legal-hero { padding-top: clamp(130px, 26vw, 180px); }
+        }
+        @media (max-width: 520px) {
+            .legal-card { border-radius: 22px; }
+        }
+
+        /*  Lange zusammengesetzte Woerter wie "Werkstudentenvertrag"
+            passen bei 360 Pixeln nicht in eine Zeile. Wo der Browser
+            keine deutsche Silbentrennung mitbringt, bricht er sie
+            mitten im Wort um. Auf schmalen Geraeten faellt die
+            Ueberschrift deshalb eine Stufe kleiner aus - dann passt
+            das laengste Wort wieder in eine Zeile.  */
+        @media (max-width: 420px) {
+            .legal-hero h1 { font-size: clamp(2.05rem, 8.6vw, 2.75rem); }
+        }
+    </style>
+    <!-- design: Anfang -->
+    <link rel="preload" href="/schrift/bricolage.woff" as="font" type="font/woff" crossorigin>
+    <link rel="preload" href="/schrift/figtree.woff" as="font" type="font/woff" crossorigin>
+    <link rel="stylesheet" href="/design.css">
+    <!-- design: Ende -->
+</head>
+
+<body class="legal-body ws-body" id="top">
+
+    <!-- HEADER -->
+    <header class="site-header">
+        <div class="ws-sprache" role="group" aria-label="Sprache / Language">
+            <a class="ws-sprache-wahl" href="/datenschutz" hreflang="de" lang="de">DE</a>
+            <a class="ws-sprache-wahl ist-an" href="/privacy" hreflang="en" lang="en">EN</a>
+        </div>
+        <a href="/" class="logo-link" aria-label="To the home page">
+            <img class="logo" src="logo.png" alt="Werkstudia logo">
+        </a>
+        <button class="menu-button" type="button" aria-label="Open menu">
+            <span></span><span></span><span></span>
+        </button>
+    </header>
+
+    <!-- STICKY HEADER -->
+    <header class="sticky-header">
+        <div class="ws-sprache" role="group" aria-label="Sprache / Language">
+            <a class="ws-sprache-wahl" href="/datenschutz" hreflang="de" lang="de">DE</a>
+            <a class="ws-sprache-wahl ist-an" href="/privacy" hreflang="en" lang="en">EN</a>
+        </div>
+        <a href="/" class="logo-link" aria-label="To the home page">
+            <img class="logo" src="logo.png" alt="Werkstudia logo">
+        </a>
+        <button class="menu-button" type="button" aria-label="Open menu">
+            <span></span><span></span><span></span>
+        </button>
+    </header>
+
+    <!-- SIDE MENU -->
+    <aside class="side-menu" aria-label="Site navigation">
+        <div class="menu-header">
+            <a class="menu-logo" href="/" aria-label="To the home page"><img src="logo.png" alt="Werkstudia logo"></a>
+            <button class="menu-close" type="button" aria-label="Close menu">×</button>
+        </div>
+        <nav>
+            <div class="menu-gruppe">
+                <p class="menu-titel">Find</p>
+                <a href="/stellen?ansicht=gast" data-nav="stellen">Jobs</a>
+                <a href="/beruf/" data-nav="berufe">Fields</a>
+            </div>
+            <div class="menu-gruppe">
+                <p class="menu-titel">Learn</p>
+                <a href="/ratgeber" data-nav="ratgeber">Guides</a>
+                <a href="/faq" data-nav="faq">FAQ</a>
+                <a href="/neuigkeiten" data-nav="neuigkeiten" data-neu="2026-11-30">News</a>
+            </div>
+            <div class="menu-gruppe">
+                <p class="menu-titel">Werkstudia</p>
+                <a href="/handy" data-nav="handy">App on your phone</a>
+                <a href="/studenten" data-nav="studenten">For students</a>
+                <a href="/preise" data-nav="preise">Pricing</a>
+                <a href="/unternehmen" data-nav="unternehmen">For employers</a>
+                <a href="/kontakt" data-nav="kontakt">Contact</a>
+            </div>
+            <a href="/login" data-nav="login">Sign in</a>
+        </nav>
+        <div class="menu-footer">
+            <a class="ws-btn ws-btn-primary" href="/warteliste" data-start="vorher">Join the waiting list</a>
+            <a class="ws-btn ws-btn-primary" href="/login?zugang=neu" data-start="offen" hidden>Create your account</a>
+            <p class="menu-meta">
+                <a href="/legal-notice">Legal notice</a> · <a href="/datenschutz">Privacy</a>
+                · <a href="/terms">Terms</a> · <a href="/withdrawal">Right of withdrawal</a>
+                · <a href="/kuendigen">Cancel a contract here</a>
+                · <a href="/withdraw">Withdraw from a contract</a>
+                <span data-start="vorher">Free. Launching on 1 February 2027.</span>
+                <span data-start="offen" hidden>Free. Set up in two minutes.</span>
+            </p>
+        </div>
+    </aside>
+
+    <div class="menu-overlay"></div>
+
+    <main class="legal-page">
+
+        <section class="legal-hero">
+            <div class="legal-shell">
+                <p class="legal-kicker">Legal</p>
+                <h1>Privacy policy</h1>
+                <p>We collect as little data as possible – and for every single item we tell you what it is for, how long it stays and how to get rid of it again.</p>
+            </div>
+        </section>
+
+        <!-- Die deutsche Fassung ist die verbindliche. Das muss oben stehen,
+             nicht im Kleingedruckten. -->
+        <div class="ws-shell">
+            <p class="ws-uebersetzungshinweis">
+                This is an English translation provided for your convenience.
+                The legally binding version is the German one:
+                <a href="/datenschutz" hreflang="de" lang="de">Datenschutzerklärung</a>.
+            </p>
+        </div>
+
+
+        <section class="legal-content">
+            <div class="legal-shell">
+
+                <div class="legal-card ws-reveal">
+                    <h2>In short</h2>
+                    <p>Werkstudia is a job board for working student jobs with a personal account. The essentials up front:</p>
+                    <ul>
+                        <li>We use <strong>no</strong> advertising or analytics cookies, no cross-site tracking, no social media plugins and no external fonts.</li>
+                        <li>We count how many people visit our pages <strong>anonymously and without cookies</strong> using Cloudflare Web Analytics. No user profiles are created and you are not recognisable to us.</li>
+                        <li>We do <strong>not</strong> pass on your data for advertising purposes and we do not sell it – not to employers either.</li>
+                        <li>Without an account you can only join the waiting list. For that we need your email address and almost nothing else.</li>
+                        <li>With an account, <strong>you</strong>decide how much you store. Your CV, cover letters and profile details are voluntary – without them Werkstudia still works, just less precisely.</li>
+                        <li>You delete your CV and all cover letters with <strong>one click</strong> yourself. No support ticket, no questions asked.</li>
+                        <li><strong>No employer</strong> receives your data from us. When you apply, that happens on the employer’s own site – we only know what you tell us yourself. Partner companies only see totals without any personal reference for their jobs (Section 7).</li>
+                    </ul>
+                    <div class="legal-toc">
+                        <a href="#verantwortlich">Controller</a>
+                        <a href="#hosting">Hosting</a>
+                        <a href="#reichweite">Audience measurement</a>
+                        <a href="#warteliste">Waiting list</a>
+                        <a href="#warteliste-unternehmen">Waiting list for employers</a>
+                        <a href="#konto">User account</a>
+                        <a href="#profil">Profile</a>
+                        <a href="#bewerbungen">Shortlist and applications</a>
+                        <a href="#unterlagen">CV and cover letters</a>
+                        <a href="#passung">Match assessment</a>
+                        <a href="#stellen">Job ads</a>
+                        <a href="#mail">Sending emails</a>
+                        <a href="#zahlung">Payments</a>
+                        <a href="#speicher">Browser storage</a>
+                        <a href="#push">Push notifications</a>
+                        <a href="#empfaenger">Who processes data</a>
+                        <a href="#loeschen">Deleting your account</a>
+                        <a href="#kontakt">Contacting us by email</a>
+                        <a href="#rechte">Your rights</a>
+                        <a href="#sicherheit">Data security</a>
+                        <a href="#aenderungen">Changes</a>
+                    </div>
+                </div>
+
+                <div class="legal-card ws-reveal" id="verantwortlich">
+                    <h2>1. Controller</h2>
+                    <p>The controller for the processing of personal data on this website within the meaning of the General Data Protection Regulation (GDPR) is:</p>
+                    <div class="legal-address">
+                        <p>
+                            [Name des Betreibers]<br>
+                            Werkstudia<br>
+                            [Straße]<br>
+                            [PLZ Ort]<br>
+                            Germany
+                        </p>
+                    </div>
+                    <p style="margin-top:16px;">
+                        Email: <a href="mailto:kontakt@werkstudia.de">kontakt@werkstudia.de</a><br>
+                        Phone: <a href="tel:[Telefon]">[Telefon]</a>
+                    </p>
+                    <p>A data protection officer is not required by law and has not been appointed.</p>
+                </div>
+
+                <div class="legal-card ws-reveal" id="hosting">
+                    <h2>2. Hosting and server log files</h2>
+                    <p>This website is hosted by <strong>Cloudflare, Inc.</strong>. When you visit the website, Cloudflare, acting as our processor, processes technically necessary data so that the page can be delivered at all:</p>
+                    <ul>
+                        <li>your IP address</li>
+                        <li>the date and time of access</li>
+                        <li>the page requested and the amount of data transferred</li>
+                        <li>browser type, browser version and operating system</li>
+                        <li>the previously visited page, if your browser transmits it</li>
+                    </ul>
+                    <h3>Purpose and legal basis</h3>
+                    <p>This data is technically necessary in order to display the website, keep it stable and fend off attacks. The legal basis is our legitimate interest in a secure and functioning service under Art. 6 (1) (f) GDPR.</p>
+                    <h3>Transfers to third countries</h3>
+                    <p>Cloudflare is a US company and operates servers worldwide. Processing in the USA is therefore possible. The transfer is based on the European Commission’s standard contractual clauses and on certification under the EU-US Data Privacy Framework. A data processing agreement under Art. 28 GDPR is in place.</p>
+                    <p>More on this: <a href="https://www.cloudflare.com/de-de/privacypolicy/" target="_blank" rel="noopener">Cloudflare privacy policy</a></p>
+                    <h3>Retention period</h3>
+                    <p>We do not keep a log of page views ourselves. The connection data arises in Cloudflare’s network and, according to the provider, is retained there for <strong>at least 31 days</strong> so that faults and attacks remain traceable. We have no access to this raw data; we do not evaluate it in relation to individuals and we do not combine it with other data.</p>
+                    <p>In our own database, technical logs are kept for a much shorter time: we delete responses to automated retrievals after <strong>ten minutes</strong>, and the run logs of our background tasks after <strong>three days</strong>.</p>
+                    <h3>Protection against automated submissions</h3>
+                    <p>When you join the waiting list (including the waiting list for employers), create an account, sign in, reset your password, or cancel or withdraw using our forms, we use <strong>Cloudflare Turnstile</strong> to check whether a person is submitting the form rather than a program. For this, Cloudflare evaluates technical characteristics of your connection and your browser, such as your IP address, your browser identifier and characteristics of the encrypted connection. As a rule, you do not have to solve a puzzle.</p>
+                    <p>The sole purpose is protection against abuse, such as accounts created in bulk or other people’s addresses entered in the waiting list. The legal basis is our legitimate interest in a secure service under Art. 6 (1) (f) GDPR. Insofar as information is read from your browser for this, this is strictly necessary for the service you have requested (Section 25 (2) no. 2 TDDDG). Cloudflare acts as our processor here; for the transfer to the USA, the information above applies.</p>
+                    <p>More on this: <a href="https://www.cloudflare.com/turnstile-privacy-policy/" target="_blank" rel="noopener">Cloudflare’s Turnstile privacy notice</a></p>
+                </div>
+
+                <div class="legal-card ws-reveal" id="reichweite">
+                    <h2>3. Audience measurement</h2>
+                    <p>We want to know how many people visit our pages and which content is read. For this we use <strong>Cloudflare Web Analytics</strong>, a tool provided by our hosting provider Cloudflare, Inc.</p>
+                    <h3>What is collected</h3>
+                    <ul>
+                        <li>the page requested and the time of the request,</li>
+                        <li>the previously visited page, if your browser transmits it,</li>
+                        <li>browser type, operating system, approximate screen size and the country of access,</li>
+                        <li>technical measurements of loading speed.</li>
+                    </ul>
+                    <h3>What expressly does not happen</h3>
+                    <p>Cloudflare Web Analytics sets <strong>no cookies</strong> and stores nothing on your device. No fingerprint of your browser is created, your IP address is not stored, and no user profile is created. We can neither recognise individual visitors nor track them across visits. We only ever see totals – for example that a page was requested a hundred times on a given day.</p>
+                    <p>Because nothing is stored on or read from your device, neither consent under Section 25 TDDDG (the German implementation of the ePrivacy rules) nor a cookie banner is required for this.</p>
+                    <h3>Purpose and legal basis</h3>
+                    <p>The purpose is to design and improve our service in line with demand. The legal basis is our legitimate interest in a statistical evaluation of usage under Art. 6 (1) (f) GDPR. As no personal profiles are created, your interests worthy of protection do not override ours here.</p>
+                    <h3>Where you came from</h3>
+                    <p>If you reach us through a link from a social network, the address contains an addition such as <code>?von=tiktok</code>. If you then join the waiting list, we store with your entry the <strong>name of the platform</strong>, so that we know which route works. Nothing further is stored, and nothing is placed on your device for this. If you visit the page without that addition, the field stays empty.</p>
+                    <p>More on this: <a href="https://www.cloudflare.com/de-de/web-analytics/" target="_blank" rel="noopener">Cloudflare Web Analytics</a> · <a href="https://www.cloudflare.com/de-de/privacypolicy/" target="_blank" rel="noopener">Cloudflare privacy policy</a></p>
+                    <h3>Retention period</h3>
+                    <p>Cloudflare retains the measurement points for <strong>seven days</strong> in full and thereafter only in aggregated form. In the analysis we ourselves see totals for the last six months. Because no reference to you is stored at any point, nothing can be traced back to you afterwards either.</p>
+                </div>
+
+                <div class="legal-card ws-reveal" id="warteliste">
+                    <h2>4. Waiting list</h2>
+                    <p>On our website you can, as a student, voluntarily join a waiting list. You will then receive one email from us when Werkstudia launches – with information about Werkstudia and Werkstudia Pro, including the founders’ offer.</p>
+                    <h3>What data we store</h3>
+                    <ul>
+                        <li><strong>Your email address</strong> – so that we can notify you. Mandatory.</li>
+                        <li><strong>Degree programme or university</strong> – only if you fill in the field. Voluntary.</li>
+                        <li><strong>The city where you would like to work</strong> – only if you enter it. Voluntary. This lets the launch email tell you what is available there.</li>
+                        <li><strong>A random invite code</strong> and – if you came through another person’s invite link – their code. This lets us count invitations (see below).</li>
+                        <li><strong>The time of your sign-up, the wording of your consent and the time of your confirmation</strong> – as evidence that consent was given. We are required to keep this.</li>
+                        <li><strong>The page on which you signed up</strong>, and – if you came through a link from a social network – the name of that platform, for example “TikTok”. We use this to evaluate which route works. It does not allow us to draw any conclusions about your account on that network (see section 3).</li>
+                        <li><strong>The language of the form</strong> (German or English) – so that our emails reach you in the same language.</li>
+                    </ul>
+                    <h3>Confirmation procedure (double opt-in)</h3>
+                    <p>After you sign up we send you an email with a confirmation link. Your entry only counts as confirmed once you click it. This protects you from someone else entering your address. If you do not click the link, the unconfirmed entry remains for a maximum of 30 days and is then deleted.</p>
+                    <h3>Invite link</h3>
+                    <p>After joining you can share a personal link with your invite code. Anyone who joins through it is stored with your code. If a person invited this way creates an account with the same email address from 25 January 2027 and fills in their profile completely, we match the address of their account with their waiting list entry and store that and when they count towards your invitations. Under your link and in your profile you only see numbers: how many people joined through your link and confirmed, and how many of them have completed their profile. You do not learn their names, addresses or profile details, and they do not learn yours. The legal basis is our legitimate interest in making Werkstudia known through recommendations (Art. 6(1)(f) GDPR). If you reach three complete profiles, we store when that happened, to which account we added the free Pro month, from when until when it runs and – if you have a Pro subscription – that one charge is skipped with our payment provider Stripe (Section 12) (Art. 6(1)(b) GDPR). The code is deleted together with the entry; we delete the information on invitations and the Pro month at the latest six months after 28 February 2027, unless it has to be kept longer as contract data.</p>
+                    <h3>Purpose and legal basis</h3>
+                    <p>We process this data solely to send you one email when Werkstudia launches. It tells you that we are live and how the waiting list gets you in earlier, and it presents Werkstudia Pro including the founders’ offer (price, period and places left). This launch email therefore also contains advertising for our paid offer – that is exactly what your consent covers. There is no newsletter. The legal basis is your consent under Art. 6 (1) (a) GDPR and Section 7 (2) no. 2 of the German Act against Unfair Competition (UWG).</p>
+                    <h3>Withdrawal and deletion</h3>
+                    <p>You can withdraw your consent at any time without giving reasons. An informal email to <a href="mailto:kontakt@werkstudia.de">kontakt@werkstudia.de</a> is sufficient. We then delete your entry without undue delay. The lawfulness of processing carried out before the withdrawal remains unaffected.</p>
+                    <h3>Retention period</h3>
+                    <p>We store your confirmed entry until the launch of Werkstudia and delete it no later than six months afterwards – earlier if you withdraw before then or if we do not pursue the project.</p>
+
+                    <h3 id="warteliste-unternehmen">Waiting list for employers (founding partners)</h3>
+                    <p>On the page <a href="/unternehmen">For employers</a>, employers can voluntarily sign up as founding partners. We store:</p>
+                    <ul>
+                        <li><strong>Company name and website, contact person, company email address and city or region</strong> – required, so that we know who got in touch, can check that the request is genuine, know how to reply and where the positions are.</li>
+                        <li><strong>Link to the job or careers page and the usual weekly hours</strong> – only if these fields are filled in. Optional.</li>
+                        <li><strong>Time of confirmation</strong> and the source through which the company was confirmed during the check.</li>
+                        <li><strong>Time of the entry</strong> and – if someone arrived via a link from a social network – the <strong>name of that platform</strong> (see Section 3).</li>
+                    </ul>
+                    <p>These details are personal data above all when a personal email address or the name of a contact person is given. Please only provide details you are permitted to share for this purpose.</p>
+                    <p><strong>Purpose:</strong> We use the details solely to contact you about a partnership for the launch of Werkstudia and, where applicable, to agree on one. There is no newsletter and no disclosure to third parties. The only automatic email is the confirmation email (see below).</p>
+                    <p><strong>Legal basis</strong> is Art. 6 (1) (b) GDPR (steps prior to a possible agreement at your request) and, as far as the details of a contact person are concerned, our legitimate interest in contacting the enquiring company under Art. 6 (1) (f) GDPR.</p>
+                    <p><strong>Check before storing:</strong> To keep made-up companies, insults and automated entries off the list, we check every entry automatically before it is stored. This includes the Cloudflare Turnstile security check (see Section 2) and a check that the company exists. For this check we compare the <strong>company name</strong> with the employers in our job database, open the <strong>website provided</strong> and, where given, the link to the job, check whether the email address belongs to the website's domain, and look up the company name together with the <strong>city or region</strong> on OpenStreetMap (OpenStreetMap Foundation, United Kingdom), on Wikidata (Wikimedia Foundation, USA) and, where applicable, in Google Maps (Google Ireland Limited, Ireland). Only the company name and location are transmitted – no email address and no contact person. If the company cannot be found, the email address does not match the website or the entry contains offensive content, we store <strong>nothing</strong>; the form then offers to send us the details by email. If the entry passes the check, we send a <strong>confirmation email</strong> to the address provided via our email service Resend (see Section 11). Until then, the details exist only in the tamper-proof signed confirmation link; they are stored only when “Confirm entry” is clicked on the page. Without a click within 48 hours the link expires and nothing remains stored with us. The legal basis is our legitimate interest in a reliable list free of abuse under Art. 6 (1) (f) GDPR. For confirmed entries we additionally store the source through which the company was confirmed.</p>
+                    <p><strong>If a partnership comes about:</strong> we additionally process the job details you send us by email and publish them as a job on Werkstudia (Art. 6(1)(b) GDPR; terms in <a href="/terms#unternehmen">section 13 of the terms of use</a>). We only publish the name or contact details of a contact person if you expressly ask us to; otherwise we only show your general application route.</p>
+                    <p><strong>Storage</strong> takes place in our database at Supabase in Frankfurt am Main (see Section 15). If the database is unavailable, the form offers to send the details by email; Section 17 then applies.</p>
+                    <p><strong>Deletion and retention:</strong> An informal email to <a href="mailto:kontakt@werkstudia.de">kontakt@werkstudia.de</a> is sufficient and we delete the entry without undue delay. If no partnership comes about, we delete it no later than twelve months after the launch of Werkstudia. If one does, we keep the details for as long as the partnership exists and statutory retention periods require.</p>
+                    <h3 id="partnerbereich">Partner area for employers</h3>
+                    <p>We give partners access to their own area at <a href="/partner">werkstudia.de/partner</a>. For this we process:</p>
+                    <ul>
+                        <li>Company details: name, website, location, a short “About us” text and – if provided – a contact person. In addition, the names under which the company appears in imported ads, so that we can offer “Your job may already be here”.</li>
+                        <li>For each company account, the person’s email address, their role in the team (owner or member) and the time they were added. If the company invites further people, we store their email address, who invited them and whether the invitation was accepted.</li>
+                        <li>The jobs the company creates – as a working version and as the published version –, with the review status, our review note and the times of submission, review and publication.</li>
+                        <li>Key figures for these jobs: how often an ad was shown, opened, saved and clicked through to the application on a given day. These are pure daily counters without user identifier and without session (see Section 7, “What employers see as totals”).</li>
+                    </ul>
+                    <p><strong>Sign-in:</strong> Company accounts sign in without a password. On request we send a one-time sign-in link to the registered address via Supabase (Section 15) and Resend (Section 11). Otherwise Section 5 applies to the account.</p>
+                    <p><strong>Purpose and legal basis:</strong> The processing is necessary to carry out the partnership – posting, reviewing and publishing jobs and showing the company how its jobs are received (Art. 6(1)(b) GDPR). For the details of contact persons and team members we rely on our legitimate interest in working with the company and the company’s interest in managing its own access (Art. 6(1)(f) GDPR). The company ensures that the invited people agree.</p>
+                    <p><strong>Retention:</strong> For as long as the partnership exists. If the company removes a team member or ends the cooperation, we delete the accounts and open invitations without undue delay and take the jobs down. Details we must keep for tax or commercial-law reasons remain blocked for the statutory period (see Section 12).</p>
+                </div>
+
+                <div class="legal-card ws-reveal" id="konto">
+                    <h2>5. User account and sign-in</h2>
+                    <p>You need an account for the protected area – job search, shortlist, application overview, Career Atlas and the tools.</p>
+                    <h3>What data we store</h3>
+                    <ul>
+                        <li><strong>Your email address</strong> – it also serves as your user name.</li>
+                        <li><strong>Your password</strong> – stored only as a cryptographic hash (bcrypt). We can neither read nor restore your password.</li>
+                        <li><strong>The time of registration, of the confirmation of your address and of your last sign-in.</strong></li>
+                        <li><strong>Technical session data</strong>that are needed to keep you signed in.</li>
+                    </ul>
+                    <h3>Purpose and legal basis</h3>
+                    <p>Without an account we cannot provide the protected area to you. The legal basis is Art. 6 (1) (b) GDPR – the processing is necessary to perform the user relationship you enter into when registering. The time of the last sign-in additionally serves the security of your account (Art. 6 (1) (f) GDPR).</p>
+                    <h3>Retention period</h3>
+                    <p>We store the account data for as long as your account exists. If you delete it, the data disappears together with everything attached to it (see section 16).</p>
+                    <h3>Test accounts before launch</h3>
+                    <p>Before the official launch, we invite individual people to test Werkstudia via a personal invitation link. A test account runs for <strong>24 hours</strong> from the moment the account is created. After that, the account is deleted automatically together with all data attached to it.</p>
+                    <p>Immediately before deletion, we create a <strong>test report</strong>, so that we can understand how Werkstudia was used and where it still falls short. It contains the email address, the times of registration and sign-ins, the profile details, the saved jobs and applications with title, employer and status, and whether a CV and cover letters were created. It contains nothing of the content of notes, the CV or cover letters – for notes, only whether one exists.</p>
+                    <p>The report is stored in our database and deleted there <strong>90 days</strong> after it was created. The operator of Werkstudia only receives a summary by email with key figures (for example, whether set-up was completed and how many jobs were saved) – without the email address, study and location details, jobs or employers. The legal basis is our legitimate interest in improving Werkstudia before launch (Art. 6 (1) (f) GDPR). We point out the report on the invitation page itself.</p>
+                </div>
+
+                <div class="legal-card ws-reveal" id="profil">
+                    <h2>6. Profile</h2>
+                    <p>After registration we ask for a few details so that we can show you suitable jobs. <strong>All details are voluntary</strong> – the fewer you provide, the less precise the pre-selection becomes, but Werkstudia remains usable either way.</p>
+                    <ul>
+                        <li>Degree programme, university and semester</li>
+                        <li>The region you are searching in</li>
+                        <li>The hours you want to work per week</li>
+                        <li>Areas of interest</li>
+                        <li>Working model (on site, hybrid, remote)</li>
+                        <li>Skills and a salary expectation, if you provide them</li>
+                    </ul>
+                    <h3>Purpose and legal basis</h3>
+                    <p>We use these details solely to sort jobs for you and to calculate the match assessment (see section 9). The legal basis is Art. 6 (1) (b) GDPR, as the pre-selection is the core of the service you have requested.</p>
+                    <h3>Changing and deleting</h3>
+                    <p>You can change or clear any detail at any time under “My profile”.</p>
+                    <h3>Retention period</h3>
+                    <p>For as long as your account exists. If you clear an entry, it is gone immediately. If you delete your account, the entire profile goes with it (see section 16).</p>
+                </div>
+
+                <div class="legal-card ws-reveal" id="bewerbungen">
+                    <h2>7. Shortlist and application overview</h2>
+                    <p>Werkstudia stays with you after you click “apply”. For this we store:</p>
+                    <ul>
+                        <li>which jobs you have <strong>saved</strong>,</li>
+                        <li>for which jobs you had yourself <strong>forwarded to the employer</strong>, including the time,</li>
+                        <li>the <strong>status</strong>you set yourself (applied, followed up, in conversation, offer, rejection, withdrawn),</li>
+                        <li>a <strong>reminder date</strong> for following up,</li>
+                        <li>your own <strong>notes</strong> on a job, if you write any,</li>
+                        <li>the period of an exam-phase pause, if you take one: the end date and which notifications were switched on before, so that we can switch them back on afterwards,</li>
+                        <li><strong>deadlines</strong> you enter for a job (date, type, optionally time and a short note), so that we can remind you the evening before.</li>
+                    </ul>
+                    <h3>What we expressly do not know</h3>
+                    <p>We cannot see whether you actually applied to an employer. We only know that you clicked “To the application”. That is why we ask you once instead of assuming it – and why “Open question” stands there until you answer.</p>
+                    <h3>Purpose and legal basis</h3>
+                    <p>This data is the actual service Werkstudia provides: keeping track and being reminded to follow up in good time. The legal basis is Art. 6 (1) (b) GDPR.</p>
+                    <h3>Retention period</h3>
+                    <p>Until you remove the entry yourself or delete your account. If a job is withdrawn by the employer, your entry remains so that your overview stays complete.</p>
+                    <h3>What employers see as totals</h3>
+                    <p>If a job comes from a company that works with us (Section 4, “Partner area for employers”), that company sees key figures for its job: how often the ad was shown in searches, opened, saved and clicked through to the application on a given day. For this we only count up – without your identifier, without session, without a timestamp per click. From the applications that users record themselves we additionally form two totals: how many applications there were according to users and how often a reply came within 14 days. We only show these totals from three entries onwards, so that nobody is identifiable. Your name, your profile, your status and your notes never go to an employer. The legal basis is our legitimate interest and that of the companies in knowing the response to a job (Art. 6(1)(f) GDPR); since only totals arise, your interests do not prevail here.</p>
+                    <h3>Response rate: what other users see as totals</h3>
+                    <p>From the applications that users enter themselves, we form totals per employer: how many applications were made via Werkstudia, how many of them received a reply and after how many days it usually came. This <strong>response rate</strong> is shown on that employer’s jobs and is visible to other users – only <strong>from five applications</strong> and always without names, times or the status of individual applications. With Werkstudia Pro you also see how your own response rate compares with the average of all users; there, too, other users’ entries are only included as part of a total. The legal basis is our legitimate interest and that of users in knowing whether and how quickly an employer replies (Art. 6(1)(f) GDPR); because only totals are created, your interests do not prevail here.</p>
+                    <h3>Calendar subscription (Pro)</h3>
+                    <p>With Werkstudia Pro, you can subscribe to your deadlines and follow-up dates in a calendar of your choice. For this, we generate a random, secret calendar address and store it together with the time of the last retrieval. Your calendar service (for example Google, Apple or Microsoft) retrieves this address regularly and receives the date, type and time of the appointments, the title and employer of the job and your note on the deadline. You decide yourself whether and with which service you set up the subscription; its privacy policy applies to the processing there. Anyone who knows the address can retrieve the appointments – so do not pass it on. In your profile, you can generate a new address at any time (which makes the old one worthless) or end the subscription; we then delete the address immediately. If Pro ends, the address no longer returns any appointments. If you download the appointments as a file instead, it is created on your device and is not transferred to us. The legal basis is Art. 6 (1) (b) GDPR.</p>
+                    <h3>My jobs (hours guard) and hidden jobs</h3>
+                    <p>So that you see the same on your phone and your computer, we store in your account your jobs from “My jobs” (employer, hours per week, since when and until when, and whether a job only runs during the semester break) and the jobs you have hidden with “Not interested” (ID, title, employer, date). Anything that was previously stored only in your browser is transferred to your account the next time you open Werkstudia. Only your own account can read these entries; we do not analyse them and do not pass them on to anyone. A copy stays in your browser so that the pages appear quickly (section 13). The legal basis is Art. 6 (1) (b) GDPR. Everything remains stored until you remove the entry in your profile or delete your account; a hidden job also disappears as soon as we remove the listing from our database (section 10).</p>
+                </div>
+
+                <div class="legal-card ws-reveal" id="unterlagen">
+                    <h2>8. CV and cover letters</h2>
+                    <p>Werkstudia offers two tools: a CV editor and a guided cover letter. <strong>Both are entirely voluntary.</strong> If you do not use them, you are at no disadvantage.</p>
+                    <h3>What data is created</h3>
+                    <ul>
+                        <li><strong>CV:</strong> first and last name, address, email address, telephone number, optionally date and place of birth, a short profile, and your details on education, experience, skills, languages and voluntary work.</li>
+                        <li><strong>Cover letter:</strong> the job, the company, the contact person and the recipient’s address, your answers to the five questions and the finished text.</li>
+                    </ul>
+                    <h3>What we deliberately do not ask for</h3>
+                    <p>A photo, nationality, marital status, religious affiliation and health details are not provided for in our CV tool. Under the German General Equal Treatment Act such details do not belong in an application, and we do not want to store that kind of data in the first place.</p>
+                    <h3>Purpose and legal basis</h3>
+                    <p>We store these details so that you do not have to type them again on every visit, so that you can print them or save them as a PDF and – only if a CV exists – to extend the match assessment by the criterion “your experience”. The legal basis is Art. 6 (1) (b) GDPR for providing the tool and Art. 6 (1) (a) GDPR insofar as you voluntarily provide us with additional details by creating a CV.</p>
+                    <h3>CV check and pay classification (Pro)</h3>
+                    <p>For the CV check, Werkstudia compares the terms in a job listing with your saved CV in your browser. No further data is collected, nothing is passed to third parties and no result is stored; no AI is used. The pay classification only compares figures from job listings with each other and uses no data about you. The same applies to “Raising pay”: the suggested wording for a pay conversation is created in your browser from this classification and the pay figures of comparable listings; here too, nothing about you is used, stored or transmitted.</p>
+                    <h3>Application pack and application insights (Pro)</h3>
+                    <p>The application pack brings together three steps for a job: the CV check, a cover letter suggestion and a checklist of documents. Application insights calculate your response rate, time to reply and interview rate from your own entries under “Your applications” (status, date of the application and of the last change, whether you followed up, whether there is a cover letter for the job). Both happen by fixed rules in your browser, without AI and without storing any new data with us. Which checklist items you have ticked stays in your browser (section 13). The legal basis is Art. 6 (1) (b) GDPR.</p>
+                    <h3>Reading aids for a listing</h3>
+                    <p>“The listing at a glance” on the job page, “From the listing” in the cover letter and the practice questions under “Practise the interview” evaluate only the text of the respective job listing – rule-based, in your browser, without AI. No data about you is processed, no result is stored and nothing is sent to us or to third parties.</p>
+                    <h3>The PDF is created on your device</h3>
+                    <p>To generate the file we use your browser’s print function. No data is transmitted to us or to third parties for this step.</p>
+                    <h3>No transfer to employers</h3>
+                    <p>Neither your CV nor your cover letters are transmitted by us to employers, recruiters or any other third parties. You send the application itself – outside Werkstudia – directly to the employer.</p>
+                    <h3>Deletion</h3>
+                    <p>The CV tool has a button <strong>“Delete documents”</strong>. It removes your CV and all cover letters from the database immediately and permanently. Otherwise the data remains until you delete your account.</p>
+                    <h3>Retention period</h3>
+                    <p>For as long as your account exists – or until you delete the documents yourself. You can remove your CV and cover letters individually without touching your account; this takes effect immediately and cannot be undone.</p>
+                </div>
+
+                <div class="legal-card ws-reveal" id="passung">
+                    <h2>9. Match assessment (“fits you”)</h2>
+                    <p>For every job Werkstudia shows a percentage indicating how well it matches your details. Because this is an automated evaluation of your data, we explain it openly:</p>
+                    <ul>
+                        <li>Up to six points are compared: location, weekly hours, subject relevance, area of interest, working model and – if available – the details from your CV.</li>
+                        <li>This is a <strong>fixed rule-based comparison</strong>, not a learning system or artificial intelligence. Every point is explained to you in plain language and can be read up on.</li>
+                        <li>Points on which the ad or your profile says nothing are <strong>not</strong> included in the calculation at all – neither positively nor negatively.</li>
+                        <li>The result is seen by <strong>you alone</strong>. It is not transmitted to employers and has no legal effect whatsoever.</li>
+                    </ul>
+                    <p>No automated decision in an individual case within the meaning of Art. 22 GDPR takes place: the assessment is a sorting aid, not a decision about you. You can view and apply for any job regardless of the value shown.</p>
+                    <h3>Retention period</h3>
+                    <p><strong>None at all.</strong> The value is recalculated on every visit and is not stored. No history is created of which job fitted you how well and when.</p>
+                </div>
+
+                <div class="legal-card ws-reveal" id="stellen">
+                    <h2>10. Job ads and where they come from</h2>
+                    <p>The jobs shown come from publicly provided sources, in particular from the official interface of the German Federal Employment Agency and from job listings that employers publish themselves for distribution, and from companies that send them to us directly as partners (Section 4). This data concerns companies, not you.</p>
+                    <p>When you click “To the application” you leave Werkstudia and arrive on the employer’s site or its application portal. From that moment, <strong>their</strong> privacy policy applies. We do not transmit any data about you to the employer in the process.</p>
+                    <h3>Retention period</h3>
+                    <p>We remove expired ads from our database <strong>90 days</strong> after they were last retrieved. If something of yours is still attached to an ad – an application, a shortlist entry or a cover letter – it is kept so that your overview does not end up with gaps.</p>
+                    <h3 id="anzeige-melden">Reporting a listing</h3>
+                    <p>Below every listing you can use “Something wrong?” to report that a job has expired, the hours are wrong, it is not a working student job or something else is off. We store the job, the reason, your optional text, your account identifier and the time. We need the identifier so that each account reports a job only once, so that we can limit misuse (at most 20 reports a day) and so that we can reply if we have questions. Reported listings appear in a daily report to us and are reviewed manually; whether a listing is removed from search is only decided manually after that – a report alone hides nothing. Employers do not learn who reported. The legal basis is our legitimate interest in accurate listings and the obligation to offer a reporting channel (Art. 6 (1) (f) and (c) GDPR in conjunction with Art. 16 Digital Services Act). We delete reports that have been dealt with no later than twelve months after the decision, and immediately together with your account. If reporting directly is not possible at the moment, the page offers a prepared email to kontakt@werkstudia.de; section 17 then applies.</p>
+                </div>
+
+                <div class="legal-card ws-reveal" id="mail">
+                    <h2>11. Sending emails</h2>
+                    <p>To send emails – the waiting list confirmation (including that of the waiting list for employers), account messages such as a password reset, and the notifications and reminders described below – we use the service <strong>Resend</strong> (Resend, Inc., USA). Your email address and the content of the respective message are transmitted in the process.</p>
+                    <p>The legal basis is Art. 6 (1) (a) GDPR (waiting list) and Art. 6 (1) (b) GDPR (messages necessary to operate your account) respectively. A data processing agreement under Art. 28 GDPR is in place with Resend; the transfer to the USA is based on Resend’s certification under the EU-U.S. Data Privacy Framework and, additionally, on the European Commission’s standard contractual clauses. Emails are sent via servers in Ireland; because Resend is a US company, access from the USA is nevertheless possible.</p>
+                    <p>More on this: <a href="https://resend.com/legal/privacy-policy" target="_blank" rel="noopener">Resend privacy policy</a></p>
+                    <h3>Notification about new jobs</h3>
+                    <p>In your profile you can set whether we should send you an email when new job ads match your profile – <strong>“Off”</strong> (the default), <strong>“Once a day”</strong> or, as part of Werkstudia Pro, <strong>“As soon as something arrives”</strong>. Without any action on your part this feature is <strong>switched off</strong>; so we never send you anything you have not switched on yourself. With “As soon as something arrives”, the alert goes to your device as a push notification if you have registered one (section 14), otherwise by email.</p>
+                    <p>To create this email we compare the details from your profile – degree programme, search location, radius, desired hours, working model and areas of interest – with the newly arrived job ads. If the email contains no matching results, it is not sent. We store when you switched the feature on, when we last wrote to you and which jobs were included; the latter prevents you from receiving the same ad twice.</p>
+                    <p>The legal basis is your consent under Art. 6 (1) (a) GDPR. You can withdraw it at any time with effect for the future – via the setting in your profile or via the unsubscribe link at the end of each of these emails. The unsubscribe link works without signing in; it contains a random identifier that only switches these emails off and discloses no further data. The lawfulness of processing carried out before the withdrawal remains unaffected.</p>
+
+                    <h3>Reminders in Werkstudia Pro</h3>
+                    <p>With Werkstudia Pro, we remind you of things you have entered or booked yourself:</p>
+                    <ul>
+                        <li><strong>Following up</strong> – one week after a confirmed application, once per application, with the company, the position and a suggested text. Using the buttons in this email, you can set the status of the application without signing in; the link in it can do exactly that and nothing else.</li>
+                        <li><strong>deadlines</strong> – on the evening before a deadline you have entered.</li>
+                        <li><strong>Expiry of your Pro Pass</strong> – in good time before it ends, so that your access does not fall back to Free without you noticing.</li>
+                    </ul>
+                    <p>These reminders arrive by email, as a push notification (section 14) or both. The legal basis is Art. 6 (1) (b) GDPR – they are part of the service you booked with Pro. You can switch off the reminders for following up and for deadlines in your profile or via the unsubscribe link in each of these emails.</p>
+                    <h3>Saved searches and followed employers</h3>
+                    <p>You can follow an employer and, with Werkstudia Pro, save a search. For this, we store the search criteria or the name of the employer, when you created them and when we last wrote to you. If matching new jobs come in, you receive at most one email per day about them. The legal basis is Art. 6 (1) (b) GDPR. You can remove any saved search and any followed employer yourself at any time – the entry is then gone immediately, and at the latest together with your account.</p>
+
+                    <h3>Evaluation in totals</h3>
+                    <p>On working days the operator receives an automatic summary of the state of the platform. It contains exclusively <strong>totals and averages</strong> – for example how many accounts exist or how many jobs are active. It contains no names, email addresses or data of individual users. The operator sees the same kind of figures in an internal overview: entries in the waiting lists, accounts, jobs, emails sent and the visitor figures from section 3 – likewise only as totals.</p>
+                    <h3>Retention period</h3>
+                    <p>According to its own information, Resend retains the dispatch data and the content of a message for <strong>30 days</strong>. With us, one log line remains – recipient, time, reason and whether delivery worked – for <strong>90 days</strong>, so that we can look into delivery problems; the text of the email is not stored there (exception: the purchase confirmation for Pro, see section 12). Which jobs were included in a notification remains stored for as long as your account exists – that is the only reason you do not receive the same ad twice.</p>
+                </div>
+
+                <div class="legal-card ws-reveal" id="zahlung">
+                    <h2>12. Payments (Werkstudia Pro)</h2>
+                    <p>Werkstudia can be used free of charge. Payment data only arises if you take out Werkstudia Pro. As long as you do not, this section is of no relevance to you.</p>
+                    <h3>Who handles the payment</h3>
+                    <p>Payment is handled by <strong>Stripe Payments Europe, Ltd.</strong>, based in Ireland. Payment is made by SEPA direct debit; if Stripe offers further payment methods during checkout, such as a card, you also enter those details only at Stripe. You grant the direct debit mandate in Stripe’s own form.</p>
+                    <h3>What we see – and what we do not</h3>
+                    <p>Your <strong>bank details never reach us</strong>. They are entered directly with Stripe, and we do not store them. All that arises with us are the details we need in order to manage your contract:</p>
+                    <ul>
+                        <li>that a subscription or a Pro Pass exists, since when, until when it is paid for and at what price,</li>
+                        <li>whether it is a founder place and which place number belongs to it,</li>
+                        <li>a customer number from Stripe, which lets us match the payment to your account,</li>
+                        <li>the time of cancellation, if you cancel,</li>
+                        <li>the purchase confirmation we send you after the purchase (see below).</li>
+                    </ul>
+                    <h3>Purchase confirmation</h3>
+                    <p>After the purchase we send you a confirmation by email via Resend (section 11): what you bought, price, term, payment method, your express request that Pro starts immediately, the withdrawal policy and the terms of use in the version of the day of purchase. We store this email in full in our database – together with the time of the purchase and of the request, your confirmation that you are of legal age, and the identifier of the checkout at Stripe. This allows us to prove later what was agreed. The legal basis is Art. 6(1)(b) and (c) GDPR in conjunction with Section 312f of the German Civil Code (BGB). The confirmation is part of the contract records (see retention period).</p>
+                    <h3>Cancellation via the form</h3>
+                    <p>For cancelling, there is a form on our website that works without signing in. We store what you enter there – email address, name, type of cancellation, desired end date, contract details and, if you give one, the reason – together with the time it was received. Using the email address, we match the cancellation to your contract, end it with Stripe and send you a confirmation by email. The legal basis is Art. 6 (1) (b) and (c) GDPR in conjunction with Section 312k of the German Civil Code (BGB).</p>
+                    <p><strong>Confirmation by click and protection against misuse:</strong> If you withdraw without being signed in, we send you an email with a button you use to confirm the withdrawal; we store when this email was sent and when you confirmed. To prevent the cancellation and withdrawal forms from being misused on a large scale, we count requests per internet connection. For this we do not store your IP address, only a check value derived from it that changes daily, and we delete it after two days. The legal basis is our legitimate interest in secure forms (Art. 6(1)(f) GDPR).</p>
+                    <p>If the cancellation belongs to a contract, we keep it as part of the contract records (see retention period). If it cannot be matched to any contract, we delete it after <strong>90 days</strong>.</p>
+                    <h3>Withdrawal via the form</h3>
+                    <p>There is also a form for withdrawal that works without signing in (<a href="/withdraw">withdraw from a contract</a>). We store what you enter there – email address, name, which contract you are withdrawing from and, if you state it, the date it was taken out – plus the time of receipt. We use the email address to match the withdrawal to your contract, send you a confirmation by email straight away, end Pro and refund what you are owed. The legal basis is Art. 6(1)(b) and (c) GDPR in conjunction with Section 356a BGB.</p>
+                    <p>If you withdraw without being signed in and there is an account for the address, the confirmation email also asks you to confirm with a button that the withdrawal comes from you. Your withdrawal still counts from the time it was received; we additionally store when you confirmed. This prevents someone else from having contracts ended in your name (Art. 6(1)(b) and (f) GDPR).</p>
+                    <p>If the withdrawal belongs to a contract, we keep it as part of the contract records (see retention period). If it cannot be matched to any contract, we delete it once this has been clarified with you, at the latest after <strong>90 days</strong>.</p>
+                    <h3>Purpose and legal basis</h3>
+                    <p>The purpose is to perform the contract for Werkstudia Pro and to meet our tax obligations. The legal basis is Art. 6 (1) (b) GDPR for performing the contract and Art. 6 (1) (c) GDPR for retaining the records.</p>
+                    <p>Stripe processes your payment data according to its own requirements and its own legal obligations as a payment service provider, not on our behalf. Processing outside the European Union is possible in this context.</p>
+                    <p>More on this: <a href="https://stripe.com/de/privacy" target="_blank" rel="noopener">Stripe privacy policy</a></p>
+                    <h3>Retention period</h3>
+                    <p>The details of your contract remain stored for as long as it runs. After that, the <strong>statutory retention periods</strong>apply: under section 147 of the German Fiscal Code we must keep invoices and accounting records for <strong>ten years</strong>, and other business records under section 257 of the German Commercial Code for <strong>six years</strong>. During that time we cannot delete these records, not even on request – instead we restrict them for any other use. How long Stripe keeps the payment data is for Stripe to decide.</p>
+                </div>
+
+                <div class="legal-card ws-reveal" id="speicher">
+                    <h2>13. Cookies and browser storage</h2>
+                    <p>This website uses <strong>no advertising or analytics cookies</strong>. We use no advertising networks, no social media plugins and no external fonts. The audience measurement described in section 3 works without cookies and places nothing on your device. That is why there is no consent banner here for you to click away.</p>
+                    <p>However, we do store the following locally in your browser because it is technically necessary:</p>
+                    <ul>
+                        <li><strong>Your session sign-in data</strong> (local storage) – so that you stay signed in and do not have to enter your password again on every page.</li>
+                        <li><strong>A temporary copy of your CV draft</strong> – only if saving to the database happens to fail, so that your input is not lost. As soon as saving works again, it is removed.</li>
+                        <li><strong>Small markers for your settings</strong> – for example, whether you switched off the sound when Pro starts, which payment option you chose on the pricing page, in which currency you want to see the approximate prices, that you have already seen the notice about the app, that you already had the app banner or the opening curtain in this session, or that you came from the home page in this tab and are therefore seeing the pages the way a visitor does. Each of them contains only this one value, nothing about you.</li>
+                        <li><strong>An emergency supply for the app</strong> – so that Werkstudia can at least show a notice page without a connection, your browser keeps individual pages and files of our website in its cache (service worker). Data from your account is not part of it.</li>
+                        <li><strong>The starting point for your commute</strong> – only if you enter something in the field “Where do you start from?” on a job page. It stays in your browser and is not sent to us. If you empty the field, it is removed.</li>
+                        <li><strong>Your ticks when preparing an interview</strong> – which checklist items and which of your own questions you have ticked under “Prepare for the interview”. They stay in your browser and are not sent to us.</li>
+                        <li><strong>Your jobs for the hours guard</strong> – employer, hours per week, since when and until when, and whether a job only runs during the semester break, as you enter them in your profile under “My jobs”. Your browser uses them to calculate your week, the weeks over 20 hours in the last twelve months and the sentence on each job. The jobs are also stored in your account so that you see the same on all devices (section 7).</li>
+                        <li><strong>Hidden jobs and “new for you”</strong> – which jobs you have hidden with “Not interested” (identifier, title, employer, date), when you were last on Werkstudia and which jobs you have already been shown, so that only genuinely new jobs get the green dot, as well as which listings you have reported and which items of the application pack you have ticked. The hidden jobs are also stored in your account (section 7); everything else stays in your browser and is not transferred to us.</li>
+                        <li><strong>Your exam season plan</strong> – the exam dates (with the subject, if you enter one), the study time before them and the hours you want, which you enter under “Plan your exam season” in your profile. The plan stays in your browser and is not sent to us. If you remove all exams, log out or clear your browser storage, it is gone.</li>
+                    </ul>
+                    <p>All of this is strictly necessary for the function you have expressly requested; the storage is based on Section 25 (2) no. 2 TDDDG and therefore requires no consent. You can delete this data at any time via your browser settings; you will then have to sign in again.</p>
+                    <p><strong>Hint cards:</strong> So that a hint on our pages is not shown to you again and again, your browser remembers which hints you have dismissed and whether you joined the waiting list on this device. When you were last on our pages is not stored. These values stay in your browser and are not transmitted to us; we cannot recognise you through them.</p>
+                    <p><strong>Route planner (Google Maps):</strong> The buttons for public transport, bike and car in the “Your commute” box are ordinary links. Only when you click one of them does Google Maps (Google Ireland Ltd.) open in a new window; your entered starting point and the employer’s name and location are transmitted to Google as part of the address. Google is responsible for processing there, and its privacy policy applies. If you do not click, nothing is sent to Google.</p>
+                    <p><strong>Interview date in your calendar:</strong> Under “Prepare for the interview” you can add an appointment to your calendar. “Add to calendar” creates the calendar file on your device; nothing is sent to us or third parties and nothing is stored. The “Google Calendar” button is an ordinary link: only when you click it does Google Calendar (Google Ireland Ltd.) open in a new window, and the date, time, place, employer and job are sent to Google as part of the address. Google is responsible for processing there.</p>
+                    <p><strong>Planning your exam season:</strong> The message to your employer is created on your device. “Copy message” places it in your clipboard, “Open as email” opens your own email program with the text – we do not learn whom you send it to. “Add to calendar” creates the calendar file on your device; nothing is sent to us or to third parties. “Pause job emails” only enters the end date in the “Exam season pause” box – you have to start the pause yourself.</p>
+                    <p><strong>Download my data:</strong> Your browser compiles the file with your data (section 18) from your account and your browser storage and saves it directly on your device. Nothing is transferred to third parties and nothing additional is stored with us.</p>
+                    <p><strong>Sharing a job:</strong> When you share a job, Werkstudia uses your device’s share menu or copies a link to your clipboard. We do not learn where you send it. The link contains only the job’s identifier, no information about you.</p>
+                    <h3>Retention period</h3>
+                    <p>The sign-in data for your session stays in your browser until you log out or delete it via your browser settings. The cache of your CV draft is removed as soon as saving works again. The markers stay until you delete them via your browser settings; markers for a session disappear as soon as you close the tab. Your browser replaces the app’s emergency supply with every new version of Werkstudia. The starting point for your commute, your exam season plan and the ticks in your interview preparation stay until you remove them yourself, log out or clear your browser storage. The same goes for the browser copy of your jobs for the hours guard and your hidden jobs, and for your ticks, until you remove them in your profile or clear your browser storage. Apart from these two lists, which are also stored in your account (section 7), all of this is held exclusively on your device, not with us.</p>
+                </div>
+
+                <div class="legal-card ws-reveal" id="push">
+                    <h2>14. Push notifications</h2>
+                    <p>
+                        If you have Werkstudia as an app on your home screen and give us permission to send notifications, we store three things: a technical address that your browser creates for this purpose with its manufacturer’s push service – Apple (iPhone, iPad, Mac), Google (Android, Chrome), Mozilla (Firefox) or Microsoft (Edge) –, two keys used to encrypt the message, and a short label for your device such as "iPhone" together with the time of the last successful delivery.
+                    </p>
+                    <p>
+                        In doing so we receive <strong>neither your phone number nor a device identifier</strong> from the push service. The address applies only to Werkstudia and only to this one device.
+                    </p>
+                    <p>
+                        The content of every message is encrypted by us before it leaves our system. The push service delivers it but cannot read it. It does, however, learn that a message is being sent to your device – and therefore that you use Werkstudia.
+                    </p>
+                    <p>
+                        The legal basis is your consent under Article 6(1)(a) GDPR. You can withdraw it at any time: in your profile under "Notifications on your lock screen" or in your device settings. We then delete your device address immediately.
+                    </p>
+                    <p>
+                        If the push service tells us that your device no longer exists, we delete the entry ourselves, without you having to do anything.
+                    </p>
+                    <h3>Retention period</h3>
+                    <p>The address of your device remains stored until you withdraw your permission or the push service tells us that the device no longer exists. A message itself sits with us in a queue only until it is delivered, and is deleted at the latest <strong>seven days</strong> after it was created – including its title and text, and also if delivery did not work.</p>
+                </div>
+
+                <div class="legal-card ws-reveal" id="empfaenger">
+                    <h2>15. Who processes your data on our behalf</h2>
+                    <p>We use the following service providers. A data processing agreement under Art. 28 GDPR is in place with Cloudflare, Supabase and Resend. Stripe and the push services are not processors: Stripe handles payments under its own legal obligations, and the push services are purely delivery channels – more on this below. Beyond this group we do not pass on any personal data. (To check entries on the employer waiting list we also query public directories – only the company name and location are sent, see section 4.)</p>
+                    <p><strong>Exchange rates:</strong> We convert the approximate prices into other currencies using the reference rates of the European Central Bank. Our server fetches these rates itself; nothing about you is sent to the central bank.</p>
+                    <ul>
+                        <li><strong>Cloudflare, Inc.</strong> – delivering and securing the website, protecting the forms (Turnstile), the cookie-free audience measurement and receiving emails sent to our address. Servers worldwide, processing in the USA possible.</li>
+                        <li><strong>Supabase Inc.</strong> – database, accounts and sign-in. Our database is located in the region <strong>Frankfurt am Main</strong> within the European Union. Supabase is a US company; for any access from the USA or Singapore, for example in a support case, the standard contractual clauses of the European Commission apply.</li>
+                        <li><strong>Stripe Payments Europe, Ltd.</strong> – handling payments for Werkstudia Pro by SEPA direct debit, and only if you book Pro. Based in Ireland.</li>
+                        <li><strong>Resend, Inc.</strong> – sending emails via servers in Ireland; access from the USA is possible (EU-U.S. Data Privacy Framework, additionally standard contractual clauses).</li>
+                        <li><strong>Google Ireland Ltd.</strong> – the mailbox in which emails to kontakt@werkstudia.de arrive (see section 17).</li>
+                        <li>
+                            <strong>Apple Inc.</strong> (iPhone, iPad, Mac),
+                            <strong>Google Ireland Ltd.</strong> (Android, Chrome),
+                            <strong>Mozilla Corporation</strong> (Firefox) and
+                            <strong>Microsoft Corporation</strong> (Edge) – delivery of push notifications to your device, depending on which browser you use, and only if you have allowed notifications. They deliver the message without being able to read its content – comparable to a courier carrying a sealed envelope. There is no data processing agreement with them; they act under their own responsibility. Processing in the USA is also possible.</li>
+                    </ul>
+                    <p>More on this: <a href="https://supabase.com/privacy" target="_blank" rel="noopener">Supabase privacy policy</a></p>
+                    <p>Data is only passed on to public authorities where we are legally obliged to do so.</p>
+                </div>
+
+                <div class="legal-card ws-reveal" id="loeschen">
+                    <h2>16. Deleting your account</h2>
+                    <p>You can <strong>delete your account yourself</strong> at any time: in your profile under “Konto” (account) via “Konto löschen” (delete account). For security we ask for your password; it is only checked and not stored additionally. After several wrong entries, deletion is blocked for a short time; we delete the failed attempts counted for this after one day at the latest. Alternatively, as before, an informal email to <a href="mailto:kontakt@werkstudia.de">kontakt@werkstudia.de</a> from the address you registered with is sufficient. The following is deleted:</p>
+                    <ul>
+                        <li>your sign-in details and your profile,</li>
+                        <li>your shortlist and your application overview including notes and deadlines,</li>
+                        <li>your CV and all cover letters,</li>
+                        <li>your saved searches, watched employers, the calendar address and the settings for emails and notifications.</li>
+                        <li>your reports about job listings,</li>
+                        <li>your jobs for the hours guard and your hidden jobs.</li>
+                    </ul>
+                    <p>What is stored only in your browser (section 13), such as your exam season plan, we cannot see or delete; you remove it via your browser settings.</p>
+                    <p>If you delete the account yourself, this happens <strong>immediately</strong>; we sign you out on this device and remove Werkstudia’s markers from the browser. If we delete it in response to your email, this takes place without delay, within 30 days at the latest. After that none of it can be restored.</p>
+                    <p>If you delete the account yourself, we finally send <strong>a confirmation by email</strong> to the address of the deleted account (via our email delivery service, section 3). It states what was deleted and what remains for legal reasons, and it is the last message about this account; we do not store the address additionally for this. The legal basis is our legitimate interest in giving you proof of the deletion and in warning you if it was not you (Art. 6 (1) (f) GDPR).</p>
+                    <p><strong>Running Pro subscription:</strong> If a subscription is still running when you delete your account, we first end it with our payment service provider Stripe (section 12) so that nothing further is charged. If that fails, the account is not deleted and you are told so.</p>
+                    <p>There is only one exception, if you had booked Werkstudia Pro, as a subscription or as a Pro Pass: we may not delete the contract data (type of contract, price, start, end, cancellation, withdrawal, the identifiers of the transaction at Stripe and the email address as invoice recipient) or the purchase confirmation, invoices and accounting records while the statutory retention periods from section 12 are still running. On deletion we separate them from your account and restrict them for any other use – so they are kept for the tax office and as evidence only and for nothing else. The legal basis is Art. 6 (1) (c) GDPR in conjunction with section 147 of the German Fiscal Code and section 257 of the German Commercial Code; once the period has expired we delete them as well. If you never had a Pro contract, nothing remains stored.</p>
+                    <p>Accounts of partner companies cannot be deleted via the button; an email is sufficient for that (see section 4).</p>
+                    <p>If you only want to get rid of your application documents, that is quicker – via the button in the CV tool.</p>
+                </div>
+
+                <div class="legal-card ws-reveal" id="kontakt">
+                    <h2>17. Contacting us by email</h2>
+                    <p>If you write us an email, we process your message including the sender address in order to answer it.</p>
+                    <p>Emails to kontakt@werkstudia.de are received on our behalf by Cloudflare and forwarded to our mailbox at Google (Gmail). That is where we read and answer them.</p>
+                    <p>The legal basis is our legitimate interest in dealing with your enquiry under Art. 6 (1) (f) GDPR, and additionally Art. 6 (1) (b) GDPR for contract-related enquiries. We delete your enquiry as soon as it has been dealt with and no statutory retention periods prevent this.</p>
+                    <h3>Links to Instagram and TikTok</h3>
+                    <p>Our pages link to our Instagram and TikTok profiles. These are plain links: as long as you do not click them, nothing is loaded from Instagram or TikTok and no data is sent there. Once you open a link, the platform’s own privacy policy applies (Meta Platforms Ireland Ltd. or TikTok Technology Ltd.).</p>
+                </div>
+
+                <div class="legal-card ws-reveal" id="rechte">
+                    <h2>18. Your rights</h2>
+                    <p>Under the GDPR you have the following rights at any time:</p>
+                    <ul>
+                        <li><strong>Access</strong> (Art. 15) – what data we have stored about you.</li>
+                        <li><strong>Rectification</strong> (Art. 16) – to have incorrect data corrected.</li>
+                        <li><strong>Deletion</strong> (Art. 17) – to have your data erased.</li>
+                        <li><strong>Restriction of processing</strong> (Art. 18).</li>
+                        <li><strong>Data portability</strong> (Art. 20) – to receive your data in a common format.</li>
+                        <li><strong>Objection</strong> (Art. 21) – to processing based on legitimate interest.</li>
+                        <li><strong>Withdrawal of consent</strong> (Art. 7 (3)) – at any time and with effect for the future.</li>
+                    </ul>
+                    <p>For all of this an informal email to <a href="mailto:kontakt@werkstudia.de">kontakt@werkstudia.de</a> is enough. There is no cost to you.</p>
+                    <p>You can do much of this yourself: in your profile under “Account”, “Download my data” saves a file in the common JSON format with your profile, your applications, your shortlist with notes, CV, cover letters, saved searches, followed employers, your jobs for the hours guard and hidden jobs, plus what is stored only in your browser.</p>
+                    <div class="legal-note">
+                        <p><strong>Your right to object (Art. 21 GDPR):</strong> Where we process data on the basis of our legitimate interest (Art. 6 (1) (f) GDPR), you may object at any time on grounds relating to your particular situation. We will then stop processing the data unless we can demonstrate compelling legitimate grounds that override your interests, or the processing serves the establishment, exercise or defence of legal claims. An informal email to <a href="mailto:kontakt@werkstudia.de">kontakt@werkstudia.de</a> is enough.</p>
+                    </div>
+                    <div class="legal-note">
+                        <p><strong>Right to lodge a complaint:</strong> You also have the right to lodge a complaint with a data protection supervisory authority. The authority responsible for us is the State Commissioner for Data Protection and Freedom of Information of Baden-Württemberg, Lautenschlagerstraße 20, 70173 Stuttgart, Germany.</p>
+                    </div>
+                </div>
+
+                <div class="legal-card ws-reveal" id="sicherheit">
+                    <h2>19. Data security</h2>
+                    <p>This website is delivered exclusively in encrypted form via HTTPS. We store passwords only as a hash. Access to the database is secured by row-level access rules: your profile data, your shortlist, your applications and your application documents are stored in such a way that only your own account can read them. The only exception is the test report for test accounts before launch (section 5). Administrative access is limited to the controller and protected by two-factor authentication.</p>
+                </div>
+
+                <div class="legal-card ws-reveal" id="aenderungen">
+                    <h2>20. Changes to this policy</h2>
+                    <p>Werkstudia is continuously developed further. If features are added that involve new data, we update this policy beforehand. If your consent is required for new processing, we obtain it expressly before it begins.</p>
+                </div>
+
+                <p class="legal-meta">Last updated: November 2026 · <a href="/legal-notice" style="color:#0b6f7f;font-weight:600;">To the legal notice</a></p>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-brand"><img src="logo.png" alt="Werkstudia logo"></div>
+            <div class="footer-links">
+                <a href="/ratgeber">Guides</a>
+                <a href="/beruf/">Fields</a>
+                <a href="/stadt/">Cities</a>
+                <a href="/datenschutz">Privacy</a>
+                <a href="/legal-notice">Legal notice</a>
+                <a href="/terms">Terms</a>
+                <a href="/withdrawal">Right of withdrawal</a>
+                <a href="/kuendigen">Cancel a contract here</a>
+                <a href="/withdraw">Withdraw from a contract</a>
+                <a href="/kontakt">Contact</a>
+            </div>
+            <div class="footer-copy">© 2026 Werkstudia. All rights reserved.</div>
+        </div>
+    </footer>
+
+<script src="config.js"></script>
+<script src="zaehler.js"></script>
+<script src="start.js"></script>
+<script src="script.js"></script>
+
+<script src="/design.js" defer data-design></script>
+</body>
+</html>

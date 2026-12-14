@@ -1,0 +1,155 @@
+/* ======================================================================
+   Werkstudia · Ratgeber zum Ausprobieren (30.10.2026), Design „Wochenplan“
+   ====================================================================== */
+.d-gl-sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.d-gl,.d-wo{box-shadow:inset 0 0 0 1.5px var(--ink)!important}
+/* Grenzen */
+.d-gl-werk{margin-top:18px}
+.d-gl-wert{display:flex;align-items:baseline;gap:10px}
+.d-gl-wert output{font:800 clamp(44px,7vw,64px)/1 var(--f-display);letter-spacing:-.04em;color:var(--ink);font-variant-numeric:tabular-nums}
+.d-gl-wert span{color:var(--muted)}
+.d-gl-std{margin:8px 0 0!important;color:var(--muted)!important;font-size:15px!important}
+.d-gl-spur{position:relative;margin:22px 0 34px}
+.d-gl-spur input{-webkit-appearance:none;appearance:none;width:100%;height:28px;margin:0;background:transparent;cursor:pointer;--p:56%}
+.d-gl-spur input::-webkit-slider-runnable-track{height:10px;border-radius:99px;background:linear-gradient(90deg,var(--ink) 0 var(--p),var(--paper-2) var(--p))}
+.d-gl-spur input::-moz-range-track{height:10px;border-radius:99px;background:var(--paper-2)}
+.d-gl-spur input::-moz-range-progress{height:10px;border-radius:99px;background:var(--ink)}
+.d-gl-spur input::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-9px;border-radius:50%;background:var(--job);box-shadow:0 0 0 4px #fff,0 4px 12px rgba(12,26,44,.3)}
+.d-gl-spur input::-moz-range-thumb{width:28px;height:28px;border:0;border-radius:50%;background:var(--job);box-shadow:0 0 0 4px #fff,0 4px 12px rgba(12,26,44,.3)}
+.d-gl-marken{position:absolute;left:14px;right:14px;top:30px;height:24px;pointer-events:none}
+.d-gl-marken span{position:absolute;top:0;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--muted);font:600 11px var(--f-body);white-space:nowrap}
+.d-gl-marken i{width:2px;height:8px;border-radius:2px;background:var(--muted)}
+.d-gl-marken span.ist-unten i{height:22px}
+.d-gl-spur{margin-bottom:48px}
+.d-gl-liste{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.d-gl-liste li{display:grid;grid-template-columns:22px 1fr;gap:12px;align-items:start;padding:12px 14px;border-radius:14px;background:var(--paper)}
+.d-gl-liste b{display:block;color:var(--ink);font:700 15px var(--f-body)}
+.d-gl-liste b em{font-style:normal;font-weight:500;color:var(--muted)}
+.d-gl-liste p{margin:3px 0 0!important;color:var(--muted)!important;font-size:14px!important;line-height:1.5!important}
+.d-gl-zeichen{width:22px;height:22px;margin-top:1px;border-radius:50%;background:var(--job);position:relative}
+.d-gl-zeichen::after{content:"";position:absolute;left:8px;top:4px;width:5px;height:10px;border:solid var(--job-ink);border-width:0 2px 2px 0;transform:rotate(45deg)}
+[data-zustand="drueber"] .d-gl-zeichen{background:var(--stop)}
+[data-zustand="vorsicht"] .d-gl-zeichen{background:var(--limit)}
+[data-zustand="neutral"] .d-gl-zeichen{background:var(--line)}
+[data-zustand="drueber"] .d-gl-zeichen::after,[data-zustand="vorsicht"] .d-gl-zeichen::after,[data-zustand="neutral"] .d-gl-zeichen::after{left:10px;top:5px;width:2px;height:7px;border:0;border-radius:1px;background:#fff;transform:none;box-shadow:0 9px 0 #fff}
+[data-zustand="neutral"] .d-gl-zeichen::after{background:var(--ink);box-shadow:0 9px 0 var(--ink)}
+[data-zustand="drueber"]{box-shadow:inset 3px 0 0 var(--stop)}
+/* Woche */
+.d-wo-werk{margin-top:16px}
+.d-wo-wahl{display:inline-grid;grid-template-columns:1fr 1fr;padding:5px;border-radius:999px;background:var(--paper);box-shadow:inset 0 0 0 1px var(--line)}
+.d-wo-wahl button{min-height:40px;padding:0 18px;border:0;border-radius:999px;background:none;color:var(--muted);font:600 14px var(--f-body);cursor:pointer}
+.d-wo-wahl button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.d-wo-tage{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:18px 0 0}
+.d-wo-tag{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0}
+.d-wo-tag > b{font:600 12px var(--f-body);color:var(--muted)}
+.d-wo-saeule{display:grid;grid-template-rows:repeat(10,1fr);gap:2px;width:100%;height:140px;padding:3px;border-radius:10px;background:var(--paper)}
+.d-wo-saeule i{border-radius:4px;background:transparent;transition:background .2s}
+.d-wo-saeule i.ist-an{background:var(--job)}
+.d-wo-tag:nth-child(n+6) .d-wo-saeule{background:repeating-linear-gradient(135deg,#F1F3F6 0 6px,#EBEEF2 6px 12px)}
+.d-wo-tag output{font:700 13px var(--f-body);color:var(--ink)}
+.d-wo-knoepfe{display:flex;flex-direction:column;gap:4px;width:100%}
+.d-wo-knoepfe button{min-height:34px;border:0;border-radius:10px;background:var(--white);box-shadow:inset 0 0 0 1px var(--line);color:var(--ink);font:700 18px/1 var(--f-body);cursor:pointer}
+.d-wo-knoepfe button:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.d-wo-knoepfe button:disabled{opacity:.35;cursor:default}
+.d-wo-summe{margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.d-wo-zahl{display:flex;align-items:baseline;gap:8px;margin:0!important}
+.d-wo-zahl output{font:800 48px/1 var(--f-display);letter-spacing:-.04em;color:var(--ink);font-variant-numeric:tabular-nums}
+.d-wo-zahl span{color:var(--muted)}
+.d-wo-balken{position:relative;height:10px;margin:14px 0 12px;border-radius:99px;background:var(--paper-2)}
+.d-wo-balken em{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:var(--job);transition:width .35s cubic-bezier(.34,1.56,.64,1),background .2s}
+.d-wo-balken.ist-drueber em{background:var(--stop)}
+.d-wo-balken i{position:absolute;top:-6px;width:2px;height:22px;border-radius:2px;background:var(--ink);transition:left .35s}
+.d-wo-urteil{margin:0!important;font-size:15px!important;line-height:1.55!important;color:var(--muted)!important}
+.d-wo-urteil b{color:var(--ink)}
+.d-wo-urteil[data-ok="nein"] b{color:var(--stop)}
+.d-wo-urteil a{color:var(--ink);font-weight:600}
+@media (max-width:480px){.d-wo-saeule{height:110px}.d-wo-tage{gap:4px}.d-wo-wahl button{padding:0 12px;font-size:13px}}
+@media (prefers-reduced-motion:reduce){.d-wo-balken em,.d-wo-balken i,.d-wo-saeule i{transition:none}}
+/* Woche: Vorführen (17.11.2026) */
+.d-wo-vor{min-height:40px;margin-left:8px;padding:0 18px 0 36px;border:0;border-radius:999px;background:var(--white);box-shadow:inset 0 0 0 1.5px var(--ink);color:var(--ink);font:600 14px var(--f-body);cursor:pointer;position:relative;vertical-align:top}
+.d-wo-vor::before{content:"";position:absolute;left:16px;top:50%;margin-top:-6px;border-style:solid;border-width:6px 0 6px 10px;border-color:transparent transparent transparent var(--ink)}
+.d-wo-vor[aria-pressed="true"]::before{left:15px;margin-top:-6px;width:3px;height:12px;border:0;box-shadow:inset 3px 0 0 var(--ink),6px 0 0 var(--ink);background:none}
+.d-wo-bsp{margin:14px 0 0!important;font:600 14px var(--f-body)!important;color:var(--limit)!important}
+.d-wo.ist-vorfuehrung .d-wo-knoepfe button{opacity:.55}
+@media (max-width:480px){.d-wo-vor{display:flex;align-items:center;margin:10px 0 0}}
+/* Brutto zerlegen (17.11.2026) */
+.d-zl{box-shadow:inset 0 0 0 1.5px var(--ink)!important}
+.d-zl-werk{margin-top:18px}
+.d-zl-spur{margin:22px 0 22px!important}
+.d-zl-knopf{min-height:44px;padding:0 22px;border:0;border-radius:999px;background:var(--ink);color:#fff;font:600 15px var(--f-body);cursor:pointer}
+.d-zl-knopf:hover{background:var(--ink-3)}
+.d-zl-teile{margin-top:20px}
+.d-zl-balken{display:flex;gap:0;height:56px;transition:gap .6s cubic-bezier(.16,1,.3,1)}
+.d-zl-balken i{display:block;min-width:6px;border-radius:0;transition:flex-grow .35s cubic-bezier(.16,1,.3,1),border-radius .6s cubic-bezier(.16,1,.3,1)}
+.d-zl-netto{background:var(--job);border-radius:14px 0 0 14px!important}
+.d-zl-rv{background:var(--limit);border-radius:0 14px 14px 0!important}
+.d-zl-liste{list-style:none;margin:14px 0 0!important;padding:0!important;display:grid;gap:8px}
+.d-zl-liste li{margin:0!important;display:grid;grid-template-columns:1fr auto;gap:2px 14px;padding:12px 14px 12px 18px;border-radius:14px;background:var(--paper);position:relative}
+.d-zl-liste li::before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:4px;border-radius:0 3px 3px 0;background:var(--line)}
+.d-zl-liste li[data-art="netto"]::before{background:var(--job)}
+.d-zl-liste li[data-art="rv"]::before{background:var(--limit)}
+.d-zl-liste li[data-art="weg"],.d-zl-liste li[data-art="steuer"][data-offen="nein"]{background:transparent;box-shadow:inset 0 0 0 1.5px var(--line)}
+.d-zl-liste li[data-art="weg"]::before,.d-zl-liste li[data-art="steuer"]::before{display:none}
+.d-zl-liste b{color:var(--ink);font:700 15px var(--f-body)}
+.d-zl-liste strong{color:var(--ink);font:700 15px var(--f-body);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.d-zl-liste li[data-art="weg"] strong,.d-zl-liste li[data-art="steuer"][data-offen="nein"] strong{color:var(--job-ink);background:var(--job);padding:0 10px;border-radius:999px;align-self:start}
+.d-zl-liste p{grid-column:1/-1;margin:2px 0 0!important;color:var(--muted)!important;font-size:14px!important;line-height:1.5!important}
+.d-zl-liste a{color:var(--ink);font-weight:600}
+/* zusammengesetzt: nur der eine Balken, die Teile liegen darunter verborgen */
+.d-zl:not(.ist-zerlegt) .d-zl-liste{display:none}
+.d-zl.ist-zerlegt .d-zl-balken{gap:10px}
+.d-zl.ist-zerlegt .d-zl-balken i{border-radius:14px!important}
+.d-zl.ist-zerlegt .d-zl-liste li{animation:d-zl-rein .5s cubic-bezier(.16,1,.3,1) both}
+.d-zl.ist-zerlegt .d-zl-liste li:nth-child(2){animation-delay:.06s}
+.d-zl.ist-zerlegt .d-zl-liste li:nth-child(3){animation-delay:.12s}
+.d-zl.ist-zerlegt .d-zl-liste li:nth-child(4){animation-delay:.18s}
+@keyframes d-zl-rein{from{opacity:0;transform:translateY(-14px)}}
+@media (max-width:480px){.d-zl-liste li{grid-template-columns:1fr}.d-zl-liste strong{text-align:left;justify-self:start}}
+@media (prefers-reduced-motion:reduce){.d-zl-balken,.d-zl-balken i{transition:none}.d-zl.ist-zerlegt .d-zl-liste li{animation:none}}
+/* Dieselbe Woche, drei Regeln (17.11.2026) */
+.d-dr{box-shadow:inset 0 0 0 1.5px var(--ink)!important}
+.d-dr-werk{margin-top:18px}
+.d-dr-regler{margin:22px 0 22px!important}
+.d-dr-spalten{list-style:none;margin:0!important;padding:0!important;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.d-dr-spalte{margin:0!important;padding:16px;border-radius:16px;background:var(--paper)}
+.d-dr-spalte h3{margin:0 0 12px!important;font:800 19px/1.1 var(--f-display)!important;letter-spacing:-.02em;color:var(--ink)!important}
+.d-dr-spur{position:relative;height:10px;margin:0 0 14px;border-radius:99px;background:var(--paper-2)}
+.d-dr-spur em,.d-dr-spur b{position:absolute;top:0;bottom:0;transition:width .3s cubic-bezier(.16,1,.3,1),left .3s cubic-bezier(.16,1,.3,1)}
+.d-dr-spur em{left:0;border-radius:99px;background:var(--job)}
+.d-dr-spur b{border-radius:0 99px 99px 0;background:var(--stop)}
+.d-dr-spur i{position:absolute;top:-6px;width:2px;height:22px;margin-left:-1px;border-radius:2px;background:var(--ink);transition:left .3s}
+.d-dr-spalte[data-zustand="neutral"] .d-dr-spur em{background:var(--ink-3)}
+.d-dr-urteil{margin:0 0 4px!important;font-size:15px!important;color:var(--ink)!important}
+.d-dr-spalte[data-zustand="drueber"] .d-dr-urteil b{color:var(--stop)}
+.d-dr-spalte[data-zustand="drueber"]{box-shadow:inset 3px 0 0 var(--stop)}
+.d-dr-text{margin:0!important;color:var(--muted)!important;font-size:14px!important;line-height:1.5!important}
+.d-dr-text a{color:var(--ink);font-weight:600}
+@media (max-width:760px){.d-dr-spalten{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.d-dr-spur em,.d-dr-spur b,.d-dr-spur i{transition:none}}
+/* FAQ-Suche */
+.d-fs{max-width:560px;margin:28px 0 22px}
+.d-fs label{display:block;margin-bottom:8px;font:600 13px var(--f-body);letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.d-fs-feld{position:relative}
+.d-fs-feld svg{position:absolute;left:20px;top:50%;width:22px;height:22px;transform:translateY(-50%);fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;pointer-events:none}
+.d-fs-feld input{width:100%;height:62px;padding:0 20px 0 56px;border:0;border-radius:999px;background:var(--white)!important;box-shadow:inset 0 0 0 1.5px var(--ink),0 10px 30px -12px rgba(12,26,44,.25);color:var(--ink);font:500 18px var(--f-body);transition:box-shadow .2s}
+.d-fs-feld input::placeholder{color:#7A8696}
+.d-fs-feld input:focus{box-shadow:inset 0 0 0 2px var(--ink),0 0 0 6px rgba(46,221,164,.35),0 10px 30px -12px rgba(12,26,44,.25)}
+.d-fs-info{margin:12px 0 0 6px!important;font-size:15px!important;color:var(--muted)!important;min-height:1.5em}
+.d-fs-info b{color:var(--ink)}
+.d-fs-info a{color:var(--ink);font-weight:600}
+.ws-faq-item.ist-treffer{box-shadow:inset 3px 0 0 var(--job)}
+.ws-faq-item:not([hidden]){animation:d-fs-rein .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes d-fs-rein{from{opacity:.2;transform:translateY(6px)}}
+.d-fs-schluss{padding-top:0!important}
+.d-fs-frage{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;padding:28px 32px;border-radius:24px;background:var(--white);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.d-fs-frage h2{margin:0 0 6px!important;font:800 clamp(24px,3vw,32px)/1.1 var(--f-display)!important;letter-spacing:-.03em;color:var(--ink)!important}
+.d-fs-frage p{margin:0!important;color:var(--muted)!important;max-width:52ch}
+@media (prefers-reduced-motion:reduce){.ws-faq-item:not([hidden]){animation:none}}
+
+/* ---------- Filme im iframe (01.11.2026) ----------
+   film-suche.html / film-stunden.html. Breit 16:9, am Handy 4:5:
+   die Filme schalten im Hochformat selbst auf eine lesbare Fassung. */
+.d-film{border-radius:28px;overflow:hidden;background:var(--paper);box-shadow:inset 0 0 0 1px var(--line),0 30px 60px -30px rgba(12,26,44,.35)}
+.d-film iframe{display:block;width:100%;height:100%;border:0}
+.d-film-breit{aspect-ratio:16/9;margin-top:28px}
+@media (max-width:700px){.d-film-breit{aspect-ratio:4/5;border-radius:22px}}

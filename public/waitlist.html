@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="Werkstudia opens on 1 February 2027. If you are on the waiting list, you are in from 25 January – free, with exactly one message when it starts.">
+    <meta name="robots" content="index, follow">
+    <title>Waiting list | Werkstudia</title>
+    <link rel="canonical" href="https://werkstudia.de/waitlist">
+    <link rel="alternate" hreflang="de" href="https://werkstudia.de/warteliste">
+    <link rel="alternate" hreflang="en" href="https://werkstudia.de/waitlist">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Werkstudia">
+    <meta property="og:locale" content="en_GB">
+    <meta property="og:title" content="Waiting list | Werkstudia">
+    <meta property="og:description" content="Working student jobs that fit your timetable. On the waiting list you are in a week earlier.">
+    <meta property="og:url" content="https://werkstudia.de/waitlist">
+    <meta property="og:image" content="https://werkstudia.de/og.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:alt" content="Werkstudia – working student jobs that really fit you">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Waiting list | Werkstudia">
+    <meta name="twitter:description" content="Working student jobs that fit your timetable. On the waiting list you are in a week earlier.">
+    <meta name="twitter:image" content="https://werkstudia.de/og.jpg">
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="96x96" href="favicon-96.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="manifest" href="site.webmanifest">
+    <meta name="theme-color" content="#0C1A2C">
+    <link rel="stylesheet" href="style.css">
+    <!--  Englische Fassung von /warteliste (Jan, 04.11.2026, Fund 78).
+          Gleicher Aufbau, gleiche Bausteine. Formular, Meldungen und
+          Bestaetigungsmail laufen ueber script.js auf Englisch, weil
+          lang="en" gesetzt ist. Deutsche Seite aendern -> hier mitziehen.  -->
+    <!-- design: Anfang -->
+    <link rel="preload" href="/schrift/bricolage.woff" as="font" type="font/woff" crossorigin>
+    <link rel="preload" href="/schrift/figtree.woff" as="font" type="font/woff" crossorigin>
+    <link rel="stylesheet" href="/design.css">
+    <!-- design: Ende -->
+    <link rel="stylesheet" href="/design-warteliste.css">
+</head>
+
+<body class="ws-body d-wl-seite" id="top">
+
+    <header class="site-header">
+        <div class="ws-sprache" role="group" aria-label="Sprache / Language">
+            <a class="ws-sprache-wahl" href="/warteliste" hreflang="de" lang="de">DE</a>
+            <a class="ws-sprache-wahl ist-an" href="/waitlist" hreflang="en" lang="en">EN</a>
+        </div>
+        <a href="/en" class="logo-link" aria-label="To the homepage">
+            <img class="logo" src="logo.png" alt="Werkstudia logo">
+        </a>
+    </header>
+
+    <main class="ws-page">
+
+        <section class="d-wl tk-seite" aria-labelledby="d-wl-titel">
+
+            <!-- Before the waiting list gets in -->
+            <div class="d-wl-innen" data-start="vorher">
+
+                <!--  Ticket version (06.12.2026 evening), same as /warteliste. Before: 1b9163e.  -->
+                <p class="tk-marke"><span class="d-wl-punkt" aria-hidden="true"></span>Launch 1 February · Waiting list gets in 25 January</p>
+                <h1 id="d-wl-titel" class="tk-titel">Your ticket for<span>25 January.</span></h1>
+                <p class="tk-satz">Working student jobs that fit your timetable. With a ticket you get in a week before everyone else.</p>
+
+                <div class="tk-buehne">
+                  <div class="tk" role="button" tabindex="0" aria-label="Flip the ticket: what your ticket gets you">
+                    <div class="tk-vorne">
+                        <i class="tk-glanz" aria-hidden="true"></i>
+                        <div class="tk-kopf"><img src="logo.png" alt="" class="tk-logo"><span class="tk-art">Early Access</span></div>
+                        <div class="tk-felder">
+                            <div><small>Degree</small><b data-tk="studium">your degree</b></div>
+                            <div><small>Everyone else</small><b>01.02.2027</b></div>
+                            <div><small>You get in</small><b>25.01.2027</b></div>
+                            <div><small>Jobs inside</small><b data-tk="stellen">6,000+</b></div>
+                        </div>
+                        <div class="tk-uhr-zeile">
+                    <div class="d-wl-uhr" id="d-wl-uhr" aria-hidden="true">
+                        <div><b data-teil="tage">–</b><span>Days</span></div>
+                        <div><b data-teil="std">–</b><span>Hrs</span></div>
+                        <div><b data-teil="min">–</b><span>Min</span></div>
+                        <div><b data-teil="sek">–</b><span>Sec</span></div>
+                    </div>
+                    <p class="d-wl-uhr-text" id="d-wl-uhr-text">The waiting list gets in on 25 January 2027.</p>
+                        </div>
+                        <div class="tk-perf" aria-hidden="true"></div>
+                        <div class="tk-fuss">
+                            <span class="tk-stempel" data-tk="stempel">Founders’ price for Pro · only 50 spots</span>
+                            <span class="tk-code" aria-hidden="true"></span>
+                        </div>
+                    </div>
+                    <div class="tk-hinten" aria-hidden="true">
+                        <p class="tk-h-titel">What your ticket gets you</p>
+                        <ol>
+                            <li><b>1 week earlier</b><span>You get in on 25 January, everyone else on 1 February.</span></li>
+                            <li><b>Founders’ price</b><span>Only that week, only 50 spots: Pro for <span data-preis-wert="monat">€4.99</span> instead of <span data-preis-wert="monat-standard">€9.99</span> a month, for good.</span></li>
+                            <li><b>+3 friends</b><span>3 people via your link = 1 month of Pro free.</span></li>
+                        </ol>
+                        <p class="tk-h-fein">No account, no payment details. One email at launch.</p>
+                    </div>
+                  </div>
+                  <p class="tk-tipp" aria-hidden="true">Tap to flip</p>
+                </div>
+
+                <form id="d-wl-formular" class="ws-waitlist-form d-wl-form" data-quelle="warteliste" novalidate>
+
+                    <div class="ws-field-row">
+                        <label class="ws-field">
+                            <span class="ws-field-label">Email address</span>
+                            <input type="email" name="email" required autocomplete="email"
+                                   placeholder="you@mail.com" spellcheck="false">
+                        </label>
+                        <label class="ws-field">
+                            <span class="ws-field-label">Degree programme <em>optional</em></span>
+                            <input type="text" name="studiengang" maxlength="120" autocomplete="off" data-studienfach
+                                   placeholder="e.g. Business Informatics">
+                        </label>
+                    </div>
+
+                    <!-- Spam protection: invisible to people, bots fill it in -->
+                    <div class="ws-trap" aria-hidden="true">
+                        <label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+                    </div>
+
+                    <label class="ws-consent">
+                        <input type="checkbox" name="einwilligung" required>
+                        <span>
+                            I would like to be notified by email when Werkstudia launches – with information about Werkstudia and Werkstudia Pro, including the founders’ offer.
+                            I can withdraw this at any time. More in the
+                            <a href="/privacy">privacy policy</a>.
+                        </span>
+                    </label>
+
+                    <div class="ws-captcha" id="ws-warteliste-captcha" data-zweck="warteliste" data-unauffaellig hidden></div>
+
+                    <button type="submit" class="ws-waitlist-submit">
+                        <span class="ws-submit-label">Save my place – free</span>
+                        <span class="ws-submit-spinner" aria-hidden="true"></span>
+                    </button>
+
+                    <p class="ws-waitlist-status" role="status" aria-live="polite"></p>
+
+                </form>
+
+                <ul class="d-wl-gruende" data-start="ab-einlass" hidden>
+                    <li>
+                        <b>In a week earlier</b>
+                        <span>The waiting list gets in on 25 January, everyone else on 1 February.</span>
+                    </li>
+                    <li>
+                        <b>Founders’ week for Pro</b>
+                        <span>Only from 25 to 31 January: the first 50 Pro accounts pay <span data-preis-wert="monat">€4.99</span> a month – for good, even if they cancel in between. Anyone who joins later pays <span data-preis-wert="monat-standard">€9.99</span>. From 1 February the founders’ price is gone – and that week only the waiting list is in.</span>
+                    </li>
+                    <li>
+                        <b>One email at launch, nothing else</b>
+                        <span>No newsletter, no sharing. Apart from the confirmation, just one email: when it starts – with everything about Werkstudia, Pro and the founders’ offer.</span>
+                    </li>
+                </ul>
+
+                <aside class="d-lg" data-start="vorher" aria-labelledby="d-lg-titel">
+                    <div class="d-lg-text">
+                        <p class="d-lg-marke"><i aria-hidden="true"></i>Bring your study group</p>
+                        <h2 id="d-lg-titel">Invite 3 people.<span>Get 1 month of Pro free.</span></h2>
+                    </div>
+                    <div class="d-lg-szene" aria-hidden="true">
+                        <svg class="d-lg-linien" viewBox="0 0 100 100" preserveAspectRatio="none">
+                            <path d="M50 47 L17 15"/><path d="M50 47 L83 15"/><path d="M50 47 L50 82"/>
+                        </svg>
+                        <div class="d-lg-du">
+                            <svg viewBox="0 0 100 100"><circle class="d-lg-ring-bg" cx="50" cy="50" r="45"/><circle class="d-lg-ring" cx="50" cy="50" r="45"/></svg>
+                            <b>You</b><small data-lg-zahl>0 of 3</small>
+                        </div>
+                        <span class="d-lg-link">🔗 werkstudia.de/w/your-code</span>
+                        <div class="d-lg-f d-lg-f1"><span>L</span><small>Profile done ✓</small></div>
+                        <div class="d-lg-f d-lg-f2"><span>M</span><small>Profile done ✓</small></div>
+                        <div class="d-lg-f d-lg-f3"><span>S</span><small>Profile done ✓</small></div>
+                        <div class="d-lg-pro"><b>Pro</b><span>1 month free</span><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                    </div>
+                    <div class="d-lg-unten">
+                        <button type="button" class="d-lg-tipp">+ Invite a friend</button>
+                        <p class="d-lg-satz">After signing up you get your own link. If three people create an account through it from 25 January and complete their profile, you get 1 month of Pro, automatically.</p>
+                        <a class="ws-btn ws-btn-primary d-magnet d-lg-knopf" href="#d-wl-formular">Sign up and get your link</a>
+                        <p class="d-lg-fein">Deadline: 28 February 2027. Without Pro the month starts right away and ends by itself; if you already have Pro, it comes after – no subscription, no payment details. <a href="/terms">Terms</a></p>
+                    </div>
+                </aside>
+
+                <div class="d-wl-teilen">
+                    <p>Know someone who is looking right now?</p>
+                    <button class="d-wl-kopier" type="button" data-d-kopieren="https://werkstudia.de/waitlist">Copy link</button>
+                    <span class="d-wl-link">werkstudia.de/waitlist</span>
+                </div>
+            </div>
+
+            <!-- From launch day (start.js, date from the database) -->
+            <div class="d-wl-innen" data-start="offen" hidden>
+                <p class="d-wl-marke"><span class="d-wl-punkt" aria-hidden="true"></span>We’re live</p>
+                <h1 class="d-wl-titel"><span class="d-wl-fett">Werkstudia is</span> <span class="d-wl-duenn">open for you.</span></h1>
+                <p class="d-wl-satz">
+                    Create an account and tell us briefly what you study. After that you will see
+                    working student jobs that fit your degree and your timetable.
+                </p>
+                <a class="ws-btn ws-btn-primary" href="/login?zugang=neu">Create account</a>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="d-wl-fuss">
+        <span>© 2026 Werkstudia</span>
+        <a href="/en">Home</a>
+        <a href="/legal-notice">Legal notice</a>
+        <a href="/privacy">Privacy</a>
+        <a href="/kuendigen">Cancel a contract here</a>
+        <a href="/withdraw">Withdraw from a contract</a>
+    </footer>
+
+<script src="config.js"></script>
+<script src="zaehler.js"></script>
+<script src="captcha.js"></script>
+<script src="start.js"></script>
+<script src="preis-anzeige.js"></script>
+<script src="script.js"></script>
+<script src="studienfach.js"></script>
+<script src="/design.js" defer data-design></script>
+<script src="/design-warteliste.js" defer></script>
+<script src="/design-warteliste-live.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Datenschutzerklärung von Werkstudia – welche Daten wir erheben, warum, und welche Rechte du hast.">
+    <meta name="robots" content="index, follow">
+    <title>Datenschutzerklärung | Werkstudia</title>
+    <!-- Die eine gueltige Adresse dieser Seite -->
+    <link rel="canonical" href="https://werkstudia.de/datenschutz">
+    <link rel="alternate" hreflang="de" href="https://werkstudia.de/datenschutz">
+    <link rel="alternate" hreflang="en" href="https://werkstudia.de/privacy">
+    <link rel="alternate" hreflang="x-default" href="https://werkstudia.de/datenschutz">
+    <!-- Wie der Link in WhatsApp, Instagram, LinkedIn und Co. aussieht -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Werkstudia">
+    <meta property="og:locale" content="de_DE">
+    <meta property="og:title" content="Datenschutzerklärung | Werkstudia">
+    <meta property="og:description" content="Datenschutzerklärung von Werkstudia – welche Daten wir erheben, warum, und welche Rechte du hast.">
+    <meta property="og:url" content="https://werkstudia.de/datenschutz">
+    <meta property="og:image" content="https://werkstudia.de/og.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:alt" content="Werkstudia – Werkstudentenstellen, die wirklich zu dir passen">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Datenschutzerklärung | Werkstudia">
+    <meta name="twitter:description" content="Datenschutzerklärung von Werkstudia – welche Daten wir erheben, warum, und welche Rechte du hast.">
+    <meta name="twitter:image" content="https://werkstudia.de/og.jpg">
+
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="96x96" href="favicon-96.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="manifest" href="site.webmanifest">
+    <meta name="theme-color" content="#0C1A2C" data-vorher="#031b26">
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Seiten-spezifische Optik für Rechtstexte -->
+    <style>
+        .legal-body { background: #f4f8f9; }
+        .legal-body .site-header .logo { width: min(280px, 56vw); height: auto; }
+        .legal-body .sticky-header .logo { width: min(220px, 48vw); }
+        .legal-body .side-menu nav a[aria-current="page"] { color: #43e6a8; }
+
+        .legal-page { color: #06151d; overflow: hidden; }
+
+        /*  Der Kopfbereich benutzt dieselbe Bildsprache wie die
+            Hauptseiten: gleicher Verlauf, die beiden weichen
+            Lichtkreise links und rechts unten, und der Kicker als
+            Pille mit leuchtendem Punkt. Vorher fehlten die Kreise
+            und der Kicker war nackter Text - dadurch wirkte der
+            Kopf flach und wie von einer anderen Seite.  */
+        .legal-hero {
+            position: relative;
+            isolation: isolate;
+            overflow: hidden;
+            display: grid;
+            /*  Ohne diese Zeile darf die Spalte im Raster nicht
+                schmaler werden als der laengste Textbrocken. Auf
+                schmalen Handys wuchs der Block dadurch ueber den
+                Bildschirm hinaus und der Kopf schnitt ihn ab.  */
+            grid-template-columns: minmax(0, 1fr);
+            /*  Oben verankert statt mittig: So bleibt der Abstand zwischen
+                Logo und Ueberschrift bei jeder Fenstergroesse gleich. Bei
+                mittiger Ausrichtung wuchs er auf hohen Bildschirmen mit
+                und der Block sackte unter die Mitte.  */
+            justify-items: center;
+            align-items: start;
+            /*  Der Kopf fuellt den Bildschirm ganz aus. Bei 90vh blitzte
+                am unteren Rand schon die helle Flaeche durch.  */
+            min-height: 100vh;
+            min-height: 100svh;
+            background:
+                radial-gradient(circle at 50% -10%, rgba(57,230,190,.28), transparent 32%),
+                radial-gradient(circle at 14% 88%, rgba(25,211,232,.17), transparent 25%),
+                linear-gradient(145deg, #092d3b 0%, #031b26 58%, #02141d 100%);
+            padding: clamp(160px, 24vh, 300px) 0 clamp(60px, 8vw, 100px);
+            text-align: center;
+            color: #fff;
+        }
+
+        .legal-hero::before,
+        .legal-hero::after {
+            position: absolute;
+            z-index: -1;
+            width: 420px;
+            height: 420px;
+            content: "";
+            border-radius: 50%;
+            filter: blur(22px);
+            opacity: .46;
+        }
+
+        .legal-hero::before { top: 23%; left: -190px; background: rgba(25, 211, 232, .18); }
+        .legal-hero::after { right: -190px; bottom: -185px; background: rgba(67, 230, 168, .18); }
+        .legal-shell { width: min(930px, calc(100% - 48px)); margin: 0 auto; }
+        .legal-kicker {
+            display: inline-flex; align-items: center; gap: 9px;
+            margin: 0 0 26px; padding: 9px 15px;
+            border: 1px solid rgba(219, 255, 249, .25); border-radius: 999px;
+            background: rgba(255, 255, 255, .08);
+            color: #d9fff5; font-size: .84rem; font-weight: 700;
+            letter-spacing: .11em; text-transform: uppercase;
+        }
+
+        .legal-kicker::before {
+            width: 8px; height: 8px; content: ""; border-radius: 50%;
+            background: #43e6a8; box-shadow: 0 0 16px #43e6a8;
+        }
+        /*  Gleiche Schriftgroesse, gleicher Zeilenfall und der gleiche
+            mintgruene zweite Teil wie im Kopf der Startseite.  */
+        .legal-hero h1 {
+            max-width: 890px; margin: 0 auto;
+            font-size: clamp(2.9rem, 6.6vw, 5.8rem); font-weight: 750;
+            letter-spacing: -.065em; line-height: .99;
+            overflow-wrap: break-word; hyphens: auto;
+        }
+
+        .legal-hero h1 span { display: block; margin-top: .11em; color: #a5f6e0; }
+        /*  Gemessen am 09.09.2026: Diese Regel galt auch fuer die
+            Kicker-Pille - sie ist ja ebenfalls ein <p> im Kopf und
+            .legal-hero p sticht .legal-kicker aus. Ergebnis: der
+            Abstand zur Ueberschrift fiel von 26 px auf 0, und die
+            Pille wuchs von 35 px auf 53 px Hoehe. Deshalb sind die
+            beiden Kicker hier ausgenommen.  */
+        .legal-hero p:not(.legal-kicker):not(.ws-kicker) {
+            margin: 30px auto 0; max-width: 660px; color: #c7e4ea;
+            font-size: clamp(1.05rem, 2vw, 1.3rem); line-height: 1.6;
+        }
+
+        .legal-content { padding: clamp(52px, 7vw, 88px) 0 clamp(70px, 9vw, 120px); }
+
+        .legal-card {
+            background: #fff; border: 1px solid rgba(4,48,61,.1);
+            border-radius: 28px; padding: clamp(28px, 4.5vw, 52px);
+            box-shadow: 0 26px 60px -40px rgba(4,48,61,.5);
+        }
+        .legal-card + .legal-card { margin-top: 22px; }
+
+        .legal-card h2 {
+            font-size: clamp(1.35rem, 2.6vw, 1.75rem); font-weight: 750;
+            letter-spacing: -.03em; line-height: 1.2; margin: 0 0 16px; color: #06151d;
+        }
+        .legal-card h3 {
+            font-size: 1.02rem; font-weight: 750; letter-spacing: -.012em;
+            margin: 26px 0 8px; color: #06151d;
+        }
+        .legal-card > h3:first-child { margin-top: 0; }
+        .legal-card p, .legal-card li {
+            color: #526c75; font-size: .99rem; line-height: 1.68; margin: 0;
+        }
+        .legal-card p + p { margin-top: 12px; }
+        .legal-card ul { margin: 12px 0 0; padding-left: 1.25em; }
+        .legal-card li { margin-bottom: 8px; }
+        .legal-card li::marker { color: #0b6f7f; }
+        .legal-card a { color: #0b6f7f; font-weight: 600; }
+        .legal-card strong { color: #06151d; font-weight: 700; }
+
+        .legal-address {
+            background: #f4f8f9; border: 1px solid rgba(4,48,61,.1);
+            border-radius: 18px; padding: 22px 26px; margin-top: 6px;
+        }
+        .legal-address p { color: #06151d; font-weight: 600; }
+
+        .legal-note {
+            border-left: 4px solid #19d3e8; background: rgba(25,211,232,.08);
+            border-radius: 0 16px 16px 0; padding: 18px 24px; margin-top: 20px;
+        }
+        .legal-note p { color: #06151d; }
+
+        .legal-toc {
+            display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px;
+        }
+        .legal-toc a {
+            display: inline-block; padding: 9px 16px; border-radius: 999px;
+            background: #f4f8f9; border: 1px solid rgba(4,48,61,.1);
+            font-size: .86rem; font-weight: 700; color: #0b6f7f; text-decoration: none;
+            transition: transform .25s ease, background .25s ease;
+        }
+        .legal-toc a:hover { transform: translateY(-2px); background: #eaf3f5; }
+
+        .legal-meta {
+            margin-top: 26px; text-align: center;
+            font-size: .86rem; color: #526c75;
+        }
+
+        @media (max-width: 800px) {
+            .legal-shell { width: min(100% - 36px, 820px); }
+            .legal-hero { padding-top: clamp(130px, 26vw, 180px); }
+        }
+        @media (max-width: 520px) {
+            .legal-card { border-radius: 22px; }
+        }
+
+        /*  Lange zusammengesetzte Woerter wie "Werkstudentenvertrag"
+            passen bei 360 Pixeln nicht in eine Zeile. Wo der Browser
+            keine deutsche Silbentrennung mitbringt, bricht er sie
+            mitten im Wort um. Auf schmalen Geraeten faellt die
+            Ueberschrift deshalb eine Stufe kleiner aus - dann passt
+            das laengste Wort wieder in eine Zeile.  */
+        @media (max-width: 420px) {
+            .legal-hero h1 { font-size: clamp(2.05rem, 8.6vw, 2.75rem); }
+        }
+    </style>
+    <!-- design: Anfang -->
+    <link rel="preload" href="/schrift/bricolage.woff" as="font" type="font/woff" crossorigin>
+    <link rel="preload" href="/schrift/figtree.woff" as="font" type="font/woff" crossorigin>
+    <link rel="stylesheet" href="/design.css">
+    <!-- design: Ende -->
+</head>
+
+<body class="legal-body ws-body" id="top">
+
+    <!-- HEADER -->
+    <header class="site-header">
+        <div class="ws-sprache" role="group" aria-label="Sprache / Language">
+            <a class="ws-sprache-wahl ist-an" href="/datenschutz" hreflang="de" lang="de">DE</a>
+            <a class="ws-sprache-wahl" href="/privacy" hreflang="en" lang="en">EN</a>
+        </div>
+        <a href="/" class="logo-link" aria-label="Zur Startseite">
+            <img class="logo" src="logo.png" alt="Werkstudia Logo">
+        </a>
+        <button class="menu-button" type="button" aria-label="Menü öffnen">
+            <span></span><span></span><span></span>
+        </button>
+    </header>
+
+    <!-- STICKY HEADER -->
+    <header class="sticky-header">
+        <div class="ws-sprache" role="group" aria-label="Sprache / Language">
+            <a class="ws-sprache-wahl ist-an" href="/datenschutz" hreflang="de" lang="de">DE</a>
+            <a class="ws-sprache-wahl" href="/privacy" hreflang="en" lang="en">EN</a>
+        </div>
+        <a href="/" class="logo-link" aria-label="Zur Startseite">
+            <img class="logo" src="logo.png" alt="Werkstudia Logo">
+        </a>
+        <button class="menu-button" type="button" aria-label="Menü öffnen">
+            <span></span><span></span><span></span>
+        </button>
+    </header>
+
+    <!-- SIDE MENU -->
+    <aside class="side-menu" aria-label="Seitennavigation">
+        <div class="menu-header">
+            <a class="menu-logo" href="/" aria-label="Zur Startseite"><img src="logo.png" alt="Werkstudia Logo"></a>
+            <button class="menu-close" type="button" aria-label="Menü schließen">×</button>
+        </div>
+        <nav>
+            <div class="menu-gruppe">
+                <p class="menu-titel">Finden</p>
+                <a href="/stellen?ansicht=gast" data-nav="stellen">Stellen</a>
+                <a href="/beruf/" data-nav="berufe">Berufe</a>
+            </div>
+            <div class="menu-gruppe">
+                <p class="menu-titel">Wissen</p>
+                <a href="/ratgeber" data-nav="ratgeber">Ratgeber</a>
+                <a href="/faq" data-nav="faq">FAQ</a>
+                <a href="/neuigkeiten" data-nav="neuigkeiten" data-neu="2026-11-30">Neuigkeiten</a>
+            </div>
+            <div class="menu-gruppe">
+                <p class="menu-titel">Werkstudia</p>
+                <a href="/handy" data-nav="handy">App aufs Handy</a>
+                <a href="/studenten" data-nav="studenten">Für Studenten</a>
+                <a href="/preise" data-nav="preise">Preise</a>
+                <a href="/unternehmen" data-nav="unternehmen">Für Unternehmen</a>
+                <a href="/kontakt" data-nav="kontakt">Kontakt</a>
+            </div>
+            <a href="/login" data-nav="login">Anmelden</a>
+        </nav>
+        <div class="menu-footer">
+            <a class="ws-btn ws-btn-primary" href="/warteliste" data-start="vorher">Auf die Warteliste</a>
+            <a class="ws-btn ws-btn-primary" href="/login?zugang=neu" data-start="offen" hidden>Zugang anlegen</a>
+            <p class="menu-meta">
+                <a href="/impressum">Impressum</a> · <a href="/datenschutz">Datenschutz</a>
+                · <a href="/agb">AGB &amp; Nutzung</a> · <a href="/widerruf">Widerruf</a>
+                · <a href="/kuendigen">Verträge hier kündigen</a>
+                · <a href="/widerrufen">Vertrag widerrufen</a>
+                <span data-start="vorher">Kostenlos. Start am 1. Februar 2027.</span>
+                <span data-start="offen" hidden>Kostenlos. In zwei Minuten eingerichtet.</span>
+            </p>
+        </div>
+    </aside>
+
+    <div class="menu-overlay"></div>
+
+    <main class="legal-page">
+
+        <section class="legal-hero">
+            <div class="legal-shell">
+                <p class="legal-kicker">Rechtliches</p>
+                <h1>Datenschutzerklärung</h1>
+                <p>Wir erheben so wenige Daten wie möglich – und sagen dir bei jeder einzelnen, wozu sie da ist, wie lange sie bleibt und wie du sie wieder loswirst.</p>
+            </div>
+        </section>
+
+        <section class="legal-content">
+            <div class="legal-shell">
+
+                <div class="legal-card ws-reveal">
+                    <h2>Kurz gesagt</h2>
+                    <p>Werkstudia ist eine Stellenbörse für Werkstudentenstellen mit persönlichem Konto. Das Wichtigste vorweg:</p>
+                    <ul>
+                        <li>Wir setzen <strong>keine</strong> Werbe- oder Analyse-Cookies, kein Tracking über Websites hinweg, keine Social-Media-Plugins und keine externen Schriftarten.</li>
+                        <li>Wie viele Menschen unsere Seiten aufrufen, zählen wir <strong>anonym und ohne Cookies</strong> mit Cloudflare Web Analytics. Dabei entstehen keine Nutzerprofile und du bist für uns nicht wiedererkennbar.</li>
+                        <li>Wir geben deine Daten <strong>nicht</strong> zu Werbezwecken weiter und verkaufen sie nicht – auch nicht an Arbeitgeber.</li>
+                        <li>Ohne Konto kannst du dich nur in die Warteliste eintragen. Dafür brauchen wir deine E-Mail-Adresse und sonst fast nichts.</li>
+                        <li>Mit Konto entscheidest <strong>du</strong>, wie viel du hinterlegst. Lebenslauf, Anschreiben und Profilangaben sind freiwillig – ohne sie funktioniert Werkstudia weiter, nur weniger genau.</li>
+                        <li>Deinen Lebenslauf und alle Anschreiben löschst du mit <strong>einem Klick</strong> selbst. Kein Support-Ticket, keine Rückfrage.</li>
+                        <li><strong>Kein Arbeitgeber</strong> bekommt von uns deine Daten. Wenn du dich bewirbst, geschieht das auf der Seite des Arbeitgebers – wir wissen davon nur, was du uns selbst sagst. Partner-Unternehmen sehen zu ihren Stellen nur Summen ohne Personenbezug (Abschnitt 7).</li>
+                    </ul>
+                    <div class="legal-toc">
+                        <a href="#verantwortlich">Verantwortlicher</a>
+                        <a href="#hosting">Hosting</a>
+                        <a href="#reichweite">Reichweitenmessung</a>
+                        <a href="#warteliste">Warteliste</a>
+                        <a href="#warteliste-unternehmen">Warteliste für Unternehmen</a>
+                        <a href="#konto">Nutzerkonto</a>
+                        <a href="#profil">Profil</a>
+                        <a href="#bewerbungen">Merkliste und Bewerbungen</a>
+                        <a href="#unterlagen">Lebenslauf und Anschreiben</a>
+                        <a href="#passung">Passungsbewertung</a>
+                        <a href="#stellen">Stellenanzeigen</a>
+                        <a href="#mail">E-Mail-Versand</a>
+                        <a href="#zahlung">Zahlungsabwicklung</a>
+                        <a href="#speicher">Speicher im Browser</a>
+                        <a href="#push">Push-Benachrichtigungen</a>
+                        <a href="#empfaenger">Wer Daten verarbeitet</a>
+                        <a href="#loeschen">Konto löschen</a>
+                        <a href="#kontakt">Kontakt per E-Mail</a>
+                        <a href="#rechte">Deine Rechte</a>
+                        <a href="#sicherheit">Datensicherheit</a>
+                        <a href="#aenderungen">Änderungen</a>
+                    </div>
+                </div>
+
+                <div class="legal-card ws-reveal" id="verantwortlich">
+                    <h2>1. Verantwortlicher</h2>
+                    <p>Verantwortlich für die Datenverarbeitung auf dieser Website im Sinne der Datenschutz-Grundverordnung (DSGVO) ist:</p>
+                    <div class="legal-address">
+                        <p>
+                            [Name des Betreibers]<br>
+                            Werkstudia<br>
+                            [Straße]<br>
+                            [PLZ Ort]<br>
+                            Deutschland
+                        </p>
+                    </div>
+                    <p style="margin-top:16px;">
+                        E-Mail: <a href="mailto:kontakt@werkstudia.de">kontakt@werkstudia.de</a><br>
+                        Telefon: <a href="tel:[Telefon]">[Telefon]</a>
+                    </p>
+                    <p>Ein Datenschutzbeauftragter ist gesetzlich nicht erforderlich und wurde nicht benannt.</p>
+                </div>
+
+                <div class="legal-card ws-reveal" id="hosting">
+                    <h2>2. Hosting und Server-Logfiles</h2>
+                    <p>Diese Website wird bei <strong>Cloudflare, Inc.</strong> gehostet. Wenn du die Website aufrufst, verarbeitet Cloudflare als unser Auftragsverarbeiter technisch notwendige Daten, damit die Seite überhaupt ausgeliefert werden kann:</p>
+                    <ul>
+                        <li>deine IP-Adresse</li>
+                        <li>Datum und Uhrzeit des Zugriffs</li>
+                        <li>die aufgerufene Seite und übertragene Datenmenge</li>
+                        <li>Browsertyp, Browserversion und Betriebssystem</li>
+                        <li>die zuvor besuchte Seite, sofern dein Browser sie übermittelt</li>
+                    </ul>
+                    <h3>Zweck und Rechtsgrundlage</h3>
+                    <p>Diese Daten sind technisch notwendig, um die Website anzuzeigen, ihre Stabilität zu sichern und Angriffe abzuwehren. Rechtsgrundlage ist unser berechtigtes Interesse an einem sicheren und funktionierenden Angebot nach Art. 6 Abs. 1 lit. f DSGVO.</p>
+                    <h3>Übermittlung in Drittländer</h3>
+                    <p>Cloudflare ist ein US-Unternehmen und betreibt Server weltweit. Eine Verarbeitung in den USA ist daher möglich. Grundlage der Übermittlung sind die Standardvertragsklauseln der Europäischen Kommission sowie die Zertifizierung unter dem EU-US Data Privacy Framework. Ein Auftragsverarbeitungsvertrag nach Art. 28 DSGVO liegt vor.</p>
+                    <p>Mehr dazu: <a href="https://www.cloudflare.com/de-de/privacypolicy/" target="_blank" rel="noopener">Datenschutzerklärung von Cloudflare</a></p>
+                    <h3>Speicherdauer</h3>
+                    <p>Wir führen selbst kein Logbuch über Seitenaufrufe. Die Verbindungsdaten entstehen im Netz von Cloudflare und werden dort nach Angaben des Anbieters <strong>mindestens 31 Tage</strong> vorgehalten, damit Störungen und Angriffe nachvollziehbar bleiben. Auf diese Rohdaten haben wir keinen Zugriff; wir werten sie nicht personenbezogen aus und führen sie nicht mit anderen Daten zusammen.</p>
+                    <p>In unserer eigenen Datenbank bleiben technische Protokolle deutlich kürzer: Antworten auf automatische Abrufe löschen wir nach <strong>zehn Minuten</strong>, die Laufprotokolle unserer Hintergrundarbeiten nach <strong>drei Tagen</strong>.</p>
+                    <h3>Schutz vor automatisierten Eingaben</h3>
+                    <p>Beim Eintragen in die Warteliste (auch in die Warteliste für Unternehmen), beim Anlegen eines Kontos, bei der Anmeldung, beim Zurücksetzen des Passworts sowie beim Kündigen und Widerrufen über unsere Formulare prüfen wir mit <strong>Cloudflare Turnstile</strong>, ob ein Mensch das Formular abschickt und kein Programm. Dazu wertet Cloudflare technische Merkmale deiner Verbindung und deines Browsers aus, etwa die IP-Adresse, die Browserkennung und Merkmale der verschlüsselten Verbindung. Ein Rätsel musst du dafür in der Regel nicht lösen.</p>
+                    <p>Zweck ist allein der Schutz vor Missbrauch, etwa vor massenhaft angelegten Konten oder fremden Adressen in der Warteliste. Rechtsgrundlage ist unser berechtigtes Interesse an einem sicheren Angebot nach Art. 6 Abs. 1 lit. f DSGVO. Soweit dafür Informationen aus deinem Browser gelesen werden, ist das für den von dir gewünschten Dienst unbedingt erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG). Cloudflare handelt dabei als unser Auftragsverarbeiter; für die Übermittlung in die USA gilt das oben Gesagte.</p>
+                    <p>Mehr dazu: <a href="https://www.cloudflare.com/turnstile-privacy-policy/" target="_blank" rel="noopener">Turnstile-Datenschutzhinweise von Cloudflare</a></p>
+                </div>
+
+                <div class="legal-card ws-reveal" id="reichweite">
+                    <h2>3. Reichweitenmessung</h2>
+                    <p>Wir möchten wissen, wie viele Menschen unsere Seiten aufrufen und welche Inhalte gelesen werden. Dafür setzen wir <strong>Cloudflare Web Analytics</strong> ein, ein Werkzeug unseres Hosting-Anbieters Cloudflare, Inc.</p>
+                    <h3>Was dabei erhoben wird</h3>
+                    <ul>
+                        <li>die aufgerufene Seite und der Zeitpunkt des Aufrufs,</li>
+                        <li>die zuvor besuchte Seite, sofern dein Browser sie übermittelt,</li>
+                        <li>Browsertyp, Betriebssystem, ungefähre Bildschirmgröße und das Land des Zugriffs,</li>
+                        <li>technische Messwerte zur Ladegeschwindigkeit.</li>
+                    </ul>
+                    <h3>Was dabei ausdrücklich nicht passiert</h3>
+                    <p>Cloudflare Web Analytics setzt <strong>keine Cookies</strong> und speichert nichts auf deinem Gerät. Es wird kein Fingerabdruck deines Browsers gebildet, deine IP-Adresse wird nicht gespeichert, und es entsteht kein Nutzerprofil. Wir können einzelne Besucher weder wiedererkennen noch über mehrere Besuche hinweg verfolgen. Wir sehen ausschließlich Summen – zum Beispiel, dass eine Seite an einem Tag hundertmal aufgerufen wurde.</p>
+                    <p>Weil nichts auf deinem Gerät gespeichert oder ausgelesen wird, ist dafür weder eine Einwilligung nach § 25 TDDDG noch ein Cookie-Banner erforderlich.</p>
+                    <h3>Zweck und Rechtsgrundlage</h3>
+                    <p>Zweck ist die bedarfsgerechte Gestaltung und Verbesserung unseres Angebots. Rechtsgrundlage ist unser berechtigtes Interesse an einer statistischen Auswertung der Nutzung nach Art. 6 Abs. 1 lit. f DSGVO. Da keine personenbezogenen Profile entstehen, überwiegen deine schutzwürdigen Interessen hier nicht.</p>
+                    <h3>Woher du gekommen bist</h3>
+                    <p>Wenn du über einen Link aus einem sozialen Netzwerk zu uns kommst, steht in der Adresse ein Zusatz wie <code>?von=tiktok</code>. Trägst du dich anschließend in die Warteliste ein, speichern wir zu deinem Eintrag den <strong>Namen der Plattform</strong>, damit wir wissen, welcher Weg funktioniert. Mehr wird nicht gespeichert, und auf deinem Gerät wird dafür nichts abgelegt. Rufst du die Seite ohne diesen Zusatz auf, entfällt die Angabe.</p>
+                    <p>Mehr dazu: <a href="https://www.cloudflare.com/de-de/web-analytics/" target="_blank" rel="noopener">Cloudflare Web Analytics</a> · <a href="https://www.cloudflare.com/de-de/privacypolicy/" target="_blank" rel="noopener">Datenschutzerklärung von Cloudflare</a></p>
+                    <h3>Speicherdauer</h3>
+                    <p>Cloudflare hält die Messpunkte <strong>sieben Tage</strong> ungekürzt und danach nur noch in verdichteter Form vor. Wir selbst sehen in der Auswertung Summen der letzten sechs Monate. Weil zu keinem Zeitpunkt ein Bezug zu dir gespeichert wird, lässt sich auch nachträglich nichts auf dich zurückführen.</p>
+                </div>
+
+                <div class="legal-card ws-reveal" id="warteliste">
+                    <h2>4. Warteliste</h2>
+                    <p>Auf unserer Seite kannst du dich als Studentin oder Student freiwillig in eine Warteliste eintragen. Dann bekommst du zum Start von Werkstudia eine E-Mail von uns – mit Informationen zu Werkstudia und zu Werkstudia Pro samt Gründerangebot.</p>
+                    <h3>Welche Daten wir speichern</h3>
+                    <ul>
+                        <li><strong>Deine E-Mail-Adresse</strong> – damit wir dich benachrichtigen können. Pflichtangabe.</li>
+                        <li><strong>Studiengang oder Hochschule</strong> – nur, wenn du das Feld ausfüllst. Freiwillig.</li>
+                        <li><strong>Die Stadt, in der du arbeiten möchtest</strong> – nur, wenn du sie angibst. Freiwillig. Damit kann dir die Startmail sagen, was es dort gibt.</li>
+                        <li><strong>Ein zufälliger Einladecode</strong> und – falls du über den Einladelink einer anderen Person gekommen bist – deren Code. Damit zählen wir Einladungen (siehe unten).</li>
+                        <li><strong>Zeitpunkt deiner Anmeldung, der Wortlaut deiner Einwilligung und der Zeitpunkt deiner Bestätigung</strong> – als Nachweis, dass die Einwilligung erteilt wurde. Dazu sind wir verpflichtet.</li>
+                        <li><strong>Die Seite, auf der du dich eingetragen hast</strong>, und – falls du über einen Link aus einem sozialen Netzwerk gekommen bist – der Name dieser Plattform, zum Beispiel „TikTok“. Damit werten wir aus, welcher Weg funktioniert. Ein Rückschluss auf dein Konto in diesem Netzwerk ist uns dadurch nicht möglich (siehe Abschnitt 3).</li>
+                        <li><strong>Die Sprache des Formulars</strong> (Deutsch oder Englisch) – damit unsere Mails an dich in derselben Sprache kommen.</li>
+                    </ul>
+                    <h3>Bestätigungsverfahren (Double-Opt-in)</h3>
+                    <p>Nach dem Eintragen schicken wir dir eine E-Mail mit einem Bestätigungslink. Erst wenn du ihn anklickst, gilt dein Eintrag als bestätigt. Das schützt dich davor, dass jemand anderes deine Adresse einträgt. Klickst du den Link nicht, bleibt der unbestätigte Eintrag höchstens 30 Tage bestehen und wird danach gelöscht.</p>
+                    <h3>Einladelink</h3>
+                    <p>Nach dem Eintragen kannst du einen persönlichen Link mit deinem Einladecode teilen. Wer sich darüber einträgt, wird mit deinem Code gespeichert. Legt eine so eingeladene Person ab dem 25. Januar 2027 ein Konto mit derselben E-Mail-Adresse an und füllt ihr Profil vollständig aus, gleichen wir dafür die Adresse ihres Kontos mit ihrem Wartelisten-Eintrag ab und speichern, dass und wann sie für deine Einladungen zählt. Du siehst unter deinem Link und im Profil nur Zahlen: wie viele Personen sich über deinen Link eingetragen und bestätigt haben und wie viele davon ihr Profil fertig haben. Namen, Adressen oder Profilangaben dieser Personen erfährst du nicht, und sie erfahren deine nicht. Rechtsgrundlage ist unser berechtigtes Interesse, Werkstudia über Empfehlungen bekannt zu machen (Art. 6 Abs. 1 lit. f DSGVO). Erreichst du drei fertige Profile, speichern wir, wann das war, auf welches Konto wir den geschenkten Pro-Monat gebucht haben, von wann bis wann er läuft und – wenn du ein Pro-Abo hast – dass bei unserem Zahlungsdienstleister Stripe (Abschnitt 12) eine Abbuchung einmal entfällt (Art. 6 Abs. 1 lit. b DSGVO). Gelöscht wird der Code zusammen mit dem Eintrag; die Angaben zu Einladungen und Pro-Monat löschen wir spätestens sechs Monate nach dem 28. Februar 2027, soweit sie nicht als Vertragsdaten länger aufbewahrt werden müssen.</p>
+                    <h3>Zweck und Rechtsgrundlage</h3>
+                    <p>Wir verarbeiten diese Daten ausschließlich, um dir zum Start von Werkstudia einmalig eine E-Mail zu schicken. Sie sagt dir, dass es losgeht und wie du mit der Warteliste früher hineinkommst, und sie stellt Werkstudia Pro samt Gründerangebot vor (Preis, Zeitraum und freie Plätze). Diese Startmail enthält damit auch Werbung für unser kostenpflichtiges Angebot – genau darauf bezieht sich deine Einwilligung. Einen Newsletter gibt es nicht. Rechtsgrundlage ist deine Einwilligung nach Art. 6 Abs. 1 lit. a DSGVO und § 7 Abs. 2 Nr. 2 UWG.</p>
+                    <h3>Widerruf und Löschung</h3>
+                    <p>Du kannst deine Einwilligung jederzeit ohne Angabe von Gründen widerrufen. Eine formlose E-Mail an <a href="mailto:kontakt@werkstudia.de">kontakt@werkstudia.de</a> genügt. Wir löschen deinen Eintrag dann unverzüglich. Die Rechtmäßigkeit der bis zum Widerruf erfolgten Verarbeitung bleibt davon unberührt.</p>
+                    <h3>Speicherdauer</h3>
+                    <p>Wir speichern deinen bestätigten Eintrag bis zum Start von Werkstudia und löschen ihn spätestens sechs Monate danach – früher, wenn du vorher widerrufst oder wir das Vorhaben nicht weiterverfolgen.</p>
+
+                    <h3 id="warteliste-unternehmen">Warteliste für Unternehmen (Gründungspartner)</h3>
+                    <p>Auf der Seite <a href="/unternehmen">Für Unternehmen</a> können sich Arbeitgeber freiwillig als Gründungspartner eintragen. Dabei speichern wir:</p>
+                    <ul>
+                        <li><strong>Name und Webseite des Unternehmens, Ansprechperson, E-Mail-Adresse im Unternehmen und Stadt oder Region</strong> – Pflichtangaben, damit wir wissen, wer sich gemeldet hat, prüfen können, dass die Anfrage echt ist, wie wir antworten können und wo die Stellen liegen.</li>
+                        <li><strong>Link zur Stelle oder Karriereseite und die üblichen Wochenstunden</strong> – nur, wenn diese Felder ausgefüllt werden. Freiwillig.</li>
+                        <li><strong>Zeitpunkt der Bestätigung</strong> und die Quelle, über die das Unternehmen bei der Prüfung bestätigt wurde.</li>
+                        <li><strong>Zeitpunkt des Eintrags</strong> und – falls jemand über einen Link aus einem sozialen Netzwerk gekommen ist – der <strong>Name dieser Plattform</strong> (siehe Abschnitt 3).</li>
+                    </ul>
+                    <p>Personenbezogen sind diese Angaben vor allem dann, wenn eine persönliche E-Mail-Adresse oder der Name einer Ansprechperson angegeben wird. Bitte gebt nur Angaben an, die ihr dafür weitergeben dürft.</p>
+                    <p><strong>Zweck:</strong> Wir nutzen die Angaben ausschließlich, um uns wegen einer Partnerschaft zum Start von Werkstudia zu melden und diese gegebenenfalls zu vereinbaren. Es gibt keinen Newsletter und keine Weitergabe an Dritte. Die einzige automatische E-Mail ist die Bestätigungsmail (siehe unten).</p>
+                    <p><strong>Rechtsgrundlage</strong> ist Art. 6 Abs. 1 lit. b DSGVO (Schritte vor einer möglichen Vereinbarung auf eure Anfrage hin) und, soweit es um die Angaben einer Ansprechperson geht, unser berechtigtes Interesse an der Kontaktaufnahme mit dem anfragenden Unternehmen nach Art. 6 Abs. 1 lit. f DSGVO.</p>
+                    <p><strong>Prüfung vor dem Speichern:</strong> Damit keine ausgedachten Unternehmen, Beleidigungen oder automatisierten Einträge auf die Liste kommen, prüfen wir jeden Eintrag automatisch, bevor er gespeichert wird. Dazu gehören die Sicherheitsprüfung von Cloudflare Turnstile (siehe Abschnitt 2) und ein Abgleich, ob es das Unternehmen gibt. Für diesen Abgleich vergleichen wir den <strong>Namen des Unternehmens</strong> mit den Arbeitgebern unserer Stellendatenbank, rufen die <strong>angegebene Webseite</strong> und gegebenenfalls den Link zur Stelle auf, prüfen, ob die E-Mail-Adresse zur Domain der Webseite gehört, und suchen den Namen des Unternehmens zusammen mit der <strong>Stadt oder Region</strong> bei OpenStreetMap (OpenStreetMap Foundation, Vereinigtes Königreich), bei Wikidata (Wikimedia Foundation, USA) und gegebenenfalls in Google Maps (Google Ireland Limited, Irland). Dabei werden nur Unternehmensname und Ort übermittelt – keine E-Mail-Adresse und keine Ansprechperson. Wird das Unternehmen nicht gefunden, passt die E-Mail-Adresse nicht zur Webseite oder enthält der Eintrag beleidigende Inhalte, speichern wir <strong>nichts</strong>; das Formular bietet dann an, uns die Angaben per E-Mail zu schicken. Besteht der Eintrag die Prüfung, schicken wir über unseren Mail-Dienst Resend (siehe Abschnitt 11) eine <strong>Bestätigungsmail</strong> an die angegebene Adresse. Die Angaben stecken bis dahin nur im fälschungssicher signierten Bestätigungslink; gespeichert wird erst, wenn auf der Seite „Eintrag bestätigen“ geklickt wird. Ohne Klick innerhalb von 48 Stunden wird der Link ungültig und es bleibt nichts bei uns gespeichert. Rechtsgrundlage ist unser berechtigtes Interesse an einer missbrauchsfreien, verlässlichen Liste nach Art. 6 Abs. 1 lit. f DSGVO. Bei bestätigten Einträgen speichern wir zusätzlich, über welche Quelle das Unternehmen bestätigt wurde.</p>
+                    <p><strong>Wenn eine Partnerschaft zustande kommt:</strong> Dann verarbeiten wir zusätzlich die Angaben zur Stelle, die ihr uns per E-Mail schickt, und veröffentlichen sie als Stelle auf Werkstudia (Art. 6 Abs. 1 lit. b DSGVO; Bedingungen in <a href="/agb#unternehmen">Abschnitt 13 der Nutzungsbedingungen</a>). Name oder Kontaktdaten einer Ansprechperson veröffentlichen wir nur, wenn ihr das ausdrücklich wünscht; sonst nennen wir nur euren allgemeinen Bewerbungsweg.</p>
+                    <p><strong>Gespeichert</strong> wird in unserer Datenbank bei Supabase in Frankfurt am Main (siehe Abschnitt 15). Ist die Datenbank einmal nicht erreichbar, bietet das Formular an, die Angaben per E-Mail zu schicken; dann gilt Abschnitt 17.</p>
+                    <p><strong>Löschung und Speicherdauer:</strong> Eine formlose E-Mail an <a href="mailto:kontakt@werkstudia.de">kontakt@werkstudia.de</a> genügt, und wir löschen den Eintrag unverzüglich. Kommt keine Partnerschaft zustande, löschen wir ihn spätestens zwölf Monate nach dem Start von Werkstudia. Kommt eine zustande, bewahren wir die Angaben so lange auf, wie die Partnerschaft besteht und gesetzliche Aufbewahrungsfristen es verlangen.</p>
+                    <h3 id="partnerbereich">Partnerbereich für Unternehmen</h3>
+                    <p>Partnern schalten wir unter <a href="/partner">werkstudia.de/partner</a> einen eigenen Bereich frei. Dafür verarbeiten wir:</p>
+                    <ul>
+                        <li>Angaben zum Unternehmen: Name, Webseite, Ort, ein kurzer Text „Über uns“ und – falls angegeben – eine Ansprechperson. Dazu die Namen, unter denen das Unternehmen in importierten Anzeigen steht, damit wir „Eure Stelle ist vielleicht schon hier“ anbieten können.</li>
+                        <li>Zu jedem Firmenkonto die E-Mail-Adresse der Person, ihre Rolle im Team (Inhaber oder Mitglied) und den Zeitpunkt der Aufnahme. Lädt das Unternehmen weitere Personen ein, speichern wir deren E-Mail-Adresse, wer eingeladen hat und ob die Einladung angenommen wurde.</li>
+                        <li>Die Stellen, die das Unternehmen anlegt – als Arbeitsfassung und als veröffentlichte Fassung –, mit dem Stand der Prüfung, unserem Prüfhinweis und den Zeitpunkten von Einreichung, Prüfung und Veröffentlichung.</li>
+                        <li>Kennzahlen zu diesen Stellen: wie oft eine Anzeige an einem Tag gezeigt, geöffnet, gemerkt und zur Bewerbung angeklickt wurde. Das sind reine Tageszähler ohne Nutzerkennung und ohne Sitzung (siehe Abschnitt 7, „Was Arbeitgeber in Summen sehen“).</li>
+                    </ul>
+                    <p><strong>Anmeldung:</strong> Firmenkonten melden sich ohne Passwort an. Auf Wunsch schicken wir über Supabase (Abschnitt 15) und Resend (Abschnitt 11) einen einmaligen Anmeldelink an die hinterlegte Adresse. Für das Konto gilt im Übrigen Abschnitt 5.</p>
+                    <p><strong>Zweck und Rechtsgrundlage:</strong> Die Verarbeitung ist nötig, um die Partnerschaft durchzuführen – Stellen aufnehmen, prüfen, veröffentlichen und dem Unternehmen zeigen, wie seine Stellen angenommen werden (Art. 6 Abs. 1 lit. b DSGVO). Für die Angaben zu Ansprechpersonen und Teammitgliedern stützen wir uns auf unser berechtigtes Interesse, mit dem Unternehmen zusammenzuarbeiten, und das des Unternehmens, seinen Zugang selbst zu verwalten (Art. 6 Abs. 1 lit. f DSGVO). Das Unternehmen stellt sicher, dass die eingeladenen Personen einverstanden sind.</p>
+                    <p><strong>Speicherdauer:</strong> Solange die Partnerschaft besteht. Entfernt das Unternehmen ein Teammitglied oder beendet es die Zusammenarbeit, löschen wir die Konten und offenen Einladungen unverzüglich; Stellen nehmen wir heraus. Angaben, die wir aus steuerlichen oder handelsrechtlichen Gründen aufbewahren müssen, bleiben für die gesetzliche Frist gesperrt (siehe Abschnitt 12).</p>
+                </div>
+
+                <div class="legal-card ws-reveal" id="konto">
+                    <h2>5. Nutzerkonto und Anmeldung</h2>
+                    <p>Für den geschützten Bereich – Stellensuche, Merkliste, Bewerbungsübersicht, Career Atlas und die Werkzeuge – brauchst du ein Konto.</p>
+                    <h3>Welche Daten wir speichern</h3>
+                    <ul>
+                        <li><strong>Deine E-Mail-Adresse</strong> – sie ist zugleich dein Benutzername.</li>
+                        <li><strong>Dein Passwort</strong> – ausschließlich als kryptografischer Hashwert (bcrypt). Wir können dein Passwort weder auslesen noch wiederherstellen.</li>
+                        <li><strong>Zeitpunkt der Registrierung, der Bestätigung deiner Adresse und deiner letzten Anmeldung.</strong></li>
+                        <li><strong>Technische Sitzungsdaten</strong>, die nötig sind, damit du angemeldet bleibst.</li>
+                    </ul>
+                    <h3>Zweck und Rechtsgrundlage</h3>
+                    <p>Ohne Konto können wir dir den geschützten Bereich nicht bereitstellen. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO – die Verarbeitung ist zur Erfüllung des Nutzungsverhältnisses erforderlich, das du mit der Registrierung eingehst. Der Zeitpunkt der letzten Anmeldung dient zusätzlich der Sicherheit deines Kontos (Art. 6 Abs. 1 lit. f DSGVO).</p>
+                    <h3>Speicherdauer</h3>
+                    <p>Wir speichern die Kontodaten, solange dein Konto besteht. Löschst du es, verschwinden sie mit allen daran hängenden Daten (siehe Abschnitt 16).</p>
+                    <h3>Testzugänge vor dem Start</h3>
+                    <p>Vor dem offiziellen Start laden wir einzelne Personen über einen persönlichen Einladungslink zum Testen ein. Ein Testzugang läuft <strong>24 Stunden</strong> ab dem Anlegen des Kontos. Danach wird das Konto mit allen daran hängenden Daten automatisch gelöscht.</p>
+                    <p>Unmittelbar vor dem Löschen erstellen wir einen <strong>Testbericht</strong>, um zu verstehen, wie Werkstudia genutzt wurde und wo es noch hakt. Er enthält die E-Mail-Adresse, die Zeitpunkte von Registrierung und Anmeldungen, die Profilangaben, die gemerkten Stellen und Bewerbungen mit Titel, Arbeitgeber und Status sowie, ob ein Lebenslauf und Anschreiben angelegt wurden. Vom Inhalt der Notizen, des Lebenslaufs und der Anschreiben steht darin nichts – bei Notizen nur, ob es eine gibt.</p>
+                    <p>Der Bericht wird in unserer Datenbank gespeichert und dort <strong>90 Tage</strong> nach dem Erstellen gelöscht. Der Betreiber von Werkstudia bekommt per E-Mail nur eine Zusammenfassung mit Kennzahlen (zum Beispiel, ob die Einrichtung abgeschlossen wurde und wie viele Stellen gemerkt wurden) – ohne E-Mail-Adresse, Studien- und Ortsangaben, Stellen und Arbeitgeber. Rechtsgrundlage ist unser berechtigtes Interesse, Werkstudia vor dem Start zu verbessern (Art. 6 Abs. 1 lit. f DSGVO). Auf den Bericht weisen wir schon auf der Einladungsseite hin.</p>
+                </div>
+
+                <div class="legal-card ws-reveal" id="profil">
+                    <h2>6. Profil</h2>
+                    <p>Nach der Registrierung fragen wir einige Angaben ab, damit wir dir passende Stellen anzeigen können. <strong>Alle Angaben sind freiwillig</strong> – je weniger du machst, desto ungenauer wird die Vorauswahl, aber nutzbar bleibt Werkstudia auch dann.</p>
+                    <ul>
+                        <li>Studiengang, Hochschule und Fachsemester</li>
+                        <li>Region, in der du suchst</li>
+                        <li>Stunden, die du pro Woche arbeiten willst</li>
+                        <li>Interessengebiete</li>
+                        <li>Arbeitsmodell (vor Ort, hybrid, remote)</li>
+                        <li>Fähigkeiten und eine Gehaltsvorstellung, sofern du sie angibst</li>
+                    </ul>
+                    <h3>Zweck und Rechtsgrundlage</h3>
+                    <p>Wir nutzen diese Angaben ausschließlich, um Stellen für dich zu sortieren und die Passungsbewertung zu berechnen (siehe Abschnitt 9). Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, da die Vorauswahl der Kern der von dir gewünschten Leistung ist.</p>
+                    <h3>Änderung und Löschung</h3>
+                    <p>Du kannst jede Angabe jederzeit unter „Mein Profil“ ändern oder leeren.</p>
+                    <h3>Speicherdauer</h3>
+                    <p>Solange dein Konto besteht. Leerst du eine Angabe, ist sie sofort weg. Löschst du dein Konto, verschwindet das ganze Profil mit (Abschnitt 16).</p>
+                </div>
+
+                <div class="legal-card ws-reveal" id="bewerbungen">
+                    <h2>7. Merkliste und Bewerbungsübersicht</h2>
+                    <p>Werkstudia begleitet dich auch nach dem Klick auf „Bewerben“. Dafür speichern wir:</p>
+                    <ul>
+                        <li>welche Stellen du dir <strong>gemerkt</strong> hast,</li>
+                        <li>zu welchen Stellen du dich <strong>zum Arbeitgeber hast weiterleiten lassen</strong>, samt Zeitpunkt,</li>
+                        <li>den <strong>Status</strong>, den du selbst setzt (beworben, nachgefasst, im Gespräch, Zusage, Absage, zurückgezogen),</li>
+                        <li>ein <strong>Erinnerungsdatum</strong> fürs Nachfassen,</li>
+                        <li>deine eigenen <strong>Notizen</strong> zu einer Stelle, sofern du welche schreibst,</li>
+                        <li>die Zeit einer Prüfungsphase-Pause, falls du eine einlegst: das Enddatum und welche Benachrichtigungen vorher eingeschaltet waren, damit wir sie danach wieder einschalten können,</li>
+                        <li><strong>Fristen</strong>, die du zu einer Stelle einträgst (Datum, Art, auf Wunsch Uhrzeit und eine kurze Notiz), damit wir dich am Vorabend erinnern können.</li>
+                    </ul>
+                    <h3>Was wir ausdrücklich nicht wissen</h3>
+                    <p>Ob du dich bei einem Arbeitgeber tatsächlich beworben hast, sehen wir nicht. Wir wissen nur, dass du auf „Zur Bewerbung“ geklickt hast. Deshalb fragen wir dich einmal danach, statt es anzunehmen – und deshalb steht dort bis zu deiner Antwort „Offene Frage“.</p>
+                    <h3>Zweck und Rechtsgrundlage</h3>
+                    <p>Diese Daten sind die eigentliche Leistung von Werkstudia: den Überblick behalten und rechtzeitig ans Nachfassen erinnert werden. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO.</p>
+                    <h3>Speicherdauer</h3>
+                    <p>Bis du den Eintrag selbst entfernst oder dein Konto löschst. Wird eine Stelle vom Arbeitgeber zurückgezogen, bleibt dein Eintrag bestehen, damit deine Übersicht vollständig bleibt.</p>
+                    <h3>Was Arbeitgeber in Summen sehen</h3>
+                    <p>Stammt eine Stelle von einem Unternehmen, das mit uns zusammenarbeitet (Abschnitt 4, „Partnerbereich für Unternehmen“), sieht dieses Unternehmen zu seiner Stelle Kennzahlen: wie oft die Anzeige an einem Tag in Suchen gezeigt, geöffnet, gemerkt und zur Bewerbung angeklickt wurde. Dafür zählen wir nur hoch – ohne deine Kennung, ohne Sitzung, ohne Zeitstempel je Klick. Aus den Bewerbungen, die Nutzer selbst eintragen, bilden wir zusätzlich zwei Summen: wie viele Bewerbungen es laut Nutzern gab und wie oft innerhalb von 14 Tagen eine Antwort kam. Diese Summen zeigen wir erst ab drei Einträgen, damit niemand erkennbar ist. Dein Name, dein Profil, dein Status und deine Notizen gehen nie an einen Arbeitgeber. Rechtsgrundlage ist unser berechtigtes Interesse und das der Unternehmen, die Resonanz auf eine Stelle zu kennen (Art. 6 Abs. 1 lit. f DSGVO); weil nur Summen entstehen, überwiegen deine Interessen hier nicht.</p>
+                    <h3>Antwortquote: was andere Nutzer in Summen sehen</h3>
+                    <p>Aus den Bewerbungen, die Nutzer selbst eintragen, bilden wir Summen je Arbeitgeber: wie viele Bewerbungen es über Werkstudia gab, wie viele davon eine Rückmeldung bekamen und nach wie vielen Tagen sie meist kam. Diese <strong>Antwortquote</strong> steht an den Stellen dieses Arbeitgebers und ist für andere Nutzer sichtbar – erst <strong>ab fünf Bewerbungen</strong> und immer ohne Namen, Zeitpunkte oder den Stand einzelner Bewerbungen. Mit Werkstudia Pro siehst du außerdem, wie deine eigene Antwortquote im Vergleich zum Durchschnitt aller Nutzer liegt; auch dort gehen die Einträge der anderen nur als Teil einer Summe ein. Rechtsgrundlage ist unser berechtigtes Interesse und das der Nutzer, zu wissen, ob und wie schnell ein Arbeitgeber antwortet (Art. 6 Abs. 1 lit. f DSGVO); weil nur Summen entstehen, überwiegen deine Interessen hier nicht.</p>
+                    <h3>Kalender-Abo (Pro)</h3>
+                    <p>Mit Werkstudia Pro kannst du deine Fristen und Nachfass-Termine in einem Kalender deiner Wahl abonnieren. Dafür erzeugen wir eine zufällige, geheime Kalenderadresse und speichern sie mit dem Zeitpunkt des letzten Abrufs. Dein Kalenderdienst (zum Beispiel Google, Apple oder Microsoft) ruft diese Adresse regelmäßig ab und erhält dabei Datum, Art und Uhrzeit der Termine, Titel und Arbeitgeber der Stelle sowie deine Notiz zur Frist. Ob und bei welchem Dienst du das Abo einrichtest, entscheidest du selbst; für die Verarbeitung dort gelten dessen Datenschutzbestimmungen. Wer die Adresse kennt, kann die Termine abrufen – gib sie deshalb nicht weiter. Im Profil kannst du jederzeit eine neue Adresse erzeugen (die alte wird damit wertlos) oder das Abo beenden; dann löschen wir die Adresse sofort. Endet Pro, liefert die Adresse keine Termine mehr. Lädst du die Termine stattdessen als Datei, entsteht sie auf deinem Gerät und wird nicht an uns übertragen. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO.</p>
+                    <h3>Meine Jobs (Stunden-Wächter) und ausgeblendete Stellen</h3>
+                    <p>Damit du auf Handy und Computer dasselbe siehst, speichern wir in deinem Konto deine Jobs aus „Meine Jobs“ (Arbeitgeber, Stunden pro Woche, seit wann und bis wann und ob ein Job nur in den Semesterferien läuft) und die Stellen, die du mit „Interessiert mich nicht“ ausgeblendet hast (Kennung, Titel, Arbeitgeber, Datum). Was davon bisher nur in deinem Browser lag, übernehmen wir beim nächsten Öffnen von Werkstudia in dein Konto. Nur dein eigenes Konto kann diese Einträge lesen; wir werten sie nicht aus und geben sie an niemanden weiter. Eine Kopie bleibt in deinem Browser, damit die Seiten schnell erscheinen (Abschnitt 13). Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO. Gespeichert bleibt alles, bis du den Eintrag im Profil entfernst oder dein Konto löschst; eine ausgeblendete Stelle verschwindet außerdem, sobald wir die Anzeige aus unserer Datenbank entfernen (Abschnitt 10).</p>
+                </div>
+
+                <div class="legal-card ws-reveal" id="unterlagen">
+                    <h2>8. Lebenslauf und Anschreiben</h2>
+                    <p>Werkstudia bietet zwei Werkzeuge an: einen Lebenslauf-Editor und ein geführtes Anschreiben. <strong>Beide sind vollständig freiwillig.</strong> Wenn du sie nicht nutzt, entstehen dir keine Nachteile.</p>
+                    <h3>Welche Daten dabei entstehen</h3>
+                    <ul>
+                        <li><strong>Lebenslauf:</strong> Vor- und Nachname, Anschrift, E-Mail-Adresse, Telefonnummer, auf Wunsch Geburtsdatum und Geburtsort, ein Kurzprofil sowie deine Angaben zu Ausbildung, Erfahrung, Fähigkeiten, Sprachen und Engagement.</li>
+                        <li><strong>Anschreiben:</strong> Stelle, Unternehmen, Ansprechpartner und Anschrift des Empfängers, deine Antworten auf die fünf Fragen sowie der fertige Text.</li>
+                    </ul>
+                    <h3>Was wir bewusst nicht abfragen</h3>
+                    <p>Ein Bewerbungsfoto, Nationalität, Familienstand, Religionszugehörigkeit und Gesundheitsangaben sind in unserem Lebenslauf-Werkzeug nicht vorgesehen. Diese Angaben gehören nach dem Allgemeinen Gleichbehandlungsgesetz nicht in eine Bewerbung, und wir wollen solche Daten gar nicht erst speichern.</p>
+                    <h3>Zweck und Rechtsgrundlage</h3>
+                    <p>Wir speichern die Angaben, damit du sie nicht bei jedem Aufruf neu eintippen musst, damit du sie ausdrucken oder als PDF sichern kannst und – nur wenn ein Lebenslauf vorliegt – um die Passungsbewertung um das Kriterium „Deine Erfahrung“ zu ergänzen. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO für die Bereitstellung des Werkzeugs und Art. 6 Abs. 1 lit. a DSGVO, soweit du uns durch das Anlegen eines Lebenslaufs zusätzliche Angaben freiwillig zur Verfügung stellst.</p>
+                    <h3>Lebenslauf-Abgleich und Lohn-Einordnung (Pro)</h3>
+                    <p>Beim Lebenslauf-Abgleich vergleicht Werkstudia in deinem Browser die Begriffe einer Anzeige mit deinem gespeicherten Lebenslauf. Dafür werden keine weiteren Daten erhoben, nichts an Dritte übertragen und kein Ergebnis gespeichert; eine KI wird nicht eingesetzt. Die Einordnung des Stundenlohns vergleicht nur Angaben aus Stellenanzeigen miteinander und nutzt dafür keine Daten über dich. Dasselbe gilt für „Lohn ansprechen“: Die Formulierungshilfen für das Lohngespräch entstehen in deinem Browser aus dieser Einordnung und den Lohnangaben vergleichbarer Anzeigen; auch dafür wird nichts über dich verwendet, gespeichert oder übertragen.</p>
+                    <h3>Bewerbungsmappe und Bewerbungs-Auswertung (Pro)</h3>
+                    <p>Die Bewerbungsmappe legt zu einer Stelle drei Schritte zusammen: den Lebenslauf-Abgleich, einen Vorschlag fürs Anschreiben und eine Checkliste der Unterlagen. Die Bewerbungs-Auswertung rechnet aus deinen eigenen Einträgen unter „Deine Bewerbungen“ (Status, Datum der Bewerbung und der letzten Änderung, ob du nachgefasst hast, ob es zur Stelle ein Anschreiben gibt) Antwortquote, Zeit bis zur Antwort und Gesprächsquote aus. Beides geschieht nach festen Regeln in deinem Browser, ohne KI und ohne dass dafür neue Daten bei uns gespeichert werden. Welche Punkte der Checkliste du abgehakt hast, bleibt in deinem Browser (Abschnitt 13). Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO.</p>
+                    <h3>Lese-Hilfen zur Anzeige</h3>
+                    <p>„Anzeige auf einen Blick“ auf der Stellenseite, „Aus der Anzeige“ beim Anschreiben und die Übungsfragen unter „Gespräch üben“ werten ausschließlich den Text der jeweiligen Stellenanzeige aus – regelbasiert, in deinem Browser, ohne KI. Dabei werden keine Daten über dich verarbeitet, kein Ergebnis gespeichert und nichts an uns oder Dritte übertragen.</p>
+                    <h3>Die PDF-Datei entsteht auf deinem Gerät</h3>
+                    <p>Zum Erzeugen der Datei nutzen wir die Druckfunktion deines Browsers. Für diesen Schritt werden keine Daten an uns oder an Dritte übertragen.</p>
+                    <h3>Keine Weitergabe an Arbeitgeber</h3>
+                    <p>Weder Lebenslauf noch Anschreiben werden von uns an Arbeitgeber, Personalvermittler oder sonstige Dritte übermittelt. Die Bewerbung selbst schickst du – außerhalb von Werkstudia – direkt an den Arbeitgeber.</p>
+                    <h3>Löschung</h3>
+                    <p>Im Lebenslauf-Werkzeug gibt es den Knopf <strong>„Unterlagen löschen“</strong>. Er entfernt Lebenslauf und sämtliche Anschreiben sofort und endgültig aus der Datenbank. Sonst bleiben die Daten, bis du dein Konto löschst.</p>
+                    <h3>Speicherdauer</h3>
+                    <p>Solange dein Konto besteht – oder bis du die Unterlagen selbst löschst. Lebenslauf und Anschreiben kannst du einzeln entfernen, ohne dein Konto anzutasten; das wirkt sofort und ist nicht umkehrbar.</p>
+                </div>
+
+                <div class="legal-card ws-reveal" id="passung">
+                    <h2>9. Passungsbewertung („passt zu dir“)</h2>
+                    <p>Werkstudia zeigt zu jeder Stelle einen Prozentwert an, wie gut sie zu deinen Angaben passt. Weil das eine automatisierte Auswertung deiner Daten ist, erklären wir sie offen:</p>
+                    <ul>
+                        <li>Verglichen werden bis zu sechs Punkte: Ort, Wochenstunden, fachlicher Bezug, Interessengebiet, Arbeitsmodell und – falls vorhanden – die Angaben aus deinem Lebenslauf.</li>
+                        <li>Es handelt sich um einen <strong>festen Regelvergleich</strong>, nicht um lernende Verfahren oder künstliche Intelligenz. Jeder Punkt wird dir im Klartext begründet und ist nachlesbar.</li>
+                        <li>Punkte, zu denen die Anzeige oder dein Profil nichts hergeben, fließen <strong>gar nicht</strong> in die Rechnung ein – weder positiv noch negativ.</li>
+                        <li>Das Ergebnis siehst <strong>nur du</strong>. Es wird nicht an Arbeitgeber übermittelt und hat keinerlei rechtliche Wirkung.</li>
+                    </ul>
+                    <p>Eine automatisierte Entscheidung im Einzelfall im Sinne von Art. 22 DSGVO findet nicht statt: Die Bewertung ist eine Sortierhilfe, keine Entscheidung über dich. Du kannst jede Stelle unabhängig vom angezeigten Wert ansehen und dich darauf bewerben.</p>
+                    <h3>Speicherdauer</h3>
+                    <p><strong>Gar keine.</strong> Der Wert wird bei jedem Aufruf neu berechnet und nicht gespeichert. Es entsteht keine Historie darüber, welche Stelle dir wann wie gut gepasst hat.</p>
+                </div>
+
+                <div class="legal-card ws-reveal" id="stellen">
+                    <h2>10. Stellenanzeigen und ihre Herkunft</h2>
+                    <p>Die angezeigten Stellen stammen aus öffentlich bereitgestellten Quellen, insbesondere aus der offiziellen Schnittstelle der Bundesagentur für Arbeit sowie aus Stellenlisten, die Arbeitgeber selbst zur Verbreitung veröffentlichen, und von Unternehmen, die sie uns als Partner direkt mitteilen (Abschnitt 4). Diese Daten betreffen Unternehmen, nicht dich.</p>
+                    <p>Wenn du auf „Zur Bewerbung“ klickst, verlässt du Werkstudia und landest auf der Seite des Arbeitgebers oder seines Bewerbungsportals. Ab diesem Moment gilt <strong>dessen</strong> Datenschutzerklärung. Wir übertragen dabei keine Daten über dich an den Arbeitgeber.</p>
+                    <h3>Speicherdauer</h3>
+                    <p>Abgelaufene Anzeigen entfernen wir <strong>90 Tage</strong> nach dem letzten Abruf aus unserer Datenbank. Hängt an einer Anzeige noch etwas von dir – eine Bewerbung, ein Merklisten-Eintrag oder ein Anschreiben –, bleibt sie erhalten, damit deine Übersicht keine Lücken bekommt.</p>
+                    <h3 id="anzeige-melden">Anzeige melden</h3>
+                    <p>Unter jeder Anzeige kannst du über „Stimmt etwas nicht?“ melden, dass eine Stelle abgelaufen ist, die Stunden nicht stimmen, es kein Werkstudentenjob ist oder etwas anderes nicht passt. Wir speichern dazu die Stelle, den Grund, deinen freiwilligen Text, die Kennung deines Kontos und den Zeitpunkt. Die Kennung brauchen wir, damit jedes Konto eine Stelle nur einmal meldet, damit wir Missbrauch begrenzen (höchstens 20 Meldungen am Tag) und damit wir bei Rückfragen antworten können. Gemeldete Anzeigen erscheinen in einem täglichen Bericht an uns und werden von Hand geprüft; ob eine Anzeige aus der Suche genommen wird, entscheiden wir erst danach von Hand – eine Meldung allein blendet nichts aus. Arbeitgeber erfahren nicht, wer gemeldet hat. Rechtsgrundlage ist unser berechtigtes Interesse an richtigen Anzeigen und die Pflicht, einen Meldeweg anzubieten (Art. 6 Abs. 1 lit. f und lit. c DSGVO in Verbindung mit Art. 16 Digital Services Act). Erledigte Meldungen löschen wir spätestens zwölf Monate nach der Entscheidung, mit deinem Konto sofort. Ist das direkte Melden gerade nicht möglich, bietet die Seite eine vorbereitete E-Mail an kontakt@werkstudia.de an; dann gilt Abschnitt 17.</p>
+                </div>
+
+                <div class="legal-card ws-reveal" id="mail">
+                    <h2>11. E-Mail-Versand</h2>
+                    <p>Für den Versand von E-Mails – die Bestätigung der Warteliste (auch der Warteliste für Unternehmen), Nachrichten zu deinem Konto wie das Zurücksetzen des Passworts, die Benachrichtigungen und Erinnerungen, die unten beschrieben sind – nutzen wir den Dienst <strong>Resend</strong> (Resend, Inc., USA). Übermittelt werden dabei deine E-Mail-Adresse und der Inhalt der jeweiligen Nachricht.</p>
+                    <p>Rechtsgrundlage ist Art. 6 Abs. 1 lit. a DSGVO (Warteliste) beziehungsweise Art. 6 Abs. 1 lit. b DSGVO (Nachrichten, die zum Betrieb deines Kontos nötig sind). Mit Resend besteht ein Auftragsverarbeitungsvertrag nach Art. 28 DSGVO; die Übermittlung in die USA stützt sich auf die Zertifizierung von Resend unter dem EU-US Data Privacy Framework und ergänzend auf die Standardvertragsklauseln der Europäischen Kommission. Verschickt wird über Server in Irland; weil Resend ein US-Unternehmen ist, ist ein Zugriff aus den USA trotzdem möglich.</p>
+                    <p>Mehr dazu: <a href="https://resend.com/legal/privacy-policy" target="_blank" rel="noopener">Datenschutzerklärung von Resend</a></p>
+                    <h3>Benachrichtigung über neue Stellen</h3>
+                    <p>In deinem Profil kannst du einstellen, ob wir dir eine E-Mail schicken sollen, wenn neue Stellenanzeigen zu deinem Profil passen – <strong>„Aus“</strong> (Voreinstellung), <strong>„Einmal am Tag“</strong> oder, im Rahmen von Werkstudia Pro, <strong>„Sobald etwas kommt“</strong>. Ohne dein Zutun ist diese Funktion <strong>abgeschaltet</strong>; wir schicken dir also nichts, was du nicht selbst eingeschaltet hast. Bei „Sobald etwas kommt“ geht die Meldung als Push-Benachrichtigung an dein Gerät, wenn du eines angemeldet hast (Abschnitt 14), sonst per E-Mail.</p>
+                    <p>Um diese Mail zu erstellen, gleichen wir die Angaben aus deinem Profil – Studiengang, Suchort, Umkreis, gewünschte Stunden, Arbeitsmodell und Interessengebiete – mit den neu eingetroffenen Stellenanzeigen ab. Enthält die Mail keine passenden Treffer, wird sie nicht versendet. Gespeichert wird, wann du die Funktion eingeschaltet hast, wann wir dir zuletzt geschrieben haben und welche Stellen darin enthalten waren; Letzteres verhindert, dass du dieselbe Anzeige zweimal bekommst.</p>
+                    <p>Rechtsgrundlage ist deine Einwilligung nach Art. 6 Abs. 1 lit. a DSGVO. Du kannst sie jederzeit mit Wirkung für die Zukunft widerrufen – über die Einstellung in deinem Profil oder über den Abmeldelink am Ende jeder dieser Mails. Der Abmeldelink funktioniert ohne Anmeldung; er enthält eine Zufallskennung, die ausschließlich das Abschalten dieser Mails auslöst und keine weiteren Daten preisgibt. Die Rechtmäßigkeit der bis zum Widerruf erfolgten Verarbeitung bleibt unberührt.</p>
+
+                    <h3>Erinnerungen in Werkstudia Pro</h3>
+                    <p>Mit Werkstudia Pro erinnern wir dich an Dinge, die du selbst eingetragen oder gebucht hast:</p>
+                    <ul>
+                        <li><strong>Nachfassen</strong> – eine Woche nach einer bestätigten Bewerbung, einmal pro Bewerbung, mit Firma, Stelle und einem Textvorschlag. Über die Knöpfe in dieser Mail setzt du ohne Anmeldung den Stand der Bewerbung; der Link darin kann genau das und sonst nichts.</li>
+                        <li><strong>Fristen</strong> – am Abend vor einer Frist, die du eingetragen hast.</li>
+                        <li><strong>Ablauf deines Pro-Passes</strong> – rechtzeitig vor dem Ende, damit dein Zugang nicht unbemerkt auf Free zurückfällt.</li>
+                    </ul>
+                    <p>Diese Erinnerungen kommen per E-Mail, als Push-Benachrichtigung (Abschnitt 14) oder beides. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO – sie sind Teil der Leistung, die du mit Pro gebucht hast. Die Erinnerungen ans Nachfassen und an Fristen schaltest du in deinem Profil ab oder über den Abmeldelink in jeder dieser Mails.</p>
+                    <h3>Gespeicherte Suchen und beobachtete Arbeitgeber</h3>
+                    <p>Du kannst einen Arbeitgeber beobachten und, mit Werkstudia Pro, eine Suche speichern. Dafür speichern wir die Suchkriterien beziehungsweise den Namen des Arbeitgebers, wann du sie angelegt hast und wann wir dir zuletzt geschrieben haben. Kommen passende neue Stellen dazu, bekommst du dazu höchstens eine E-Mail am Tag. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO. Jede gespeicherte Suche und jeden beobachteten Arbeitgeber kannst du jederzeit selbst wieder entfernen – dann ist der Eintrag sofort weg, spätestens aber mit deinem Konto.</p>
+
+                    <h3>Auswertung in Summen</h3>
+                    <p>Der Betreiber erhält werktags eine automatische Zusammenfassung über den Zustand der Plattform. Diese enthält ausschließlich <strong>Summen und Durchschnittswerte</strong> – etwa wie viele Konten es gibt oder wie viele Stellen aktiv sind. Namen, E-Mail-Adressen oder Daten einzelner Nutzer sind darin nicht enthalten. Dieselbe Art von Zahlen sieht der Betreiber in einer internen Übersicht: Einträge in den Wartelisten, Konten, Stellen, versandte Mails und die Besucherzahlen aus Abschnitt 3 – ebenfalls nur als Summen.</p>
+                    <h3>Speicherdauer</h3>
+                    <p>Resend hält die Versanddaten und den Inhalt einer Nachricht nach eigenen Angaben <strong>30 Tage</strong> vor. Bei uns bleibt eine Protokollzeile – Empfänger, Zeitpunkt, Anlass und ob die Zustellung geklappt hat – <strong>90 Tage</strong>, damit wir Zustellproblemen nachgehen können; der Text der Mail steht dort nicht (Ausnahme: die Kaufbestätigung für Pro, siehe Abschnitt 12). Welche Stellen in einer Benachrichtigung enthalten waren, bleibt gespeichert, solange dein Konto besteht – nur deshalb bekommst du dieselbe Anzeige nicht zweimal.</p>
+                </div>
+
+                <div class="legal-card ws-reveal" id="zahlung">
+                    <h2>12. Zahlungsabwicklung (Werkstudia Pro)</h2>
+                    <p>Werkstudia ist kostenlos nutzbar. Nur wenn du Werkstudia Pro abschließt, entstehen Zahlungsdaten. Solange du das nicht tust, ist dieser Abschnitt für dich ohne Bedeutung.</p>
+                    <h3>Wer die Zahlung abwickelt</h3>
+                    <p>Die Zahlung wickelt <strong>Stripe Payments Europe, Ltd.</strong> mit Sitz in Irland ab. Bezahlt wird per SEPA-Lastschrift; bietet Stripe im Bezahlvorgang weitere Zahlungsarten an, etwa eine Karte, gibst du auch diese Daten nur bei Stripe ein. Das Lastschriftmandat erteilst du in der Eingabemaske von Stripe.</p>
+                    <h3>Was wir sehen – und was nicht</h3>
+                    <p>Deine <strong>Bankverbindung erreicht uns nicht</strong>. Sie wird direkt bei Stripe eingegeben, und wir speichern sie nicht. Bei uns entstehen nur die Angaben, die wir zur Verwaltung deines Vertrags brauchen:</p>
+                    <ul>
+                        <li>dass ein Abo oder ein Pro-Pass besteht, seit wann, bis wann es bezahlt ist und zu welchem Preis,</li>
+                        <li>ob es ein Gründerplatz ist und welche Platznummer dazugehört,</li>
+                        <li>eine Kundennummer von Stripe, über die wir die Zahlung deinem Konto zuordnen können,</li>
+                        <li>der Zeitpunkt einer Kündigung, falls du kündigst,</li>
+                        <li>die Kaufbestätigung, die wir dir nach dem Kauf schicken (siehe unten).</li>
+                    </ul>
+                    <h3>Kaufbestätigung</h3>
+                    <p>Nach dem Kauf schicken wir dir über Resend (Abschnitt 11) eine Bestätigung per E-Mail: was du gekauft hast, Preis, Laufzeit, Zahlungsart, dein ausdrückliches Verlangen, dass Pro sofort beginnt, die Widerrufsbelehrung und die Nutzungsbedingungen in der Fassung des Kauftags. Diese Mail speichern wir vollständig in unserer Datenbank – zusammen mit dem Zeitpunkt des Kaufs und des Verlangens, deiner Bestätigung, volljährig zu sein, und der Kennung des Bezahlvorgangs bei Stripe. So können wir später nachweisen, was vereinbart wurde. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b und lit. c DSGVO in Verbindung mit § 312f BGB. Die Bestätigung gehört zu den Vertragsunterlagen (siehe Speicherdauer).</p>
+                    <h3>Kündigung über das Formular</h3>
+                    <p>Zum Kündigen gibt es auf unserer Seite ein Formular, das ohne Anmeldung funktioniert. Wir speichern, was du dort einträgst – E-Mail-Adresse, Name, Art der Kündigung, gewünschtes Ende, Angaben zum Vertrag und, falls du einen nennst, den Grund –, dazu den Zeitpunkt des Eingangs. Anhand der E-Mail-Adresse ordnen wir die Kündigung deinem Vertrag zu, beenden ihn bei Stripe und schicken dir eine Bestätigung per E-Mail. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b und lit. c DSGVO in Verbindung mit § 312k BGB.</p>
+                    <p><strong>Bestätigung per Klick und Schutz vor Missbrauch:</strong> Widerrufst du, ohne angemeldet zu sein, schicken wir dir eine E-Mail mit einem Knopf, mit dem du den Widerruf bestätigst; dazu speichern wir, wann diese Mail verschickt wurde und wann du bestätigt hast. Damit die Formulare zum Kündigen und Widerrufen nicht massenhaft missbraucht werden, zählen wir die Anfragen je Internetanschluss. Dafür speichern wir nicht deine IP-Adresse, sondern nur einen daraus gebildeten, täglich wechselnden Prüfwert, und löschen ihn nach zwei Tagen. Rechtsgrundlage ist unser berechtigtes Interesse an sicheren Formularen (Art. 6 Abs. 1 lit. f DSGVO).</p>
+                    <p>Gehört die Kündigung zu einem Vertrag, bewahren wir sie als Teil der Vertragsunterlagen auf (siehe Speicherdauer). Lässt sie sich keinem Vertrag zuordnen, löschen wir sie nach <strong>90 Tagen</strong>.</p>
+                    <h3>Widerruf über das Formular</h3>
+                    <p>Auch für den Widerruf gibt es ein Formular ohne Anmeldung (<a href="/widerrufen">Vertrag widerrufen</a>). Wir speichern, was du dort einträgst – E-Mail-Adresse, Name, welchen Vertrag du widerrufst und, falls du es angibst, das Datum des Abschlusses –, dazu den Zeitpunkt des Eingangs. Anhand der E-Mail-Adresse ordnen wir den Widerruf deinem Vertrag zu, schicken dir sofort eine Bestätigung per E-Mail, beenden Pro und zahlen zurück, was dir zusteht. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b und lit. c DSGVO in Verbindung mit § 356a BGB.</p>
+                    <p>Widerrufst du, ohne angemeldet zu sein, und gibt es zu der Adresse ein Konto, bitten wir dich in der Bestätigungsmail zusätzlich, per Knopf zu bestätigen, dass der Widerruf von dir kommt. Dein Widerruf zählt trotzdem ab dem Eingang; wir speichern zusätzlich, wann du bestätigt hast. So verhindern wir, dass jemand Fremdes in deinem Namen Verträge beenden lässt (Art. 6 Abs. 1 lit. b und lit. f DSGVO).</p>
+                    <p>Gehört der Widerruf zu einem Vertrag, bewahren wir ihn als Teil der Vertragsunterlagen auf (siehe Speicherdauer). Lässt er sich keinem Vertrag zuordnen, löschen wir ihn, sobald das mit dir geklärt ist, spätestens nach <strong>90 Tagen</strong>.</p>
+                    <h3>Zweck und Rechtsgrundlage</h3>
+                    <p>Zweck ist die Abwicklung des Vertrags über Werkstudia Pro und die Erfüllung unserer steuerlichen Pflichten. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO für die Vertragsabwicklung und Art. 6 Abs. 1 lit. c DSGVO für die Aufbewahrung der Belege.</p>
+                    <p>Stripe verarbeitet deine Zahlungsdaten nach eigenen Vorgaben und eigenen gesetzlichen Pflichten als Zahlungsdienstleister, nicht in unserem Auftrag. Eine Verarbeitung außerhalb der Europäischen Union ist dabei möglich.</p>
+                    <p>Mehr dazu: <a href="https://stripe.com/de/privacy" target="_blank" rel="noopener">Datenschutzerklärung von Stripe</a></p>
+                    <h3>Speicherdauer</h3>
+                    <p>Die Angaben zu deinem Vertrag bleiben gespeichert, solange er läuft. Danach gelten die <strong>gesetzlichen Aufbewahrungsfristen</strong>: Rechnungen und Buchungsbelege müssen wir nach § 147 der Abgabenordnung <strong>zehn Jahre</strong> aufbewahren, sonstige Geschäftsunterlagen nach § 257 des Handelsgesetzbuchs <strong>sechs Jahre</strong>. Diese Unterlagen können wir in dieser Zeit nicht löschen, auch nicht auf Wunsch – wir sperren sie dann für jede andere Verwendung. Wie lange Stripe die Zahlungsdaten aufbewahrt, bestimmt Stripe selbst.</p>
+                </div>
+
+                <div class="legal-card ws-reveal" id="speicher">
+                    <h2>13. Cookies und Speicher im Browser</h2>
+                    <p>Diese Website verwendet <strong>keine Werbe- oder Analyse-Cookies</strong>. Wir setzen keine Werbenetzwerke, keine Social-Media-Plugins und keine externen Schriftarten ein. Die Reichweitenmessung aus Abschnitt 3 kommt ohne Cookies aus und legt nichts auf deinem Gerät ab. Ein Einwilligungsbanner brauchst du bei uns deshalb nicht wegzuklicken.</p>
+                    <p>Technisch notwendig speichern wir jedoch Folgendes lokal in deinem Browser:</p>
+                    <ul>
+                        <li><strong>Anmeldedaten deiner Sitzung</strong> (Local Storage) – damit du angemeldet bleibst und nicht auf jeder Seite neu dein Passwort eingeben musst.</li>
+                        <li><strong>Ein Zwischenspeicher deines Lebenslauf-Entwurfs</strong> – nur dann, wenn das Speichern in der Datenbank gerade fehlschlägt, damit deine Eingaben nicht verloren gehen. Sobald das Speichern klappt, wird er wieder entfernt.</li>
+                        <li><strong>Kleine Merker für deine Einstellungen</strong> – zum Beispiel, ob du den Ton beim Start von Pro ausgeschaltet hast, welche Zahlweise du auf der Preisseite gewählt hast, in welcher Währung du die ungefähren Preise sehen willst, dass du den Hinweis auf die App schon gesehen hast, dass du die Leiste zur App oder den Vorhang beim Öffnen in dieser Sitzung schon hattest oder dass du in diesem Tab von der Startseite kommst und die Seiten deshalb so siehst wie ein Besucher. Darin steht jeweils nur dieser eine Wert, nichts über dich.</li>
+                        <li><strong>Ein Notvorrat für die App</strong> – damit Werkstudia auch ohne Netz wenigstens eine Hinweisseite zeigen kann, legt dein Browser einzelne Seiten und Dateien unserer Website in seinem Zwischenspeicher ab (Service Worker). Daten aus deinem Konto gehören nicht dazu.</li>
+                        <li><strong>Den Startpunkt für deinen Arbeitsweg</strong> – nur wenn du auf einer Stellenseite im Feld „Von wo fährst du los?“ etwas einträgst. Er bleibt in deinem Browser und wird nicht an uns übertragen. Leerst du das Feld, wird er wieder entfernt.</li>
+                        <li><strong>Deine Häkchen beim Vorbereiten eines Gesprächs</strong> – welche Punkte der Checkliste und welche eigenen Fragen du unter „Gespräch vorbereiten“ abgehakt hast. Sie bleiben in deinem Browser und werden nicht an uns übertragen.</li>
+                        <li><strong>Deine Jobs für den Stunden-Wächter</strong> – Arbeitgeber, Stunden pro Woche, seit wann und bis wann und ob ein Job nur in den Semesterferien läuft, so wie du sie im Profil unter „Meine Jobs“ einträgst. Daraus rechnet dein Browser deine Woche, die Wochen über 20 Stunden der letzten zwölf Monate und den Satz an jeder Stelle. Die Jobs liegen zusätzlich in deinem Konto, damit du auf allen Geräten dasselbe siehst (Abschnitt 7).</li>
+                        <li><strong>Ausgeblendete Stellen und „neu für dich“</strong> – welche Stellen du mit „Interessiert mich nicht“ ausgeblendet hast (Kennung, Titel, Arbeitgeber, Datum), wann du zuletzt in Werkstudia warst und welche Stellen dir schon gezeigt wurden, damit nur wirklich neue Stellen den grünen Punkt bekommen, außerdem welche Anzeigen du gemeldet hast und welche Punkte der Bewerbungsmappe du abgehakt hast. Die ausgeblendeten Stellen liegen zusätzlich in deinem Konto (Abschnitt 7); alles andere davon bleibt in deinem Browser und wird nicht an uns übertragen.</li>
+                        <li><strong>Deinen Plan für die Prüfungsphase</strong> – die Prüfungstermine (mit Fach, wenn du eins einträgst), die Lernzeit davor und die gewünschten Stunden, die du unter „Prüfungsphase planen“ im Profil eingibst. Der Plan bleibt in deinem Browser und wird nicht an uns übertragen. Entfernst du alle Prüfungen, meldest du dich ab oder löschst du den Browserspeicher, ist er weg.</li>
+                    </ul>
+                    <p>All das ist für die von dir ausdrücklich gewünschte Funktion unbedingt erforderlich; die Speicherung stützt sich auf § 25 Abs. 2 Nr. 2 TDDDG und bedarf daher keiner Einwilligung. Du kannst diese Daten jederzeit über die Einstellungen deines Browsers löschen; danach musst du dich neu anmelden.</p>
+                    <p><strong>Hinweis-Karten:</strong> Damit dir ein Hinweis auf unseren Seiten nicht immer wieder gezeigt wird, merkt sich dein Browser, welche Hinweise du weggeklickt hast und ob du dich auf diesem Gerät in die Warteliste eingetragen hast. Wann du zuletzt auf unseren Seiten warst, wird nicht gespeichert. Diese Werte bleiben in deinem Browser und werden nicht an uns übertragen; wir können dich darüber nicht wiedererkennen.</p>
+                    <p><strong>Routenplaner (Google Maps):</strong> Die Knöpfe „Bus &amp; Bahn“, „Fahrrad“ und „Auto“ im Kasten „Dein Arbeitsweg“ sind gewöhnliche Links. Erst wenn du einen davon anklickst, öffnet sich Google Maps (Google Ireland Ltd.) in einem neuen Fenster; dabei werden dein eingetragener Startpunkt sowie Name und Ort des Arbeitgebers als Teil der Adresse an Google übermittelt. Für die Verarbeitung dort ist Google verantwortlich; es gilt dessen Datenschutzerklärung. Klickst du nicht, wird nichts an Google übertragen.</p>
+                    <p><strong>Gesprächstermin in den Kalender:</strong> Unter „Gespräch vorbereiten“ kannst du einen Termin in deinen Kalender übernehmen. „In den Kalender“ erzeugt die Kalenderdatei auf deinem Gerät; dabei wird nichts an uns oder Dritte übertragen und nichts gespeichert. Der Knopf „Google Kalender“ ist ein gewöhnlicher Link: Erst wenn du ihn anklickst, öffnet sich Google Kalender (Google Ireland Ltd.) in einem neuen Fenster, und Datum, Uhrzeit, Ort, Arbeitgeber und Stelle werden als Teil der Adresse an Google übermittelt. Für die Verarbeitung dort ist Google verantwortlich.</p>
+                    <p><strong>Prüfungsphase planen:</strong> Die Nachricht an deinen Arbeitgeber wird auf deinem Gerät erzeugt. „Nachricht kopieren“ legt sie in deine Zwischenablage, „Als Mail öffnen“ öffnet dein eigenes Mailprogramm mit dem Text – an wen du sie schickst, erfahren wir nicht. „In den Kalender“ erzeugt die Kalenderdatei auf deinem Gerät; dabei wird nichts an uns oder Dritte übertragen. „Stellenmails pausieren“ trägt nur das Enddatum in den Kasten „Prüfungsphase-Pause“ ein – starten musst du die Pause selbst.</p>
+                    <p><strong>Meine Daten herunterladen:</strong> Die Datei mit deinen Daten (Abschnitt 18) stellt dein Browser aus deinem Konto und dem Speicher in deinem Browser zusammen und legt sie direkt auf deinem Gerät ab. Dabei wird nichts an Dritte übertragen und bei uns nichts zusätzlich gespeichert.</p>
+                    <p><strong>Stelle teilen:</strong> Beim Teilen einer Stelle nutzt Werkstudia das Teilen-Menü deines Geräts oder kopiert einen Link in deine Zwischenablage. Wohin du ihn schickst, erfahren wir nicht. Der Link enthält nur die Kennung der Stelle, keine Angaben über dich.</p>
+                    <h3>Speicherdauer</h3>
+                    <p>Die Anmeldedaten deiner Sitzung bleiben in deinem Browser, bis du dich abmeldest oder sie über die Einstellungen deines Browsers löschst. Der Zwischenspeicher des Lebenslauf-Entwurfs wird entfernt, sobald das Speichern wieder klappt. Die Merker bleiben, bis du sie über die Einstellungen deines Browsers löschst; Merker für eine Sitzung verschwinden, sobald du den Tab schließt. Den Notvorrat der App ersetzt dein Browser bei jeder neuen Version von Werkstudia. Der Startpunkt für deinen Arbeitsweg, dein Plan für die Prüfungsphase und die Häkchen deiner Gesprächsvorbereitung bleiben, bis du sie selbst entfernst, dich abmeldest oder den Browserspeicher löschst. Ebenso die Browser-Kopie deiner Jobs für den Stunden-Wächter und deiner ausgeblendeten Stellen sowie deine Häkchen, bis du sie im Profil entfernst oder den Browserspeicher löschst. Bis auf diese beiden Listen, die zusätzlich in deinem Konto liegen (Abschnitt 7), ist all das ausschließlich auf deinem Gerät, nicht bei uns.</p>
+                </div>
+
+                <div class="legal-card ws-reveal" id="push">
+                    <h2>14. Push-Benachrichtigungen</h2>
+                    <p>
+                        Wenn du Werkstudia als App auf deinem Startbildschirm hast und uns die
+                        Erlaubnis für Benachrichtigungen gibst, speichern wir drei Dinge: eine
+                        technische Adresse, die dein Browser dafür beim Push-Dienst seines Herstellers
+                        anlegt – bei Apple (iPhone, iPad, Mac), Google (Android, Chrome), Mozilla
+                        (Firefox) oder Microsoft (Edge) –, zwei Schlüssel zum Verschlüsseln der
+                        Nachricht, sowie eine kurze Bezeichnung deines Geräts wie „iPhone“ und den
+                        Zeitpunkt der letzten erfolgreichen Zustellung.
+                    </p>
+                    <p>
+                        Wir erhalten dabei <strong>weder deine Telefonnummer noch eine
+                        Gerätekennung</strong> vom Push-Dienst. Die Adresse gilt nur für
+                        Werkstudia und nur für dieses eine Gerät.
+                    </p>
+                    <p>
+                        Der Inhalt jeder Nachricht wird bei uns verschlüsselt, bevor er unser System
+                        verlässt. Der Push-Dienst stellt sie zu, kann sie aber nicht lesen. Dass
+                        überhaupt eine Nachricht an dein Gerät geht, erfährt er allerdings – und
+                        damit auch, dass du Werkstudia nutzt.
+                    </p>
+                    <p>
+                        Rechtsgrundlage ist deine Einwilligung nach Art. 6 Abs. 1 lit. a DSGVO.
+                        Du kannst sie jederzeit widerrufen: in deinem Profil unter „Meldungen auf
+                        dem Sperrbildschirm“ oder in den Einstellungen deines Geräts. Wir löschen
+                        die Adresse deines Geräts dann sofort.
+                    </p>
+                    <p>
+                        Meldet uns der Push-Dienst, dass es dein Gerät nicht mehr gibt, löschen
+                        wir den Eintrag von selbst, ohne dass du etwas tun musst.
+                    </p>
+                    <h3>Speicherdauer</h3>
+                    <p>Die Adresse deines Geräts bleibt gespeichert, bis du die Erlaubnis widerrufst oder der Push-Dienst uns meldet, dass es das Gerät nicht mehr gibt. Eine Nachricht selbst liegt nur bis zur Zustellung bei uns in einer Warteschlange und wird spätestens <strong>sieben Tage</strong> nach dem Anlegen gelöscht – samt Titel und Text, und auch dann, wenn die Zustellung nicht geklappt hat.</p>
+                </div>
+
+                <div class="legal-card ws-reveal" id="empfaenger">
+                    <h2>15. Wer deine Daten in unserem Auftrag verarbeitet</h2>
+                    <p>Wir setzen die folgenden Dienstleister ein. Mit Cloudflare, Supabase und Resend besteht ein Auftragsverarbeitungsvertrag nach Art. 28 DSGVO. Stripe und die Push-Dienste sind keine Auftragsverarbeiter: Stripe wickelt Zahlungen nach eigenen gesetzlichen Pflichten ab, die Push-Dienste sind reine Übermittlungswege – dazu steht unten mehr. Über diesen Kreis hinaus geben wir keine personenbezogenen Daten weiter. (Für die Prüfung von Einträgen auf der Warteliste für Unternehmen fragen wir zusätzlich öffentliche Verzeichnisse ab – dabei gehen nur Unternehmensname und Ort hinaus, siehe Abschnitt 4.)</p>
+                    <p><strong>Wechselkurse:</strong> Die ungefähren Preise in anderen Währungen rechnen wir mit den Referenzkursen der Europäischen Zentralbank um. Diese Kurse holt unser Server selbst ab; von dir geht dabei nichts an die Zentralbank.</p>
+                    <ul>
+                        <li><strong>Cloudflare, Inc.</strong> – Auslieferung und Absicherung der Website, der Schutz der Formulare (Turnstile), die cookiefreie Reichweitenmessung und die Annahme von E-Mails an unsere Adresse. Server weltweit, Verarbeitung in den USA möglich.</li>
+                        <li><strong>Supabase Inc.</strong> – Datenbank, Konten und Anmeldung. Unsere Datenbank liegt in der Region <strong>Frankfurt am Main</strong> innerhalb der Europäischen Union. Supabase ist ein US-Unternehmen; für einen möglichen Zugriff aus den USA oder aus Singapur, etwa im Support-Fall, gelten die Standardvertragsklauseln der Europäischen Kommission.</li>
+                        <li><strong>Stripe Payments Europe, Ltd.</strong> – Abwicklung der Zahlungen für Werkstudia Pro per SEPA-Lastschrift, und nur dann, wenn du Pro buchst. Sitz in Irland.</li>
+                        <li><strong>Resend, Inc.</strong> – Versand von E-Mails über Server in Irland; ein Zugriff aus den USA ist möglich (EU-US Data Privacy Framework, ergänzend Standardvertragsklauseln).</li>
+                        <li><strong>Google Ireland Ltd.</strong> – das Postfach, in dem E-Mails an kontakt@werkstudia.de ankommen (siehe Abschnitt 17).</li>
+                        <li>
+                            <strong>Apple Inc.</strong> (iPhone, iPad, Mac),
+                            <strong>Google Ireland Ltd.</strong> (Android, Chrome),
+                            <strong>Mozilla Corporation</strong> (Firefox) und
+                            <strong>Microsoft Corporation</strong> (Edge) – Zustellung von
+                            Push-Benachrichtigungen an dein Gerät, je nachdem, welchen Browser du nutzt,
+                            und nur dann, wenn du Benachrichtigungen erlaubt hast. Sie stellen die Nachricht zu, ohne
+                            ihren Inhalt lesen zu können – vergleichbar mit einem Zustelldienst, der einen verschlossenen Umschlag austrägt. Einen Auftragsverarbeitungsvertrag gibt es mit ihnen nicht; sie handeln in eigener Verantwortung. Verarbeitung auch in den USA möglich.</li>
+                    </ul>
+                    <p>Mehr dazu: <a href="https://supabase.com/privacy" target="_blank" rel="noopener">Datenschutzerklärung von Supabase</a></p>
+                    <p>Eine Weitergabe an Behörden erfolgt nur, wenn wir gesetzlich dazu verpflichtet sind.</p>
+                </div>
+
+                <div class="legal-card ws-reveal" id="loeschen">
+                    <h2>16. Konto löschen</h2>
+                    <p>Du kannst dein Konto jederzeit <strong>selbst löschen</strong>: im Profil unter „Konto“ über „Konto löschen“. Zur Sicherheit fragen wir dabei dein Passwort ab; es wird nur geprüft und nicht zusätzlich gespeichert. Nach mehreren falschen Eingaben ist das Löschen für kurze Zeit gesperrt; die dafür gezählten Fehlversuche löschen wir spätestens nach einem Tag. Alternativ genügt wie bisher eine formlose E-Mail an <a href="mailto:kontakt@werkstudia.de">kontakt@werkstudia.de</a> von der Adresse, mit der du registriert bist. Gelöscht werden:</p>
+                    <ul>
+                        <li>deine Zugangsdaten und dein Profil,</li>
+                        <li>deine Merkliste und deine Bewerbungsübersicht samt Notizen und Fristen,</li>
+                        <li>deinen Lebenslauf und alle Anschreiben,</li>
+                        <li>deine gespeicherten Suchen, beobachteten Arbeitgeber, die Kalenderadresse und die Einstellungen für Mails und Meldungen.</li>
+                        <li>deine Meldungen zu Stellenanzeigen,</li>
+                        <li>deine Jobs für den Stunden-Wächter und deine ausgeblendeten Stellen.</li>
+                    </ul>
+                    <p>Was nur in deinem Browser liegt (Abschnitt 13), etwa dein Plan für die Prüfungsphase, können wir nicht sehen und nicht löschen; das entfernst du über die Einstellungen deines Browsers.</p>
+                    <p>Löschst du selbst, geschieht das <strong>sofort</strong>; auf diesem Gerät melden wir dich ab und entfernen die Merker von Werkstudia aus dem Browser. Löschen wir auf deine E-Mail hin, erfolgt es unverzüglich, spätestens innerhalb von 30 Tagen. Danach lässt sich nichts davon wiederherstellen.</p>
+                    <p>Löschst du selbst, schicken wir dir zum Abschluss <strong>eine Bestätigung per E-Mail</strong> an die Adresse des gelöschten Kontos (über unseren Mailversand, Abschnitt 3). Sie nennt, was gelöscht wurde und was aus rechtlichen Gründen bleibt, und ist die letzte Nachricht zu diesem Konto; die Adresse speichern wir dafür nicht zusätzlich. Rechtsgrundlage ist unser berechtigtes Interesse, dir die Löschung nachzuweisen und dich zu warnen, falls sie nicht von dir stammt (Art. 6 Abs. 1 lit. f DSGVO).</p>
+                    <p><strong>Laufendes Pro-Abo:</strong> Läuft beim Löschen noch ein Abo, beenden wir es zuerst bei unserem Zahlungsdienstleister Stripe (Abschnitt 12), damit nichts mehr abgebucht wird. Gelingt das nicht, wird das Konto nicht gelöscht, und du bekommst einen Hinweis.</p>
+                    <p>Eine Ausnahme gibt es nur, wenn du Werkstudia Pro gebucht hattest, als Abo oder als Pro-Pass: Die Vertragsdaten (Art des Vertrags, Preis, Beginn, Ende, Kündigung, Widerruf, die Kennungen des Vorgangs bei Stripe und die E-Mail-Adresse als Rechnungsempfänger) sowie die Kaufbestätigung, Rechnungen und Buchungsbelege dürfen wir nicht löschen, solange die gesetzlichen Aufbewahrungsfristen aus Abschnitt 12 laufen. Wir trennen sie beim Löschen von deinem Konto und sperren sie für jede andere Verwendung – sie werden also nur noch für das Finanzamt und zum Nachweis vorgehalten und für nichts anderes. Rechtsgrundlage ist Art. 6 Abs. 1 lit. c DSGVO in Verbindung mit § 147 der Abgabenordnung und § 257 des Handelsgesetzbuchs; nach Ablauf der Frist löschen wir auch sie. Hattest du nie einen Vertrag über Pro, bleibt nichts gespeichert.</p>
+                    <p>Konten von Partnerunternehmen lassen sich nicht über den Knopf löschen; dafür genügt eine E-Mail (siehe Abschnitt 4).</p>
+                    <p>Willst du nur die Bewerbungsunterlagen loswerden, geht das schneller – über den Knopf im Lebenslauf-Werkzeug.</p>
+                </div>
+
+                <div class="legal-card ws-reveal" id="kontakt">
+                    <h2>17. Kontaktaufnahme per E-Mail</h2>
+                    <p>Wenn du uns eine E-Mail schreibst, verarbeiten wir deine Nachricht samt Absenderadresse, um sie zu beantworten.</p>
+                    <p>E-Mails an kontakt@werkstudia.de nimmt Cloudflare für uns entgegen und leitet sie an unser Postfach bei Google (Gmail) weiter. Dort lesen und beantworten wir sie.</p>
+                    <p>Rechtsgrundlage ist unser berechtigtes Interesse an der Bearbeitung deiner Anfrage nach Art. 6 Abs. 1 lit. f DSGVO, bei vertragsbezogenen Anfragen zusätzlich Art. 6 Abs. 1 lit. b DSGVO. Wir löschen deine Anfrage, sobald sie erledigt ist und keine gesetzlichen Aufbewahrungsfristen entgegenstehen.</p>
+                    <h3>Links zu Instagram und TikTok</h3>
+                    <p>Auf unseren Seiten verlinken wir unsere Auftritte bei Instagram und TikTok. Das sind einfache Links: Solange du sie nicht anklickst, wird nichts von Instagram oder TikTok geladen und es fließen keine Daten dorthin. Erst wenn du einen Link öffnest, gelten auf der jeweiligen Plattform deren eigene Datenschutzbestimmungen (Meta Platforms Ireland Ltd. bzw. TikTok Technology Ltd.).</p>
+                </div>
+
+                <div class="legal-card ws-reveal" id="rechte">
+                    <h2>18. Deine Rechte</h2>
+                    <p>Nach der DSGVO stehen dir jederzeit folgende Rechte zu:</p>
+                    <ul>
+                        <li><strong>Auskunft</strong> (Art. 15) – welche Daten wir über dich gespeichert haben.</li>
+                        <li><strong>Berichtigung</strong> (Art. 16) – falsche Daten korrigieren zu lassen.</li>
+                        <li><strong>Löschung</strong> (Art. 17) – deine Daten löschen zu lassen.</li>
+                        <li><strong>Einschränkung der Verarbeitung</strong> (Art. 18).</li>
+                        <li><strong>Datenübertragbarkeit</strong> (Art. 20) – deine Daten in einem gängigen Format zu erhalten.</li>
+                        <li><strong>Widerspruch</strong> (Art. 21) – gegen Verarbeitungen, die auf berechtigtem Interesse beruhen.</li>
+                        <li><strong>Widerruf einer Einwilligung</strong> (Art. 7 Abs. 3) – jederzeit und mit Wirkung für die Zukunft.</li>
+                    </ul>
+                    <p>Für all das reicht eine formlose E-Mail an <a href="mailto:kontakt@werkstudia.de">kontakt@werkstudia.de</a>. Es entstehen dir keine Kosten.</p>
+                    <p>Einen großen Teil davon erledigst du auch selbst: Im Profil unter „Konto“ lädt „Meine Daten herunterladen“ eine Datei im gängigen Format JSON mit deinem Profil, deinen Bewerbungen, der Merkliste mit Notizen, Lebenslauf, Anschreiben, gespeicherten Suchen, beobachteten Arbeitgebern, deinen Jobs für den Stunden-Wächter und ausgeblendeten Stellen sowie dem, was nur in deinem Browser liegt.</p>
+                    <div class="legal-note">
+                        <p><strong>Dein Widerspruchsrecht (Art. 21 DSGVO):</strong> Verarbeiten wir Daten auf Grundlage unseres berechtigten Interesses (Art. 6 Abs. 1 lit. f DSGVO), kannst du aus Gründen, die sich aus deiner besonderen Situation ergeben, jederzeit widersprechen. Wir verarbeiten die Daten dann nicht mehr, es sei denn, wir können zwingende schutzwürdige Gründe nachweisen, die deine Interessen überwiegen, oder die Verarbeitung dient der Geltendmachung, Ausübung oder Verteidigung von Rechtsansprüchen. Eine formlose E-Mail an <a href="mailto:kontakt@werkstudia.de">kontakt@werkstudia.de</a> genügt.</p>
+                    </div>
+                    <div class="legal-note">
+                        <p><strong>Beschwerderecht:</strong> Du hast außerdem das Recht, dich bei einer Datenschutz-Aufsichtsbehörde zu beschweren. Zuständig ist für uns der Landesbeauftragte für den Datenschutz und die Informationsfreiheit Baden-Württemberg, Lautenschlagerstraße 20, 70173 Stuttgart.</p>
+                    </div>
+                </div>
+
+                <div class="legal-card ws-reveal" id="sicherheit">
+                    <h2>19. Datensicherheit</h2>
+                    <p>Diese Website wird ausschließlich verschlüsselt über HTTPS ausgeliefert. Passwörter speichern wir nur als Hashwert. Der Zugriff auf die Datenbank ist durch Zugriffsregeln auf Zeilenebene abgesichert: Deine Profildaten, deine Merkliste, deine Bewerbungen und deine Bewerbungsunterlagen sind technisch so hinterlegt, dass ausschließlich dein eigenes Konto sie lesen kann. Die einzige Ausnahme ist der Testbericht bei Testzugängen vor dem Start (Abschnitt 5). Der administrative Zugang ist auf den Verantwortlichen beschränkt und durch Zwei-Faktor-Authentifizierung geschützt.</p>
+                </div>
+
+                <div class="legal-card ws-reveal" id="aenderungen">
+                    <h2>20. Änderungen dieser Erklärung</h2>
+                    <p>Werkstudia wird laufend weiterentwickelt. Kommen Funktionen dazu, die neue Daten betreffen, passen wir diese Erklärung vorher an. Ist für eine neue Verarbeitung deine Einwilligung nötig, holen wir sie ausdrücklich ein, bevor sie beginnt.</p>
+                </div>
+
+                <p class="legal-meta">Stand: November 2026 · <a href="/impressum" style="color:#0b6f7f;font-weight:600;">Zum Impressum</a></p>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-brand"><img src="logo.png" alt="Werkstudia Logo"></div>
+            <div class="footer-links">
+                <a href="/ratgeber">Ratgeber</a>
+                <a href="/beruf/">Berufe</a>
+                <a href="/stadt/">Städte</a>
+                <a href="/datenschutz">Datenschutz</a>
+                <a href="/impressum">Impressum</a>
+                <a href="/agb">AGB &amp; Nutzung</a>
+                <a href="/widerruf">Widerruf</a>
+                <a href="/kuendigen">Verträge hier kündigen</a>
+                <a href="/widerrufen">Vertrag widerrufen</a>
+                <a href="/kontakt">Kontakt</a>
+            </div>
+            <div class="footer-copy">© 2026 Werkstudia. Alle Rechte vorbehalten.</div>
+        </div>
+    </footer>
+
+<script src="config.js"></script>
+<script src="zaehler.js"></script>
+<script src="start.js"></script>
+<script src="script.js"></script>
+
+<script src="/design.js" defer data-design></script>
+</body>
+</html>

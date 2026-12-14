@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Partnerbereich · Werkstudia</title>
+<!--
+  Film (02.11.2026): der Partnerbereich für Unternehmen in 23 Sekunden.
+  Zeigt nur, was /partner wirklich kann: Stelle anlegen (Stunden als 20
+  Blöcke, Lohn, Start, 7-Block-Check), Prüfung durch Werkstudia, online,
+  Zahlen je Woche (als „Beispiel“ gekennzeichnet), „Das ist unsere“ für
+  Import-Anzeigen, Schluss mit Konditionen aus /unternehmen.
+  Nur Zeichenfläche (canvas), jedes Bild eine reine Funktion der Zeit
+  (seek(t)). Breitfassung 1920×1080, Hochformat 1080×1350 schaltet selbst um.
+  Mindest-Schrift: breit 30, hoch 40 Einheiten (Regel design.md).
+  Logo am Schluss unverändert und ohne eigene Bewegung.
+  Eigenes Aussehen, deshalb nicht über design-einbauen.py.
+-->
+<style>
+@font-face{font-family:"BG";src:url("/schrift/bricolage.woff") format("woff");font-weight:200 800;font-stretch:75% 100%}
+@font-face{font-family:"FT";src:url("/schrift/figtree.woff") format("woff");font-weight:300 900}
+html,body{margin:0;height:100%;background:#F1F3F6;overflow:hidden}
+canvas{position:absolute;left:0;top:0;transform-origin:0 0}
+</style>
+<script>/* 05.12.2026 (Jans Fund): Film läuft erst, wenn er zur Hälfte im Bild ist; war er über 3 s weg, beginnt er von vorn. Zurück: dieses Skript löschen und die Uhr in los() zurücksetzen (Git). */
+window.__wsSicht=false;(function(){var weg=0;if(window.parent===window||!('IntersectionObserver' in window)){window.__wsSicht=true;return}
+new IntersectionObserver(function(e){var an=e[e.length-1].intersectionRatio>=.45;if(an&&!window.__wsSicht&&weg&&Date.now()-weg>3000)window.__wsNeu=1;if(!an&&window.__wsSicht)weg=Date.now();window.__wsSicht=an},{threshold:[0,.45,.6]}).observe(document.documentElement)})();</script>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080" role="img" aria-label="Film ohne Ton, 23 Sekunden, Partnerbereich für Unternehmen: Eure Stellen an einem Ort. Ihr legt eine Stelle an mit dem, was Studierende wissen wollen: Stunden pro Woche, Lohn, Start – sieben von sieben Angaben. Wir schauen jede Stelle an, erst dann geht sie online: Entwurf, in Prüfung, online. Ihr seht, was passiert: wie oft eure Stellen geöffnet, gemerkt und zur Bewerbung geklickt werden – nur Summen, nie wer. Eure Stelle ist vielleicht schon hier: Anzeigen aus öffentlichen Quellen meldet ihr mit „Das ist unsere“ und macht sie vollständig. Partnerbereich für Gründungspartner: 0 Euro vor dem Start, jede Stelle geprüft, Start am 1. Februar 2027."></canvas>
+<script>
+(function(){
+var D=23, cv=document.getElementById('c'), x=cv.getContext('2d');
+var C={paper:'#F1F3F6',paper2:'#E6EAF0',white:'#FFFFFF',ink:'#0C1A2C',ink3:'#1B2F48',muted:'#4F5D6E',line:'#CDD5DF',lineD:'#2B425E',job:'#2EDDA4',jobInk:'#05301F',limit:'#2350F5',stop:'#C8402F'};
+var logo=new Image();logo.src='/logo.png';
+function cl(v,a,b){return Math.max(a,Math.min(b,v))}
+function pr(t,a,d){return cl((t-a)/d,0,1)}
+function eio(u){u=cl(u,0,1);return u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2}
+function eo(u){u=cl(u,0,1);return 1-Math.pow(1-u,3)}
+function step(dt,w,z){if(dt<=0)return 0;w=w||17;z=Math.min(z||.8,.97);var wd=w*Math.sqrt(1-z*z);return 1-Math.exp(-z*w*dt)*(Math.cos(wd*dt)+(z*w/wd)*Math.sin(wd*dt))}
+function win(t,a,b,f){return Math.min(pr(t,a,f||.3),1-pr(t,b-(f||.3),f||.3))}
+function rr(X,Y,W,H,R){R=Math.max(0,Math.min(R,W/2,H/2));x.beginPath();x.moveTo(X+R,Y);x.arcTo(X+W,Y,X+W,Y+H,R);x.arcTo(X+W,Y+H,X,Y+H,R);x.arcTo(X,Y+H,X,Y,R);x.arcTo(X,Y,X+W,Y,R);x.closePath()}
+
+var L,P=false;
+// Text links (breit) bzw. oben (hoch); Bild in einem Kasten 760×560, skaliert.
+var BREIT={w:1920,h:1080,m:150,tw:780,pY:220,hY:420,hF:96,subY:640,subF:36,vx:1010,vy:260,vs:1,fs:30};
+var HOCH={w:1080,h:1350,m:70,tw:940,pY:96,hY:270,hF:84,subY:470,subF:40,vx:70,vy:612,vs:940/760,fs:40};
+function layout(){var hoch=innerWidth/innerHeight<1.2;if(L&&P===hoch)return;P=hoch;L=hoch?HOCH:BREIT;cv.width=L.w;cv.height=L.h}
+
+function zeilen(s,font,maxW){x.font=font;var ws=s.split(' '),out=[],z='';ws.forEach(function(w){var p=z?z+' '+w:w;if(x.measureText(p).width>maxW&&z){out.push(z);z=w}else z=p});if(z)out.push(z);return out}
+function satz(s,X,Y,font,col,t0,t,lh,maxW){x.save();x.font=font;var sp=x.measureText(' ').width,i=0;
+ zeilen(s,font,maxW||9999).forEach(function(z,zi){var cx=X;z.split(' ').forEach(function(w){var o=step(t-(t0+i*.06),18,.82);i++;
+  x.globalAlpha=cl(o*1.6,0,1)*(x.__a==null?1:x.__a);x.fillStyle=col;x.textAlign='left';x.textBaseline='alphabetic';x.fillText(w,cx,Y+zi*(lh||0)+(1-o)*40);cx+=x.measureText(w).width+sp})});x.restore()}
+function pille(s,X,Y,o,dot,dunkel,f){if(o<=0)return 0;f=f||L.fs;var h=Math.round(f*1.9);x.save();x.globalAlpha=o;x.font='700 '+f+'px FT';var w=x.measureText(s).width+f*2.6+20;rr(X,Y,w,h,h/2);
+ x.fillStyle=dunkel?'rgba(255,255,255,0)':C.white;x.fill();x.lineWidth=2;x.strokeStyle=dunkel?C.lineD:C.line;x.stroke();
+ x.beginPath();x.arc(X+f*1.15,Y+h/2,f*.3,0,7);x.fillStyle=dot||C.job;x.fill();
+ x.fillStyle=dunkel?'#fff':C.muted;x.textBaseline='middle';x.fillText(s,X+f*2,Y+h/2+1);x.restore();return w}
+// Kopf einer Szene: Pille, zwei Zeilen Überschrift (fett + schmal), Unterzeile
+function kopf(t,a,b,pil,h1,h2,sub){var o=win(t,a,b,.28);if(o<=0)return;
+ pille(pil,L.m,L.pY,o);x.__a=o;
+ var f1='800 '+L.hF+'px BG',f2='300 condensed '+L.hF+'px BG';
+ satz(h1,L.m,L.hY,f1,C.ink,a+.05,t,L.hF,L.tw);
+ satz(h2,L.m,L.hY+L.hF*1.02,f2,C.ink,a+.25,t,L.hF,L.tw);
+ if(sub)satz(sub,L.m,L.subY,'500 '+L.subF+'px FT',C.muted,a+.5,t,L.subF*1.35,L.tw);
+ x.__a=null}
+// Bildkasten öffnen (lokale Koordinaten 760×560)
+function kasten(o,f,dy,dx,sk){if(o<=0)return;x.save();x.globalAlpha=o;x.translate(L.vx+(dx||0),L.vy+(dy||0));x.scale(L.vs*(sk||1),L.vs*(sk||1));f();x.restore()}
+function karte(X,Y,W,H,dunkel){rr(X,Y,W,H,28);x.fillStyle=dunkel?C.ink:C.white;x.fill();if(!dunkel){x.lineWidth=2;x.strokeStyle=C.line;x.stroke()}}
+function txt(s,X,Y,font,col,align){x.font=font;x.fillStyle=col;x.textAlign=align||'left';x.textBaseline='middle';x.fillText(s,X,Y);x.textAlign='left'}
+function status(s,X,Y,dot,bg,col){x.font='700 33px FT';var w=x.measureText(s).width+64;rr(X,Y,w,52,26);x.fillStyle=bg;x.fill();x.beginPath();x.arc(X+26,Y+26,7,0,7);x.fillStyle=dot;x.fill();txt(s,X+44,Y+27,'700 33px FT',col);return w}
+function check(X,Y,n,gr,teil){for(var i=0;i<7;i++){var f=cl((n-i),0,1);rr(X+i*(gr+10),Y,gr,gr,8);x.fillStyle=C.paper2;x.fill();if(f>0){x.save();var s=teil?1:.4+.6*eo(f);x.translate(X+i*(gr+10)+gr/2,Y+gr/2);x.scale(s,s);rr(-gr/2,-gr/2,gr,gr,8);x.fillStyle=C.job;x.globalAlpha*=cl(f*2,0,1);x.fill();x.restore()}}}
+function tippen(s,t,a,d){var n=Math.round(s.length*pr(t,a,d));return s.slice(0,n)}
+
+window.seek=function(t){layout();t=((t%D)+D)%D;var W=L.w,H=L.h,M=L.m;
+ x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.fillStyle=C.paper;x.fillRect(0,0,W,H);
+
+ // ---------- Szene 1: Titel (0–3.2) ----------
+ var o1=win(t,0,3.2,.3);
+ if(o1>0){pille('Partnerbereich für Unternehmen',M,P?L.pY:L.pY+40,o1);
+  x.__a=o1;var f=(P?120:150);
+  satz('Eure Stellen.',M,P?L.hY+40:L.hY+80,'800 '+f+'px BG',C.ink,.15,t);
+  satz('Ein Ort.',M,(P?L.hY+40:L.hY+80)+f*1.02,'300 condensed '+f+'px BG',C.ink,.45,t);
+  x.__a=null;
+  // Wochenplan: sieben Spalten füllen sich
+  kasten(o1,function(){for(var c=0;c<7;c++){for(var r=0;r<6;r++){var a=step(t-(.6+c*.08+r*.05),16,.8);var X=c*108,Y=500-r*76-60;rr(X,Y,96,62,12);x.fillStyle=C.paper2;x.fill();
+     var an=[3,5,4,6,5,2,1][c];if(r<an&&a>0){x.save();x.globalAlpha*=cl(a*1.5,0,1);rr(X,Y+(1-cl(a,0,1))*30,96,62,12);x.fillStyle=c===6?C.job:C.ink;x.fill();x.restore()}}
+    txt(['Mo','Di','Mi','Do','Fr','Sa','So'][c],c*108+48,530,'600 '+(P?33:37)+'px FT',C.muted,'center')}},P?40:20,P?0:170,P?1:.82);
+ }
+
+ // ---------- Szene 2: Stelle anlegen (3.2–8.3) ----------
+ kopf(t,3.2,8.3,'Stelle anlegen','Was Studierende','wissen wollen.','Stunden, Studienrichtung, Lohn, Start – in fünf Minuten.');
+ var o2=win(t,3.25,8.3,.3);
+ kasten(o2,function(){var a=step(t-3.35,15,.8);x.translate(0,(1-cl(a,0,1))*60);
+  karte(0,0,760,560);
+  txt('Titel',40,52,'600 33px FT',C.muted);
+  rr(40,78,680,72,16);x.fillStyle=C.paper;x.fill();
+  var ti=tippen('Werkstudent Datenanalyse',t,3.7,.9);txt(ti,62,115,'600 33px FT',C.ink);
+  if(ti.length<24&&t>3.6&&(t*2.5|0)%2===0){x.fillStyle=C.ink;x.fillRect(64+x.measureText(ti).width,95,3,40)}
+  txt('Stunden pro Woche',40,196,'600 33px FT',C.muted);
+  var bw=(680-19*5)/20,nmax=Math.round(20*pr(t,4.7,.7)),nmin=Math.round(12*pr(t,4.7,.45));
+  for(var i=0;i<20;i++){rr(40+i*(bw+5),222,bw,50,8);x.fillStyle=i<nmin?C.ink:i<nmax?C.job:C.paper2;x.fill()}
+  x.fillStyle=C.limit;x.fillRect(40+20*(bw+5)-3,214,4,66);
+  txt(nmax?(nmin)+' bis '+nmax+' Stunden':'',40,304,'600 33px FT',C.ink);
+  txt('Grenze: 20',720,304,'600 33px FT',C.limit,'right');
+  txt('Lohn',40,356,'600 33px FT',C.muted);txt('Start',390,356,'600 33px FT',C.muted);
+  rr(40,382,320,72,16);x.fillStyle=C.paper;x.fill();rr(390,382,330,72,16);x.fill();
+  txt(tippen('16,50 €',t,5.6,.35),62,419,'600 33px FT',C.ink);txt(tippen('ab 1. März',t,6.0,.4),412,419,'600 33px FT',C.ink);
+  var n=7*pr(t,6.45,.9);check(40,482,n,48);
+  var ok=Math.floor(n+.001);txt(ok+' von 7',720,506,'700 33px FT',ok===7?C.jobInk:C.muted,'right');
+ },P?0:0);
+
+ // ---------- Szene 3: Prüfung (8.3–11.9) ----------
+ kopf(t,8.3,11.9,'Geprüft','Wir schauen jede','Stelle an.','Erst dann geht sie online. Ändert ihr etwas, bleibt bis zur Prüfung die alte Fassung stehen.');
+ var o3=win(t,8.35,11.9,.3);
+ kasten(o3,function(){var a=step(t-8.4,15,.8);x.translate((1-cl(a,0,1))*80,40);
+  karte(0,0,760,420);
+  var ph=t<9.15?0:t<10.35?1:2;var sp=step(t-(ph===1?9.15:10.35),20,.6);
+  x.save();var s=ph?.85+.15*cl(sp,0,1.2):1;x.translate(40,40);x.scale(s,s);
+  if(ph===0)status('Entwurf',0,0,C.muted,C.paper2,C.ink);
+  else if(ph===1)status('In Prüfung',0,0,C.limit,'#E8EDFE',C.ink);
+  else status('Online',0,0,C.job,'#D5F8EC',C.jobInk);
+  x.restore();
+  txt('Beispiel Logistik GmbH',40,140,'600 33px FT',C.muted);
+  txt('Werkstudent Datenanalyse',40,192,'800 46px BG',C.ink);
+  txt('Köln · Daten und Analyse',40,246,'500 33px FT',C.muted);
+  var TG=['12–20 Std.','Hybrid','16,50 €'],X=40;x.font='600 33px FT';
+  TG.forEach(function(g){var w=x.measureText(g).width+36;rr(X,290,w,56,12);x.fillStyle=C.white;x.fill();x.lineWidth=2;x.strokeStyle=C.line;x.stroke();txt(g,X+18,319,'600 33px FT',C.ink);X+=w+12});
+  // Häkchen, wenn online
+  if(ph===2){var k=step(t-10.4,16,.6);x.save();x.translate(670,90);x.scale(cl(k,0,1.2),cl(k,0,1.2));x.beginPath();x.arc(0,0,46,0,7);x.fillStyle=C.job;x.fill();
+   x.strokeStyle=C.jobInk;x.lineWidth=9;x.lineCap='round';x.lineJoin='round';var q=pr(t,10.5,.35);x.beginPath();x.moveTo(-20,2);
+   if(q<.4)x.lineTo(-20+12*q/.4,2+14*q/.4);else{x.lineTo(-8,16);x.lineTo(-8+30*(q-.4)/.6,16-34*(q-.4)/.6)}x.stroke();x.restore()}
+  // Prüfschritte darunter
+  var SCH=['Eingereicht','Geprüft','Online'];SCH.forEach(function(s2,i){var on=i<=ph;var Xi=40+i*240;
+   x.beginPath();x.arc(Xi+16,478,16,0,7);x.fillStyle=on?(i===2?C.job:C.ink):C.paper2;x.fill();
+   if(i<2){x.fillStyle=i<ph?C.ink:C.paper2;x.fillRect(Xi+36,476,190,5)}
+   txt(s2,Xi,524,'600 33px FT',on?C.ink:C.muted)});
+ });
+
+ // ---------- Szene 4: Zahlen (11.9–16.5) ----------
+ kopf(t,11.9,16.5,'Eure Woche','Ihr seht,','was passiert.','Geöffnet, gemerkt, zur Bewerbung geklickt – nur Summen, nie, wer.');
+ var o4=win(t,11.95,16.5,.3);
+ kasten(o4,function(){
+  var K=[['Geöffnet',160],['Gemerkt',24],['Zur Bewerbung',17]];
+  K.forEach(function(k,i){var a=step(t-(12.05+i*.12),15,.75);if(a<=0)return;x.save();x.globalAlpha*=cl(a*1.4,0,1);x.translate([0,228,456][i],(1-cl(a,0,1))*40);
+   karte(0,0,[220,220,304][i],150,i===0);txt(k[0],20,40,'600 33px FT',i===0?'#B9C4D2':C.muted);
+   txt(String(Math.round(k[1]*eo(pr(t,12.3,1.4)))),20,102,'800 62px BG',i===0?'#fff':C.ink);x.restore()});
+  var a2=step(t-12.4,14,.8);x.save();x.globalAlpha*=cl(a2*1.4,0,1);x.translate(0,180+(1-cl(a2,0,1))*40);
+  karte(0,0,760,380);
+  txt('Beispielzahlen',726,36,'600 33px FT',C.muted,'right');
+  var V=[3,5,4,7,6,2,2],TG=['Mo','Di','Mi','Do','Fr','Sa','So'];
+  for(var c=0;c<7;c++){for(var r=0;r<7;r++){var Xc=34+c*100,Yr=272-r*34;rr(Xc,Yr,88,26,6);x.fillStyle=C.paper2;x.fill();
+    var g=pr(t,12.6+c*.12+r*.07,.25);if(r<V[c]&&g>0){x.save();x.globalAlpha*=g;rr(Xc,Yr,88,26,6);x.fillStyle=c===6?C.job:C.ink;x.fill();x.restore()}}
+   txt(TG[c],34+c*100+44,330,'600 33px FT',c===6?C.ink:C.muted,'center')}
+  x.restore();
+ });
+
+ // ---------- Szene 5: „Das ist unsere“ (16.5–20.0) ----------
+ kopf(t,16.5,20.0,'Schon bei Werkstudia','Eure Stelle ist','vielleicht schon hier.','Aus öffentlichen Quellen, oft ohne Stunden. Meldet sie – und macht sie vollständig.');
+ var o5=win(t,16.55,20.0,.3);
+ kasten(o5,function(){var a=step(t-16.6,15,.8);x.translate((1-cl(a,0,1))*80,30);
+  var best=t>=18.0;
+  karte(0,0,760,480);
+  if(!best)status('Aus öffentlicher Quelle',40,36,C.muted,C.paper2,C.ink);
+  else{var sp=step(t-18.0,20,.6);x.save();x.translate(40,36);var s=.85+.15*cl(sp,0,1.2);x.scale(s,s);status('Bestätigt · eure Stelle',0,0,C.job,'#D5F8EC',C.jobInk);x.restore()}
+  txt('Werkstudent Lagerlogistik',40,150,'800 46px BG',C.ink);
+  var vf=pr(t,18.4,.6);
+  x.save();x.globalAlpha*=1-vf;txt('Hürth · ohne Stunden · ohne Studienrichtung',40,206,'500 33px FT',C.stop);x.restore();
+  x.save();x.globalAlpha*=vf;txt('Hürth · 10–16 Std. · Logistik, BWL',40,206,'500 33px FT',C.jobInk);x.restore();
+  var n=3+4*pr(t,18.5,.9);check(40,262,n,48,true);txt(Math.floor(n+.001)+' von 7',720,286,'700 33px FT',n>=7?C.jobInk:C.muted,'right');
+  // Knopf „Das ist unsere“: wird gedrückt
+  var dr=t>17.35&&t<17.6?.94:1,bo=1-pr(t,17.9,.3);
+  if(bo>0){x.save();x.globalAlpha*=bo;x.translate(40+170,380);x.scale(dr,dr);rr(-170,-38,340,76,38);x.fillStyle=t>17.35?C.ink:C.white;x.fill();x.lineWidth=2;x.strokeStyle=C.ink;x.stroke();
+   txt('Das ist unsere',0,1,'700 32px FT',t>17.35?'#fff':C.ink,'center');x.restore()}
+  if(t>18.2){var q=step(t-18.2,15,.8);x.save();x.globalAlpha*=cl(q*1.4,0,1);rr(40,342,400,76,38);x.fillStyle=C.ink;x.fill();txt('Vollständig machen',240,381,'700 32px FT','#fff','center');x.restore()}
+ });
+
+ // ---------- Szene 6: dunkles Schlussbild (19.8–23) ----------
+ var wi=eio(pr(t,19.8,.6));
+ if(wi>0){var cx=P?W/2:W*.72,cy=P?H*.62:H*.5,R=Math.hypot(W,H)*wi;
+  x.save();x.beginPath();x.arc(cx,cy,R,0,7);x.clip();x.fillStyle=C.ink;x.fillRect(0,0,W,H);
+  x.globalAlpha=.5;x.strokeStyle=C.lineD;x.lineWidth=1.5;var cw=W/7;for(var i=1;i<7;i++){x.beginPath();x.moveTo(i*cw,0);x.lineTo(i*cw,H);x.stroke()}x.globalAlpha=1;
+  if(logo.complete&&logo.naturalWidth){var lh=P?190:200,lw=lh*logo.naturalWidth/logo.naturalHeight;x.drawImage(logo,(W-lw)/2,P?240:170,lw,lh)}
+  var eT=P?620:540;x.__a=pr(t,20.1,.3);
+  var f1='800 '+(P?100:124)+'px BG';x.font=f1;var s1='Partnerbereich',w1=x.measureText(s1).width;satz(s1,(W-w1)/2,eT,f1,'#fff',20.15,t);
+  var f2='300 condensed '+(P?96:120)+'px BG';x.font=f2;var s2='für Gründungspartner.',w2=x.measureText(s2).width;satz(s2,(W-w2)/2,eT+(P?104:126),f2,C.job,20.4,t);
+  x.__a=null;
+  var PI=['0 € vor dem Start','Jede Stelle geprüft','Start 01.02.2027'];x.font='700 '+L.fs+'px FT';
+  var ws=PI.map(function(s){return x.measureText(s).width+L.fs*2.6+20}),gap=18,eP=P?860:760;
+  if(P){PI.forEach(function(s,i){var a=step(t-(20.7+i*.15),17,.75);pille(s,(W-ws[i])/2,eP+i*92+(1-cl(a,0,1))*30,cl(a*1.4,0,1),i===2?C.limit:C.job,true)})}
+  else{var tot=ws.reduce(function(a,b){return a+b},0)+gap*2,X0=(W-tot)/2;PI.forEach(function(s,i){var a=step(t-(20.7+i*.15),17,.75);pille(s,X0,eP+(1-cl(a,0,1))*30,cl(a*1.4,0,1),i===2?C.limit:C.job,true);X0+=ws[i]+gap})}
+  x.restore();
+ }
+ var ou=pr(t,D-.35,.35);if(ou>0){x.globalAlpha=ou;x.fillStyle=C.paper;x.fillRect(0,0,W,H);x.globalAlpha=1}
+};
+function fit(){layout();var s=Math.min(innerWidth/L.w,innerHeight/L.h);cv.style.transform='translate('+((innerWidth-L.w*s)/2)+'px,'+((innerHeight-L.h*s)/2)+'px) scale('+s+')'}
+var stand=0,pause=false,uhr=0,letzte=null;
+addEventListener('resize',function(){fit();seek(stand)});
+// Steuerung von außen wie bei den anderen Filmen: Pause/Weiter, Sprung
+addEventListener('message',function(e){var d=e.data||{};if(d.film==='pause')pause=true;else if(d.film==='weiter')pause=false;else if(typeof d.zeit==='number'){uhr=d.zeit;seek(uhr)}});
+function los(){if(window.__render)return;if(matchMedia('(prefers-reduced-motion: reduce)').matches){stand=21.6;seek(stand);return}
+ (function f(n){if(window.__wsNeu){window.__wsNeu=0;uhr=0}if(letzte!==null&&!pause&&!document.hidden&&window.__wsSicht)uhr+=Math.min(.1,(n-letzte)/1000);letzte=n;stand=uhr;seek(uhr);requestAnimationFrame(f)})(performance.now())}
+var bild=new Promise(function(r){if(logo.complete)r();else{logo.onload=r;logo.onerror=r}});
+Promise.all([document.fonts.load('800 40px BG'),document.fonts.load('300 40px BG'),document.fonts.load('500 40px FT'),document.fonts.load('600 40px FT'),document.fonts.load('700 40px FT'),bild]).then(function(){fit();seek(0);los()});
+window.DAUER=D;
+})();
+</script>
+</body>
+</html>

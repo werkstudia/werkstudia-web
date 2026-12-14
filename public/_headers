@@ -1,0 +1,25 @@
+# Werkstudia · Sicherheits-Kopfzeilen für alle Seiten (seit 10.11.2026, Fund 354)
+# Cloudflare liest diese Datei und hängt die Zeilen an jede Antwort aus
+# dem Ordner public. Die Datei selbst wird nicht ausgeliefert.
+# Zurück: Datei nach _to_delete/ verschieben.
+#
+# - nosniff: Browser raten keinen Dateityp.
+# - X-Frame-Options / frame-ancestors: Werkstudia darf nur in eigenen
+#   Seiten eingebettet werden (unsere Filme), nicht auf fremden Seiten
+#   (Schutz vor untergeschobenen Klicks).
+# - Strict-Transport-Security: immer verschlüsselt (https).
+# - Referrer-Policy: fremde Seiten sehen nur "werkstudia.de", nie die
+#   ganze Adresse (dort stehen bei Abmelde- und Bestätigungslinks Schlüssel).
+# - base-uri / object-src: schließt zwei bekannte Einfallstore.
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+  Strict-Transport-Security: max-age=15552000
+  Permissions-Policy: camera=(), microphone=(), payment=(), usb=()
+  Content-Security-Policy: frame-ancestors 'self'; base-uri 'self'; object-src 'none'
+
+# Bilder für Instagram-Karussells (seit 05.12.2026): Instagram holt sie von hier.
+# Nicht verlinkt, nicht in Suchmaschinen. Zurück: Block und Ordner public/social nach _to_delete/.
+/social/*
+  X-Robots-Tag: noindex, nofollow

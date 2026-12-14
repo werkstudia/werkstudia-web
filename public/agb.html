@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Allgemeine Geschäftsbedingungen von Werkstudia – Nutzung, Pro-Abo, Preise, Laufzeit und Kündigung.">
+    <meta name="robots" content="index, follow">
+    <title>AGB | Werkstudia</title>
+    <!-- Die eine gueltige Adresse dieser Seite -->
+    <link rel="canonical" href="https://werkstudia.de/agb">
+    <link rel="alternate" hreflang="de" href="https://werkstudia.de/agb">
+    <link rel="alternate" hreflang="en" href="https://werkstudia.de/terms">
+    <link rel="alternate" hreflang="x-default" href="https://werkstudia.de/agb">
+    <!-- Wie der Link in WhatsApp, Instagram, LinkedIn und Co. aussieht -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Werkstudia">
+    <meta property="og:locale" content="de_DE">
+    <meta property="og:title" content="AGB | Werkstudia">
+    <meta property="og:description" content="Allgemeine Geschäftsbedingungen von Werkstudia – Nutzung, Pro-Abo, Preise, Laufzeit und Kündigung.">
+    <meta property="og:url" content="https://werkstudia.de/agb">
+    <meta property="og:image" content="https://werkstudia.de/og.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:alt" content="Werkstudia – Werkstudentenstellen, die wirklich zu dir passen">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="AGB | Werkstudia">
+    <meta name="twitter:description" content="Allgemeine Geschäftsbedingungen von Werkstudia – Nutzung, Pro-Abo, Preise, Laufzeit und Kündigung.">
+    <meta name="twitter:image" content="https://werkstudia.de/og.jpg">
+
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="96x96" href="favicon-96.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="manifest" href="site.webmanifest">
+    <meta name="theme-color" content="#0C1A2C" data-vorher="#031b26">
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Seiten-spezifische Optik für Rechtstexte -->
+    <style>
+        .legal-body { background: #f4f8f9; }
+        .legal-body .site-header .logo { width: min(280px, 56vw); height: auto; }
+        .legal-body .sticky-header .logo { width: min(220px, 48vw); }
+        .legal-body .side-menu nav a[aria-current="page"] { color: #43e6a8; }
+
+        .legal-page { color: #06151d; overflow: hidden; }
+
+        /*  Der Kopfbereich benutzt dieselbe Bildsprache wie die
+            Hauptseiten: gleicher Verlauf, die beiden weichen
+            Lichtkreise links und rechts unten, und der Kicker als
+            Pille mit leuchtendem Punkt. Vorher fehlten die Kreise
+            und der Kicker war nackter Text - dadurch wirkte der
+            Kopf flach und wie von einer anderen Seite.  */
+        .legal-hero {
+            position: relative;
+            isolation: isolate;
+            overflow: hidden;
+            display: grid;
+            /*  Ohne diese Zeile darf die Spalte im Raster nicht
+                schmaler werden als der laengste Textbrocken. Auf
+                schmalen Handys wuchs der Block dadurch ueber den
+                Bildschirm hinaus und der Kopf schnitt ihn ab.  */
+            grid-template-columns: minmax(0, 1fr);
+            /*  Oben verankert statt mittig: So bleibt der Abstand zwischen
+                Logo und Ueberschrift bei jeder Fenstergroesse gleich. Bei
+                mittiger Ausrichtung wuchs er auf hohen Bildschirmen mit
+                und der Block sackte unter die Mitte.  */
+            justify-items: center;
+            align-items: start;
+            /*  Der Kopf fuellt den Bildschirm ganz aus. Bei 90vh blitzte
+                am unteren Rand schon die helle Flaeche durch.  */
+            min-height: 100vh;
+            min-height: 100svh;
+            background:
+                radial-gradient(circle at 50% -10%, rgba(57,230,190,.28), transparent 32%),
+                radial-gradient(circle at 14% 88%, rgba(25,211,232,.17), transparent 25%),
+                linear-gradient(145deg, #092d3b 0%, #031b26 58%, #02141d 100%);
+            padding: clamp(160px, 24vh, 300px) 0 clamp(60px, 8vw, 100px);
+            text-align: center;
+            color: #fff;
+        }
+
+        .legal-hero::before,
+        .legal-hero::after {
+            position: absolute;
+            z-index: -1;
+            width: 420px;
+            height: 420px;
+            content: "";
+            border-radius: 50%;
+            filter: blur(22px);
+            opacity: .46;
+        }
+
+        .legal-hero::before { top: 23%; left: -190px; background: rgba(25, 211, 232, .18); }
+        .legal-hero::after { right: -190px; bottom: -185px; background: rgba(67, 230, 168, .18); }
+        .legal-shell { width: min(930px, calc(100% - 48px)); margin: 0 auto; }
+        .legal-kicker {
+            display: inline-flex; align-items: center; gap: 9px;
+            margin: 0 0 26px; padding: 9px 15px;
+            border: 1px solid rgba(219, 255, 249, .25); border-radius: 999px;
+            background: rgba(255, 255, 255, .08);
+            color: #d9fff5; font-size: .84rem; font-weight: 700;
+            letter-spacing: .11em; text-transform: uppercase;
+        }
+
+        .legal-kicker::before {
+            width: 8px; height: 8px; content: ""; border-radius: 50%;
+            background: #43e6a8; box-shadow: 0 0 16px #43e6a8;
+        }
+        /*  Gleiche Schriftgroesse, gleicher Zeilenfall und der gleiche
+            mintgruene zweite Teil wie im Kopf der Startseite.  */
+        .legal-hero h1 {
+            max-width: 890px; margin: 0 auto;
+            font-size: clamp(2.9rem, 6.6vw, 5.8rem); font-weight: 750;
+            letter-spacing: -.065em; line-height: .99;
+            overflow-wrap: break-word; hyphens: auto;
+        }
+
+        .legal-hero h1 span { display: block; margin-top: .11em; color: #a5f6e0; }
+        /*  Gemessen am 09.09.2026: Diese Regel galt auch fuer die
+            Kicker-Pille - sie ist ja ebenfalls ein <p> im Kopf und
+            .legal-hero p sticht .legal-kicker aus. Ergebnis: der
+            Abstand zur Ueberschrift fiel von 26 px auf 0, und die
+            Pille wuchs von 35 px auf 53 px Hoehe. Deshalb sind die
+            beiden Kicker hier ausgenommen.  */
+        .legal-hero p:not(.legal-kicker):not(.ws-kicker) {
+            margin: 30px auto 0; max-width: 660px; color: #c7e4ea;
+            font-size: clamp(1.05rem, 2vw, 1.3rem); line-height: 1.6;
+        }
+
+        .legal-content { padding: clamp(52px, 7vw, 88px) 0 clamp(70px, 9vw, 120px); }
+
+        .legal-card {
+            background: #fff; border: 1px solid rgba(4,48,61,.1);
+            border-radius: 28px; padding: clamp(28px, 4.5vw, 52px);
+            box-shadow: 0 26px 60px -40px rgba(4,48,61,.5);
+        }
+        .legal-card + .legal-card { margin-top: 22px; }
+
+        .legal-card h2 {
+            font-size: clamp(1.35rem, 2.6vw, 1.75rem); font-weight: 750;
+            letter-spacing: -.03em; line-height: 1.2; margin: 0 0 16px; color: #06151d;
+        }
+        .legal-card h3 {
+            font-size: 1.02rem; font-weight: 750; letter-spacing: -.012em;
+            margin: 26px 0 8px; color: #06151d;
+        }
+        .legal-card > h3:first-child { margin-top: 0; }
+        .legal-card p, .legal-card li {
+            color: #526c75; font-size: .99rem; line-height: 1.68; margin: 0;
+        }
+        .legal-card p + p { margin-top: 12px; }
+        .legal-card ul { margin: 12px 0 0; padding-left: 1.25em; }
+        .legal-card li { margin-bottom: 8px; }
+        .legal-card li::marker { color: #0b6f7f; }
+        .legal-card a { color: #0b6f7f; font-weight: 600; }
+        .legal-card strong { color: #06151d; font-weight: 700; }
+
+        .legal-address {
+            background: #f4f8f9; border: 1px solid rgba(4,48,61,.1);
+            border-radius: 18px; padding: 22px 26px; margin-top: 6px;
+        }
+        .legal-address p { color: #06151d; font-weight: 600; }
+
+        .legal-note {
+            border-left: 4px solid #19d3e8; background: rgba(25,211,232,.08);
+            border-radius: 0 16px 16px 0; padding: 18px 24px; margin-top: 20px;
+        }
+        .legal-note p { color: #06151d; }
+
+        .legal-toc {
+            display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px;
+        }
+        .legal-toc a {
+            display: inline-block; padding: 9px 16px; border-radius: 999px;
+            background: #f4f8f9; border: 1px solid rgba(4,48,61,.1);
+            font-size: .86rem; font-weight: 700; color: #0b6f7f; text-decoration: none;
+            transition: transform .25s ease, background .25s ease;
+        }
+        .legal-toc a:hover { transform: translateY(-2px); background: #eaf3f5; }
+
+        .legal-meta {
+            margin-top: 26px; text-align: center;
+            font-size: .86rem; color: #526c75;
+        }
+
+        @media (max-width: 800px) {
+            .legal-shell { width: min(100% - 36px, 820px); }
+            .legal-hero { padding-top: clamp(130px, 26vw, 180px); }
+        }
+        @media (max-width: 520px) {
+            .legal-card { border-radius: 22px; }
+        }
+
+        /*  Lange zusammengesetzte Woerter wie "Werkstudentenvertrag"
+            passen bei 360 Pixeln nicht in eine Zeile. Wo der Browser
+            keine deutsche Silbentrennung mitbringt, bricht er sie
+            mitten im Wort um. Auf schmalen Geraeten faellt die
+            Ueberschrift deshalb eine Stufe kleiner aus - dann passt
+            das laengste Wort wieder in eine Zeile.  */
+        @media (max-width: 420px) {
+            .legal-hero h1 { font-size: clamp(2.05rem, 8.6vw, 2.75rem); }
+        }
+    </style>
+    <!-- design: Anfang -->
+    <link rel="preload" href="/schrift/bricolage.woff" as="font" type="font/woff" crossorigin>
+    <link rel="preload" href="/schrift/figtree.woff" as="font" type="font/woff" crossorigin>
+    <link rel="stylesheet" href="/design.css">
+    <!-- design: Ende -->
+</head>
+
+<body class="legal-body ws-body" id="top">
+
+    <!-- HEADER -->
+    <header class="site-header">
+        <div class="ws-sprache" role="group" aria-label="Sprache / Language">
+            <a class="ws-sprache-wahl ist-an" href="/agb" hreflang="de" lang="de">DE</a>
+            <a class="ws-sprache-wahl" href="/terms" hreflang="en" lang="en">EN</a>
+        </div>
+        <a href="/" class="logo-link" aria-label="Zur Startseite">
+            <img class="logo" src="logo.png" alt="Werkstudia Logo">
+        </a>
+        <button class="menu-button" type="button" aria-label="Menü öffnen">
+            <span></span><span></span><span></span>
+        </button>
+    </header>
+
+    <!-- STICKY HEADER -->
+    <header class="sticky-header">
+        <div class="ws-sprache" role="group" aria-label="Sprache / Language">
+            <a class="ws-sprache-wahl ist-an" href="/agb" hreflang="de" lang="de">DE</a>
+            <a class="ws-sprache-wahl" href="/terms" hreflang="en" lang="en">EN</a>
+        </div>
+        <a href="/" class="logo-link" aria-label="Zur Startseite">
+            <img class="logo" src="logo.png" alt="Werkstudia Logo">
+        </a>
+        <button class="menu-button" type="button" aria-label="Menü öffnen">
+            <span></span><span></span><span></span>
+        </button>
+    </header>
+
+    <!-- SIDE MENU -->
+    <aside class="side-menu" aria-label="Seitennavigation">
+        <div class="menu-header">
+            <a class="menu-logo" href="/" aria-label="Zur Startseite"><img src="logo.png" alt="Werkstudia Logo"></a>
+            <button class="menu-close" type="button" aria-label="Menü schließen">×</button>
+        </div>
+        <nav>
+            <div class="menu-gruppe">
+                <p class="menu-titel">Finden</p>
+                <a href="/stellen?ansicht=gast" data-nav="stellen">Stellen</a>
+                <a href="/beruf/" data-nav="berufe">Berufe</a>
+            </div>
+            <div class="menu-gruppe">
+                <p class="menu-titel">Wissen</p>
+                <a href="/ratgeber" data-nav="ratgeber">Ratgeber</a>
+                <a href="/faq" data-nav="faq">FAQ</a>
+                <a href="/neuigkeiten" data-nav="neuigkeiten" data-neu="2026-11-30">Neuigkeiten</a>
+            </div>
+            <div class="menu-gruppe">
+                <p class="menu-titel">Werkstudia</p>
+                <a href="/handy" data-nav="handy">App aufs Handy</a>
+                <a href="/studenten" data-nav="studenten">Für Studenten</a>
+                <a href="/preise" data-nav="preise">Preise</a>
+                <a href="/unternehmen" data-nav="unternehmen">Für Unternehmen</a>
+                <a href="/kontakt" data-nav="kontakt">Kontakt</a>
+            </div>
+            <a href="/login" data-nav="login">Anmelden</a>
+        </nav>
+        <div class="menu-footer">
+            <a class="ws-btn ws-btn-primary" href="/warteliste" data-start="vorher">Auf die Warteliste</a>
+            <a class="ws-btn ws-btn-primary" href="/login?zugang=neu" data-start="offen" hidden>Zugang anlegen</a>
+            <p class="menu-meta">
+                <a href="/impressum">Impressum</a> · <a href="/datenschutz">Datenschutz</a>
+                · <a href="/agb">AGB &amp; Nutzung</a> · <a href="/widerruf">Widerruf</a>
+                · <a href="/kuendigen">Verträge hier kündigen</a>
+                · <a href="/widerrufen">Vertrag widerrufen</a>
+                <span data-start="vorher">Kostenlos. Start am 1. Februar 2027.</span>
+                <span data-start="offen" hidden>Kostenlos. In zwei Minuten eingerichtet.</span>
+            </p>
+        </div>
+    </aside>
+
+    <div class="menu-overlay"></div>
+
+    <main class="legal-page">
+
+        <section class="legal-hero">
+            <div class="legal-shell">
+                <p class="ws-kicker">Rechtliches</p>
+                <h1>Nutzungsbedingungen</h1>
+                <p>Was gilt, wenn du Werkstudia nutzt – und was, wenn du Pro abonnierst.</p>
+            </div>
+        </section>
+
+        <section class="legal-content">
+            <div class="legal-shell">
+
+                <div class="legal-card ws-reveal">
+                    <h2>1. Wer hier anbietet und worum es geht</h2>
+                    <p>Diese Nutzungsbedingungen gelten für die Nutzung von Werkstudia, erreichbar unter
+                    werkstudia.de. Anbieter ist [Name des Betreibers], [Straße], [PLZ Ort].
+                    Die vollständigen Angaben stehen im <a href="/impressum">Impressum</a>.</p>
+                    <p>Werkstudia ist eine Plattform, die Werkstudentenstellen aus öffentlich zugänglichen
+                    Quellen zusammenträgt, Stellen aufnimmt, die Unternehmen uns direkt mitteilen, sie nach
+                    dem Studiengang und dem Stundenbudget des Nutzers bewertet und ihn bei seinen
+                    Bewerbungen begleitet.</p>
+                    <div class="legal-note">
+                        <p><strong>Werkstudia ist keine Arbeitsvermittlung.</strong> Ein Arbeitsvertrag kommt
+                        immer nur zwischen dir und dem Arbeitgeber zustande – nie mit uns. Wir stellen niemanden
+                        ein, führen keine Bewerbungsgespräche und treffen keine Auswahl unter Bewerbern.</p>
+                    </div>
+                    <h3>Für Unternehmen</h3>
+                    <p>Diese Bedingungen richten sich vor allem an Studierende, die Werkstudia nutzen. Was für
+                    Unternehmen gilt – insbesondere für Gründungspartner, die sich auf der Seite
+                    <a href="/unternehmen">Für Unternehmen</a> eintragen –, steht in
+                    <a href="#unternehmen">Abschnitt 13</a>. Der Eintrag allein begründet noch keinen Vertrag
+                    und keine Zahlungspflicht.</p>
+                </div>
+
+                <div class="legal-card ws-reveal">
+                    <h2>2. Konto</h2>
+                    <p>Für die persönlichen Funktionen brauchst du ein Konto; Ratgeber und die übrigen
+                    öffentlichen Seiten kannst du auch ohne Konto lesen. Die Anmeldung steht Menschen ab 16 Jahren offen.
+                    Du gibst bei der Anmeldung zutreffende Angaben an und hältst dein Passwort geheim.
+                    Pro Person ist ein Konto zulässig.</p>
+                    <p>Bis zum Start von Werkstudia am 1. Februar 2027 ist die Anmeldung geschlossen: Du kannst
+                    dich in die <a href="/warteliste">Warteliste</a> eintragen, und ein Konto lässt sich bis dahin
+                    nur mit einer persönlichen Einladung zum Testen anlegen (siehe Datenschutzerklärung,
+                    „Testzugänge vor dem Start“).</p>
+                    <p>Das kostenpflichtige Zusatzangebot Pro (Abschnitte 3 bis 6) kannst du nur abschließen,
+                    wenn du volljährig bist. Bist du 16 oder 17, nutzt du Werkstudia kostenlos.</p>
+                    <p>Du kannst dein Konto jederzeit selbst löschen – im Profil unter „Konto“ – oder löschen
+                    lassen: Eine formlose Nachricht an
+                    <a href="mailto:kontakt@werkstudia.de">kontakt@werkstudia.de</a> genügt. Dabei wird
+                    alles gelöscht, was zu dir gehört. Läuft noch ein Pro-Abo, endet es mit der Löschung
+                    sofort und es wird nichts mehr abgebucht; ein Pro-Pass endet ebenfalls. Schon bezahlte
+                    Zeiträume erstatten wir dabei nicht – möchtest du sie noch nutzen, kündige zuerst
+                    (Abschnitt 5) und lösche dein Konto danach. Dein gesetzliches Widerrufsrecht bleibt
+                    unberührt. Ein Gründerpreis ist an das Konto gebunden und entfällt mit ihm.
+                    Vertrags- und Rechnungsdaten bewahren wir auf, solange das Gesetz es verlangt.
+                    Näheres steht in der <a href="/datenschutz#loeschen">Datenschutzerklärung</a>.</p>
+                    <p>Wir dürfen ein Konto sperren oder löschen, wenn es missbraucht wird – etwa zum
+                    automatisierten Auslesen der Stellendaten, zum Weiterverkauf von Inhalten oder für
+                    Handlungen, die andere Nutzer oder uns schädigen. Vorher sprechen wir dich an, außer
+                    die Sache duldet keinen Aufschub.</p>
+                    <p><strong>Beschränkungen und Moderation:</strong> Inhalte und Konten entfernen oder
+                    sperren wir nur nach den Regeln dieses Abschnitts und des Abschnitts 13. Meldungen prüfen
+                    wir von Hand; automatisierte Entscheidungen über Inhalte treffen wir nicht – auch eine gemeldete
+                    Stellenanzeige bleibt sichtbar, bis wir sie geprüft und von Hand entschieden haben. Anzeigen meldest du direkt in der Anzeige über
+                    „Stimmt etwas nicht?“. Betroffene
+                    informieren wir mit Begründung; sie können innerhalb von zwei Wochen per E-Mail an
+                    <a href="mailto:kontakt@werkstudia.de">kontakt@werkstudia.de</a> Einwände erheben, die wir
+                    erneut prüfen. Rechtswidrige Inhalte kannst du an dieselbe Adresse melden (siehe
+                    <a href="/impressum">Impressum</a>).</p>
+                </div>
+
+                <div class="legal-card ws-reveal">
+                    <h2>3. Was kostenlos ist und was Pro kostet</h2>
+                    <p>Der Zugang zu Werkstudia ist kostenlos. Kostenlos bleiben dauerhaft: das Profil, die
+                    Suche über alle Stellen, alle Stellendetails samt der Begründung zur Passung, das
+                    Speichern und Verfolgen von Bewerbungen ohne Begrenzung, das Merken von bis zu drei
+                    Stellen, eine tägliche Mail mit neuen passenden Stellen sowie die Hilfen rund um eine
+                    Stelle: der Arbeitsweg mit Verweis auf einen Routenplaner, die Vorbereitung auf ein
+                    Vorstellungsgespräch samt Übungsfragen, eine Zusammenfassung der Anzeige auf einen
+                    Blick, das Teilen einer Stelle, ein Plan für die Prüfungsphase, eine Pause der
+                    Benachrichtigungen in der Prüfungsphase, der Stunden-Wächter (ein Abgleich der selbst
+                    eingetragenen Jobs mit der 20-Stunden-Grenze, als Orientierung und ohne Rechtsberatung),
+                    das Ausblenden von Stellen samt Hinweis auf Stellen, die seit dem letzten Besuch neu sind,
+                    ähnliche Stellen zu einer Anzeige, das Melden einer Anzeige und das Herunterladen der
+                    eigenen Daten als Datei.</p>
+                    <p><strong>Werkstudia Pro</strong> ist ein kostenpflichtiges Zusatzangebot. Es umfasst
+                    derzeit die sofortige Benachrichtigung bei passenden neuen Stellen, Erinnerungen ans
+                    Nachfassen und an selbst eingetragene Fristen, eine Einschätzung vor der Bewerbung samt
+                    Arbeitgeber-Check, Entwürfe für Anschreiben (mit Stichpunkten aus der Anzeige), Nachfassmails und Antworten auf Einladungen,
+                    vier zusätzliche Suchfilter, den Verdienst-Rechner, die Einordnung eines angegebenen
+                    Stundenlohns im Vergleich zu ähnlichen Stellen samt Formulierungshilfen für das
+                    Lohngespräch, den Abgleich des eigenen Lebenslaufs
+                    mit einer Anzeige, den Vergleich der eigenen Antwortquote, den Vergleich gemerkter
+                    Stellen nebeneinander, die Übernahme von Fristen und Nachfass-Terminen in einen
+                    eigenen Kalender (Kalender-Abo), eine Auswertung der eigenen Bewerbungen (ab fünf
+                    eingetragenen Bewerbungen), eine Bewerbungsmappe zu einer Stelle (Lebenslauf-Abgleich,
+                    Vorschlag fürs Anschreiben, Checkliste der Unterlagen), eine unbegrenzte
+                    Merkliste mit Notizen sowie beliebig viele gespeicherte
+                    Suchen mit Meldung bei neuen Treffern.</p>
+                    <div class="legal-note">
+                        <p><strong>Pro verschließt keine Stellen.</strong> Auch ohne Pro siehst du jede
+                        Stelle, die wir führen. Pro hilft beim Sortieren und beim Bewerben – es kauft
+                        keinen Zugang.</p>
+                    </div>
+                    <h3>Technische Voraussetzungen</h3>
+                    <p>Pro ist Teil der Web-Anwendung Werkstudia. Du brauchst ein Gerät mit aktuellem Browser und Internetzugang. Für Meldungen auf dem Sperrbildschirm muss Werkstudia als App auf dem Startbildschirm liegen, und Mitteilungen müssen erlaubt sein. Technische Schutzmaßnahmen setzen wir nicht ein.</p>
+                    <h3>Preis</h3>
+                    <p>Pro kostet <strong>9,99 € im Monat</strong>. Die ersten 50 Konten, die Pro
+                    bis einschließlich 31. Januar 2027 abschließen (Gründerwoche), zahlen
+                    <strong>dauerhaft 4,99 € im Monat</strong>. Danach wird der Gründerpreis nicht mehr
+                    vergeben, auch wenn noch Plätze frei sind.</p>
+                    <p>Dieser Gründerpreis ist an dein Konto gebunden, nicht an das laufende Abo: Wenn du
+                    kündigst und später erneut abschließt, gilt für dich weiterhin der Gründerpreis, und
+                    dein Platz wird nicht neu vergeben. Wir behalten uns vor, den Preis für neue Abos zu
+                    ändern; für bestehende Abos gilt der bei Abschluss vereinbarte Preis weiter.</p>
+                    <p>Der Pro-Pass ist die Alternative ohne Abo: Er kostet
+                        einmalig 24,99 €, gilt ab der Freischaltung 4 Monate und
+                        endet danach automatisch. Die Leistungen sind dieselben wie beim Abo.
+                        Innerhalb der 50 Gründerplätze kostet er einmalig 14,99 €.</p>
+                    <p>Abo und Pass teilen sich dieselben 50 Gründerplätze. Wer einen Pass zum
+                        Gründerpreis kauft, belegt einen dieser Plätze. Der Platz bleibt dem Konto
+                        erhalten, auch wenn der Pass ausläuft: Schließt du später ein Abo ab, gilt
+                        dafür weiterhin der Gründerpreis von 4,99 € im Monat. Sind alle 50 Plätze
+                        vergeben oder ist die Gründerwoche (bis 31. Januar 2027) vorbei, gelten für neue Verträge 9,99 € im Monat beziehungsweise
+                        24,99 € je Pass.</p>
+                    <p>Wie viele Gründerplätze noch frei sind, steht auf der Seite zu Pro und wird
+                        laufend aus unserem Bestand ermittelt. Kaufst du einen weiteren Pass, während
+                        ein Pass noch läuft, werden die 4 Monate an die verbleibende Laufzeit
+                        angehängt.</p>
+                    <p><strong>Geschenkter Pro-Monat für Einladungen.</strong> Wer auf der Warteliste steht, kann
+                        über seinen persönlichen Einladelink andere einladen. Eine eingeladene Person zählt, wenn ihr
+                        Wartelisten-Eintrag über diesen Link entstanden und bestätigt ist und sie ab dem 25. Januar 2027
+                        ein Konto mit derselben E-Mail-Adresse anlegt und ihr Profil vollständig ausfüllt (Studium,
+                        Semester, Ort, Stunden und mindestens ein Interessenbereich). Sind bis einschließlich
+                        28. Februar 2027 drei solche Profile fertig, bekommst du einmalig einen Monat Pro geschenkt.
+                        Wir buchen ihn automatisch auf dein Konto, sobald du selbst ein Konto mit derselben
+                        E-Mail-Adresse wie auf der Warteliste und ein vollständig ausgefülltes Profil hast; einen Code
+                        gibt es nicht. Hast du kein Pro, beginnt der Monat mit der Buchung und endet danach von selbst –
+                        es entsteht kein Abo, es werden keine Zahlungsdaten benötigt und nichts berechnet. Läuft ein
+                        Pro-Pass, wird der Monat an dessen Ende angehängt. Läuft ein Pro-Abo, wird der laufende
+                        Abrechnungsmonat wie vereinbart bezahlt und die darauffolgende Abbuchung entfällt einmal; danach
+                        läuft das Abo zum vereinbarten Preis weiter. Der Monat lässt sich nicht in Geld auszahlen oder
+                        übertragen. Wer Einladungen vortäuscht (etwa mit Adressen oder Konten, die ihm selbst gehören),
+                        hat keinen Anspruch.</p>
+                    <p>Alle Preise sind Endpreise. Als Kleinunternehmer im Sinne des § 19 UStG erheben wir
+                    keine Umsatzsteuer und weisen sie daher nicht aus.</p>
+                </div>
+
+                <div class="legal-card ws-reveal">
+                    <h2>4. Vertragsschluss und Bezahlung</h2>
+                    <p>Der Vertrag über Pro kommt zustande, wenn du im Bezahlvorgang die Schaltfläche zum
+                    zahlungspflichtigen Abschluss betätigst und wir Pro in deinem Konto freischalten; das
+                    geschieht unmittelbar danach. Scheitert die Zahlung später, gilt das unten unter
+                    „Bezahlung“ Gesagte.</p>
+                    <h3>So läuft der Abschluss ab</h3>
+                    <p>Du wählst auf der Seite zu Pro oder in deinem Konto Abo oder Pro-Pass. Wir zeigen dir
+                    den Preis und fragen mit zwei eigenen Häkchen nach dem sofortigen Beginn (Abschnitt 6) und
+                    danach, ob du volljährig bist (Abschnitt 2). Danach gibst du in der Bezahlmaske von Stripe
+                    deine Zahlungsdaten ein und bestätigst dort diese Nutzungsbedingungen und die
+                    Widerrufsbelehrung. Bis zum Klick auf
+                    die Schaltfläche zum zahlungspflichtigen Abschluss kannst du jede Eingabe ändern oder den
+                    Vorgang einfach abbrechen; es entsteht dann kein Vertrag. Vertragssprache ist Deutsch.</p>
+                    <p>Gleich nach dem Kauf schicken wir dir eine Bestätigung per E-Mail: mit dem Inhalt deines
+                    Vertrags, der Widerrufsbelehrung und diesen Nutzungsbedingungen in der Fassung bei deinem
+                    Abschluss. Diese Bestätigung speichern wir auch bei uns (siehe
+                    <a href="/datenschutz#zahlung">Datenschutzerklärung</a>, Abschnitt 12). Die jeweils
+                    aktuelle Fassung der Nutzungsbedingungen kannst du hier jederzeit abrufen und mit der
+                    Druckfunktion deines Browsers speichern. Art, Beginn und Preis deines Pro-Vertrags siehst
+                    du in deinem Konto unter Pro.</p>
+                    <h3>Bezahlung</h3>
+                    <p>Die Zahlung wickelt unser Zahlungsdienstleister <strong>Stripe Payments Europe,
+                    Ltd.</strong> ab. Bezahlt wird per SEPA-Lastschrift. Mit dem Abschluss erteilst du das
+                    SEPA-Lastschriftmandat in der Maske von Stripe. Die Ankündigungsfrist für die
+                    Abbuchung beträgt einen Tag. Bietet Stripe im Bezahlvorgang weitere Zahlungsarten an,
+                    etwa eine Karte, gelten dafür die Hinweise in der Bezahlmaske.</p>
+                    <p>Beim Pro-Pass wird der Betrag einmalig gleich nach dem Kauf abgebucht. Eine
+                        wiederkehrende Abbuchung findet nicht statt.</p>
+                    <p>Beim Abo wird der Beitrag im Voraus für den jeweiligen Abrechnungsmonat abgebucht.
+                    Schließt du das Abo vor dem offiziellen Start am 1. Februar 2027 ab (Gründerwoche),
+                    gilt Pro ab dem Kauf; die erste Abbuchung erfolgt am 1. Februar 2027, danach jeweils
+                    zum Monatsersten. Für die Tage bis zum 1. Februar 2027 berechnen wir nichts.
+                    Scheitert eine Lastschrift aus einem Grund, den du zu vertreten hast, dürfen wir die
+                    dadurch entstehenden Kosten weitergeben und Pro bis zum Ausgleich ruhen lassen.</p>
+                </div>
+
+                <div class="legal-card ws-reveal">
+                    <h2>5. Laufzeit und Kündigung</h2>
+                    <p>Pro läuft einen Monat und verlängert sich jeweils um einen weiteren Monat, solange
+                    es niemand kündigt. Es gibt keine Mindestlaufzeit.</p>
+                    <p><strong>Du kannst jederzeit zum Ende des laufenden Abrechnungsmonats kündigen.</strong>
+                    Am einfachsten geht das über die Schaltfläche
+                    <a href="/kuendigen">Verträge hier kündigen</a>. Eine formlose Nachricht an
+                    <a href="mailto:kontakt@werkstudia.de">kontakt@werkstudia.de</a> genügt ebenfalls.</p>
+                    <p>Bis zum Ende des bezahlten Zeitraums behältst du alle Pro-Funktionen. Danach wird dein
+                    Konto automatisch zum kostenlosen Zugang – es wird nicht gelöscht, und deine Bewerbungen,
+                    Notizen und Unterlagen bleiben erhalten. Nur die Merkliste wird wieder auf drei Stellen
+                    begrenzt; darüber hinausgehende Einträge bleiben sichtbar, bis du sie selbst entfernst.</p>
+                    <p>Der Pro-Pass hat eine feste Laufzeit von 4 Monaten und
+                        verlängert sich nicht automatisch. Er muss deshalb nicht gekündigt werden und
+                        endet von selbst. Danach gilt für dein Konto dasselbe wie oben: Es wird zum
+                        kostenlosen Zugang, gelöscht wird nichts.</p>
+                    <p>Das Recht zur Kündigung aus wichtigem Grund bleibt für beide Seiten unberührt.</p>
+                </div>
+
+                <div class="legal-card ws-reveal">
+                    <h2>6. Widerrufsrecht</h2>
+                    <p>Als Verbraucher steht dir ein Widerrufsrecht zu. Die vollständige Belehrung samt
+                    Muster-Widerrufsformular findest du unter
+                    <a href="/widerruf">Widerrufsbelehrung</a>.</p>
+                    <div class="legal-note">
+                        <p><strong>Wichtig:</strong> Pro beginnt immer sofort nach dem Kauf. Deshalb
+                        musst du vor dem Bezahlen mit einem eigenen, nicht vorausgewählten Häkchen
+                        ausdrücklich verlangen, dass wir vor Ablauf der vierzehntägigen Widerrufsfrist mit
+                        Pro beginnen, und bestätigen, dass dir die Folgen bekannt sind. Ohne dieses Häkchen
+                        ist ein Kauf nicht möglich. Widerrufst du danach innerhalb der Frist, zahlst du den
+                        Anteil für die bis dahin genutzte Zeit. Dein Widerrufsrecht erlischt, sobald wir die
+                        Leistung vollständig erbracht haben.</p>
+                    <p>Das gilt für das Abo und den Pro-Pass gleichermaßen. Vollständig erbracht ist die
+                    Leistung beim Pro-Pass nach Ablauf der 4 Monate. Beim laufenden Abo bleibt dir das
+                    Widerrufsrecht innerhalb der vierzehn Tage erhalten; widerrufst du, zahlst du nur den
+                    Anteil für die bis dahin genutzte Zeit.</p>
+                    </div>
+                </div>
+
+                <div class="legal-card ws-reveal">
+                    <h2>7. Woher die Stellen kommen</h2>
+                    <p>Die Stellenanzeigen stammen aus öffentlich zugänglichen Quellen: der Schnittstelle
+                    der Bundesagentur für Arbeit, den Karriereseiten der Arbeitgeber und deren
+                    Bewerbersystemen. Bei jeder Stelle steht, woher sie kommt, und ein Link führt zum
+                    Original.</p>
+                    <p>Dazu kommen Stellen, die Unternehmen uns direkt mitteilen (Abschnitt 13). Wir stellen
+                    sie anhand der Angaben des Unternehmens ein; der Link führt dann zu dem Bewerbungsweg,
+                    den das Unternehmen angibt. Auch hier gilt: Für den Inhalt ist das Unternehmen
+                    verantwortlich.</p>
+                    <p>Wir bemühen uns um Aktualität und Richtigkeit, können sie aber nicht zusichern:
+                    Die Angaben stammen von den Arbeitgebern, nicht von uns. Ob eine Stelle noch frei ist,
+                    entscheidet allein der Arbeitgeber.</p>
+                    <p>Die Passungsbewertung („passt zu dir") ist eine regelbasierte Einschätzung anhand
+                    deiner Angaben. Sie ist eine Hilfe bei der Auswahl, keine Zusage und keine Bewertung
+                    deiner Person. Wie sie zustande kommt, kannst du bei jeder Stelle nachlesen.</p>
+                    <p>Dasselbe gilt für die übrigen Hilfen: Die Einschätzung vor der Bewerbung, der
+                    Lebenslauf-Abgleich, die Einordnung eines Stundenlohns, der Vergleich von Stellen und
+                    die Angabe zum Arbeitsweg (Luftlinie) sind automatische Einschätzungen ohne Gewähr.
+                    Entwürfe für Anschreiben und Mails sind Vorschläge – was du davon verschickst,
+                    entscheidest und verantwortest du selbst.</p>
+                    <p>Auch die Zusammenfassung einer Anzeige auf einen Blick, die daraus abgeleiteten
+                    Übungsfragen und Stichpunkte, die Formulierungshilfen für das Lohngespräch und der
+                    Plan für die Prüfungsphase sind regelbasierte Hilfen ohne Gewähr. Sie werten nur den
+                    Text der jeweiligen Anzeige beziehungsweise deine eigenen Eingaben aus und ersetzen
+                    weder das Lesen der Anzeige noch die Absprache mit Arbeitgeber oder Hochschule. Was
+                    du daraus übernimmst oder verschickst, entscheidest und verantwortest du selbst.</p>
+                </div>
+
+                <div class="legal-card ws-reveal">
+                    <h2>8. Deine Inhalte</h2>
+                    <p>Lebenslauf, Anschreiben, Notizen und Profilangaben gehören dir. Wir nutzen sie
+                    ausschließlich, um dir die Plattform bereitzustellen – nicht zur Weitergabe an
+                    Arbeitgeber, nicht zur Werbung, nicht zum Training von Modellen.</p>
+                    <p>Damit wir sie speichern und dir anzeigen können, räumst du uns das dafür nötige,
+                    einfache Nutzungsrecht ein. Es endet, wenn du die Inhalte oder dein Konto löschst.</p>
+                </div>
+
+                <div class="legal-card ws-reveal">
+                    <h2>9. Verfügbarkeit</h2>
+                    <p>Wir bemühen uns um einen durchgehenden Betrieb, schulden ihn aber nicht ununterbrochen.
+                    Wartungsarbeiten, Störungen bei Dienstleistern oder höhere Gewalt können den Zugang
+                    zeitweise einschränken. Bei länger andauernden Ausfällen, die wir zu vertreten haben,
+                    erstatten wir den Beitrag anteilig. Deine gesetzlichen Rechte bei Mängeln von Pro
+                    (§§ 327 ff. BGB) bleiben von diesem Abschnitt unberührt.</p>
+                </div>
+
+                <div class="legal-card ws-reveal">
+                    <h2>10. Haftung</h2>
+                    <p>Wir haften unbeschränkt bei Vorsatz und grober Fahrlässigkeit, bei der Verletzung von
+                    Leben, Körper oder Gesundheit sowie nach dem Produkthaftungsgesetz.</p>
+                    <p>Bei einfacher Fahrlässigkeit haften wir nur bei Verletzung einer Pflicht, deren
+                    Erfüllung die ordnungsgemäße Durchführung des Vertrags überhaupt erst ermöglicht und auf
+                    deren Einhaltung du regelmäßig vertrauen darfst (Kardinalpflicht), und begrenzt auf den
+                    vertragstypischen, vorhersehbaren Schaden.</p>
+                    <p>Nicht erfasst ist der Erfolg deiner Bewerbungen. Ob du eingestellt wirst, entscheidet
+                    der Arbeitgeber.</p>
+                </div>
+
+                <div class="legal-card ws-reveal">
+                    <h2>11. Änderungen dieser Bedingungen</h2>
+                    <p>Wir dürfen diese Bedingungen ändern, wenn dafür ein sachlicher Grund besteht – etwa
+                    eine geänderte Rechtslage oder neue Funktionen. Änderungen kündigen wir mindestens
+                    sechs Wochen vorher per E-Mail an. Widersprichst du nicht bis zum Wirksamwerden, gelten
+                    sie als angenommen; darauf weisen wir dich in der Ankündigung gesondert hin.
+                    Widersprichst du, endet Pro zum Wirksamwerden der Änderung.</p>
+                    <p>Auf diesem Weg ändern wir weder den Preis noch den Kern der Leistung von Pro. Solche
+                    Änderungen gelten für dich nur, wenn du ihnen ausdrücklich zustimmst; sonst läuft dein
+                    Vertrag zu den bisherigen Bedingungen weiter, bis er endet oder du kündigst.</p>
+                    <h3>Änderungen an Pro</h3>
+                    <p>Wir dürfen Pro weiterentwickeln und einzelne Funktionen ändern oder ersetzen, wenn
+                    dafür ein triftiger Grund besteht – etwa technische Anpassungen, Sicherheit, geänderte
+                    Datenquellen oder eine Verbesserung für die Mehrheit der Nutzer. Dadurch entstehen dir
+                    keine zusätzlichen Kosten. Über eine Änderung informieren wir dich klar und
+                    verständlich. Beeinträchtigt sie deinen Zugriff auf Pro oder dessen Nutzbarkeit mehr als
+                    nur unerheblich, sagen wir dir das mindestens 30 Tage vorher per E-Mail; du kannst Pro
+                    dann innerhalb von 30 Tagen nach Zugang der Information kostenfrei beenden, und wir
+                    erstatten bereits gezahlte Beiträge anteilig.</p>
+                </div>
+
+                <div class="legal-card ws-reveal">
+                    <h2>12. Schlussbestimmungen</h2>
+                    <p>Es gilt deutsches Recht. Zwingende Verbraucherschutzvorschriften deines
+                    Aufenthaltsstaats bleiben unberührt.</p>
+                    <h3>Streitbeilegung</h3>
+                    <p>Wir sind nicht verpflichtet und nicht bereit, an einem Streitbeilegungsverfahren vor
+                    einer Verbraucherschlichtungsstelle teilzunehmen (§ 36 VSBG).</p>
+                    <h3>Salvatorische Klausel</h3>
+                    <p>Sollte eine Bestimmung unwirksam sein, bleibt der übrige Vertrag wirksam.</p>
+                    <h3>Verhaltenskodex</h3>
+                    <p>Einem besonderen Verhaltenskodex haben wir uns nicht unterworfen.</p>
+                </div>
+
+                <div class="legal-card ws-reveal" id="unternehmen">
+                    <h2>13. Für Unternehmen und Gründungspartner</h2>
+                    <p>Dieser Abschnitt gilt für Unternehmen und andere Arbeitgeber, die Werkstudia als
+                    Unternehmer nutzen, etwa um Stellen aufnehmen zu lassen. Die Abschnitte 3 bis 6, 8, 10
+                    und 11 gelten für sie nicht; hier gilt stattdessen das Folgende. Für Firmenkonten im
+                    Partnerbereich gilt Abschnitt 2 entsprechend (siehe unten „Partnerbereich“).</p>
+                    <h3>Gründungspartner</h3>
+                    <p>Gründungspartner ist, wer als Unternehmen vor dem Start von Werkstudia am
+                    1. Februar 2027 dazukommt – über das Formular auf der Seite
+                    <a href="/unternehmen">Für Unternehmen</a> oder per Mail an
+                    <a href="mailto:kontakt@werkstudia.de">kontakt@werkstudia.de</a>.</p>
+                    <p>Der Eintrag allein begründet keinen Vertrag. Die Zusammenarbeit kommt zustande,
+                    wenn wir dem Unternehmen diese Bedingungen per Mail nennen und es uns daraufhin die
+                    Angaben zu seiner Stelle schickt oder zustimmt. Eine Unterschrift, ein schriftliches
+                    Vertragswerk oder eine Laufzeit gibt es nicht. Wir dürfen eine Anfrage ohne Angabe von
+                    Gründen ablehnen.</p>
+                    <h3>Was wir leisten</h3>
+                    <p>Wir stellen die Stellen des Unternehmens selbst ein – mit Stunden, Studienrichtung und
+                    Ort –, zeigen sie Nutzern mit passendem Profil und verlinken auf den Bewerbungsweg des
+                    Unternehmens. Bewerbungen gehen direkt an das Unternehmen. Wir wählen keine Bewerber aus,
+                    vermitteln nicht und geben keine Profildaten von Nutzern an Unternehmen weiter.</p>
+                    <p>Eine bestimmte Platzierung, Reichweite, Zahl an Aufrufen oder Bewerbungen oder eine
+                    Besetzung der Stelle sagen wir nicht zu. Der Start am 1. Februar 2027 ist geplant;
+                    verschiebt er sich, sagen wir rechtzeitig Bescheid.</p>
+                    <h3>Kosten</h3>
+                    <p>Für Gründungspartner ist die Aufnahme ihrer Stellen kostenlos. Kostenpflichtige
+                    Leistungen – etwa eine hervorgehobene Platzierung, die Aufnahme in die tägliche Mail an
+                    Nutzer oder die gebündelte Betreuung mehrerer Stellen – gibt es nur, wenn das Unternehmen
+                    sie gesondert und ausdrücklich bestellt, nachdem wir ihm den Preis genannt haben. Aus der
+                    kostenlosen Aufnahme wird nie von selbst etwas Kostenpflichtiges.</p>
+                    <p>Ändern wir die Bedingungen für die kostenlose Aufnahme, sagen wir das den
+                    Gründungspartnern zuerst und mindestens vier Wochen vorher per Mail. Ohne ausdrückliche
+                    Zustimmung des Unternehmens entstehen ihm dadurch keine Kosten; stimmt es nicht zu,
+                    endet die Zusammenarbeit zum angekündigten Zeitpunkt.</p>
+                    <h3>Beenden</h3>
+                    <p>Beide Seiten können die Zusammenarbeit jederzeit ohne Frist und ohne Angabe von Gründen
+                    beenden; eine kurze Mail genügt. Wir nehmen die Stellen dann unverzüglich heraus, in der
+                    Regel innerhalb von zwei Werktagen. Eine besetzte Stelle meldet das Unternehmen bitte, damit
+                    wir sie herausnehmen.</p>
+                    <p>Wir dürfen eine Stelle ablehnen, ändern lassen oder herausnehmen, wenn sie keine
+                    Werkstudentenstelle ist, unzutreffende oder irreführende Angaben enthält oder gegen
+                    Gesetze verstößt, etwa gegen das Allgemeine Gleichbehandlungsgesetz.</p>
+                    <h3>Angaben und Rechte</h3>
+                    <p>Das Unternehmen sorgt dafür, dass seine Angaben zutreffen, aktuell sind und
+                    rechtmäßig verwendet werden dürfen. Für den Inhalt der Stelle ist das Unternehmen
+                    verantwortlich.</p>
+                    <p>Das Unternehmen räumt uns das einfache, unentgeltliche Recht ein, Firmennamen,
+                    Stellentext und – soweit überlassen – Logo für die Darstellung der Stelle auf Werkstudia
+                    und in Benachrichtigungen an Nutzer zu verwenden. Das Recht endet, wenn die Stelle
+                    herausgenommen wird. Als Referenz („Diese Unternehmen sind dabei“) nennen wir ein
+                    Unternehmen nur mit seiner ausdrücklichen Zustimmung.</p>
+                    <p>Namen oder Kontaktdaten einer Ansprechperson zeigen wir in der Stelle nur, wenn das
+                    Unternehmen das wünscht; es stellt sicher, dass die Person einverstanden ist. Wie wir die
+                    Angaben aus dem Formular verarbeiten, steht in der
+                    <a href="/datenschutz#warteliste-unternehmen">Datenschutzerklärung</a>.</p>
+                    <p>Werden wir wegen Angaben des Unternehmens von Dritten in Anspruch genommen, weil diese
+                    Rechte verletzen, stellt uns das Unternehmen davon frei, soweit es die Verletzung zu
+                    vertreten hat.</p>
+                    <h3>Partnerbereich</h3>
+                    <p>Unter <a href="/partner">werkstudia.de/partner</a> stellen wir Partnern einen eigenen
+                    Bereich bereit. Den Zugang schalten wir frei; die Anmeldung läuft über einen
+                    Anmeldelink, den wir an die hinterlegte E-Mail-Adresse schicken. Das Unternehmen kann
+                    weitere Personen aus seinem Team einladen und ist dafür verantwortlich, wer über seine
+                    Konten handelt. Konten, die missbraucht werden, dürfen wir sperren.</p>
+                    <p>Im Partnerbereich kann das Unternehmen seine Firmenangaben pflegen, Stellen anlegen
+                    und ändern und eine Anzeige aus einer öffentlichen Quelle als eigene beanspruchen. Jede
+                    neue oder geänderte Stelle prüfen wir, bevor sie online geht; bis dahin bleibt eine
+                    frühere Fassung sichtbar oder die Stelle unveröffentlicht. Wir dürfen eine Stelle aus den
+                    unter „Beenden“ genannten Gründen ablehnen oder zurückstellen.</p>
+                    <p>Zu seinen Stellen sieht das Unternehmen Kennzahlen – etwa wie oft eine Anzeige
+                    gezeigt, geöffnet, gemerkt oder zur Bewerbung angeklickt wurde. Das sind ausschließlich
+                    Summen je Stelle und Tag; wer etwas getan hat, erfährt das Unternehmen nicht. Angaben
+                    dazu, wie viele Nutzer eine Bewerbung eingetragen haben oder wie schnell geantwortet
+                    wurde, zeigen wir erst ab drei Einträgen und ebenfalls nur als Summe.</p>
+                    <h3>Stellen aus öffentlichen Quellen</h3>
+                    <p>Erscheint eine Stelle eines Arbeitgebers aus einer öffentlichen Quelle (Abschnitt 7),
+                    kann der Arbeitgeber jederzeit per Mail verlangen, dass wir sie berichtigen oder
+                    herausnehmen. Wir erledigen das zeitnah.</p>
+                    <h3>Haftung</h3>
+                    <p>Gegenüber Unternehmen haften wir unbeschränkt bei Vorsatz und grober Fahrlässigkeit,
+                    bei der Verletzung von Leben, Körper oder Gesundheit sowie nach dem
+                    Produkthaftungsgesetz. Bei einfacher Fahrlässigkeit haften wir nur bei Verletzung einer
+                    wesentlichen Vertragspflicht (einer Pflicht, deren Erfüllung die Zusammenarbeit erst
+                    ermöglicht und auf deren Einhaltung das Unternehmen regelmäßig vertrauen darf) und begrenzt auf den vertragstypischen, vorhersehbaren
+                    Schaden. Für ausbleibende Aufrufe, Bewerbungen oder Besetzungen haften wir nicht.</p>
+                    <h3>Änderungen und Recht</h3>
+                    <p>Ändern wir diesen Abschnitt, gilt das oben unter „Kosten“ Gesagte entsprechend: Wir
+                    kündigen es vorher per Mail an, und das Unternehmen kann die Zusammenarbeit beenden. Es
+                    gilt deutsches Recht. Ist das Unternehmen Kaufmann, juristische Person des öffentlichen
+                    Rechts oder öffentlich-rechtliches Sondervermögen, ist Heilbronn Gerichtsstand.</p>
+                </div>
+
+                <p class="legal-meta">Stand: November 2026 ·
+                    <a href="/widerruf" style="color:#0b6f7f;font-weight:600;">Widerrufsbelehrung</a> ·
+                    <a href="/kuendigen" style="color:#0b6f7f;font-weight:600;">Verträge hier kündigen</a>
+                </p>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-brand"><img src="logo.png" alt="Werkstudia Logo"></div>
+            <div class="footer-links">
+                <a href="/ratgeber">Ratgeber</a>
+                <a href="/beruf/">Berufe</a>
+                <a href="/stadt/">Städte</a>
+                <a href="/datenschutz">Datenschutz</a>
+                <a href="/impressum">Impressum</a>
+                <a href="/agb">AGB &amp; Nutzung</a>
+                <a href="/widerruf">Widerruf</a>
+                <a href="/kuendigen">Verträge hier kündigen</a>
+                <a href="/widerrufen">Vertrag widerrufen</a>
+                <a href="/kontakt">Kontakt</a>
+            </div>
+            <div class="footer-copy">© 2026 Werkstudia. Alle Rechte vorbehalten.</div>
+        </div>
+    </footer>
+
+<script src="config.js"></script>
+<script src="zaehler.js"></script>
+<script src="start.js"></script>
+<script src="script.js"></script>
+
+<script src="/design.js" defer data-design></script>
+</body>
+</html>

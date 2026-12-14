@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Dein Profil bei Werkstudia.">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Dein Profil | Werkstudia</title>
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="96x96" href="favicon-96.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="manifest" href="site.webmanifest">
+    <meta name="theme-color" content="#0C1A2C" data-vorher="#031b26">
+    <link rel="stylesheet" href="style.css">
+    <!-- design: Anfang -->
+    <link rel="preload" href="/schrift/bricolage.woff" as="font" type="font/woff" crossorigin>
+    <link rel="preload" href="/schrift/figtree.woff" as="font" type="font/woff" crossorigin>
+    <link rel="stylesheet" href="/design.css">
+    <link rel="stylesheet" href="/design-app.css">
+    <!-- design: Ende -->
+</head>
+
+<body class="ws-body" id="top">
+
+    <header class="site-header">
+        <a href="/" class="logo-link" aria-label="Zur Startseite">
+            <img class="logo" src="logo.png" alt="Werkstudia Logo">
+        </a>
+    </header>
+
+    <main class="ws-page">
+
+        <section class="ws-auth">
+            <div class="ws-auth-box" style="width: min(620px, calc(100% - 40px));">
+
+                <div class="ws-progress" aria-hidden="true">
+                    <span class="is-done"></span><span class="is-done"></span><span id="ws-fortschritt"></span>
+                </div>
+
+                <p class="ws-kicker">Fast geschafft</p>
+                <h1>Erzähl uns kurz, <span>was du studierst.</span></h1>
+                <p class="ws-auth-lead">
+                    Ein paar Angaben, zwei Minuten. Danach kann Werkstudia einschätzen,
+                    welche Stellen wirklich zu dir passen.
+                </p>
+
+                <div class="ws-form-card">
+                    <form class="ws-form-stack" id="ws-form" novalidate>
+
+                        <div class="ws-form-row">
+                            <label class="ws-field-block">
+                                <span class="ws-label">Studiengang</span>
+                                <input class="ws-input" type="text" name="studiengang" required data-studienfach
+                                       maxlength="120" placeholder="z. B. Wirtschaftsinformatik">
+                            </label>
+                            <label class="ws-field-block">
+                                <span class="ws-label">Semester</span>
+                                <select class="ws-select" name="semester" required>
+                                    <option value="">Bitte wählen</option>
+                                </select>
+                            </label>
+                        </div>
+
+                        <div class="ws-form-row">
+                            <label class="ws-field-block">
+                                <span class="ws-label">Wo suchst du?</span>
+                                <input class="ws-input" type="text" name="suchregion" required
+                                       maxlength="120" placeholder="z. B. Heilbronn">
+                                <p class="ws-hint">Stadt oder Region reicht – deine Adresse brauchen wir nicht.</p>
+                            </label>
+                            <label class="ws-field-block">
+                                <span class="ws-label">Wie weit fährst du?</span>
+                                <select class="ws-select" name="umkreis_km">
+                                    <option value="0">nur dieser Ort</option>
+                                    <option value="10">bis 10 km</option>
+                                    <option value="25" selected>bis 25 km</option>
+                                    <option value="50">bis 50 km</option>
+                                    <option value="100">bis 100 km</option>
+                                </select>
+                                <p class="ws-hint">Der Nachbarort zählt mit – sonst übersiehst du Stellen, die zehn Minuten entfernt sind.</p>
+                            </label>
+                            <label class="ws-field-block">
+                                <span class="ws-label">Stunden pro Woche</span>
+                                <select class="ws-select" name="stunden_pro_woche" required>
+                                    <option value="">Bitte wählen</option>
+                                </select>
+                                <p class="ws-hint">In der Vorlesungszeit sind 20 Stunden das Maximum.</p>
+                            </label>
+                        </div>
+
+                        <div class="ws-field-block">
+                            <span class="ws-label">Wie willst du arbeiten? <em>Mehrfachauswahl</em></span>
+                            <div class="ws-chips" id="ws-arbeitsmodell"></div>
+                        </div>
+
+                        <div class="ws-field-block">
+                            <span class="ws-label">Was interessiert dich? <em>Mindestens eins</em></span>
+                            <div class="ws-chips" id="ws-interessen"></div>
+                        </div>
+
+                        <label class="ws-field-block">
+                            <span class="ws-label">Hochschule <em>optional</em></span>
+                            <input class="ws-input" type="text" name="hochschule"
+                                   maxlength="160" placeholder="z. B. Hochschule Heilbronn">
+                        </label>
+
+                        <button class="ws-btn ws-btn-primary ws-btn-full" type="submit" id="ws-absenden">
+                            Profil speichern
+                        </button>
+
+                        <p class="ws-form-status" id="ws-status" role="status" aria-live="polite"></p>
+
+                    </form>
+                </div>
+
+                <p class="ws-auth-foot">
+                    Du kannst alles später jederzeit ändern.
+                    <a href="#" id="ws-abmelden">Abmelden</a>
+                </p>
+
+            </div>
+        </section>
+
+    </main>
+
+<script src="/vendor/supabase-js-2.117.3.js"></script>
+<script src="config.js"></script>
+<script src="zaehler.js"></script>
+<script src="auth.js"></script>
+<script src="studienfach.js"></script>
+<script>
+(function () {
+
+    var ARBEITSMODELL = [
+        { wert: 'vor_ort', text: 'Vor Ort' },
+        { wert: 'hybrid',  text: 'Hybrid' },
+        { wert: 'remote',  text: 'Remote' }
+    ];
+
+    var INTERESSEN = [
+        'Softwareentwicklung', 'IT und Systeme', 'Daten und Analyse',
+        'Marketing', 'Social Media', 'Vertrieb',
+        'Handel und Verkauf', 'Gastronomie und Service', 'Bildung und Soziales',
+        'Finanzen und Controlling', 'Personal', 'Einkauf und Logistik',
+        'Projektmanagement', 'Design und Medien', 'Ingenieurwesen',
+        'Produktion und Technik', 'Recht', 'Forschung',
+        'Nachhaltigkeit', 'Beratung', 'Kundenbetreuung'
+    ];
+
+    var form   = document.getElementById('ws-form');
+    var status = document.getElementById('ws-status');
+    var feldHinweis = null;
+
+    /*  Fund 163 (01.11.2026): Sobald man das rot markierte Feld ändert,
+        verschwinden Markierung und Hinweis – nicht erst beim nächsten Absenden. */
+    document.addEventListener('input', function (e) {
+        var f = e.target;
+        if (!f || !f.closest || !f.closest('form')) return;
+        if (f.getAttribute('aria-invalid') === 'true') f.removeAttribute('aria-invalid');
+        if (feldHinweis && feldHinweis.feld && (feldHinweis.feld === f || feldHinweis.feld.contains(f))) {
+            feldHinweis.remove(); feldHinweis = null;
+        }
+    });
+    document.addEventListener('change', function (e) {
+        if (feldHinweis && e.target && e.target.closest && e.target.closest('#ws-interessen')) { feldHinweis.remove(); feldHinweis = null; }
+        if (e.target && e.target.getAttribute && e.target.getAttribute('aria-invalid') === 'true') e.target.removeAttribute('aria-invalid');
+    });
+    var knopf  = document.getElementById('ws-absenden');
+
+    /* ---------- Auswahlfelder füllen ---------- */
+
+    var semester = form.semester;
+    for (var i = 1; i <= 14; i++) {
+        semester.add(new Option(i + '. Semester', String(i)));
+    }
+    semester.add(new Option('Höher', '15'));
+
+    var stunden = form.stunden_pro_woche;
+    [8, 10, 12, 15, 16, 18, 20].forEach(function (s) {
+        stunden.add(new Option(s + ' Stunden', String(s)));
+    });
+
+    function chips(behaelter, liste, name) {
+        behaelter.innerHTML = liste.map(function (e) {
+            var wert = e.wert || e;
+            var text = e.text || e;
+            return '<label class="ws-chip"><input type="checkbox" name="' + name + '" value="'
+                 + wert.replace(/"/g, '&quot;') + '"><span>' + text + '</span></label>';
+        }).join('');
+    }
+
+    chips(document.getElementById('ws-arbeitsmodell'), ARBEITSMODELL, 'arbeitsmodell');
+    chips(document.getElementById('ws-interessen'), INTERESSEN, 'interessen');
+
+    function gewaehlt(name) {
+        return [].slice.call(form.querySelectorAll('input[name="' + name + '"]:checked'))
+                 .map(function (i) { return i.value; });
+    }
+
+    /* ---------- Vorhandenes Profil einsetzen ---------- */
+
+    function einsetzen(p) {
+        if (!p) return;
+        if (p.studiengang)        form.studiengang.value = p.studiengang;
+        if (p.semester)           form.semester.value = String(p.semester);
+        if (p.suchregion)         form.suchregion.value = p.suchregion;
+        if (p.umkreis_km != null) form.umkreis_km.value = String(p.umkreis_km);
+        if (p.stunden_pro_woche)  form.stunden_pro_woche.value = String(p.stunden_pro_woche);
+        if (p.hochschule)         form.hochschule.value = p.hochschule;
+        (p.arbeitsmodell || []).concat(p.interessen || []).forEach(function (w) {
+            var el = form.querySelector('input[value="' + CSS.escape(w) + '"]');
+            if (el) el.checked = true;
+        });
+    }
+
+    /* ---------- Absenden ---------- */
+
+    form.addEventListener('submit', async function (e) {
+        e.preventDefault();
+
+        var daten = {
+            studiengang:       form.studiengang.value.trim(),
+            semester:          parseInt(form.semester.value, 10) || null,
+            suchregion:        form.suchregion.value.trim(),
+            umkreis_km:        Number(form.umkreis_km.value || 25),
+            stunden_pro_woche: parseInt(form.stunden_pro_woche.value, 10) || null,
+            hochschule:        form.hochschule.value.trim() || null,
+            arbeitsmodell:     gewaehlt('arbeitsmodell'),
+            interessen:        gewaehlt('interessen'),
+            onboarding_fertig: true
+        };
+
+        var fehlt = null;
+        if (daten.studiengang.length < 2)     fehlt = ['Wie heißt dein Studiengang?', form.studiengang];
+        else if (!daten.semester)             fehlt = ['In welchem Semester bist du?', form.semester];
+        else if (daten.suchregion.length < 2) fehlt = ['Wo suchst du eine Stelle?', form.suchregion];
+        else if (!daten.stunden_pro_woche)    fehlt = ['Wie viele Stunden pro Woche hast du?', form.stunden_pro_woche];
+        else if (!daten.interessen.length)    fehlt = ['Wähle mindestens einen Bereich, der dich interessiert.', null];
+
+        if (feldHinweis) { feldHinweis.remove(); feldHinweis = null; }
+
+        if (fehlt) {
+            if (fehlt[1]) { fehlt[1].setAttribute('aria-invalid', 'true'); fehlt[1].focus(); }
+            WS.melde(status, fehlt[0], 'error');
+
+            /*  Die Meldung unten beim Knopf liegt auf dem Handy
+                ausserhalb des Bildschirms - man sah nur ein rotes Feld.
+                Deshalb steht sie jetzt zusaetzlich direkt am Feld
+                (Testlauf 10.10.2026).  */
+            var ziel = fehlt[1] || document.getElementById('ws-interessen');
+            if (ziel) {
+                feldHinweis = document.createElement('p');
+                feldHinweis.feld = ziel;
+                feldHinweis.setAttribute('role', 'alert');
+                ziel.insertAdjacentElement('afterend', feldHinweis);
+                WS.melde(feldHinweis, fehlt[0], 'error');
+                if (!fehlt[1]) feldHinweis.scrollIntoView({ block: 'center', behavior: 'smooth' });
+            }
+            return;
+        }
+
+        WS.laedt(knopf, true, 'Wird gespeichert …', 'Profil speichern');
+        WS.melde(status, '', 'info');
+
+        try {
+            await WS.profilSpeichern(daten);
+            document.getElementById('ws-fortschritt').classList.add('is-done');
+            WS.melde(status, 'Gespeichert. Es geht gleich weiter …', 'success');
+            setTimeout(function () { location.replace('app.html'); }, 700);
+        } catch (err) {
+            WS.melde(status, err.message, 'error');
+            WS.laedt(knopf, false, 'Wird gespeichert …', 'Profil speichern');
+        }
+    });
+
+    document.getElementById('ws-abmelden').addEventListener('click', function (e) {
+        e.preventDefault(); WS.abmelden();
+    });
+
+    [].slice.call(form.querySelectorAll('.ws-input, .ws-select')).forEach(function (el) {
+        el.addEventListener('input',  function () { el.removeAttribute('aria-invalid'); });
+        el.addEventListener('change', function () { el.removeAttribute('aria-invalid'); });
+    });
+
+    /* ---------- Start ---------- */
+
+    WS.schuetzen().then(async function (kontext) {
+        if (!kontext) return;
+        try { einsetzen(await WS.profilLaden()); } catch (e) { /* leeres Formular ist ok */ }
+    });
+
+})();
+</script>
+
+<script src="/design.js" defer data-design></script>
+<script src="/design-app.js" defer data-design></script>
+</body>
+</html>

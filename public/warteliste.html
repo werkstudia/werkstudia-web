@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="Werkstudia startet am 1. Februar 2027. Wer auf der Warteliste steht, ist schon am 25. Januar drin – kostenlos, mit genau einer Nachricht, wenn es losgeht.">
+    <meta name="robots" content="index, follow">
+    <title>Warteliste | Werkstudia</title>
+    <link rel="canonical" href="https://werkstudia.de/warteliste">
+    <link rel="alternate" hreflang="de" href="https://werkstudia.de/warteliste">
+    <link rel="alternate" hreflang="en" href="https://werkstudia.de/waitlist">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Werkstudia">
+    <meta property="og:locale" content="de_DE">
+    <meta property="og:title" content="Warteliste | Werkstudia">
+    <meta property="og:description" content="Werkstudentenstellen, die in deinen Stundenplan passen. Auf der Warteliste bist du eine Woche früher drin.">
+    <meta property="og:url" content="https://werkstudia.de/warteliste">
+    <meta property="og:image" content="https://werkstudia.de/og.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:alt" content="Werkstudia – Werkstudentenstellen, die wirklich zu dir passen">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Warteliste | Werkstudia">
+    <meta name="twitter:description" content="Werkstudentenstellen, die in deinen Stundenplan passen. Auf der Warteliste bist du eine Woche früher drin.">
+    <meta name="twitter:image" content="https://werkstudia.de/og.jpg">
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="96x96" href="favicon-96.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="manifest" href="site.webmanifest">
+    <meta name="theme-color" content="#0C1A2C">
+    <link rel="stylesheet" href="style.css">
+    <!--  Eine Seite für die Werbung ab Dezember 2026 (Instagram, TikTok,
+          Aushänge): nur die Warteliste, sonst nichts. Dahinter steht
+          dieselbe Warteliste wie auf der Startseite (script.js) - mit
+          eigener Herkunft "warteliste", plus ?von=... aus zaehler.js.
+          Gebaut am 30.10.2026.  -->
+    <!-- design: Anfang -->
+    <link rel="preload" href="/schrift/bricolage.woff" as="font" type="font/woff" crossorigin>
+    <link rel="preload" href="/schrift/figtree.woff" as="font" type="font/woff" crossorigin>
+    <link rel="stylesheet" href="/design.css">
+    <!-- design: Ende -->
+    <link rel="stylesheet" href="/design-warteliste.css">
+</head>
+
+<body class="ws-body d-wl-seite" id="top">
+
+    <header class="site-header">
+        <!-- DE/EN-Schalter wie auf der Startseite (Jan, 04.11.2026) -->
+        <div class="ws-sprache" role="group" aria-label="Sprache / Language">
+            <a class="ws-sprache-wahl ist-an" href="/warteliste" hreflang="de" lang="de">DE</a>
+            <a class="ws-sprache-wahl" href="/waitlist" hreflang="en" lang="en">EN</a>
+        </div>
+        <a href="/" class="logo-link" aria-label="Zur Startseite">
+            <img class="logo" src="logo.png" alt="Werkstudia Logo">
+        </a>
+    </header>
+
+    <main class="ws-page">
+
+        <section class="d-wl tk-seite" aria-labelledby="d-wl-titel">
+
+            <!-- Vor dem Einlass: die Warteliste -->
+            <div class="d-wl-innen" data-start="vorher">
+
+                <!--  NEU 06.12.2026 abends (Jan: „komplett neu denken“): Die Warteliste ist ein
+                      persönliches Ticket für den 25. Januar. Das Ticket füllt sich beim Eintragen,
+                      dreht sich beim Antippen um (Rückseite = was es kann), schimmert von selbst.
+                      Vorher: Stand 727b682. Zurück: warteliste.html, design-warteliste*.{css,js} von 727b682.  -->
+                <p class="tk-marke"><span class="d-wl-punkt" aria-hidden="true"></span>Start 1. Februar · Warteliste ab 25. Januar drin</p>
+                <h1 id="d-wl-titel" class="tk-titel">Dein Ticket für<span>den 25. Januar.</span></h1>
+                <p class="tk-satz">Werkstudentenjobs, die in deinen Stundenplan passen. Mit Ticket bist du eine Woche vor allen anderen drin.</p>
+
+                <div class="tk-buehne">
+                  <div class="tk" role="button" tabindex="0" aria-label="Ticket umdrehen: was dein Ticket kann">
+                    <div class="tk-vorne">
+                        <i class="tk-glanz" aria-hidden="true"></i>
+                        <div class="tk-kopf"><img src="logo.png" alt="" class="tk-logo"><span class="tk-art">Early Access</span></div>
+                        <div class="tk-felder">
+                            <div><small>Studium</small><b data-tk="studium">dein Studium</b></div>
+                            <div><small>Stadt</small><b data-tk="stadt">deine Stadt</b></div>
+                            <div><small>Einlass</small><b>25.01.2027</b></div>
+                            <div><small>Stellen drin</small><b data-tk="stellen">6.000+</b></div>
+                        </div>
+                        <div class="tk-uhr-zeile">
+                    <div class="d-wl-uhr" id="d-wl-uhr" aria-hidden="true">
+                        <div><b data-teil="tage">–</b><span>Tage</span></div>
+                        <div><b data-teil="std">–</b><span>Std.</span></div>
+                        <div><b data-teil="min">–</b><span>Min.</span></div>
+                        <div><b data-teil="sek">–</b><span>Sek.</span></div>
+                    </div>
+                    <p class="d-wl-uhr-text" id="d-wl-uhr-text">Einlass für die Warteliste am 25. Januar 2027.</p>
+                        </div>
+                        <div class="tk-perf" aria-hidden="true"></div>
+                        <div class="tk-fuss">
+                            <span class="tk-stempel" data-tk="stempel">Gründerpreis für Pro · nur 50 Plätze</span>
+                            <span class="tk-code" aria-hidden="true"></span>
+                        </div>
+                    </div>
+                    <div class="tk-hinten" aria-hidden="true">
+                        <p class="tk-h-titel">Was dein Ticket kann</p>
+                        <ol>
+                            <li><b>1 Woche früher</b><span>Du bist ab 25. Januar drin, alle anderen ab 1. Februar.</span></li>
+                            <li><b>Gründerpreis</b><span>Nur in dieser Woche, nur 50 Plätze: Pro dauerhaft für <span data-preis-wert="monat">4,99 €</span> statt <span data-preis-wert="monat-standard">9,99 €</span>.</span></li>
+                            <li><b>+3 Begleiter</b><span>3 Leute über deinen Link = 1 Monat Pro geschenkt.</span></li>
+                        </ol>
+                        <p class="tk-h-fein">Kein Konto, keine Zahlungsdaten. Eine Mail zum Start.</p>
+                    </div>
+                  </div>
+                  <p class="tk-tipp" aria-hidden="true">Antippen zum Umdrehen</p>
+                </div>
+
+                <!--  Seit 01.11.2026 (Analyse Punkt 7): Countdown, Formular und Gründe
+                      stehen direkt unter dem Satz, der Erklärer darunter (Jan: Countdown über das Formular). Vorher
+                      kam das Formular am Handy erst nach 1,5 Bildschirmen.
+                      Zurück: diesen Block wieder hinter den Erklärer setzen.  -->
+                <form id="d-wl-formular" class="ws-waitlist-form d-wl-form" data-quelle="warteliste" novalidate>
+
+                    <!--  3 FRAGEN (Idee 4, Jan 28.11.2026): Studium → Stadt → Mail.
+                          Ohne Skript stehen alle drei untereinander wie ein normales
+                          Formular. design-warteliste.js zeigt sie nacheinander.
+                          Die Stadt speichert die Datenbank erst, wenn die Spalte
+                          „stadt“ und die neue Fassung von warteliste-eintragen
+                          eingespielt sind (intern/datenbank/2026-11-28-warteliste-stadt.sql).  -->
+                    <div class="d-wl-fort" aria-hidden="true" hidden><i></i><i></i><i></i></div>
+
+                    <fieldset class="d-wl-schritt" data-schritt="1">
+                        <legend class="d-wl-frage"><span class="d-wl-nr">Frage 1 von 3</span>Was studierst du?</legend>
+                        <label class="ws-field">
+                            <span class="ws-field-label">Studiengang <em>optional</em></span>
+                            <input type="text" name="studiengang" maxlength="120" autocomplete="off" data-studienfach
+                                   placeholder="z. B. Wirtschaftsinformatik">
+                        </label>
+                        <div class="d-wl-chips" data-wl-feld="studiengang" hidden>
+                            <button type="button">BWL</button><button type="button">Informatik</button><button type="button">Wirtschaftsinformatik</button><button type="button">Maschinenbau</button><button type="button">Psychologie</button>
+                        </div>
+                    </fieldset>
+
+                    <fieldset class="d-wl-schritt" data-schritt="2">
+                        <legend class="d-wl-frage"><span class="d-wl-nr">Frage 2 von 3</span>Wo willst du arbeiten?</legend>
+                        <label class="ws-field">
+                            <span class="ws-field-label">Stadt <em>optional</em></span>
+                            <input type="text" name="stadt" maxlength="80" autocomplete="address-level2"
+                                   placeholder="z. B. Köln">
+                        </label>
+                        <div class="d-wl-chips" data-wl-feld="stadt" hidden>
+                            <button type="button">Berlin</button><button type="button">München</button><button type="button">Hamburg</button><button type="button">Köln</button><button type="button">Frankfurt am Main</button><button type="button">Stuttgart</button><button type="button">Düsseldorf</button><button type="button">Remote</button>
+                        </div>
+                    </fieldset>
+
+                    <fieldset class="d-wl-schritt" data-schritt="3">
+                        <legend class="d-wl-frage"><span class="d-wl-nr">Frage 3 von 3</span>Wohin schicken wir den Start?</legend>
+                        <label class="ws-field">
+                            <span class="ws-field-label">E-Mail-Adresse</span>
+                            <input type="email" name="email" required autocomplete="email"
+                                   placeholder="deine@mail.de" spellcheck="false">
+                        </label>
+
+                        <!-- Spamschutz: für Menschen unsichtbar, Bots füllen es aus -->
+                        <div class="ws-trap" aria-hidden="true">
+                            <label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+                        </div>
+
+                        <label class="ws-consent">
+                            <input type="checkbox" name="einwilligung" required>
+                            <span>
+                                Ich möchte zum Start von Werkstudia per E-Mail benachrichtigt werden – mit Infos zu Werkstudia und zu Werkstudia Pro samt Gründerangebot.
+                                Ich kann das jederzeit widerrufen. Mehr dazu in der
+                                <a href="/datenschutz">Datenschutzerklärung</a>.
+                            </span>
+                        </label>
+                    </fieldset>
+
+                    <div class="ws-captcha" id="ws-warteliste-captcha" data-zweck="warteliste" data-unauffaellig hidden></div>
+
+                    <div class="d-wl-weiter-zeile" hidden>
+                        <button type="button" class="d-wl-zurueck">Zurück</button>
+                        <button type="button" class="d-wl-weiter-knopf">Weiter</button>
+                    </div>
+
+                    <button type="submit" class="ws-waitlist-submit">
+                        <span class="ws-submit-label">Platz sichern – kostenlos</span>
+                        <span class="ws-submit-spinner" aria-hidden="true"></span>
+                    </button>
+
+                    <p class="ws-waitlist-status" role="status" aria-live="polite"></p>
+
+                </form>
+
+
+                <ul class="d-wl-gruende" data-start="ab-einlass" hidden>
+                    <li>
+                        <b data-start="bis-einlass">Eine Woche früher drin</b>
+                        <span data-start="bis-einlass">Die Warteliste kommt am 25. Januar rein, alle anderen am 1. Februar.</span>
+                        <b data-start="einlass" hidden>Jetzt eintragen, gleich rein</b>
+                        <span data-start="einlass" hidden>Seit dem 25. Januar ist die Warteliste drin. Eintragen geht noch bis 31. Januar: bestätigen, sofort Zugang anlegen – und den Gründerpreis für Pro gibt es nur bis dahin.</span>
+                    </li>
+                    <li>
+                        <b>Gründerwoche für Pro</b>
+                        <span>Nur vom 25. bis 31. Januar: Die ersten 50 Pro-Konten zahlen dauerhaft <span data-preis-wert="monat">4,99 €</span> im Monat – auch wenn sie zwischendurch kündigen. Wer später dazukommt, zahlt <span data-preis-wert="monat-standard">9,99 €</span>. Ab 1. Februar gibt es den Gründerpreis nicht mehr – und in dieser Woche ist nur die Warteliste drin.</span>
+                    </li>
+                    <li>
+                        <b>Eine Mail zum Start, sonst nichts</b>
+                        <span>Kein Newsletter, keine Weitergabe. Außer der Bestätigung nur eine Mail: wenn es losgeht – mit allem zu Werkstudia, zu Pro und zum Gründerangebot.</span>
+                    </li>
+                </ul>
+
+                <!-- Einladen-Werbung (28.11.2026; auf Jans Wunsch auf /warteliste statt Startseite) -->
+                <!--  Neu 06.12.2026 (Jan: „cooleres Element“): Lerngruppen-Szene zum Antippen.
+                      Läuft von selbst, Tippen auf „Freund einladen“ übernimmt. Vorher: <aside class="d-ew d-ew-wl">
+                      (Stand cad40ea). Zurück: Block aus cad40ea wieder einsetzen.  -->
+                <aside class="d-lg" data-start="vorher" aria-labelledby="d-lg-titel">
+                    <div class="d-lg-text">
+                        <p class="d-lg-marke"><i aria-hidden="true"></i>Bring deine Lerngruppe mit</p>
+                        <h2 id="d-lg-titel">3 Leute einladen.<span>1 Monat Pro geschenkt.</span></h2>
+                    </div>
+                    <div class="d-lg-szene" aria-hidden="true">
+                        <svg class="d-lg-linien" viewBox="0 0 100 100" preserveAspectRatio="none">
+                            <path d="M50 47 L17 15"/><path d="M50 47 L83 15"/><path d="M50 47 L50 82"/>
+                        </svg>
+                        <div class="d-lg-du">
+                            <svg viewBox="0 0 100 100"><circle class="d-lg-ring-bg" cx="50" cy="50" r="45"/><circle class="d-lg-ring" cx="50" cy="50" r="45"/></svg>
+                            <b>Du</b><small data-lg-zahl>0 von 3</small>
+                        </div>
+                        <span class="d-lg-link">🔗 werkstudia.de/w/dein-code</span>
+                        <div class="d-lg-f d-lg-f1"><span>L</span><small>Profil fertig ✓</small></div>
+                        <div class="d-lg-f d-lg-f2"><span>M</span><small>Profil fertig ✓</small></div>
+                        <div class="d-lg-f d-lg-f3"><span>S</span><small>Profil fertig ✓</small></div>
+                        <div class="d-lg-pro"><b>Pro</b><span>1 Monat geschenkt</span><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                    </div>
+                    <div class="d-lg-unten">
+                        <button type="button" class="d-lg-tipp">+ Freund einladen</button>
+                        <p class="d-lg-satz">Nach dem Eintragen bekommst du deinen eigenen Link. Legen drei Leute darüber ab dem 25. Januar ein Konto an und füllen ihr Profil aus, bekommst du 1 Monat Pro, automatisch.</p>
+                        <a class="ws-btn ws-btn-primary d-magnet d-lg-knopf" href="#d-wl-formular">Jetzt eintragen und Link holen</a>
+                        <p class="d-lg-fein">Frist: 28. Februar 2027. Ohne Pro beginnt der Monat sofort und endet von selbst, hast du schon Pro, kommt er danach – kein Abo, keine Zahlungsdaten. <a href="/agb">Bedingungen</a></p>
+                    </div>
+                </aside>
+                <!-- /Einladen-Werbung -->
+
+                <!--  Erklärer zum Durchklicken (5 Szenen) am 06.12.2026 abends entfernt (Jan: passt nicht zum Design;
+                      die Seite hat eine Aufgabe: eintragen). Zurück: Block aus ef754e4 wieder einsetzen.  -->
+
+                <!--  Teilen ohne Versprechen: kein Vorrücken auf der Liste,
+                      nur der Link. Den Text darunter kann man markieren.  -->
+                <div class="d-wl-teilen">
+                    <p>Kennst du jemanden, der gerade sucht?</p>
+                    <button class="d-wl-kopier" type="button" data-d-kopieren="https://werkstudia.de/warteliste">Link kopieren</button>
+                    <span class="d-wl-link">werkstudia.de/warteliste</span>
+                </div>
+            </div>
+
+            <!--  Ab dem Starttag (start.js, Datum aus der Datenbank)  -->
+            <div class="d-wl-innen" data-start="offen" hidden>
+                <p class="d-wl-marke"><span class="d-wl-punkt" aria-hidden="true"></span>Es geht los</p>
+                <h1 class="d-wl-titel"><span class="d-wl-fett">Werkstudia ist</span> <span class="d-wl-duenn">für dich offen.</span></h1>
+                <p class="d-wl-satz">
+                    Leg dir einen Zugang an und sag uns kurz, was du studierst. Danach siehst du
+                    Werkstudentenstellen, die zu deinem Studiengang und deinem Stundenplan passen.
+                </p>
+                <a class="ws-btn ws-btn-primary" href="/login?zugang=neu">Zugang anlegen</a>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="d-wl-fuss">
+        <span>© 2026 Werkstudia</span>
+        <a href="/">Startseite</a>
+        <a href="/impressum">Impressum</a>
+        <a href="/datenschutz">Datenschutz</a>
+        <a href="/kuendigen">Verträge hier kündigen</a>
+        <a href="/widerrufen">Vertrag widerrufen</a>
+    </footer>
+
+<script src="config.js"></script>
+<script src="zaehler.js"></script>
+<script src="captcha.js"></script>
+<script src="start.js"></script>
+<script src="preis-anzeige.js"></script>
+<script src="script.js"></script>
+<script src="studienfach.js"></script>
+<script src="/design.js" defer data-design></script>
+<script src="/design-warteliste.js" defer></script>
+<script src="/design-warteliste-live.js" defer></script>
+</body>
+</html>

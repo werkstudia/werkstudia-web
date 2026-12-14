@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Selbst ausprobieren · Werkstudia</title>
+<!--
+  Vorführung zum Selbstklicken (01.11.2026), läuft als iframe auf der Startseite
+  („Was du damit machen kannst.“, Schalter „Selbst ausprobieren“). Eigenes Aussehen,
+  deshalb in design-einbauen.py ausgenommen.
+  Umsetzung des Fliki-Prompts „Interactive demo launch video“ (@jhylee95):
+  Haken in der ersten Sekunde, dann klare Takte, Schnitte auf den Klick (statt Musik:
+  jeder Klick ist ein Takt). Der Besucher klickt selbst; nach 5 s ohne Klick läuft
+  die Vorführung allein weiter, der Mauszeiger trifft dann genau den Knopf.
+  App-Nachbau, Texte und Beispieldaten 1:1 aus der Startseiten-Vorführung
+  (design-start.js, CAST_HTML; Heilbronn, Softwareentwicklung, 15-h-Filter),
+  Aussehen aus design-start.css (sc-…). Nichts davon ist erfunden.
+  Zeit läuft über eine eigene Uhr: window.seek(t) spielt den Selbstlauf Bild für Bild
+  (für Aufnahmen, mit window.__render), window.DAUER = Länge des Selbstlaufs.
+  Nachricht vom Elternfenster: {demo:'neu'} startet von vorn.
+-->
+<link rel="stylesheet" href="/design-start.css">
+<style>
+@font-face{font-family:"Bricolage Grotesque";src:url("/schrift/bricolage.woff") format("woff");font-weight:200 800;font-stretch:75% 100%;font-display:swap}
+@font-face{font-family:"Figtree";src:url("/schrift/figtree.woff") format("woff");font-weight:300 900;font-display:swap}
+:root{
+  --paper:#F1F3F6;--paper-2:#E6EAF0;--white:#FFFFFF;--ink:#0C1A2C;--ink-2:#13243A;--muted:#4F5D6E;--line:#CDD5DF;
+  --job:#2EDDA4;--job-ink:#05301F;--limit:#2350F5;--stop:#C8402F;
+  --f-display:"Bricolage Grotesque","Arial Narrow",system-ui,sans-serif;
+  --f-body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --fokus:var(--limit);color-scheme:light}
+html,body{margin:0;height:100%;overflow:hidden;background:#E3E7EC;font-family:var(--f-body);-webkit-font-smoothing:antialiased}
+.dm-browser{position:absolute;inset:0;display:flex;flex-direction:column;background:#E3E7EC}
+.dm-browser .sc-bw-bar{flex:none}
+.dm-takt{display:flex;gap:5px;align-items:center;width:auto;min-width:47px;justify-content:flex-end}
+.dm-takt i{width:7px;height:7px;border-radius:50%;background:#C9D0D8}
+.dm-takt i.ok{background:var(--ink)}
+.dm-takt i.jetzt{background:var(--job);box-shadow:0 0 0 2px rgba(46,221,164,.3)}
+.dm-screen{position:relative;flex:1;overflow:hidden;background:var(--paper)}
+.dm-scaler{position:absolute;left:0;top:0;width:1280px;height:760px;transform-origin:0 0}
+.dm-scaler *{transition:none!important;animation:none!important}
+.dm-ui{position:absolute;inset:0;z-index:30;pointer-events:none}
+.dm-ui > *{pointer-events:auto}
+/* Takt oben links */
+.dm-chip{display:inline-flex;align-items:center;gap:6px;flex:none;height:26px;padding:0 10px 0 4px;border-radius:999px;background:var(--ink);color:#fff;font:600 12.5px/1 var(--f-body);white-space:nowrap;opacity:0;pointer-events:none}
+.dm-chip b{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 3px;border-radius:999px;background:var(--job);color:var(--job-ink);font:800 11px/1 var(--f-display);font-variant-numeric:tabular-nums;box-sizing:border-box}
+.dm-chip .sc-pz{background:var(--job);color:var(--job-ink)}
+/* Klickpunkt */
+.dm-ring{position:absolute;left:0;top:0;border-radius:16px;box-shadow:0 0 0 2.5px var(--job),0 0 0 7px rgba(46,221,164,.28);pointer-events:none;opacity:0}
+.dm-hint{position:absolute;left:0;top:0;padding:7px 12px;border-radius:999px;background:var(--job);color:var(--job-ink);font:700 13px/1 var(--f-body);white-space:nowrap;box-shadow:0 12px 24px -12px rgba(5,48,31,.6);pointer-events:none;opacity:0}
+.dm-hot{position:absolute;left:0;top:0;width:44px;height:44px;margin:0;padding:0;border:0;border-radius:14px;background:transparent;cursor:pointer;opacity:1;-webkit-tap-highlight-color:transparent}
+.dm-hot[aria-disabled="true"]{cursor:default}
+:where(button):focus-visible{outline:3px solid var(--fokus)!important;outline-offset:3px!important}
+.dm-hot:focus:not(:focus-visible){outline:none}
+.dm-toast{position:absolute;left:0;top:0;max-width:calc(100% - 28px);box-sizing:border-box;padding:11px 16px;border-radius:14px;background:var(--ink);color:#fff;font:500 14px/1.3 var(--f-body);box-shadow:0 20px 40px -10px rgba(0,0,0,.4);opacity:0;text-align:center;pointer-events:none}
+#dm-ui .sc-ripple{z-index:2}
+#dm-ui .sc-cursor{opacity:0}
+/* Haken und Schluss */
+.dm-hook,.dm-ende{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:18px;padding:20px;background:rgba(12,26,44,.94);color:#fff;text-align:center;--fokus:#fff}
+.dm-hook[hidden],.dm-ende[hidden]{display:none}
+#dm-ui .dm-ring,#dm-ui .dm-hint,#dm-ui .dm-toast,#dm-ui .sc-ripple,#dm-ui .sc-cursor,#dm-ui .dm-chip{pointer-events:none}
+#dm-ui .dm-hot{z-index:1}
+#dm-ui .dm-hook,#dm-ui .dm-ende{z-index:3}
+.dm-t{margin:0;font:800 clamp(28px,7.4vw,76px)/.95 var(--f-display);letter-spacing:-.04em}
+.dm-t span{display:block}
+.dm-t .z2{font-weight:400;font-stretch:75%;letter-spacing:-.02em;color:var(--job)}
+.dm-t span i{display:inline-block;font-style:normal}
+.dm-btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border:0;border-radius:999px;background:var(--job);color:var(--job-ink);font:700 15px/1 var(--f-body);cursor:pointer}
+.dm-fein{margin:0;font-size:12.5px;color:#B9C5D3}
+.dm-leiste{display:none}
+.dm-live{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:560px){
+  .dm-browser .sc-bw-bar{height:34px;padding:0 10px;gap:8px}
+  .dm-browser .sc-bw-dots i{width:8px;height:8px}
+  .dm-browser .sc-bw-addr{height:22px;font-size:11px}
+  .dm-takt i{width:6px;height:6px}
+  .dm-browser .sc-bw-dots,.dm-browser .sc-bw-addr{display:none}
+  .dm-browser .sc-bw-bar{justify-content:space-between}
+  .dm-chip{font-size:11.5px;height:24px}
+  .dm-toast{font-size:13px;padding:9px 12px}
+  .dm-hint{font-size:12px;padding:6px 10px}
+  /* am Handy: Hinweis und Mitteilung in eigener Leiste unter der App, damit nie Text verdeckt wird */
+  .dm-leiste{display:flex;flex:none;align-items:center;justify-content:center;height:40px;padding:0 12px;background:var(--ink);color:#fff;font:600 12.5px/1.2 var(--f-body);text-align:center}
+  .dm-leiste.hinweis{color:var(--job)}
+  #dm-ui .dm-hint,#dm-ui .dm-toast{display:none}
+}
+</style>
+</head>
+<body>
+<div class="dm-browser sc-browser" id="sc-browserWrap">
+  <div class="sc-bw-bar" aria-hidden="true"><span class="sc-bw-dots"><i></i><i></i><i></i></span><span class="dm-chip" id="dm-chip"></span><span class="sc-bw-addr"><svg width="11" height="12" viewBox="0 0 11 12" aria-hidden="true"><rect x="1" y="5" width="9" height="6.5" rx="1.5" fill="#7b939b"/><path d="M3 5V3.6a2.5 2.5 0 0 1 5 0V5" fill="none" stroke="#7b939b" stroke-width="1.4"/></svg><span>werkstudia.de/<b id="sc-addr">stellen</b></span></span><span class="dm-takt" id="dm-takt"></span></div>
+  <div class="dm-screen" id="dm-screen">
+    <div class="dm-scaler" id="dm-scaler" aria-hidden="true"><div class="sc-app" id="sc-app"><header class="sc-wbar"><nav><a id="sc-nUe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Übersicht</a><a id="sc-nSt" class="sc-on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>Stellen</a><a id="sc-nBew"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18M8 13.5h8M8 16.5h5"/></svg>Bewerbungen</a><a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 15.5h6M9 9h2"/></svg>Unterlagen</a></nav><span class="sc-lg"><img src="/logo.png" alt=""><span class="sc-pb">Pro</span></span><nav class="r"><a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="4"/><path d="M4 20.5c1.4-3.8 4.4-5.5 8-5.5s6.6 1.7 8 5.5"/></svg>Konto</a></nav></header><div class="sc-view"><div class="sc-page" id="sc-pgStellen"><div class="sc-scroll" id="sc-scStellen"><div class="sc-ph"><span class="sc-kick">Stellen</span><h4>Werkstudentenstellen, <span>sortiert nach dir.</span></h4><p>Werkstudentenstellen – mit den Stunden pro Woche gleich sichtbar, damit du nicht erst die halbe Ausschreibung lesen musst.</p></div><div class="sc-pc"><div class="sc-filters"><span class="sc-fld sc-wide">Suchbegriff</span><span class="sc-fld">Heilbronn</span><span class="sc-fld sc-sel">+ 25 km</span><span class="sc-fld sc-sel" id="sc-selStd">Stunden: alle</span><span class="sc-fld sc-sel">Bereich: alle</span><span class="sc-fld sc-reset">Filter zurücksetzen</span><div class="sc-dd" id="sc-dd"><span>Stunden: alle</span><span>ich habe 10 h</span><span id="sc-opt15">ich habe 15 h</span><span>ich habe 20 h</span></div></div><div id="sc-list"><article class="sc-ws-job" id="sc-job1"><div><h5 id="sc-job1t">Werkstudent Softwareentwicklung</h5><p class="sc-firma"><strong>Ein mittelständisches IT-Unternehmen</strong></p><ul class="sc-tags"><li><svg class="sc-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Heilbronn</li><li><svg class="sc-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>15 h/Woche</li><li><svg class="sc-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20.5V5.5l8-2.5v17.5M12 9h8v11.5M7.5 8.5h1M7.5 12h1M7.5 15.5h1M15.5 12.5h1M15.5 16h1M3 20.5h18"/></svg>Hybrid</li><li>Softwareentwicklung</li></ul><div class="sc-ws-passung" id="sc-job1p"><div class="sc-kopf"><span class="sc-zahl">100 %</span><span class="sc-wort">passt sehr gut</span></div><div class="sc-balken"><span style="width:100%"></span></div><p class="sc-gr">Heilbronn · 15 h passen in deine Woche · Softwareentwicklung</p></div></div><div class="sc-side"><span class="sc-merk" id="sc-job1m"><svg class="sc-stern" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></span><span class="sc-datum">heute</span></div></article><article class="sc-ws-job"><div><h5>Werkstudent Online-Marketing</h5><p class="sc-firma"><strong>Eine Agentur aus der Region</strong></p><ul class="sc-tags"><li><svg class="sc-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Stuttgart</li><li><svg class="sc-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>12 h/Woche</li><li><svg class="sc-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20.5V5.5l8-2.5v17.5M12 9h8v11.5M7.5 8.5h1M7.5 12h1M7.5 15.5h1M15.5 12.5h1M15.5 16h1M3 20.5h18"/></svg>Remote</li><li>Marketing</li></ul><div class="sc-ws-passung"><div class="sc-kopf"><span class="sc-zahl">72 %</span><span class="sc-wort">passt gut</span></div><div class="sc-balken"><span style="width:72%"></span></div><p class="sc-gr">12 h passen in deine Woche · Marketing · Remote</p></div></div><div class="sc-side"><span class="sc-merk"><svg class="sc-stern" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></span><span class="sc-datum">gestern</span></div></article><article class="sc-ws-job"><div><h5>Werkstudent Controlling</h5><p class="sc-firma"><strong>Ein Industrieunternehmen</strong></p><ul class="sc-tags"><li><svg class="sc-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Heilbronn</li><li class="sc-unklar"><svg class="sc-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>ohne Angabe · beim Bewerben erfragen</li><li><svg class="sc-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20.5V5.5l8-2.5v17.5M12 9h8v11.5M7.5 8.5h1M7.5 12h1M7.5 15.5h1M15.5 12.5h1M15.5 16h1M3 20.5h18"/></svg>Vor Ort</li><li>Finanzen und Controlling</li></ul></div><div class="sc-side"><span class="sc-merk"><svg class="sc-stern" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></span></div></article></div></div></div></div><div class="sc-page" id="sc-pgStelle" hidden><div class="sc-scroll" id="sc-scStelle"><div class="sc-ph"><span class="sc-kick">Werkstudentenstelle</span><h4>Werkstudent Softwareentwicklung</h4><p>Ein mittelständisches IT-Unternehmen · Heilbronn</p></div><div class="sc-pc sc-det"><div><div class="sc-ws-passung" style="margin-top:0"><div class="sc-kopf"><span class="sc-zahl">100 %</span><span class="sc-wort">passt sehr gut</span></div><div class="sc-balken"><span style="width:100%"></span></div><p class="sc-gr">Heilbronn · 15 h passen in deine Woche · Softwareentwicklung</p></div><h6>Die Stelle</h6><p class="sc-txt">Du arbeitest im Entwicklungsteam an internen Webanwendungen mit, schreibst Tests und übernimmst kleinere Aufgaben eigenständig. Die Arbeitszeit sprichst du mit dem Team rund um deine Vorlesungen ab.</p><h6>Gesucht wird</h6><ul class="sc-tags"><li>JavaScript</li><li>SQL</li><li>Git</li><li>Teamfähigkeit</li></ul><div class="sc-weg"><p class="sc-eb">Dein Arbeitsweg</p><p>Die Stelle ist direkt in Heilbronn. Hybrid: Den Weg hast du nur an den Bürotagen.</p><div class="sc-weg-kn"><span>Bus &amp; Bahn</span><span>Fahrrad</span><span>Auto</span></div></div></div><aside><div class="sc-fakten"><div><span>Stunden pro Woche</span><b>15 h</b></div><div><span>Arbeitsmodell</span><b>Hybrid</b></div><div><span>Ort</span><b>Heilbronn</b></div><div><span>Bereich</span><b>Softwareentwicklung</b></div></div><div class="sc-problock" id="sc-pb1"><div class="sc-pk"><span class="sc-pz">Pro</span>Lohnt sich die Bewerbung?<span class="sc-pf" id="sc-pb1f">▾</span></div><div class="sc-pi"><p class="sc-urteil" id="sc-urteil">Ja, das lohnt sich.</p><p class="sc-satz">Die wichtigen Punkte passen. Hier lohnt sich ein sorgfältiges Anschreiben.</p><p class="sc-etitel">Was für dich spricht</p><p class="sc-hinw">15 h passen in deine Woche</p><p class="sc-hinw">Dein Studium passt genau – nenn es gleich im ersten Satz.</p></div></div><div class="sc-problock" id="sc-pb2"><div class="sc-pk"><span class="sc-pz">Pro</span>Passt dein Lebenslauf?<span class="sc-pf" id="sc-pb2f">▾</span></div><div class="sc-pi"><p class="sc-urteil" id="sc-ll">2 von 3 Anforderungen stehen in deinem Lebenslauf.</p><p class="sc-etitel">Steht in deinem Lebenslauf</p><p class="sc-hinw"><b>JavaScript</b> – bei Fähigkeiten</p><p class="sc-hinw"><b>SQL</b> – bei Erfahrung: Werkstudent IT-Support</p><p class="sc-etitel">Fehlt in deinem Lebenslauf</p><p class="sc-hinw sc-fehlt"><b>Git</b> – kannst du es? Dann eintragen, bevor du dich bewirbst.</p></div></div><span class="sc-wsbtn sc-primary" id="sc-bewerben">Zur Bewerbung</span><span class="sc-wsbtn sc-quiet"><svg class="sc-stern" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg>Gemerkt</span><span class="sc-wsbtn sc-quiet"><svg class="sc-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg>Stelle teilen</span><p class="sc-quelle">Wenn du auf „Zur Bewerbung" klickst, legen wir die Stelle in deine Liste. Ob du dich dort wirklich beworben hast, fragen wir dich danach – raten wollen wir das nicht.</p></aside></div></div></div><div class="sc-page" id="sc-pgBew" hidden><div class="sc-scroll" id="sc-scBew"><div class="sc-ph"><span class="sc-kick">Deine Bewerbungen</span><h4>Alles, woran du <span>gerade dran bist.</span></h4><p id="sc-lage">1 Bewerbung läuft · bei 1 fehlt uns deine Antwort · 2 Einträge insgesamt</p></div><div class="sc-pc"><div class="sc-chips"><span class="sc-on">Alle <em>2</em></span><span id="sc-chipFrage">Offene Frage <em>1</em></span><span>Beworben <em id="sc-chipBewN">1</em></span></div><div class="sc-tbl"><table><thead><tr><th>Stelle</th><th>Bereich</th><th>Status</th><th>Seit</th><th style="text-align:right">Nächster Schritt</th></tr></thead><tbody><tr id="sc-row1"><td><span class="sc-tt">Werkstudent Softwareentwicklung</span><span class="sc-tf">Ein mittelständisches IT-Unternehmen · Heilbronn</span></td><td>Softwareentwicklung</td><td id="sc-row1s"><span class="sc-ws-status sc-st-unklar" id="sc-row1pill">Offene Frage</span><div class="sc-offen-text" id="sc-row1q">Hast du dich beworben?</div></td><td>29.10.</td><td><div class="sc-akt" id="sc-row1akt"></div></td></tr><tr><td><span class="sc-tt">Werkstudent Online-Marketing</span><span class="sc-tf">Eine Agentur aus der Region · Stuttgart</span></td><td>Marketing</td><td><span class="sc-ws-status sc-st-beworben">Beworben</span></td><td>24.10.</td><td><div class="sc-akt"><span><svg class="sc-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span><span><svg class="sc-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></span><span>→ Nachgefasst</span><span>→ Gespräch</span><span class="sc-ende">Absage</span><span>✕</span></div></td></tr></tbody></table></div></div></div></div></div><div class="sc-dlg-back" id="sc-dlgBack"></div><div class="sc-dlg" id="sc-dlg"><p class="sc-eb">Kurze Rückfrage</p><h6>Hast du dich beworben?</h6><p class="sc-fs">Werkstudent Softwareentwicklung</p><p>Wir haben dich zu diesem Arbeitgeber weitergeleitet – aber was du auf seiner Seite gemacht hast, sehen wir nicht. Sag es uns einmal, dann stimmt deine Übersicht.</p><div class="sc-kn"><span class="sc-wsbtn sc-primary" id="sc-ja">Ja, abgeschickt</span><span class="sc-wsbtn sc-quiet">Nein, doch nicht</span></div><p class="sc-sp">Später entscheiden</p></div><div class="sc-dlg sc-prep" id="sc-prep"><p class="sc-eb">Gespräch vorbereiten</p><h6>Do, 10:00 · Ein mittelständisches IT-Unternehmen</h6><div class="sc-reiter"><span>Termin</span><span>Fragen</span><span class="sc-on">Checkliste</span></div><ul class="sc-liste"><li><i></i>Die Anzeige noch einmal lesen und markieren, was gesucht wird</li><li><i></i>Immatrikulationsbescheinigung bereitlegen</li><li><i></i>Stundenplan fürs Semester parat haben</li><li><i></i>Vor Ort: Weg prüfen und Puffer einplanen</li></ul><div class="sc-weg-zeile"><svg class="sc-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span><b>Dein Arbeitsweg</b> · direkt in Heilbronn</span><span class="sc-route">Route öffnen</span></div><span class="sc-wsbtn sc-primary" id="sc-kalender"><svg class="sc-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Termin in den Kalender</span></div><div class="sc-skip" id="sc-skip"><div>7 Tage später<small>Noch keine Antwort vom Arbeitgeber</small></div></div></div></div>
+    <div class="dm-ui" id="dm-ui">
+      <span class="dm-ring" id="dm-ring"></span>
+      <span class="dm-hint" id="dm-hint" aria-hidden="true"></span>
+      <button class="dm-hot" id="dm-hot" type="button" aria-disabled="true" aria-label="Einen Moment"></button>
+      <div class="dm-toast" id="dm-toast" aria-hidden="true"></div>
+      <span class="sc-ripple" id="dm-ripple"></span>
+      <svg class="sc-cursor" id="dm-cursor" viewBox="0 0 26 26" aria-hidden="true"><path d="M4 2.5 21 12.2l-7.6 1.7 4.3 8.2-3.3 1.6-4.2-8.2L4.5 21z" fill="#fff" stroke="#06151d" stroke-width="1.6" stroke-linejoin="round"/></svg>
+      <div class="dm-hook" id="dm-hook">
+        <p class="dm-t" id="dm-hookT"><span>Du hast 15 Stunden.</span><span class="z2">Tipp an. Werkstudia sortiert.</span></p>
+        <button class="dm-btn" id="dm-los" type="button">Selbst ausprobieren</button>
+      </div>
+      <div class="dm-ende" id="dm-ende" hidden>
+        <p class="dm-t" id="dm-endeT"><span>Du suchst.</span><span class="z2">Werkstudia macht den Rest.</span></p>
+        <button class="dm-btn" id="dm-nochmal" type="button">Nochmal</button>
+        <p class="dm-fein">Nachbau der App mit Beispieldaten, Ansicht mit Pro.</p>
+      </div>
+    </div>
+  </div>
+  <div class="dm-leiste" id="dm-leiste" aria-hidden="true"></div>
+</div>
+<p class="dm-live" id="dm-live" aria-live="polite"></p>
+<script>
+(function(){
+'use strict';
+var REN=!!window.__render;
+var RM=!REN&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function $(s,r){return (r||document).querySelector(s)}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+function cl(v,a,b){return Math.max(a,Math.min(b,v))}
+function lerp(a,b,k){return a+(b-a)*k}
+var E={lin:function(k){return k},io3:function(k){return k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2},out3:function(k){return 1-Math.pow(1-k,3)},
+  back:function(k){var c=1.70158,d=c+1;return 1+d*Math.pow(k-1,3)+c*Math.pow(k-1,2)},pop:function(k){return Math.sin(k*Math.PI)}};
+
+/* ---------- eigene Uhr: alles Zeitliche läuft hierüber, damit seek(t) jedes Bild genau trifft ---------- */
+var T=0,Q=[],TW=[],nr=0;
+function after(ms,fn){var o={at:T+(RM?0:ms),fn:fn,id:++nr};Q.push(o);return o}
+function cancel(o){var i=Q.indexOf(o);if(i>=0)Q.splice(i,1)}
+function tween(ms,e,fn,done){if(RM)ms=0;var w={t0:T,d:ms,e:e,fn:fn,done:done};if(ms<=0){fn(1);if(done)after(0,done);return}TW.push(w);fn(e(0))}
+function laufen(){for(var i=0;i<TW.length;i++){var w=TW[i],k=cl((T-w.t0)/w.d,0,1);w.fn(w.e(k));if(k>=1){TW.splice(i--,1);if(w.done)w.done()}}}
+function tick(dt){var ende=T+dt;for(var sicher=0;sicher<5000;sicher++){var nx=null;for(var i=0;i<Q.length;i++){var q=Q[i];if(q.at<=ende&&(!nx||q.at<nx.at||(q.at===nx.at&&q.id<nx.id)))nx=q}
+  if(!nx)break;Q.splice(Q.indexOf(nx),1);if(nx.at>T){T=nx.at;laufen()}nx.fn()}T=ende;laufen();bild()}
+function kette(l,done){var i=0;(function w(){if(i>=l.length){if(done)done();return}l[i++](w)})()}
+function W(ms){return function(n){after(ms,n)}}
+function A(f){return function(n){f();n()}}
+function TWn(ms,e,f){return function(n){tween(ms,e,f,n)}}
+
+/* ---------- Elemente ---------- */
+var scr=$('#dm-screen'),sk=$('#dm-scaler'),ui=$('#dm-ui'),app=$('#sc-app'),addr=$('#sc-addr');
+var ring=$('#dm-ring'),hint=$('#dm-hint'),hot=$('#dm-hot'),toastEl=$('#dm-toast'),rip=$('#dm-ripple'),cur=$('#dm-cursor');
+var hook=$('#dm-hook'),ende=$('#dm-ende'),chip=$('#dm-chip'),taktEl=$('#dm-takt'),live=$('#dm-live');
+var beruehrt=[];
+function st(el,o){if(beruehrt.indexOf(el)<0)beruehrt.push(el);for(var k in o)el.style[k]=o[k]}
+
+/* Takte – Namen und Sätze wie in der Startseiten-Vorführung */
+var TAKTE=[['Stunden-Filter','Sag, wie viele Stunden du hast.'],['Passung','Wie gut die Stelle passt – mit Begründung.'],['Merken','Ein Klick auf den Stern.'],
+  ['Lebenslauf-Abgleich','Was fehlt im Lebenslauf? Mit Pro.',1],['Kurze Rückfrage','Ein Klick ist keine Bewerbung.'],['Nachfassen','Wenn eine Woche nichts kommt.'],
+  ['Gespräch vorbereiten','Termin, Checkliste und dein Weg dorthin.']];
+taktEl.innerHTML=TAKTE.map(function(){return '<i></i>'}).join('');
+var taktJetzt=-1;
+function takt(i){taktJetzt=i;$$('i',taktEl).forEach(function(d,k){d.className=k<i?'ok':k===i?'jetzt':''});
+  if(i<0||i>=TAKTE.length){chip.style.opacity=0;return}
+  var t=TAKTE[i];chip.innerHTML='<b>'+(i+1)+'</b><span>'+t[0]+'</span>'+(t[2]?'<span class="sc-pz">Pro</span>':'');
+  live.textContent='Schritt '+(i+1)+' von '+TAKTE.length+': '+t[0]+'. '+t[1];
+  tween(260,E.back,function(k){chip.style.opacity=cl(k*1.5,0,1);chip.style.transform='translateY('+((1-k)*-10)+'px)'})}
+
+/* ---------- Kamera ---------- */
+var Sw=1,Sh=1,basis=1,cam={s:1,x:0,y:0},fokus={r:{x:0,y:0,w:1280,h:760},t:null,z:1},schlag=1,RAND=10;
+// am Handy mindestens 0,8: Text der App ab 12,5 px bleibt bei 10 px oder größer
+var schmal=false,leiste=$('#dm-leiste'),leisteText='';
+function masse(){schmal=matchMedia('(max-width:560px)').matches;var r=scr.getBoundingClientRect();Sw=r.width;Sh=r.height;basis=Math.max(Sw/1280,Sh/760,Sw<700?.8:0)}
+function leisteSetzen(){if(!schmal)return;var t='',h=false;if(+toastEl.style.opacity>.5)t=toastEl.textContent;else if(ziel&&wartet&&!ziel.weg){t=ziel.hinweis;h=true}
+  if(t!==leisteText){leisteText=t;leiste.textContent=t;leiste.className='dm-leiste'+(h?' hinweis':'')}}
+function achse(r,t,s,S,G){var o=(r.b-r.a)*s<=S-2*RAND?S/2-(r.a+r.b)/2*s:RAND-r.a*s;
+  if(t)o=(t.b-t.a)*s<=S-2*RAND?cl(o,RAND-t.a*s,S-RAND-t.b*s):RAND-t.a*s;return cl(o,Math.min(0,S-G*s),0)}
+function camZiel(f){var s=basis,r=f.r,t=f.t;if(f.z>1)s=Math.max(basis,Math.min(basis*f.z,(Sw-2*RAND)/r.w,(Sh-2*RAND)/r.h));
+  return {s:s,x:achse({a:r.x,b:r.x+r.w},t&&{a:t.x,b:t.x+t.w},s,Sw,1280),y:achse({a:r.y,b:r.y+r.h},t&&{a:t.y,b:t.y+t.h},s,Sh,760)}}
+function camSetzen(){var s=cam.s*schlag,cx=Sw/2,cy=Sh/2;sk.style.transform='translate('+(cx+(cam.x-cx)*schlag)+'px,'+(cy+(cam.y-cy)*schlag)+'px) scale('+s+')'}
+function appRect(el){var cr=sk.getBoundingClientRect(),k=cr.width/1280,er=el.getBoundingClientRect();return {x:(er.left-cr.left)/k,y:(er.top-cr.top)/k,w:er.width/k,h:er.height/k}}
+function appPunkt(el){var r=appRect(el);return {x:r.x+r.w/2,y:r.y+r.h/2}}
+function vereint(a,b){var x=Math.min(a.x,b.x),y=Math.min(a.y,b.y);return {x:x,y:y,w:Math.max(a.x+a.w,b.x+b.w)-x,h:Math.max(a.y+a.h,b.y+b.h)-y}}
+function kamera(f,ms){fokus=f;var a={s:cam.s,x:cam.x,y:cam.y},b=camZiel(f);tween(ms==null?520:ms,E.io3,function(k){cam.s=lerp(a.s,b.s,k);cam.x=lerp(a.x,b.x,k);cam.y=lerp(a.y,b.y,k)})}
+function aufEl(el,z,ms){return function(n){var r=appRect(el);kamera({r:r,t:r,z:z},ms);after(ms==null?520:ms,n)}}
+function zurueck(ms){return function(n){kamera({r:fokus.r,t:fokus.t,z:1},ms);after(ms,n)}}
+
+/* ---------- Freie Fläche: Sprechblase und Mitteilung dürfen nie Text oder Klickziele verdecken ---------- */
+var ZIELE='.sc-wsbtn,.sc-akt span,.sc-fld,.sc-merk,.sc-dd span,.sc-liste i,.sc-chips span,.sc-tags li,.sc-pk,.sc-wbar a,.sc-route,.sc-reiter span,.sc-weg-kn span,.sc-ws-status';
+function opak(e){return e.style.opacity!==''&&+e.style.opacity>=.5}
+function sichtbarEl(e){for(;e&&e!==sk;e=e.parentElement){if(e.hidden)return false;if(e.style.opacity!==''&&+e.style.opacity<.5)return false;
+  if(/\b(sc-dd|sc-dlg|sc-skip)\b/.test(e.className)&&!opak(e))return false}return true}
+function belegt(ohne){var sr=scr.getBoundingClientRect(),out=[],prep=$('#sc-prep'),dlg=$('#sc-dlg'),root=opak(prep)?prep:opak(dlg)?dlg:app;
+  function add(r){var x=r.left-sr.left,y=r.top-sr.top;if(r.width<1||r.height<1||x>Sw||y>Sh||x+r.width<0||y+r.height<0)return;out.push({x:x,y:y,w:r.width,h:r.height})}
+  var tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),nd,rg=document.createRange();
+  while((nd=tw.nextNode())){if(!nd.nodeValue.trim()||!sichtbarEl(nd.parentElement))continue;rg.selectNodeContents(nd);Array.prototype.forEach.call(rg.getClientRects(),add)}
+  $$(ZIELE,root).forEach(function(e){if(sichtbarEl(e))add(e.getBoundingClientRect())});
+  if(ohne!==toastEl&&+toastEl.style.opacity>.5)add(toastEl.getBoundingClientRect());
+  if(ohne!==hint&&+hint.style.opacity>.5)add(hint.getBoundingClientRect());
+  return out}
+function deckung(a,L){var s=0;L.forEach(function(b){var w=Math.min(a.x+a.w,b.x+b.w)-Math.max(a.x,b.x),h=Math.min(a.y+a.h,b.y+b.h)-Math.max(a.y,b.y);if(w>0&&h>0)s+=w*h});return s}
+function waehle(c,w,h,L,H){var best=null;c.forEach(function(p){var x=p[0],y=p[1];if(x<6||y<6||x+w>Sw-6||y+h>Sh-6)return;
+  var d=deckung({x:x-3,y:y-3,w:w+6,h:h+6},L)+(H?deckung({x:x,y:y,w:w,h:h},[H])*50:0);if(!best||d<best.d)best={x:x,y:y,d:d}});return best}
+function hintPlatz(H){var w=hint.offsetWidth,h=hint.offsetHeight,g=14,L=belegt(hint);
+  return waehle([[H.x+H.w+g,H.y+H.h/2-h/2],[H.x-g-w,H.y+H.h/2-h/2],[H.x+H.w/2-w/2,H.y-g-h],[H.x+H.w/2-w/2,H.y+H.h+g],[H.x,H.y-g-h],[H.x+H.w-w,H.y-g-h],[H.x,H.y+H.h+g],[H.x+H.w-w,H.y+H.h+g],
+    [H.x+H.w+g,H.y-h],[H.x-g-w,H.y-h],[H.x+H.w+g,H.y+H.h],[H.x-g-w,H.y+H.h]],w,h,L,H)||{x:cl(H.x,6,Sw-w-6),y:cl(H.y+H.h+g,6,Sh-h-6),d:1e9}}
+function takten(){tween(240,E.lin,function(k){schlag=1+.022*E.pop(k)})} // der „Schlag“ auf jeden Klick
+
+/* ---------- Mitteilung unten ---------- */
+var toastAus=null;
+function toast(s){toastEl.textContent=s;live.textContent=s;if(toastAus)cancel(toastAus);toastEl.style.opacity=0;
+  var w=toastEl.offsetWidth,h=toastEl.offsetHeight,m=12,kb=$('.sc-wbar',app).getBoundingClientRect().bottom-scr.getBoundingClientRect().top+8,L=belegt(toastEl);
+  if(ziel&&!ziel.weg)L.push(rechteck(ziel.el));
+  var p=waehle([[Sw/2-w/2,Sh-m-h],[m,Sh-m-h],[Sw-m-w,Sh-m-h],[Sw/2-w/2,Math.max(m,kb)],[m,Math.max(m,kb)],[Sw-m-w,Math.max(m,kb)],[Sw/2-w/2,Sh/2-h/2]],w,h,L)||{x:Sw/2-w/2,y:Sh-m-h};
+  toastEl.style.left=p.x+'px';toastEl.style.top=p.y+'px';
+  tween(200,E.out3,function(k){toastEl.style.opacity=k;toastEl.style.transform='translateY('+((1-k)*12)+'px)'});
+  if(!RM)toastAus=after(2600,function(){tween(220,E.lin,function(k){toastEl.style.opacity=1-k})})}
+
+/* ---------- Klickpunkt: warten auf den Besucher, sonst selbst klicken ---------- */
+var ziel=null,wartet=null,leerlauf=null,selbst=false,tastatur=false,zeiger={x:0,y:0,an:0};
+var LEER=REN?650:5000,LEER_SELBST=REN?650:1400;
+function rechteck(el){var sr=scr.getBoundingClientRect(),r=el.getBoundingClientRect();return {x:r.left-sr.left,y:r.top-sr.top,w:r.width,h:r.height}}
+function klick(sel,aria,hinweis){return function(n){
+  var el=typeof sel==='string'?$(sel):sel();ziel={el:el,hinweis:hinweis};hint.textContent=hinweis;
+  hot.setAttribute('aria-label',aria);hot.removeAttribute('aria-disabled');
+  if(tastatur&&ui.contains(document.activeElement)===false)hot.focus({preventScroll:true});
+  wartet=n;if(!RM&&!tastatur)leerlauf=after(selbst?LEER_SELBST:LEER,selbstKlick)}}
+function ausloesen(px,py){
+  var n=wartet;wartet=null;if(leerlauf){cancel(leerlauf);leerlauf=null}
+  hot.setAttribute('aria-disabled','true');hot.setAttribute('aria-label','Einen Moment');ziel.weg=1;
+  st(rip,{left:px+'px',top:py+'px'});tween(450,E.out3,function(k){rip.style.opacity=.9*(1-k);rip.style.transform='scale('+(.3+.95*k)+')'});
+  takten();after(140,n)}
+function selbstKlick(){leerlauf=null;if(!wartet)return;selbst=true;
+  var r=rechteck(ziel.el),a={x:zeiger.an?zeiger.x:Sw*.82,y:zeiger.an?zeiger.y:Sh*.9};zeiger.an=1;
+  tween(150,E.lin,function(k){cur.style.opacity=Math.max(+cur.style.opacity||0,k)});
+  tween(680,E.io3,function(k){var r2=rechteck(ziel.el),bx=r2.x+r2.w/2,by=r2.y+r2.h/2,dx=bx-a.x,dy=by-a.y,len=Math.hypot(dx,dy)||1,bend=cl(len*.2,14,80)*(dx>0?1:-1),
+      cx=(a.x+bx)/2-dy/len*bend,cy=(a.y+by)/2+dx/len*bend,u=1-k;zeiger.x=u*u*a.x+2*u*k*cx+k*k*bx;zeiger.y=u*u*a.y+2*u*k*cy+k*k*by},
+    function(){after(160,function(){tween(200,E.lin,function(k){cur.style.transform='translate('+(zeiger.x-4)+'px,'+(zeiger.y-3)+'px) scale('+(1-.2*E.pop(k))+')'});ausloesen(zeiger.x,zeiger.y)})})}
+hot.addEventListener('click',function(ev){
+  if(!wartet||hot.getAttribute('aria-disabled'))return;
+  if(ev.detail===0)tastatur=true; // mit Enter oder Leertaste: dann kein Selbstlauf mehr
+  selbst=false;zeiger.an=0;cur.style.opacity=0;
+  var r=rechteck(hot),px=ev.detail===0?r.x+r.w/2:ev.clientX-scr.getBoundingClientRect().left,py=ev.detail===0?r.y+r.h/2:ev.clientY-scr.getBoundingClientRect().top;
+  ausloesen(px,py)});
+
+/* jedes Bild: Kamera, Klickpunkt, Zeiger */
+function bild(){camSetzen();leisteSetzen();
+  if(ziel&&ziel.el&&ziel.el.isConnected){var r=rechteck(ziel.el),p=6,x0=Math.max(r.x-p,4),y0=Math.max(r.y-p,4),x1=Math.min(r.x+r.w+p,Sw-4),y1=Math.min(r.y+r.h+p,Sh-4),mx=(x0+x1)/2,my=(y0+y1)/2,w=Math.max(x1-x0,44),h=Math.max(y1-y0,44),x=cl(mx-w/2,0,Sw-w),y=cl(my-h/2,0,Sh-h);
+    hot.style.left=x+'px';hot.style.top=y+'px';hot.style.width=w+'px';hot.style.height=h+'px';
+    var an=wartet&&!ziel.weg?1:0,pu=RM?0:(Math.sin(T/1000*Math.PI*2*1.1)+1)/2;
+    ring.style.left=x+'px';ring.style.top=y+'px';ring.style.width=w+'px';ring.style.height=h+'px';ring.style.borderRadius=Math.min(16,h/2)+'px';
+    ring.style.opacity=an;ring.style.boxShadow='0 0 0 2.5px #2EDDA4,0 0 0 '+(5+7*pu).toFixed(1)+'px rgba(46,221,164,'+(.38-.26*pu).toFixed(2)+')';
+    if(an&&!selbst){if(!ziel.platz)ziel.platz=hintPlatz({x:x,y:y,w:w,h:h});hint.style.left=ziel.platz.x+'px';hint.style.top=ziel.platz.y+'px';hint.style.opacity=1}else hint.style.opacity=0}
+  else{ring.style.opacity=0;hint.style.opacity=0}
+  if(zeiger.an&&!/scale/.test(cur.style.transform||''))cur.style.transform='translate('+(zeiger.x-4)+'px,'+(zeiger.y-3)+'px)';
+  else if(zeiger.an)cur.style.transform=cur.style.transform.replace(/translate\([^)]*\)/,'translate('+(zeiger.x-4)+'px,'+(zeiger.y-3)+'px)')}
+
+/* ---------- App-Bausteine (wie design-start.js) ---------- */
+function I(d){return '<svg class="sc-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+d+'</svg>'}
+var KAL=I('<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>'),STIFT=I('<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>'),GLOCKE=I('<path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>');
+function setNav(id){['#sc-nUe','#sc-nSt','#sc-nBew'].forEach(function(s){$(s).classList.toggle('sc-on',s===id)})}
+function seite(von,nach,pfad){return function(n){var a=$(von),b=$(nach);a.hidden=true;b.hidden=false;addr.textContent=pfad;takten();
+  tween(240,E.out3,function(k){st(b,{opacity:k,transform:'translateY('+((1-k)*14)+'px)'})},n)}}
+function rein(el,ms){return TWn(ms||420,E.back,function(k){st(el,{opacity:cl(k,0,1),transform:'translateY('+((1-k)*24)+'px) scale('+(.97+.03*k)+')'})})}
+function raus(el){return TWn(240,E.lin,function(k){st(el,{opacity:1-k,transform:'translateY('+(k*14)+'px)'})})}
+function blende(el,von,bis,ms){return TWn(ms||280,E.lin,function(k){st(el,{opacity:lerp(von,bis,k)})})}
+function frisch(pill){$('#sc-row1').classList.add('sc-frisch');tween(500,E.back,function(k){st(pill,{transform:'scale('+(.7+.3*k)+')'})});after(1300,function(){$('#sc-row1').classList.remove('sc-frisch')})}
+function rollen(box,sel){return function(n){var el=$(sel),b=$(box),cr=sk.getBoundingClientRect(),k=cr.width/1280,unten=(el.getBoundingClientRect().bottom-cr.top)/k,d=Math.max(0,unten-(760-24));
+  if(!d){n();return}tween(520,E.io3,function(q){st(b,{transform:'translateY('+(-d*q)+'px)'})},n)}}
+function sprung(el){tween(420,E.lin,function(k){st(el,{transform:'scale('+(1+.3*E.pop(k))+')'})})}
+
+function appZurueck(){
+  beruehrt.forEach(function(el){el.style.opacity='';el.style.transform='';el.style.left='';el.style.top=''});beruehrt=[];
+  $('#sc-pgStellen').hidden=false;$('#sc-pgStelle').hidden=true;$('#sc-pgBew').hidden=true;addr.textContent='stellen';setNav('#sc-nSt');
+  $('#sc-selStd').textContent='Stunden: alle';$('#sc-opt15').classList.remove('sc-hov');$('#sc-job1m').classList.remove('sc-an');
+  ['#sc-pb1','#sc-pb2'].forEach(function(s){$(s).classList.remove('sc-offen');$(s+'f').textContent='▾'});
+  $$('#sc-prep .sc-liste li').forEach(function(li){li.classList.remove('sc-an')});
+  var pill=$('#sc-row1pill');pill.className='sc-ws-status sc-st-unklar';pill.textContent='Offene Frage';$('#sc-row1q').style.display='';
+  $('#sc-row1akt').innerHTML='<span id="sc-beantworten">Beantworten</span><span>'+KAL+'<i class="sc-pmini">Pro</i></span><span>'+STIFT+'</span><span>✕</span>';
+  $('#sc-lage').textContent='1 Bewerbung läuft · bei 1 fehlt uns deine Antwort · 2 Einträge insgesamt';
+  $('#sc-chipFrage').style.display='';$('#sc-chipBewN').textContent='1';
+  var f=$('#sc-row1s .sc-faellig');if(f)f.remove();$('#sc-row1').classList.remove('sc-frisch')}
+
+/* ---------- Ablauf ---------- */
+var fertig=false;
+function ablauf(){var pill=function(){return $('#sc-row1pill')};
+ return [
+  // Haken in der ersten Sekunde
+  A(function(){var ws=$$('#dm-hookT span');ws.forEach(function(s,i){tween(380,E.back,function(k){s.style.opacity=cl(k*1.3,0,1);s.style.transform='translateY('+((1-k)*22)+'px)'}) })}),
+  function(n){if(RM){hookWeiter=n;return}hookWeiter=n;hookTimer=after(1700,hookZu)},
+  A(function(){takt(0)}),
+  // 1 Stunden-Filter
+  klick('#sc-selStd','Stunden-Filter öffnen','Tipp auf „Stunden“'),
+  A(function(){var dd=$('#sc-dd'),sel=$('#sc-selStd');st(dd,{left:sel.offsetLeft+'px'});tween(200,E.out3,function(k){st(dd,{opacity:k,transform:'translateY('+((1-k)*-6)+'px)'})})}),
+  W(200),
+  klick('#sc-opt15','15 Stunden wählen','15 Stunden','#sc-dd'),
+  A(function(){var dd=$('#sc-dd');$('#sc-selStd').textContent='ich habe 15 h';tween(160,E.lin,function(k){st(dd,{opacity:1-k})});
+    $$('#sc-list .sc-ws-job').forEach(function(j,i){after(i*90,function(){tween(460,E.out3,function(k){st(j,{opacity:.4+.6*k,transform:'translateY('+((1-k)*12)+'px)'})})})});
+    toast('Sortiert nach dir: 15 h passen in deine Woche')}),
+  W(1100),
+  // 2 Passung
+  A(function(){takt(1)}),
+  klick('#sc-job1p','Passung ansehen','Wie gut passt sie?'),
+  function(n){aufEl($('#sc-job1p'),1.55,600)(n)},
+  W(1500),
+  zurueck(520),
+  // 3 Merken
+  A(function(){takt(2)}),
+  klick('#sc-job1m','Stelle merken','Merken'),
+  A(function(){$('#sc-job1m').classList.add('sc-an');sprung($('#sc-job1m'));toast('Gemerkt – du findest die Stelle in deinem Bereich wieder')}),
+  W(1300),
+  // 4 Stelle öffnen, Lebenslauf-Abgleich (Pro)
+  A(function(){takt(3)}),
+  klick('#sc-job1t','Stelle öffnen','Stelle öffnen'),
+  seite('#sc-pgStellen','#sc-pgStelle','stelle'),
+  W(250),
+  klick('#sc-pb2 .sc-pk','Lebenslauf-Abgleich öffnen, mit Pro','Passt dein Lebenslauf?'),
+  A(function(){$('#sc-pb2').classList.add('sc-offen');$('#sc-pb2f').textContent='▴';var pi=$('#sc-pb2 .sc-pi');tween(380,E.out3,function(k){st(pi,{opacity:k,transform:'translateY('+((1-k)*-8)+'px)'})})}),
+  W(200),
+  function(n){aufEl($('#sc-pb2'),1.4,600)(n)},
+  W(1900),
+  zurueck(520),
+  rollen('#sc-scStelle','#sc-bewerben'),
+  // 5 Zur Bewerbung, Kurze Rückfrage
+  A(function(){takt(4)}),
+  klick('#sc-bewerben','Zur Bewerbung','Zur Bewerbung'),
+  A(function(){toast('Wir fragen dich gleich, ob du dich wirklich beworben hast.')}),
+  W(1300),
+  A(function(){setNav('#sc-nBew')}),
+  seite('#sc-pgStelle','#sc-pgBew','bewerbungen'),
+  W(200),
+  klick('#sc-beantworten','Rückfrage beantworten','Beantworten','#sc-row1'),
+  blende($('#sc-dlgBack'),0,1,260),
+  function(n){rein($('#sc-dlg'))(n)},
+  W(250),
+  klick('#sc-ja','Ja, abgeschickt','Ja, abgeschickt','#sc-dlg'),
+  A(function(){var dlg=$('#sc-dlg');tween(240,E.lin,function(k){st(dlg,{opacity:1-k,transform:'translateY('+(k*14)+'px)'});st($('#sc-dlgBack'),{opacity:1-k})});
+    var p=pill();p.className='sc-ws-status sc-st-beworben';p.textContent='Beworben';$('#sc-row1q').style.display='none';
+    $('#sc-row1akt').innerHTML='<span>'+KAL+'</span><span>'+STIFT+'</span><span id="sc-nachgefasst">→ Nachgefasst</span><span>→ Gespräch</span><span class="sc-ende">Absage</span><span>✕</span>';
+    $('#sc-lage').textContent='2 Bewerbungen laufen · 2 Einträge insgesamt';$('#sc-chipFrage').style.display='none';$('#sc-chipBewN').textContent='2';frisch(p)}),
+  W(1100),
+  // 6 Sieben Tage später: Nachfassen
+  A(function(){takt(5)}),
+  blende($('#sc-skip'),0,1,260),
+  A(function(){takten();var d=$('#sc-skip div');tween(420,E.back,function(k){st(d,{opacity:cl(k,0,1),transform:'translateY('+((1-k)*14)+'px)'})})}),
+  W(1100),
+  A(function(){var fa=document.createElement('div');fa.className='sc-faellig';fa.innerHTML=GLOCKE+'Nachfassen fällig';$('#sc-row1s').appendChild(fa)}),
+  blende($('#sc-skip'),1,0,260),
+  A(function(){toast('Nachfassen fällig – noch keine Antwort vom Arbeitgeber')}),
+  klick('#sc-nachgefasst','Als nachgefasst eintragen','Nachgefasst','#sc-row1'),
+  A(function(){var p=pill();p.className='sc-ws-status sc-st-nachgefasst';p.textContent='Nachgefasst';var f=$('#sc-row1s .sc-faellig');if(f)f.remove();
+    $('#sc-row1akt').innerHTML='<span>'+KAL+'</span><span>'+STIFT+'</span><span id="sc-zumGespraech">→ Gespräch</span><span>✕</span>';frisch(p)}),
+  W(900),
+  // 7 Gespräch vorbereiten
+  A(function(){takt(6)}),
+  klick('#sc-zumGespraech','Einladung zum Gespräch eintragen','Gespräch','#sc-row1'),
+  A(function(){var p=pill();p.className='sc-ws-status sc-st-gespraech';p.textContent='Im Gespräch';
+    $('#sc-row1akt').innerHTML='<span class="sc-vorb" id="sc-vorb">Gespräch vorbereiten</span><span>→ Zusage</span><span class="sc-ende">Absage</span><span>✕</span>';frisch(p);toast('Jetzt: Im Gespräch')}),
+  W(700),
+  klick('#sc-vorb','Gespräch vorbereiten','Vorbereiten','#sc-row1'),
+  blende($('#sc-dlgBack'),0,1,260),
+  function(n){rein($('#sc-prep'))(n)},
+  W(200),
+  klick(function(){return $('#sc-prep .sc-liste li i')},'Ersten Punkt der Checkliste abhaken','Abhaken','#sc-prep'),
+  A(function(){var li=$$('#sc-prep .sc-liste li');li[0].classList.add('sc-an');after(260,function(){li[1].classList.add('sc-an');takten()});after(520,function(){li[2].classList.add('sc-an');takten()})}),
+  W(800),
+  klick('#sc-kalender','Termin in den Kalender eintragen','In den Kalender','#sc-prep'),
+  A(function(){toast('Kalenderdatei geladen – öffnen, um den Termin einzutragen')}),
+  W(1700),
+  A(function(){var p=$('#sc-prep');tween(240,E.lin,function(k){st(p,{opacity:1-k});st($('#sc-dlgBack'),{opacity:1-k})})}),
+  W(350),
+  // Schluss
+  A(schluss)
+ ]}
+var hookWeiter=null,hookTimer=null;
+function hookZu(){if(!hookWeiter)return;var n=hookWeiter;hookWeiter=null;if(hookTimer){cancel(hookTimer);hookTimer=null}
+  tween(300,E.io3,function(k){hook.style.opacity=1-k;hook.style.transform='translateY('+(-k*30)+'px)'},function(){hook.hidden=true});n()}
+$('#dm-los').addEventListener('click',function(ev){if(ev.detail===0)tastatur=true;hookZu();if(tastatur)after(30,function(){hot.focus({preventScroll:true})})});
+hook.addEventListener('click',function(ev){if(ev.target===hook||ev.target.closest('.dm-t'))hookZu()});
+function schluss(){takt(TAKTE.length);chip.style.opacity=0;ziel=null;cur.style.opacity=0;zeiger.an=0;
+  ende.hidden=false;live.textContent='Du suchst. Werkstudia macht den Rest.';
+  tween(320,E.out3,function(k){ende.style.opacity=k});
+  $$('#dm-endeT span').forEach(function(s,i){s.style.opacity=0;after(120+i*160,function(){tween(420,E.back,function(k){s.style.opacity=cl(k*1.3,0,1);s.style.transform='translateY('+((1-k)*22)+'px)'})})});
+  fertig=true;if(tastatur)after(400,function(){$('#dm-nochmal').focus({preventScroll:true})});
+  if(selbst&&!REN&&!RM)after(7000,function(){if(fertig)neu()})}
+$('#dm-nochmal').addEventListener('click',function(ev){if(ev.detail===0)tastatur=true;neu();if(tastatur)after(30,function(){$('#dm-los').focus({preventScroll:true})})});
+
+function neu(){Q=[];TW=[];if(REN)T=0;fertig=false;ziel=null;wartet=null;leerlauf=null;selbst=false;zeiger.an=0;cur.style.opacity=0;cur.style.transform='';
+  appZurueck();masse();schlag=1;
+  [toastEl,ring,hint,rip].forEach(function(e){e.style.opacity=0});takt(-1);chip.style.opacity=0;
+  ende.hidden=true;ende.style.opacity=0;hook.hidden=false;hook.style.opacity=1;hook.style.transform='';
+  $$('#dm-hookT span').forEach(function(s){s.style.opacity=0;s.style.transform='translateY(22px)'});
+  hot.setAttribute('aria-disabled','true');
+  // Kamera zum ersten Klickpunkt
+  var t0=appRect($('#sc-selStd'));fokus={r:t0,t:t0,z:1};var c=camZiel(fokus);cam.s=c.s;cam.x=c.x;cam.y=c.y;
+  kette(ablauf());bild()}
+
+// Kamera bei jedem Klickpunkt auf das Ziel richten (auf kleinen Bildschirmen wichtig)
+// ctx: was zum Klickpunkt gehört und mit ins Bild soll (Dialog, Zeile, Auswahlliste)
+var klickRoh=klick;klick=function(sel,aria,hinweis,ctx){var k=klickRoh(sel,aria,hinweis);return function(n){var el=typeof sel==='string'?$(sel):sel();
+  var t=appRect(el),f={r:ctx?vereint(t,appRect($(ctx))):t,t:t,z:1},b=camZiel(f),weit=Math.hypot(b.x-cam.x,b.y-cam.y)>2||Math.abs(b.s-cam.s)>.001;
+  if(weit){kamera(f,420);after(RM?0:420,function(){k(n)})}else{fokus=f;k(n)}}};
+
+addEventListener('resize',function(){masse();var c=camZiel(fokus);cam.s=c.s;cam.x=c.x;cam.y=c.y;if(ziel)ziel.platz=null;bild()});
+addEventListener('message',function(e){if(e.origin===location.origin&&e.data&&e.data.demo==='neu')neu()});
+
+/* ---------- Start ---------- */
+var sichtbar=!('IntersectionObserver' in window),gestartet=false;
+function starten(){if(gestartet)return;gestartet=true;neu();if(REN)return;
+  var vor=performance.now();(function f(jetzt){var dt=Math.min(jetzt-vor,100);vor=jetzt;if(sichtbar&&!document.hidden)tick(dt);requestAnimationFrame(f)})(vor)}
+document.fonts.ready.then(function(){
+  if(REN){gestartet=true;neu();
+    // Länge des Selbstlaufs einmal durchrechnen
+    var schritte=0;while(!fertig&&schritte<20000){tick(1000/60);schritte++}window.DAUER=Math.round((T+2600)/100)/10;neu();window.__bereit=true;return}
+  if('IntersectionObserver' in window)new IntersectionObserver(function(es){sichtbar=es[0].isIntersecting;if(sichtbar)starten()},{threshold:.3}).observe(scr);else starten()});
+window.seek=function(t){if(!gestartet)return;var ms=t*1000;if(window.DAUER)ms=ms%(window.DAUER*1000);if(ms<T-1){neu();T=0}
+  while(T+1000/60<=ms+.01)tick(1000/60);if(ms>T)tick(ms-T)};
+window.DAUER=window.DAUER||60;
+})();
+</script>
+</body>
+</html>

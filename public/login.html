@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Anmeldung bei Werkstudia.">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Anmelden | Werkstudia</title>
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="96x96" href="favicon-96.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="manifest" href="site.webmanifest">
+    <meta name="theme-color" content="#0C1A2C" data-vorher="#031b26">
+    <link rel="stylesheet" href="style.css">
+    <!-- design: Anfang -->
+    <link rel="preload" href="/schrift/bricolage.woff" as="font" type="font/woff" crossorigin>
+    <link rel="preload" href="/schrift/figtree.woff" as="font" type="font/woff" crossorigin>
+    <link rel="stylesheet" href="/design.css">
+    <link rel="stylesheet" href="/design-app.css">
+    <!-- design: Ende -->
+</head>
+
+<body class="ws-body" id="top">
+
+    <header class="site-header">
+        <a href="/" class="logo-link" aria-label="Zur Startseite">
+            <img class="logo" src="logo.png" alt="Werkstudia Logo">
+        </a>
+    </header>
+
+    <main class="ws-page">
+
+        <section class="ws-auth">
+            <div class="ws-auth-box">
+
+                <p class="ws-kicker">Zugang</p>
+                <h1 id="ws-titel">Willkommen <span>zurück.</span></h1>
+                <p class="ws-auth-lead" id="ws-lead">
+                    Melde dich an, um zu deinem Profil und deinen Bewerbungen zu kommen.
+                </p>
+
+                <div class="ws-form-card">
+                    <form class="ws-form-stack" id="ws-form" novalidate>
+
+                        <label class="ws-field-block">
+                            <span class="ws-label">E-Mail-Adresse</span>
+                            <input class="ws-input" type="email" name="email" required
+                                   autocomplete="email" placeholder="deine@mail.de" spellcheck="false">
+                        </label>
+
+                        <label class="ws-field-block" id="ws-passwort-block">
+                            <span class="ws-label">Passwort</span>
+                            <input class="ws-input" type="password" name="passwort" required
+                                   autocomplete="current-password" placeholder="••••••••">
+                            <div id="ws-pwmesser" hidden></div>
+                        </label>
+
+                        <div class="ws-captcha" id="ws-captcha" data-zweck="anmeldung" hidden></div>
+
+                        <button class="ws-btn ws-btn-primary ws-btn-full" type="submit" id="ws-absenden">
+                            Anmelden
+                        </button>
+
+                        <p class="ws-form-recht" id="ws-recht" hidden style="margin:12px 0 0;font-size:.86rem;line-height:1.6;color:#5d7780;text-align:center">
+                            Mit dem Anlegen des Zugangs gelten unsere <a href="/agb" style="color:#0b6f7f;font-weight:650">Nutzungsbedingungen</a>.
+                            Wie wir mit deinen Daten umgehen, steht in der <a href="/datenschutz" style="color:#0b6f7f;font-weight:650">Datenschutzerklärung</a>.
+                        </p>
+
+                        <p class="ws-form-status" id="ws-status" role="status" aria-live="polite"></p>
+
+                    </form>
+                </div>
+
+                <!-- Besuchersicht (19.10.2026): Wer von der Startseite kommt
+                     und noch angemeldet ist, landet nicht ungefragt im
+                     Dashboard, sondern sieht diesen Kasten. -->
+                <div class="ws-form-card ws-noch-angemeldet" id="ws-noch-angemeldet" hidden>
+                    <div class="ws-form-stack">
+                        <p class="ws-noch-wer">Angemeldet als <strong id="ws-noch-mail"></strong></p>
+                        <a class="ws-btn ws-btn-primary ws-btn-full" id="ws-noch-weiter" href="app.html">Zu meinem Bereich</a>
+                        <button class="ws-btn ws-btn-quiet ws-btn-full" type="button" id="ws-noch-ab">Abmelden</button>
+                        <p class="ws-form-status" id="ws-noch-status" role="status" aria-live="polite"></p>
+                    </div>
+                </div>
+
+                <p class="ws-auth-foot" id="ws-wechsel">
+                    <a href="#" id="ws-vergessen">Passwort vergessen?</a>
+                </p>
+
+                <a class="ws-auth-back" href="/">← Zurück zur Startseite</a>
+
+            </div>
+        </section>
+
+    </main>
+
+<script src="/vendor/supabase-js-2.117.3.js"></script>
+<script src="config.js"></script>
+<script src="zaehler.js"></script>
+<script src="auth.js"></script>
+<script src="captcha.js"></script>
+<script>
+(function () {
+
+    var form      = document.getElementById('ws-form');
+    var status    = document.getElementById('ws-status');
+    var knopf     = document.getElementById('ws-absenden');
+    var titel     = document.getElementById('ws-titel');
+    var lead      = document.getElementById('ws-lead');
+    var wechsel   = document.getElementById('ws-wechsel');
+    var pwBlock   = document.getElementById('ws-passwort-block');
+    var pwMesser  = document.getElementById('ws-pwmesser');
+    var emailFeld = form.email;
+    var pwFeld    = form.passwort;
+
+    //  Sicherheitspruefung. Steht kein Sitekey in config.js, bleibt
+    //  die Kiste leer und alles verhaelt sich wie vorher.
+    var pruefung  = WSCaptcha.anhaengen(document.getElementById('ws-captcha'));
+
+    /*  Der Regler unter dem Passwortfeld. Er zeigt sich nur beim
+        Anlegen eines Kontos - beim Anmelden wäre er sinnlos und
+        würde nebenbei verraten, wie gut das gespeicherte Passwort ist.  */
+    var messer = WS.passwortMesser(pwFeld, pwMesser, function () {
+        return emailFeld.value.trim();
+    });
+
+    // modus: 'anmelden' | 'registrieren' | 'vergessen'
+    var modus = 'anmelden';
+
+    /*  Bis zum Starttag ist die Registrierung nicht verlinkt.
+        Danach deckt start.js sie auf den oeffentlichen Seiten auf,
+        und hier unten erscheint der Hinweis von selbst.
+        Der Weg login.html?zugang=neu bleibt immer offen - er steht
+        in der Startnachricht an die Warteliste. Ob eine Adresse
+        wirklich darf, entscheidet die Datenbank.  */
+    var params = new URLSearchParams(location.search);
+    if (params.get('zugang') === 'neu') modus = 'registrieren';
+
+    //  Einmallink fuer einen Testzugang. Oeffnet die Registrierung
+    //  auch vor dem Starttag - ob der Link gilt, entscheidet aber
+    //  allein die Datenbank.
+    var testzugang = params.get('test') || '';
+    if (testzugang) modus = 'registrieren';
+
+    var stand = { offen: false, warteliste: false, ab: '1. Februar 2027' };
+
+    /*  Datum wie auf allen anderen Seiten: „1. Februar 2027“ statt
+        „01.02.2027“ (Fund 106). Unbekannte Formate bleiben, wie sie sind.  */
+    function datumLang(wert) {
+        if (!wert) return '';
+        var m = String(wert).match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})$/) ||
+                String(wert).match(/^(\d{4})-(\d{2})-(\d{2})/);
+        if (!m) return String(wert);
+        var tag, monat, jahr;
+        if (m[1].length === 4) { jahr = m[1]; monat = +m[2]; tag = +m[3]; }
+        else { tag = +m[1]; monat = +m[2]; jahr = m[3]; }
+        var MONATE = ['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
+        return MONATE[monat - 1] ? tag + '. ' + MONATE[monat - 1] + ' ' + jahr : String(wert);
+    }
+
+    var TEXTE = {
+        anmelden: {
+            titel: 'Willkommen<span>zurück.</span>',
+            lead: 'Melde dich an, um zu deinem Profil und deinen Bewerbungen zu kommen.',
+            knopf: 'Anmelden',
+            laedt: 'Wird geprüft …'
+        },
+        registrieren: {
+            titel: 'Dein Zugang<span>zu Werkstudia.</span>',
+            lead: 'Lege ein Konto an. Danach fragen wir kurz, was du studierst.',
+            knopf: 'Zugang anlegen',
+            laedt: 'Wird angelegt …'
+        },
+        vergessen: {
+            titel: 'Passwort<span>zurücksetzen.</span>',
+            lead: 'Trag deine E-Mail-Adresse ein. Wir schicken dir einen Link zum Neusetzen.',
+            knopf: 'Link anfordern',
+            laedt: 'Wird gesendet …'
+        },
+        bestaetigung: {
+            titel: 'Neuer<span>Bestätigungslink.</span>',
+            lead: 'Trag deine E-Mail-Adresse ein. Wir schicken dir einen frischen Link, '
+                + 'mit dem du dein Konto bestätigst.',
+            knopf: 'Neuen Link schicken',
+            laedt: 'Wird gesendet …'
+        }
+    };
+
+    function zeichne() {
+        var t = TEXTE[modus];
+        titel.innerHTML = t.titel;
+        lead.textContent = t.lead;
+
+        //  Ein Tester soll wissen, woran er ist - und dass die Uhr
+        //  erst mit dem Anlegen des Kontos zu laufen beginnt.
+        if (testzugang && modus === 'registrieren') {
+            lead.textContent = 'Testzugang für Werkstudia. Leg dir ein Konto an – '
+                + 'ab dann kannst du 24 Stunden lang alles ausprobieren. '
+                + 'Danach schließt sich der Zugang von selbst, und das Konto wird gelöscht. '
+                + 'Vorher geht eine kurze Auswertung deines Tests an uns – was darin steht, '
+                + 'erklärt die Datenschutzerklärung unter „Testzugänge vor dem Start“.';
+        }
+        //  Einlass-Woche (25.-31.01.2027, Fund 862): nur Adressen von der Warteliste.
+        if (!testzugang && modus === 'registrieren' && stand.warteliste && !stand.offen) {
+            lead.textContent = 'Diese Woche ist die Warteliste drin. Nimm dieselbe E-Mail-Adresse '
+                + 'wie auf der Warteliste – dann geht es sofort. Gründerpreis für Pro bis 31. Januar; für alle öffnet Werkstudia am ' + stand.ab + '.';
+        }
+        knopf.textContent = t.knopf;
+
+        var ohnePasswort = (modus === 'vergessen' || modus === 'bestaetigung');
+        pwBlock.hidden = ohnePasswort;
+        pwFeld.required = !ohnePasswort;
+        pwFeld.autocomplete = (modus === 'registrieren') ? 'new-password' : 'current-password';
+        pwMesser.hidden = (modus !== 'registrieren');
+        var recht = document.getElementById('ws-recht');
+        if (recht) recht.hidden = (modus !== 'registrieren');
+        if (modus === 'registrieren') messer.pruefen();
+
+        if (modus === 'anmelden') {
+            wechsel.innerHTML =
+                '<a href="#" id="ws-vergessen">Passwort vergessen?</a>' +
+                (stand.offen
+                    ? '<span style="display:block;margin-top:16px;">Noch keinen Zugang? ' +
+                      '<a href="#" id="ws-neu">Leg dir einen an</a> – kostenlos.</span>'
+                    : stand.warteliste
+                    ? '<span style="display:block;margin-top:16px;">Auf der Warteliste? ' +
+                      '<a href="#" id="ws-neu">Leg dir jetzt deinen Zugang an</a> – mit derselben Mail-Adresse. ' +
+                      'Noch nicht drauf? <a href="/warteliste">Trag dich ein</a> und bestätige, dann geht es gleich.</span>'
+                    : '<span style="display:block;margin-top:16px;">Noch keinen Zugang? ' +
+                      'Werkstudia startet am ' + stand.ab + ' – <a href="/warteliste">trag dich ' +
+                      'auf die Warteliste ein</a>, dann sagen wir dir Bescheid.</span>');
+        } else {
+            wechsel.innerHTML = '<a href="#" id="ws-zurueck">← Zurück zur Anmeldung</a>';
+        }
+        binden();
+        WS.melde(status, '', 'info');
+    }
+
+    function binden() {
+        var v = document.getElementById('ws-vergessen');
+        if (v) v.addEventListener('click', function (e) { e.preventDefault(); modus = 'vergessen'; zeichne(); });
+        var z = document.getElementById('ws-zurueck');
+        if (z) z.addEventListener('click', function (e) { e.preventDefault(); modus = 'anmelden'; zeichne(); });
+        var n = document.getElementById('ws-neu');
+        if (n) n.addEventListener('click', function (e) { e.preventDefault(); modus = 'registrieren'; zeichne(); });
+    }
+
+    emailFeld.addEventListener('input', function () { emailFeld.removeAttribute('aria-invalid'); });
+    pwFeld.addEventListener('input', function () { pwFeld.removeAttribute('aria-invalid'); });
+
+    form.addEventListener('submit', async function (e) {
+        e.preventDefault();
+
+        var email = emailFeld.value.trim();
+        var pw    = pwFeld.value;
+
+        if (!WS.istEmail(email)) {
+            emailFeld.setAttribute('aria-invalid', 'true');
+            emailFeld.focus();
+            WS.melde(status, 'Diese E-Mail-Adresse sieht nicht ganz richtig aus.', 'error');
+            return;
+        }
+
+        if (modus === 'registrieren') {
+            var urteil = WS.passwortStaerke(pw, email);
+            if (!urteil.erlaubt) {
+                pwFeld.setAttribute('aria-invalid', 'true');
+                messer.pruefen();
+                pwFeld.focus();
+                WS.melde(status, 'Das Passwort reicht so noch nicht – was fehlt, steht direkt am Feld.', 'error');  // Fund 162: nicht denselben Satz doppelt
+                return;
+            }
+        } else if (modus === 'anmelden' && pw.length < 1) {
+            pwFeld.setAttribute('aria-invalid', 'true');
+            pwFeld.focus();
+            WS.melde(status, 'Bitte gib dein Passwort ein.', 'error');
+            return;
+        }
+
+        var t = TEXTE[modus];
+
+        //  Ein Token gilt genau einmal - nach jedem Versuch neu.
+        var kennung = WSCaptcha.token(pruefung);
+        if (WSCaptcha.an() && !kennung) {
+            WS.melde(status, 'Die Sicherheitsprüfung läuft noch. Einen Moment, bitte.', 'info');
+            return;
+        }
+
+        WS.laedt(knopf, true, t.laedt, t.knopf);
+        WS.melde(status, '', 'info');
+
+        try {
+
+            if (modus === 'anmelden') {
+                await WS.anmelden(email, pw, kennung);
+                var weiter = params.get('weiter');
+                location.replace(weiter && /^[a-z0-9_-][a-z0-9._-]*(\.html)?(?=$|[?#])/i.test(weiter) ? weiter : 'app.html');
+                return;
+            }
+
+            if (modus === 'registrieren') {
+
+                /*  Die harte Sperre sitzt in der Datenbank. Hier wird nur
+                    die Phase geprüft, nicht die einzelne Adresse – sonst
+                    könnte man über dieses Formular herausfinden, wer auf
+                    der Warteliste steht. Am 30.09. weist die Datenbank
+                    fremde Adressen ab, und wir übersetzen das unten.  */
+                if (!stand.offen && !stand.warteliste && !testzugang) {
+                    WS.melde(status, 'Die Anmeldung öffnet am ' + stand.ab + '. '
+                        + 'Trag dich solange auf die Warteliste ein, dann sagen wir dir Bescheid.', 'error');
+                    WS.laedt(knopf, false, t.laedt, t.knopf);
+                    return;
+                }
+
+                var d;
+                try {
+                    d = await WS.registrieren(email, pw, testzugang, kennung);
+                } catch (abgewiesen) {
+                    if (!stand.offen) {
+                        if (testzugang) {
+                            WS.melde(status, 'Dieser Testzugang ist nicht mehr gültig – er wurde '
+                                + 'schon benutzt oder ist abgelaufen.', 'error');
+                            WS.laedt(knopf, false, t.laedt, t.knopf);
+                            return;
+                        }
+                        WS.melde(status, 'Diese Adresse steht nicht bestätigt auf der Warteliste. '
+                            + 'Trag dich auf werkstudia.de/warteliste ein und bestätige deine Adresse – danach klappt es sofort. '
+                            + 'Ab ' + stand.ab + ' ist es für alle offen.', 'error');
+                        WS.laedt(knopf, false, t.laedt, t.knopf);
+                        return;
+                    }
+                    throw abgewiesen;
+                }
+
+                if (d && d.session) { location.replace('onboarding.html'); return; }
+                WS.melde(status, 'Fast fertig – bestätige die E-Mail, die wir dir gerade geschickt haben.', 'success');
+                WS.laedt(knopf, false, t.laedt, t.knopf);
+                //  Falls die Mail nicht ankommt, soll hier kein Weg enden.
+                wechsel.innerHTML = '<a href="#" id="ws-nochmal">Keine Mail bekommen? Neuen Link anfordern</a>';
+                var nochmal = document.getElementById('ws-nochmal');
+                if (nochmal) nochmal.addEventListener('click', function (ev) {
+                    ev.preventDefault();
+                    modus = 'bestaetigung';
+                    zeichne();
+                    emailFeld.value = email;
+                });
+                return;
+            }
+
+            if (modus === 'bestaetigung') {
+                /*  Fehler schlucken wir hier bewusst - ausser den
+                    Bremsen. Sonst verriete die Seite, fuer welche
+                    Adressen es ein Konto gibt.  */
+                try {
+                    await WS.bestaetigungNeu(email, kennung);
+                } catch (fehler) {
+                    if (/Zu viele|Warte|Sicherheitspr/i.test(fehler.message || '')) throw fehler;
+                }
+                WS.melde(status, 'Falls für diese Adresse noch eine Bestätigung offen ist, '
+                    + 'ist der Link unterwegs. Schau bitte auch im Spam-Ordner nach.', 'success');
+                WS.laedt(knopf, false, t.laedt, t.knopf);
+                return;
+            }
+
+            await WS.passwortVergessen(email, kennung);
+            WS.melde(status, 'Falls es ein Konto mit dieser Adresse gibt, ist der Link unterwegs.', 'success');
+            WS.laedt(knopf, false, t.laedt, t.knopf);
+
+        } catch (err) {
+            WS.melde(status, err.message, 'error');
+            WS.laedt(knopf, false, t.laedt, t.knopf);
+        } finally {
+            //  Verbraucht ist verbraucht - sonst scheitert der
+            //  naechste Versuch aus einem Grund, den niemand sieht.
+            WSCaptcha.zuruecksetzen(pruefung);
+        }
+    });
+
+    /*  Aeltere Passwort-Mails zeigen noch hierher. Wer mit so einem Link
+        kommt, soll nicht angemeldet werden, sondern sein Passwort neu
+        setzen duerfen - also einmal weiterleiten, samt Link.  */
+    var raute = (window.location.hash || '');
+    var such  = (window.location.search || '');
+    if (/type=recovery/.test(raute) || /type=recovery/.test(such)) {
+        location.replace('passwort-neu.html' + such + raute);
+        return;
+    }
+
+    /*  Kommt jemand mit einem kaputten Bestaetigungslink?
+        Supabase haengt den Grund hinten an die Adresse. Ohne diesen
+        Zweig saehe der Nutzer nur das normale Anmeldeformular und
+        wuesste nicht, warum er nicht hineinkommt.  */
+    var linkFehler  = '';
+    var fRaute      = new URLSearchParams(raute.replace(/^#/, ''));
+    var fSuch       = new URLSearchParams(such);
+    var fehlerCode  = fRaute.get('error_code') || fSuch.get('error_code') || '';
+    var fehlerArt   = fRaute.get('error')      || fSuch.get('error')      || '';
+
+    if (fehlerCode || fehlerArt) {
+        modus = 'bestaetigung';
+        linkFehler = (fehlerCode === 'otp_expired')
+            ? 'Dieser Bestätigungslink ist abgelaufen oder wurde schon benutzt. '
+              + 'Fordere hier einen neuen an – er gilt 24 Stunden.'
+            : 'Mit deinem Bestätigungslink hat etwas nicht geklappt. '
+              + 'Fordere hier einen neuen an.';
+        //  Adresse aufraeumen: ein Neuladen soll die Meldung nicht wiederholen.
+        try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { }
+    }
+
+    /*  Besuchersicht (19.10.2026): Kommt jemand von der Startseite und
+        ist noch angemeldet, wird er nicht ungefragt weitergeleitet.
+        Er sieht, als wer er angemeldet ist, und entscheidet selbst:
+        weiter mit dem Konto oder abmelden.  */
+    async function nochAngemeldet() {
+        if (!(WS.besuchersicht && WS.besuchersicht())) return false;
+        var u = null;
+        try { u = await WS.nutzer(); } catch (e) { u = null; }
+        if (!u) return false;
+
+        var w = params.get('weiter');
+        var ziel = w && /^[a-z0-9_-][a-z0-9._-]*(\.html)?(?=$|[?#])/i.test(w) ? w : 'app.html';
+
+        titel.innerHTML = 'Du bist noch <span>angemeldet.</span>';
+        lead.textContent = 'Die Startseite zeigt dir Werkstudia so, wie Besucher es sehen. '
+            + 'Dein Konto ist auf diesem Gerät weiter angemeldet.';
+        form.parentNode.hidden = true;
+        wechsel.hidden = true;
+
+        var kasten = document.getElementById('ws-noch-angemeldet');
+        var weiterKnopf = document.getElementById('ws-noch-weiter');
+        var abKnopf = document.getElementById('ws-noch-ab');
+        var abStatus = document.getElementById('ws-noch-status');
+
+        document.getElementById('ws-noch-mail').textContent = u.email || 'deinem Konto';
+        weiterKnopf.href = ziel;
+        weiterKnopf.textContent = ziel === 'app.html' ? 'Zu meinem Bereich' : 'Weiter mit meinem Konto';
+        weiterKnopf.addEventListener('click', function () { WS.besucherAus(); });
+
+        abKnopf.addEventListener('click', async function () {
+            WS.laedt(abKnopf, true, 'Einen Moment …', 'Abmelden');
+            try {
+                await WS.db().auth.signOut();
+                //  Frisch laden: Jetzt steht das normale Formular da.
+                location.replace(location.href);
+            } catch (e) {
+                WS.laedt(abKnopf, false, 'Einen Moment …', 'Abmelden');
+                WS.melde(abStatus, 'Das hat gerade nicht geklappt. Versuch es noch einmal.', 'error');
+            }
+        });
+
+        kasten.hidden = false;
+        return true;
+    }
+
+    // Wer schon angemeldet ist, muss sich nicht nochmal anmelden
+    var wirdWeitergeleitet = false;
+
+    nochAngemeldet().then(function (kasten) {
+        if (kasten) return true;
+        return WS.schonAngemeldetWeiterleiten();
+    }).then(function (weg) {
+        if (weg) { wirdWeitergeleitet = true; return; }
+        //  Erst fragen, wann die Anmeldung oeffnet - der Fusstext
+        //  haengt davon ab. Antwortet die Datenbank nicht, bleibt es
+        //  beim Vorstart-Text.
+        return WS.anmeldungStand().then(function (s) {
+            if (s) stand = { offen: !!s.offen, warteliste: !!s.warteliste, ab: datumLang(s.ab) || '1. Februar 2027' };
+        });
+    }).then(function () {
+        if (wirdWeitergeleitet) return;
+        zeichne();
+        if (linkFehler) {
+            WS.melde(status, linkFehler, 'error');
+        } else if (/[?&]geaendert=1/.test(such)) {
+            WS.melde(status, 'Dein Passwort ist ge\u00e4ndert. Melde dich jetzt damit an.', 'success');
+        }
+    });
+
+})();
+</script>
+
+<script src="bewegung.js"></script>
+<script src="/design.js" defer data-design></script>
+<script src="/design-app.js" defer data-design></script>
+</body>
+</html>

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Bestätige deinen Platz auf der Werkstudia-Warteliste.">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Anmeldung bestätigen | Werkstudia</title>
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="96x96" href="favicon-96.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="manifest" href="site.webmanifest">
+    <meta name="theme-color" content="#0C1A2C" data-vorher="#031b26">
+    <link rel="stylesheet" href="style.css">
+    <!-- design: Anfang -->
+    <link rel="preload" href="/schrift/bricolage.woff" as="font" type="font/woff" crossorigin>
+    <link rel="preload" href="/schrift/figtree.woff" as="font" type="font/woff" crossorigin>
+    <link rel="stylesheet" href="/design.css">
+    <!-- design: Ende -->
+</head>
+
+<body class="ws-body" id="top">
+
+    <header class="site-header">
+        <a href="/" class="logo-link" aria-label="Zur Startseite">
+            <img class="logo" src="logo.png" alt="Werkstudia Logo">
+        </a>
+    </header>
+
+    <main class="ws-page">
+
+        <section class="ws-auth">
+            <div class="ws-auth-box">
+
+                <p class="ws-kicker" id="ws-kicker">Einen Moment</p>
+                <h1 id="ws-titel">Wird geprüft <span>…</span></h1>
+                <p class="ws-auth-lead" id="ws-text">
+                    Wir sehen kurz nach, ob dein Link noch gültig ist.
+                </p>
+
+                <div class="ws-hero-actions" id="ws-aktionen" hidden>
+                    <a class="ws-btn ws-btn-primary" href="/">Zur Startseite</a>
+                    <a class="ws-btn ws-btn-secondary" href="/faq">Häufige Fragen</a>
+                </div>
+
+                <p class="ws-auth-foot" id="ws-fuss" hidden></p>
+
+            </div>
+        </section>
+
+    </main>
+
+<script src="/vendor/supabase-js-2.117.3.js"></script>
+<script src="config.js"></script>
+<script src="zaehler.js"></script>
+<script>
+(function () {
+
+    var kicker   = document.getElementById('ws-kicker');
+    var titel    = document.getElementById('ws-titel');
+    var text     = document.getElementById('ws-text');
+    var aktionen = document.getElementById('ws-aktionen');
+    var fuss     = document.getElementById('ws-fuss');
+
+    function zeige(k, t, beschreibung, fusstext) {
+        kicker.textContent = k;
+        titel.innerHTML = t;
+        text.textContent = beschreibung;
+        aktionen.hidden = false;
+        if (fusstext) { fuss.innerHTML = fusstext; fuss.hidden = false; }
+    }
+
+    var token = new URLSearchParams(location.search).get('token');
+    var gueltig = token && /^[0-9a-f-]{36}$/i.test(token);
+
+    if (!gueltig) {
+        zeige('Link unvollständig',
+              'Da fehlt<span>etwas.</span>',
+              'Der Link ist nicht vollständig. Das passiert manchmal, wenn ein E-Mail-Programm ihn umbricht. Kopier ihn am besten komplett aus der Mail in die Adresszeile.',
+              'Klappt es weiterhin nicht? Schreib uns an <a href="mailto:kontakt@werkstudia.de">kontakt@werkstudia.de</a>.');
+        return;
+    }
+
+    var cfg = window.WERKSTUDIA_CONFIG || {};
+
+    if (!window.supabase || !cfg.supabaseUrl || !cfg.supabaseKey) {
+        zeige('Gerade nicht erreichbar',
+              'Kurzer<span>Aussetzer.</span>',
+              'Wir können deinen Link im Moment nicht prüfen. Versuch es in ein paar Minuten noch einmal – der Link bleibt gültig.',
+              null);
+        return;
+    }
+
+    var client = window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseKey);
+
+    client.rpc('warteliste_bestaetigen', { p_token: token }).then(function (res) {
+
+        if (res.error) {
+            zeige('Etwas ging schief',
+                  'Das hat nicht<span>geklappt.</span>',
+                  'Beim Bestätigen ist ein Fehler aufgetreten. Versuch den Link später noch einmal.',
+                  'Wenn es dabei bleibt: <a href="mailto:kontakt@werkstudia.de">kontakt@werkstudia.de</a>');
+            return;
+        }
+
+        if (res.data === 'bestaetigt') {
+            zeige('Bestätigt',
+                  'Dein Platz<span>ist sicher.</span>',
+                  'Wir melden uns bei dir, sobald Werkstudia startet. Bis dahin hörst du nichts von uns – versprochen.',
+                  'Kennst du jemanden, dem die Suche auch auf die Nerven geht? <a href="/warteliste">Schick ihm den Link.</a>');
+            return;
+        }
+
+        if (res.data === 'bereits') {
+            zeige('Schon bestätigt',
+                  'Alles<span>längst erledigt.</span>',
+                  'Diesen Link hast du bereits benutzt. Du stehst auf der Liste und bekommst Bescheid, sobald es losgeht.',
+                  null);
+            return;
+        }
+
+        zeige('Link nicht gefunden',
+              'Dieser Link<span>gilt nicht mehr.</span>',
+              'Vielleicht wurde der Eintrag gelöscht, oder der Link stammt aus einer sehr alten Mail. Trag dich einfach neu ein, das dauert zehn Sekunden.',
+              '<a href="/warteliste">Zur Warteliste</a>');
+    });
+
+})();
+</script>
+
+<script src="/design.js" defer data-design></script>
+</body>
+</html>

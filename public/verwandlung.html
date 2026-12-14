@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Verwandlung · Werkstudia</title>
+<style>
+@font-face{font-family:'BG';src:url('/schrift/bricolage.woff') format('woff');font-weight:200 800;font-stretch:75% 100%}
+@font-face{font-family:'FT';src:url('/schrift/figtree.woff') format('woff');font-weight:300 900}
+:root{--canvas:#EEEDE9;--ink:#0E0E0E;--white:#FFFFFF;--green:#2EDDA4;--muted:#6B6B66;--line:#DAD9D4}
+html,body{margin:0;background:var(--canvas);overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:1080px;height:1920px;background:var(--canvas);transform-origin:0 0;font-family:'FT',system-ui,sans-serif;color:var(--ink);overflow:hidden;-webkit-font-smoothing:antialiased}
+.wm{position:absolute;left:50%;top:150px;transform:translateX(-50%);padding:26px 44px;border-radius:999px;background:#0E0E0E;line-height:0;overflow:hidden}
+.wm img{height:200px;width:auto;display:block;margin:-71px -17px}
+#shape{position:absolute;overflow:hidden;background:var(--ink)}
+.L{position:absolute;left:50%;top:50%;opacity:0}
+.cap{position:absolute;left:60px;right:60px;top:1350px;height:100px;overflow:hidden;text-align:center}
+.cap div{position:absolute;left:0;right:0;top:0;font:700 62px/100px 'BG',sans-serif;font-stretch:88%;letter-spacing:-.025em;white-space:nowrap}
+#cursor{position:absolute;left:0;top:0;width:52px;height:52px;pointer-events:none}
+.rip{position:absolute;border-radius:50%;border:4px solid var(--ink);opacity:0;pointer-events:none}
+.tab{font-variant-numeric:tabular-nums}
+/* Ebenen */
+.btnL{width:620px;height:140px;display:grid;place-items:center;color:#fff;font:600 44px 'FT';letter-spacing:-.01em}
+.loadL{width:140px;height:140px}
+.chkL{width:140px;height:140px}
+.srchL{width:900px;height:140px;display:flex;align-items:center;gap:26px;padding:0 50px;box-sizing:border-box;font:500 46px 'FT'}
+.srchL .car{display:inline-block;width:4px;height:52px;background:var(--ink);margin-left:3px;vertical-align:-8px}
+.sldL{width:900px;height:340px;box-sizing:border-box;padding:52px 56px}
+.sldL .q{font:500 34px 'FT';color:var(--muted)}
+.sldL .v{font:700 92px/1.1 'BG';letter-spacing:-.03em;margin-top:8px}
+.sldL .v small{font:600 38px 'FT';color:var(--muted);letter-spacing:0;margin-left:8px}
+.trk{position:absolute;left:56px;right:56px;top:232px;height:16px;border-radius:8px;background:#E7E6E1}
+.fill{position:absolute;left:0;top:0;height:16px;border-radius:8px;background:var(--green)}
+.knob{position:absolute;top:-22px;width:60px;height:60px;margin-left:-30px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 4px var(--ink)}
+.jobL{width:900px;height:600px;box-sizing:border-box;padding:52px 56px}
+.jobL .t{font:700 52px/1.08 'BG';letter-spacing:-.025em;max-width:640px}
+.jobL .m{font:500 32px 'FT';color:var(--muted);margin-top:14px}
+.star{position:absolute;right:56px;top:56px;width:88px;height:88px;border-radius:50%;box-shadow:inset 0 0 0 3px var(--line);display:grid;place-items:center}
+.pass{margin-top:48px;padding:28px 30px;border-radius:28px;background:#F4F4F1}
+.pass .k{display:flex;align-items:baseline;gap:16px}
+.pass .z{font:800 64px/1 "BG";letter-spacing:-.03em;min-width:196px;display:inline-block}
+.pass .w{font:600 32px 'FT';color:var(--muted)}
+.bar{height:14px;border-radius:7px;background:#E2E1DC;margin-top:20px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:7px;background:var(--green)}
+.gr{display:flex;gap:14px;align-items:center;font:500 30px 'FT';margin-top:18px}
+.gr b{font-weight:700}
+.ok{width:36px;height:36px;border-radius:50%;background:var(--green);display:grid;place-items:center;flex:none}
+.memL{width:220px;height:220px;display:grid;place-items:center}
+.dlgL{width:900px;height:480px;box-sizing:border-box;padding:52px 56px}
+.dlgL .k{font:600 30px 'FT';color:var(--muted)}
+.dlgL .t{font:700 64px/1.05 'BG';letter-spacing:-.03em;margin-top:12px}
+.dlgL .m{font:500 32px 'FT';color:var(--muted);margin-top:14px}
+.dlgL .bt{position:absolute;left:56px;right:56px;bottom:56px;display:flex;gap:20px}
+.dlgL .bt div{height:100px;border-radius:50px;display:grid;place-items:center;font:600 36px 'FT'}
+.dlgL .ja{width:380px;background:var(--ink);color:#fff}
+.dlgL .nn{width:300px;box-shadow:inset 0 0 0 3px var(--line)}
+.bewL{width:460px;height:140px;display:flex;align-items:center;justify-content:center;gap:20px;font:600 46px 'FT'}
+.dayL{width:900px;height:140px;display:flex;align-items:center;justify-content:space-between;padding:0 54px;box-sizing:border-box;color:#fff}
+.dayL .lb{font:700 46px 'FT';width:200px}
+.dayL .sg{display:flex;gap:12px}
+.dayL .sg i{width:62px;height:18px;border-radius:9px;background:#3A3A38}
+.falL{width:720px;height:140px;display:flex;align-items:center;justify-content:center;gap:22px;color:#fff;font:600 46px 'FT'}
+.stL{width:940px;height:140px}
+.stL .ind{position:absolute;top:14px;height:112px;border-radius:56px;background:var(--ink)}
+.stL .lab{position:absolute;top:0;height:140px;width:230px;display:grid;place-items:center;font:600 32px 'FT'}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="wm"><img src="/logo.png" alt="Werkstudia"></div>
+  <div id="shape">
+    <div class="L btnL" id="Lbtn">Auf die Warteliste</div>
+    <div class="L loadL" id="Lload"><svg width="140" height="140" viewBox="0 0 140 140"><circle cx="70" cy="70" r="34" fill="none" stroke="#3A3A38" stroke-width="7"/><circle id="arc" cx="70" cy="70" r="34" fill="none" stroke="#2EDDA4" stroke-width="7" stroke-linecap="round" stroke-dasharray="60 214"/></svg></div>
+    <div class="L chkL" id="Lchk"><svg width="140" height="140" viewBox="0 0 140 140"><path id="chk" d="M44 72 L62 90 L97 52" fill="none" stroke="#0E0E0E" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="80" stroke-dashoffset="80"/></svg></div>
+    <div class="L srchL" id="Lsrch"><svg width="48" height="48" viewBox="0 0 48 48"><circle cx="21" cy="21" r="13" fill="none" stroke="#0E0E0E" stroke-width="4"/><path d="M31 31 L41 41" stroke="#0E0E0E" stroke-width="4" stroke-linecap="round"/></svg><span><span id="typed"></span><span class="car" id="caret"></span><span id="ph" style="color:#9A9993">Stellen suchen</span></span></div>
+    <div class="L sldL" id="Lsld"><div class="q">Wie viel willst du arbeiten?</div><div class="v tab"><span id="hrs">20</span><small>Std. pro Woche</small></div><div class="trk"><div class="fill" id="fill"></div><div class="knob" id="knob"></div></div></div>
+    <div class="L jobL" id="Ljob"><div class="t">Werkstudent Marketing</div><div class="m">(m/w/d) · Muster GmbH · Hamburg · Hybrid</div>
+      <div class="star" id="starB"><svg width="46" height="46" viewBox="0 0 48 48"><path id="starP" d="M24 5 L29.6 17.6 L43 18.9 L32.9 28 L35.8 41.3 L24 34.4 L12.2 41.3 L15.1 28 L5 18.9 L18.4 17.6 Z" fill="none" stroke="#0E0E0E" stroke-width="3.5" stroke-linejoin="round"/></svg></div>
+      <div class="pass"><div class="k"><span class="z tab" id="pz">0 %</span><span class="w">passt sehr gut</span></div><div class="bar"><i id="pb"></i></div>
+        <div class="gr" id="g1"><span class="ok"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M5 10.5 L8.5 14 L15 6.5" fill="none" stroke="#0E0E0E" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><b>Stunden</b> 12 h passen in deine 12 h.</div>
+        <div class="gr" id="g2"><span class="ok"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M5 10.5 L8.5 14 L15 6.5" fill="none" stroke="#0E0E0E" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><b>Ort</b> Die Stelle ist in Hamburg.</div></div></div>
+    <div class="L memL" id="Lmem"><svg width="104" height="104" viewBox="0 0 48 48"><path d="M24 5 L29.6 17.6 L43 18.9 L32.9 28 L35.8 41.3 L24 34.4 L12.2 41.3 L15.1 28 L5 18.9 L18.4 17.6 Z" fill="#0E0E0E" stroke="#0E0E0E" stroke-width="3.5" stroke-linejoin="round"/></svg></div>
+    <div class="L dlgL" id="Ldlg"><div class="k">Kurze Rückfrage</div><div class="t">Hast du dich beworben?</div><div class="m">Werkstudent Marketing (m/w/d)</div><div class="bt"><div class="ja" id="ja">Ja, abgeschickt</div><div class="nn">Noch nicht</div></div></div>
+    <div class="L bewL" id="Lbew"><svg width="44" height="44" viewBox="0 0 20 20"><path d="M4.5 10.5 L8.5 14.5 L15.5 6" fill="none" stroke="#0E0E0E" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Beworben</div>
+    <div class="L dayL" id="Lday"><span class="lb tab" id="dlb">Tag 1</span><span class="sg" id="sg"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+    <div class="L falL" id="Lfal"><svg id="bell" width="52" height="52" viewBox="0 0 48 48"><path d="M12 33 V22 a12 12 0 0 1 24 0 V33 L39 37 H9 Z" fill="none" stroke="#2EDDA4" stroke-width="3.5" stroke-linejoin="round"/><path d="M20 41 a4 4 0 0 0 8 0" fill="none" stroke="#2EDDA4" stroke-width="3.5" stroke-linecap="round"/></svg>Nachfassen fällig</div>
+    <div class="L stL" id="Lst"><div class="ind" id="ind"></div><div class="lab" style="left:10px">Beworben</div><div class="lab" style="left:240px">Nachgefasst</div><div class="lab" style="left:470px">Gespräch</div><div class="lab" style="left:700px">Zusage</div></div>
+  </div>
+  <div class="cap" id="cap"></div>
+  <div class="rip" id="rip"></div>
+  <svg id="cursor" viewBox="0 0 52 52"><path d="M10 6 L10 42 L19.5 33 L26 46.5 L32.5 43.5 L26 30.5 L39 30.5 Z" fill="#0E0E0E" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg>
+</div>
+<script>
+(function(){
+var B=60/97, BARS=8, D=BARS*4*B, CX=540, CY=860;
+var INK=[14,14,14], WH=[255,255,255], GR=[46,221,164];
+function $(id){return document.getElementById(id);}
+/* Feder: geschlossene Sprungantwort, Dämpfung .8 -> höchstens ~1,5 % Überschwingen */
+function sp(t,w,z){if(t<=0)return 0;w=w||17;z=z||.8;var wd=w*Math.sqrt(1-z*z);return 1-Math.exp(-z*w*t)*(Math.cos(wd*t)+z*w/wd*Math.sin(wd*t));}
+function trk(keys,t){var v=keys[0][1];for(var i=1;i<keys.length;i++)v+=(keys[i][1]-keys[i-1][1])*sp(t-keys[i][0]*B,keys[i][2]);return v;}
+function trkC(keys,t){var o=[0,1,2].map(function(c){return Math.max(0,Math.min(255,trk(keys.map(function(k){return [k[0],k[1][c],k[2]];}),t)));});return 'rgb('+o.map(Math.round).join(',')+')';}
+function clamp(x,a,b){return Math.max(a,Math.min(b,x));}
+function ease(u){u=clamp(u,0,1);return u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;}
+function eo(u){u=clamp(u,0,1);return 1-Math.pow(1-u,3);}
+
+/* Form-Zustände [Schlag, Breite, Höhe, Radius, Farbe, Rand] */
+var S=[[0,620,140,70,INK,0],[2.5,140,140,70,INK,0],[4,140,140,70,GR,0],[6,900,140,70,WH,1],[9,900,340,48,WH,1],[13,900,600,48,WH,1],[16.5,220,220,110,GR,0],[19,900,480,48,WH,1],[21.5,460,140,70,GR,0],[23,900,140,70,INK,0],[26.5,720,140,70,INK,0],[28,940,140,70,WH,1],[30.5,620,140,70,INK,0]];
+function col(i){return S.map(function(s){return [s[0],s[i]];});}
+var KW=col(1),KH=col(2),KR=col(3),KC=col(4),KB=col(5);
+var KP=[[0,1],[2,.95,40],[2.22,1,22],[21,1],[21,.97,40],[21.2,1,22],[27.5,1],[27.5,.96,40],[27.7,1,22]];
+
+/* Ebenen: [id, an, aus] in Schlägen */
+var LY=[['Lbtn',-1,2.2],['Lbtn',30.7,33],['Lload',2.45,3.95],['Lchk',4,5.85],['Lsrch',6.15,8.9],['Lsld',9.2,12.9],['Ljob',13.25,16.4],['Lmem',16.6,18.85],['Ldlg',19.25,21.35],['Lbew',21.6,22.9],['Lday',23.2,26.35],['Lfal',26.6,27.9],['Lst',28.15,30.4]];
+
+/* Untertitel */
+var CAP=[[0,'Start am 1. Februar 2027.'],[4,'Du stehst auf der Liste.'],[6,'Nur Werkstudentenstellen.'],[9,'Sag, wie viele Stunden du hast.'],[13,'Wie gut die Stelle passt.'],[16.5,'Merken.'],[19,'Ein Klick ist keine Bewerbung.'],[23,'Wenn eine Woche nichts kommt.'],[28,'Alle Bewerbungen an einem Ort.'],[30.5,'Start am 1. Februar 2027.']];
+var cap=$('cap');CAP.forEach(function(c){var d=document.createElement('div');d.textContent=c[1];cap.appendChild(d);c.el=d;});
+
+/* Cursor-Wegpunkte [Schlag, x, y] — Spitze des Pfeils */
+var TRK0=146, TRK1=934, TRKY=CY-170+240;
+var CP=[[0,1180,1560],[1.3,600,890],[2.4,600,890],[3.6,860,1180],[9.4,860,1180],[10.2,TRK1,TRKY],[10.45,TRK1,TRKY],[12.05,TRK0+(12-5)/15*(TRK1-TRK0),TRKY],[12.6,TRK0+(12-5)/15*(TRK1-TRK0),TRKY],[13.6,700,1250],[14.8,700,1250],[15.7,890,660],[16.4,890,660],[17.6,780,1120],[19.6,780,1120],[20.5,330,994],[21.5,330,994],[22.6,820,1220],[26.8,820,1220],[27.3,600,872],[27.9,600,872],[30.2,1180,1560],[32,1180,1560]];
+var CLK=[2,16,21,27.5]; var DRAG=[10.45,12.05];
+function cursorAt(b){
+  for(var i=0;i<CP.length-1;i++){var a=CP[i],c=CP[i+1];if(b>=a[0]&&b<=c[0]){
+    var u=ease((b-a[0])/(c[0]-a[0])),dx=c[1]-a[1],dy=c[2]-a[2],L=Math.hypot(dx,dy),arc=L?.1*L*Math.sin(Math.PI*u):0;
+    var draggin=(a[0]===DRAG[0]);if(draggin)arc=0;
+    return [a[1]+dx*u-dy/(L||1)*arc, a[2]+dy*u+dx/(L||1)*arc];}}
+  return [CP[0][1],CP[0][2]];}
+
+function on(b,a,z){var t1=(b-a)*B,t2=(z-b)*B;var i=eo(t1/.2),o=eo(t2/.12);return Math.min(i,o);}
+
+var shape=$('shape'),Ls={};LY.forEach(function(l){Ls[l[0]]=$(l[0]);});
+var cur=$('cursor'),rip=$('rip'),sg=[].slice.call($('sg').children);
+
+function seek(t){
+  t=((t%D)+D)%D; var b=t/B;
+  /* Form */
+  var w=trk(KW,t),h=trk(KH,t),r=trk(KR,t),ps=trk(KP,t),br=clamp(trk(KB,t),0,1);
+  shape.style.width=w+'px';shape.style.height=h+'px';shape.style.left=(CX-w/2)+'px';shape.style.top=(CY-h/2)+'px';
+  shape.style.borderRadius=Math.max(0,r)+'px';shape.style.background=trkC(KC,t);
+  shape.style.boxShadow=br>0.01?'inset 0 0 0 3px rgba(14,14,14,'+(0.12*br).toFixed(3)+')':'none';
+  shape.style.transform=ps!==1?'scale('+ps.toFixed(4)+')':'';
+  /* Ebenen */
+  var op={};LY.forEach(function(l){op[l[0]]=Math.max(op[l[0]]||0,b>=l[1]&&b<l[2]?on(b,l[1],l[2]):0);});
+  for(var k in op){var e=Ls[k],o=op[k];e.style.opacity=o.toFixed(3);e.style.visibility=o<.002?'hidden':'visible';e.style.transform='translate(-50%,-50%) scale('+(0.965+0.035*o).toFixed(4)+')';}
+  /* Lader */
+  $('arc').setAttribute('transform','rotate('+(t*420%360)+' 70 70)');
+  /* Haken */
+  $('chk').setAttribute('stroke-dashoffset',(80*(1-eo((b-4.1)/1.1))).toFixed(1));
+  /* Tippen: eine Taste pro Sechzehntel */
+  var word='Marketing',n=clamp(Math.floor((b-6.75)*4)+1,0,word.length);
+  $('typed').textContent=word.slice(0,n);$('ph').style.display=n?'none':'';
+  $('caret').style.opacity=(n<word.length||Math.floor(b*2)%2===0)?1:0;
+  /* Cursor */
+  var p=cursorAt(b>=32?0:b);
+  cur.style.transform='translate('+(p[0]-10)+'px,'+(p[1]-6)+'px)';
+  /* Regler: Knopf folgt direkt dem Cursor */
+  var kx=b<DRAG[0]?TRK1:(b<DRAG[1]?p[0]:CP[8][1]);
+  var lx=kx-TRK0; $('knob').style.left=lx+'px'; $('fill').style.width=lx+'px';
+  var held=b>=DRAG[0]&&b<DRAG[1]+.15;$('knob').style.transform='scale('+(1+0.14*trk([[0,0],[DRAG[0],1,30],[DRAG[1]+.1,0,30]],t)).toFixed(3)+')';
+  $('hrs').textContent=Math.round(5+lx/(TRK1-TRK0)*15);
+  /* Passung */
+  var pv=eo((b-13.9)/1.6);$('pz').textContent=Math.round(100*pv)+' %';$('pb').style.width=(100*trk([[0,0],[13.9,1,9]],t)).toFixed(2)+'%';
+  [['g1',14.6],['g2',15.1]].forEach(function(g){var o=eo((b-g[1])/.4);var e=$(g[0]);e.style.opacity=o;e.style.transform='translateY('+(14*(1-o))+'px)';});
+  var sf=b>=16;$('starP').setAttribute('fill',sf?'#0E0E0E':'none');$('starB').style.background=sf?'#2EDDA4':'transparent';
+  $('starB').style.transform='scale('+(1-0.12*trk([[0,0],[16,1,40],[16.15,0,24]],t)).toFixed(3)+')';
+  /* Dialog-Knopf */
+  $('ja').style.transform='scale('+(1-0.05*trk([[0,0],[21,1,40],[21.15,0,24]],t)).toFixed(3)+')';
+  /* Tage: einer pro Achtel */
+  var d=clamp(Math.floor((b-23.5)*2)+1,1,7);$('dlb').textContent='Tag '+d;
+  sg.forEach(function(s,i){var a=eo((b-(23.5+i*.5))/.25);s.style.background=a>0?'rgb('+[58+(46-58)*a,58+(221-58)*a,56+(164-56)*a].map(Math.round).join(',')+')':'#3A3A38';});
+  /* Glocke */
+  var bt=(b-26.6)*B;$('bell').style.transform=bt>0?'rotate('+(12*Math.exp(-bt*6)*Math.sin(bt*28)).toFixed(2)+'deg)':'';
+  /* Status: Anzeige mit zwei Kanten (vorne schneller als hinten) */
+  var pos=[[0,0],[28.3,1],[29,2],[29.75,3]];
+  function edge(wf){var v=pos[0][1];for(var i=1;i<pos.length;i++){var dv=pos[i][1]-pos[i-1][1];v+=dv*sp(t-pos[i][0]*B,wf);}return v;}
+  var fast=edge(26),slow=edge(13),lead=Math.max(fast,slow),trail=Math.min(fast,slow);
+  var ind=$('ind');ind.style.left=(10+trail*230)+'px';ind.style.width=(230+(lead-trail)*230)+'px';
+  var zg=clamp(trk([[0,0],[29.9,1,20]],t),0,1);ind.style.background='rgb('+[14+(46-14)*zg,14+(221-14)*zg,14+(164-14)*zg].map(Math.round).join(',')+')';
+  [].forEach.call($('Lst').querySelectorAll('.lab'),function(l,i){var c=Math.abs((fast+slow)/2-i)<.5;l.style.color=c?(i===3&&zg>.5?'#0E0E0E':'#fff'):'#0E0E0E';});
+  /* Klick-Wellen */
+  var ro=0,rs=0,rc=null;CLK.forEach(function(c){var dt=(b-c)*B;if(dt>=0&&dt<.45){ro=1-dt/.45;rs=eo(dt/.45);rc=cursorAt(c);}});
+  if(rc){var R=24+56*rs;rip.style.opacity=(ro*.5).toFixed(3);rip.style.width=rip.style.height=(2*R)+'px';rip.style.left=(rc[0]-R-4)+'px';rip.style.top=(rc[1]-R-4)+'px';}else rip.style.opacity=0;
+  /* Untertitel rollen auf dem Schlag */
+  CAP.forEach(function(c,i){var nx=CAP[i+1]?CAP[i+1][0]:99;var inn=eo((b-c[0])/.45),out=eo((b-nx)/.35);if(c[0]===0&&b>=CAP[CAP.length-1][0]){inn=0;}
+    var y=(1-inn)*100-out*100;c.el.style.transform='translateY('+y.toFixed(1)+'px)';c.el.style.opacity=(b>=c[0]&&b<nx+1)?(inn*(1-out)).toFixed(3):0;});
+  if(b<.45){var f=CAP[0];f.el.style.transform='translateY(0)';f.el.style.opacity=1;}
+}
+window.seek=seek;window.DUR=D;window.BEAT=B;
+
+/* Live: Endlosschleife, Größe passt sich an, ruhige Fassung bei reduzierter Bewegung */
+function fit(){var s=Math.min(innerWidth/1080,innerHeight/1920);var st=$('stage');st.style.transform='translate('+((innerWidth-1080*s)/2)+'px,'+((innerHeight-1920*s)/2)+'px) scale('+s+')';}
+var render=/render/.test(location.search);
+if(!render){fit();addEventListener('resize',fit);
+  var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(rm){seek(0);}else{var t0=performance.now(),vis=true;
+    try{new IntersectionObserver(function(e){vis=e[0].isIntersecting;}).observe(document.body);}catch(e){}
+    (function loop(now){if(vis&&!document.hidden)seek((now-t0)/1000);requestAnimationFrame(loop);})(t0);}}
+else seek(0);
+})();
+</script>
+</body>
+</html>

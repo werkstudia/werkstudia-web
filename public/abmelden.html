@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="96x96" href="favicon-96.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <meta name="theme-color" content="#0C1A2C" data-vorher="#031b26">
+    <link rel="stylesheet" href="style.css">
+    <title>Keine Mails mehr | Werkstudia</title>
+    <!-- design: Anfang -->
+    <link rel="preload" href="/schrift/bricolage.woff" as="font" type="font/woff" crossorigin>
+    <link rel="preload" href="/schrift/figtree.woff" as="font" type="font/woff" crossorigin>
+    <link rel="stylesheet" href="/design.css">
+    <!-- design: Ende -->
+</head>
+
+<body class="ws-body ws-app d-mailziel" id="top">
+
+    <!-- Seit 30.10.2026: Kopf mit Logo, wie auf /warteliste -->
+    <header class="site-header">
+        <a href="/" class="logo-link" aria-label="Zur Startseite">
+            <img class="logo" src="logo.png" alt="Werkstudia Logo">
+        </a>
+    </header>
+
+    <main>
+        <div class="ws-flaeche" style="padding-top:70px">
+            <div class="ws-shell ws-shell-narrow">
+                <div class="ws-abmelden-karte" id="ws-abmelden">
+                    <p class="ws-abmelden-zeichen">✉️</p>
+                    <h1>Einen Moment …</h1>
+                    <p>Wir schalten deine Benachrichtigungen gerade ab.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+<script src="/vendor/supabase-js-2.117.3.js"></script>
+<script src="config.js"></script>
+<script src="zaehler.js"></script>
+<script src="abmelden.js"></script>
+
+<script src="/design.js" defer data-design></script>
+</body>
+</html>

@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Eine Form · Werkstudia</title>
+<!--
+  Film (01.11.2026), läuft als iframe auf einer Seite. Eigenes Aussehen,
+  deshalb in design-einbauen.py ausgenommen.
+  Umsetzung des Fliki-Prompts „One shape, twelve UI states“ (@twoclipping)
+  für Werkstudia: eine einzige Form, nie geschnitten, verwandelt sich im
+  Takt (120 BPM, 7 Takte = 14 s) durch den Weg einer Bewerbung.
+  Jeder Zustand wird in seek(t) allein aus der Zeit berechnet
+  (keine CSS-Übergänge, keine Zeitgeber). Letztes Bild = erstes Bild.
+  Ohne Ton (Website). Farben: Tinte = beworben, Grün = Gespräch,
+  Linie = gemerkt (Legende aus „Deine Woche“).
+-->
+<style>
+@font-face{font-family:"BG";src:url("/schrift/bricolage.woff") format("woff");font-weight:200 800;font-stretch:75% 100%}
+@font-face{font-family:"FT";src:url("/schrift/figtree.woff") format("woff");font-weight:300 900}
+:root{--paper:#F1F3F6;--ink:#0C1A2C;--muted:#4F5D6E;--line:#CDD5DF;--job:#2EDDA4;--job-ink:#05301F;--lecture:#DCE2EA}
+html,body{margin:0;height:100%;background:var(--paper);overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:1440px;height:1440px;background:var(--paper);transform-origin:0 0;overflow:hidden;font-family:"FT",system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+#cam{position:absolute;left:0;top:0;width:1440px;height:1440px;transform-origin:0 0}
+#shape{position:absolute;overflow:hidden;box-sizing:border-box}
+.L{position:absolute;inset:0;display:flex;align-items:center;box-sizing:border-box;opacity:0}
+.btn{justify-content:center;color:#fff;font:600 44px "FT";letter-spacing:-.01em}
+.srch{gap:26px;padding:0 50px;font:500 46px "FT"}
+.car{display:inline-block;width:4px;height:52px;background:var(--ink);margin-left:3px;vertical-align:-8px}
+.sld{flex-direction:column;align-items:stretch;justify-content:flex-start;padding:50px 56px}
+.sld .q{font:500 34px "FT";color:var(--muted)}
+.sld .v{font:800 96px/1.05 "BG";letter-spacing:-.03em;margin-top:6px;font-variant-numeric:tabular-nums}
+.sld .v small{font:600 38px "FT";color:var(--muted);letter-spacing:0;margin-left:10px}
+.trk{position:absolute;left:56px;right:56px;top:236px;height:16px;border-radius:8px;background:#E3E8EE}
+.fill{position:absolute;left:0;top:0;height:16px;border-radius:8px;background:var(--job)}
+.knob{position:absolute;top:-24px;height:64px;border-radius:32px;background:#fff;box-shadow:inset 0 0 0 4px var(--ink)}
+.job{flex-direction:column;align-items:stretch;justify-content:flex-start;padding:50px 56px}
+.tag{align-self:flex-start;font:700 22px "FT";letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border:2px solid var(--line);border-radius:999px;padding:6px 16px}
+.job .t{font:800 60px/1.04 "BG";letter-spacing:-.03em;margin-top:26px;max-width:760px}
+.job .m{font:500 32px "FT";color:var(--muted);margin-top:16px}
+.chips{display:flex;gap:14px;margin-top:40px}
+.chip{display:flex;align-items:center;gap:10px;padding:14px 22px;border-radius:999px;background:#E8FBF4;color:var(--job-ink);font:700 30px "FT"}
+.star{position:absolute;right:52px;top:46px;width:92px;height:92px;border-radius:50%;display:grid;place-items:center}
+.row{gap:28px;padding:0 50px;font:600 40px "FT"}
+.row .dot{width:22px;height:22px;border-radius:50%;flex:none}
+.row b{font-weight:800}
+.row .r{margin-left:auto;font:500 32px "FT";opacity:.75}
+.tog{margin-left:auto;width:120px;height:66px;border-radius:33px;position:relative;flex:none}
+.tog i{position:absolute;top:7px;height:52px;border-radius:26px;background:#fff}
+#grid{position:absolute;left:150px;top:350px;width:1140px;height:820px;opacity:0}
+.col{position:absolute;top:0;bottom:0;width:150px}
+.col span{position:absolute;top:0;left:0;right:0;text-align:center;font:700 30px "FT";color:var(--muted)}
+.col em{position:absolute;left:8px;right:8px;top:70px;bottom:0;border-radius:20px;background:#fff;box-shadow:inset 0 0 0 2px var(--line)}
+.lec{position:absolute;left:16px;right:16px;border-radius:14px;background:var(--lecture);font:600 20px/1.2 "FT";color:var(--muted);padding:12px;box-sizing:border-box}
+#kick{position:absolute;left:50%;top:84px;height:88px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 2px var(--line);display:flex;align-items:center;gap:16px;padding:0 34px 0 28px;transform:translateX(-50%);font:700 38px "FT";white-space:nowrap}
+#kick .d{width:16px;height:16px;border-radius:50%;background:var(--job);flex:none}
+#kick .w{position:relative;height:48px;overflow:hidden}
+#kick .w div{position:absolute;left:0;top:0;line-height:48px;white-space:nowrap}
+#hint{position:absolute;left:0;right:0;bottom:64px;height:44px;text-align:center;font:500 32px "FT";color:var(--muted)}
+#hint span{position:absolute;left:0;right:0;top:0}
+#h2{opacity:0;color:var(--ink);font-weight:700}
+.frage{flex-direction:column;align-items:flex-start;justify-content:center;padding:0 56px}
+.fk{display:flex;align-items:center;gap:12px;font:700 28px "FT";color:#2350F5}
+.fk i{width:16px;height:16px;border-radius:50%;background:#2350F5}
+.fq{font:800 56px/1.1 "BG";letter-spacing:-.03em;margin-top:12px}
+.fb{display:flex;gap:16px;margin-top:30px}
+.fy,.fn{height:72px;padding:0 32px;border-radius:36px;display:flex;align-items:center;font:600 30px "FT"}
+.fy{background:#0C1A2C;color:#fff}
+.fn{box-shadow:inset 0 0 0 3px #CDD5DF}
+#cursor{position:absolute;left:0;top:0;width:56px;height:56px;pointer-events:none}
+#rip{position:absolute;border-radius:50%;border:4px solid var(--ink);opacity:0;pointer-events:none}
+</style>
+<script>/* 05.12.2026 (Jans Fund): Film läuft erst, wenn er zur Hälfte im Bild ist; war er über 3 s weg, beginnt er von vorn. Zurück: dieses Skript löschen und die Uhr in los() zurücksetzen (Git). */
+window.__wsSicht=false;(function(){var weg=0;if(window.parent===window||!('IntersectionObserver' in window)){window.__wsSicht=true;return}
+new IntersectionObserver(function(e){var an=e[e.length-1].intersectionRatio>=.45;if(an&&!window.__wsSicht&&weg&&Date.now()-weg>3000)window.__wsNeu=1;if(!an&&window.__wsSicht)weg=Date.now();window.__wsSicht=an},{threshold:[0,.45,.6]}).observe(document.documentElement)})();</script>
+</head>
+<body>
+<div id="stage" aria-label="Film ohne Ton: eine Form verwandelt sich durch den Weg einer Bewerbung in Werkstudia" role="img">
+  <div id="cam">
+    <div id="grid"></div>
+    <div id="shape">
+      <div class="L btn" id="l-btn">Stelle finden</div>
+      <div class="L" id="l-load"><svg width="100%" height="100%" viewBox="0 0 120 120"><circle id="arc" cx="60" cy="60" r="26" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-dasharray="60 200"/></svg></div>
+      <div class="L srch" id="l-srch"><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#0C1A2C" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><span id="typed"></span></div>
+      <div class="L sld" id="l-sld"><div class="q">Stunden pro Woche</div><div class="v"><span id="hv">12</span><small>Stunden</small></div><div class="trk"><div class="fill" id="fill"></div><div class="knob" id="knob"></div></div></div>
+      <div class="L job" id="l-job">
+        <span class="tag">Beispiel</span>
+        <div class="t">Werkstudent Datenanalyse</div>
+        <div class="m">Beispiel Logistik GmbH · Köln · 20 Std.</div>
+        <div class="chips"><span class="chip" id="c1">✓ Studium</span><span class="chip" id="c2">✓ Ort</span><span class="chip" id="c3">✓ Stunden</span></div>
+        <div class="star" id="star"><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linejoin="round" id="starsvg"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-2.9-5.4 2.9 1.1-6L3.2 9.6l6.1-.8z"/></svg></div>
+      </div>
+      <div class="L row" id="l-gem"><span class="dot" style="box-shadow:inset 0 0 0 4px #0C1A2C"></span><b>Gemerkt</b><span class="r">Datenanalyse</span></div>
+      <div class="L frage" id="l-frage"><span class="fk"><i></i>Kurze Rückfrage</span><div class="fq">Hast du dich beworben?</div><div class="fb"><span class="fy" id="fy">Ja, abgeschickt</span><span class="fn">Nein, doch nicht</span></div></div>
+      <div class="L row" id="l-bew" style="color:#fff"><span class="dot" style="background:#fff"></span><b>Beworben</b><span class="r">heute</span></div>
+      <div class="L row" id="l-erin" style="color:#fff"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#2EDDA4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg><span>In 7 Tagen nachfassen</span><span class="tog" id="tog"><i id="togk"></i></span></div>
+      <div class="L row" id="l-ges" style="color:#05301F"><span class="dot" style="background:#05301F"></span><b>Im Gespräch</b><span class="r">Do · 14 Uhr</span></div>
+      <div class="L" id="l-blk" style="flex-direction:column;align-items:flex-start;justify-content:flex-start;padding:16px;color:#05301F;font:700 22px/1.15 'FT'"><span>Gespräch</span><span style="font-weight:500">14 Uhr</span></div>
+    </div>
+    <div id="rip"></div>
+    <svg id="cursor" viewBox="0 0 28 28"><path d="M5 3l16 9.6-7 1.6-3.6 6.6z" fill="#0C1A2C" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/></svg>
+  </div>
+  <div id="kick"><span class="d"></span><span class="w" id="kw"></span></div>
+  <div id="hint"><span id="h1">Beispiel · so begleitet Werkstudia eine Bewerbung</span><span id="h2">Das Gespräch passt zwischen deine Vorlesungen.</span></div>
+</div>
+<script>
+(function(){
+var D=16, B=0.5;                       // 120 BPM: ein Schlag = 0,5 s, 32 Schläge
+var $=function(i){return document.getElementById(i)};
+// --- Feder als geschlossene Sprungantwort (rein zeitabhängig) ---
+function step(dt,w,z){ if(dt<=0)return 0; w=w||17; z=Math.min(z||0.8,0.97); var wd=w*Math.sqrt(1-z*z);
+  return 1-Math.exp(-z*w*dt)*(Math.cos(wd*dt)+(z*w/wd)*Math.sin(wd*dt)); }
+// Wert mit vielen Zielen = Summe je einer Feder pro Wechsel
+function spr(keys,t,w,z){ var v=keys[0][1]; for(var i=1;i<keys.length;i++){ v+=(keys[i][1]-keys[i-1][1])*step(t-keys[i][0],w,z);} return v; }
+function ease(x){x=Math.max(0,Math.min(1,x));return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2}
+function lin(keys,t){ if(t<=keys[0][0])return keys[0].slice(1); for(var i=1;i<keys.length;i++){ if(t<keys[i][0]){var a=keys[i-1],b=keys[i],e=ease((t-a[0])/(b[0]-a[0]));return a.slice(1).map(function(v,k){return v+(b[k+1]-v)*e});}} return keys[keys.length-1].slice(1); }
+function hex(h){return [parseInt(h.substr(1,2),16),parseInt(h.substr(3,2),16),parseInt(h.substr(5,2),16)]}
+function cl(v,a,b){return Math.max(a,Math.min(b,v))}
+
+var INK='#0C1A2C',WHITE='#FFFFFF',JOB='#2EDDA4';
+var CX=720,CY=780;
+// Woche: Spalte Do (Index 3), 14 Uhr
+var GX=150,GY=350,CW=163,TOP=70,HH=(820-TOP)/12;   // 8-20 Uhr
+var BX=GX+3*CW+8+16+ (150-16-32)/2, BW=150-16-32+0, BY=GY+TOP+(14-8)*HH;
+var bcx=GX+3*CW+75, bcy=BY+HH*1.2/2+HH*0.3;
+// --- Zustände: [Zeit, Breite, Höhe, Rundung, Farbe, Rand, Mitte x, Mitte y, Zoom] ---
+var S=[
+ [0,      520,120,60, INK,0, CX,CY, 2.1],
+ [2*B,    120,120,60, INK,0, CX,CY, 2.4],
+ [3*B,   1000,120,60, WHITE,4, CX,CY, 1.32],
+ [5.5*B, 1000,300,44, WHITE,4, CX,CY, 1.32],
+ [8.5*B, 1000,470,44, WHITE,4, CX,CY, 1.3],
+ [13*B,  1000,150,75, WHITE,4, CX,CY, 1.36],
+ [14.5*B,1000,330,44, WHITE,4, CX,CY, 1.3],
+ [17.5*B,1000,150,75, INK,0, CX,CY, 1.36],
+ [19.5*B,1000,150,75, INK,0, CX,CY, 1.36],
+ [22*B,  1000,150,75, JOB,0, CX,CY, 1.36],
+ [23.5*B, 118,HH*1.5,18, JOB,0, bcx,bcy, 1.12],
+ [27.5*B, 118,HH*1.5,18, JOB,0, bcx,bcy, 1.12],
+ [28.5*B, 520,120,60, INK,0, CX,CY, 2.1]
+];
+function key(i){return S.map(function(s){return [s[0],s[i]]})}
+var KW=key(1),KH=key(2),KR=key(3),KB=key(5),KX=key(6),KY=key(7),KZ=key(8);
+var KC=[0,1,2].map(function(c){return S.map(function(s){return [s[0],hex(s[4])[c]]})});
+// Kamera folgt der Form, aber in der Woche zur Mitte des Rasters
+var KCX=S.map(function(s){return [s[0], s[8]<1.2?CX:s[6]]}), KCY=S.map(function(s){return [s[0], s[8]<1.2?GY+410:s[7]]});
+
+// Ebenen: [id, rein, raus]
+var LAY=[['l-btn',-1,1.6*B],['l-load',2.1*B,2.9*B],['l-srch',3.15*B,5.4*B],['l-sld',5.7*B,8.4*B],['l-job',8.8*B,12.85*B],
+ ['l-gem',13.2*B,14.4*B],['l-frage',14.75*B,17.4*B],['l-bew',17.7*B,19.4*B],['l-erin',19.7*B,21.9*B],['l-ges',22.2*B,23.4*B],['l-blk',24.3*B,27.6*B],['l-btn',28.8*B,99]];
+function vis(t,a,b){ var i=cl((t-a)/0.16,0,1), o=cl((b-t)/0.12,0,1); return Math.min(i,o); }
+
+// Kopf-Pille (Name des Schritts)
+var KICK=[[0,'Suchen'],[5.5*B,'Stunden'],[8.5*B,'Passung'],[13*B,'Merken'],[14.5*B,'Kurze Rückfrage'],[17.5*B,'Bewerben'],[19.5*B,'Nachfassen'],[22*B,'Gespräch'],[23.5*B,'Deine Woche'],[28.5*B,'Suchen']];
+var kw=$('kw'); KICK.forEach(function(k,i){var d=document.createElement('div');d.textContent=k[1];kw.appendChild(d);k.el=d});
+// Woche bauen
+var grid=$('grid'), TAGE=['Mo','Di','Mi','Do','Fr','Sa','So'];
+TAGE.forEach(function(d,i){var c=document.createElement('div');c.className='col';c.style.left=(i*CW)+'px';c.innerHTML='<span>'+d+'</span><em></em>';grid.appendChild(c)});
+[[0,8,2,'Vorlesung'],[1,10,2,'Seminar'],[2,8,2,'Vorlesung'],[3,9,2,'Vorlesung'],[4,12,2,'Übung'],[0,14,4,'Arbeit'],[2,14,4,'Arbeit']].forEach(function(l){
+  var e=document.createElement('div');e.className='lec';e.textContent=l[3];
+  e.style.left=(l[0]*CW+16)+'px';e.style.width=(150-32)+'px';e.style.top=(TOP+(l[1]-8)*HH+8)+'px';e.style.height=(l[2]*HH-16)+'px';
+  if(l[3]==='Arbeit'){e.style.background='#fff';e.style.boxShadow='inset 0 0 0 3px #0C1A2C';e.style.color='#0C1A2C'}
+  grid.appendChild(e)});
+
+// Mauszeiger: [Zeit, x, y] in Kameraraum, Klicks separat
+var FYX=CX-500+56+150, FYY=CY+66;
+var CUR=[[0,900,900],[1.2*B,740,790],[2.15*B,740,790],[2.9*B,1000,920],[5.4*B,900,960],[6.2*B,720,874],[8*B,1164,874],[8.8*B,1180,1000],[11.3*B,1122,637],[12.25*B,1122,637],[13.4*B,1060,860],[14*B,1000,782],[14.4*B,1000,782],[15.4*B,700,940],[16.2*B,FYX,FYY],[16.95*B,FYX,FYY],[18*B,1080,860],[19.9*B,1110,782],[20.6*B,1110,782],[22*B,1000,900],[25*B,1000,920],[29*B,900,900],[32*B,900,900]];
+var CLICK=[2*B-0.1,12*B,14.2*B,16.7*B,20.45*B];
+var DRAG=[6.2*B,8*B];   // gedrückt beim Ziehen
+
+var stage=$('stage'),cam=$('cam'),sh=$('shape'),cur=$('cursor'),rip=$('rip');
+function fit(){var s=Math.min(innerWidth/1440,innerHeight/1440);stage.style.transform='translate('+((innerWidth-1440*s)/2)+'px,'+((innerHeight-1440*s)/2)+'px) scale('+s+')'}
+addEventListener('resize',fit);fit();
+
+window.seek=function(T){
+  var t=((T%D)+D)%D;
+  var w=spr(KW,t),h=spr(KH,t),r=spr(KR,t),bd=spr(KB,t,22,1),x=spr(KX,t,14,.85),y=spr(KY,t,14,.85),z=Math.exp(spr(KZ.map(function(k){return[k[0],Math.log(k[1])]}),t,9,.95));
+  var c=KC.map(function(k){return Math.round(cl(spr(k,t,20,1),0,255))});
+  // Kamera
+  var fx=spr(KCX,t,8,1),fy=spr(KCY,t,8,1);
+  cam.style.transform='translate('+(720-fx*z)+'px,'+(760-fy*z)+'px) scale('+z+')';
+  sh.style.left=(x-w/2)+'px';sh.style.top=(y-h/2)+'px';sh.style.width=w+'px';sh.style.height=h+'px';
+  sh.style.borderRadius=Math.min(r,w/2,h/2)+'px';sh.style.background='rgb('+c+')';
+  sh.style.boxShadow=bd>0.05?'inset 0 0 0 '+bd.toFixed(2)+'px '+INK:'none';
+  // Ebenen
+  var seen={};
+  LAY.forEach(function(l){var v=vis(t,l[1],l[2]);var e=$(l[0]);seen[l[0]]=Math.max(seen[l[0]]||0,v)});
+  Object.keys(seen).forEach(function(id){var v=seen[id],e=$(id);e.style.opacity=v;e.style.filter=v<1?'blur('+((1-v)*6).toFixed(1)+'px)':'none';e.style.transform='translateY('+((1-v)*10).toFixed(1)+'px)'});
+  // Laden
+  $('arc').setAttribute('transform','rotate('+(t*720)+' 60 60)');
+  // Tippen
+  var txt='Datenanalyse · Köln',n=Math.floor(cl((t-3.4*B)/(1.7*B),0,1)*txt.length);
+  $('typed').innerHTML=txt.slice(0,n)+(t<5.3*B&&(Math.floor(t*3)%2===0||n<txt.length)?'<span class="car"></span>':'');
+  // Regler mit zwei Federkanten
+  var trackW=1000-112, hv=12+8*ease((t-DRAG[0])/(DRAG[1]-DRAG[0]));
+  var pos=(hv-4)/(20-4)*trackW, lead=spr([[0,(12-4)/16*trackW],[DRAG[0],pos]],t,30,1);
+  var kx=(12-4)/16*trackW+(hv-12)/16*trackW, a=(hv-4)/16*trackW, b2=spr([[0,(12-4)/16*trackW]].concat(sampleKeys()),t,13,.9);
+  var L1=Math.min(a,b2)-32,R1=Math.max(a,b2)+32;
+  $('knob').style.left=L1+'px';$('knob').style.width=(R1-L1)+'px';$('fill').style.width=Math.max(0,(a+b2)/2)+'px';
+  $('hv').textContent=Math.round(hv);
+  // Passung-Schildchen
+  [['c1',10*B],['c2',10.5*B],['c3',11*B]].forEach(function(p){var s=step(t-p[1],18,.62);var e=$(p[0]);e.style.transform='scale('+s.toFixed(3)+')';e.style.opacity=cl(s*2,0,1)});
+  // Stern
+  var sf=step(t-12*B,18,.6),st=$('star');st.style.background=sf>0.02?'rgba(46,221,164,'+cl(sf,0,1)+')':'transparent';
+  st.style.boxShadow='inset 0 0 0 3px '+(sf>.5?'#2EDDA4':'#CDD5DF');st.style.transform='scale('+(1+0.18*Math.sin(cl(t-12*B,0,.35)/.35*Math.PI))+')';
+  $('starsvg').setAttribute('stroke',sf>.5?'#05301F':'#0C1A2C');$('starsvg').setAttribute('fill',sf>.5?'#05301F':'none');
+  // Schalter: Kanten mit eigener Feder
+  var on=20.5*B, kl=7+46*step(t-on,26,.9), kr=7+52+46*step(t-on,13,.9);
+  $('togk').style.left=Math.min(kl,kr-52)+'px';$('togk').style.width=Math.max(52,kr-kl)+'px';
+  $('tog').style.background=step(t-on,20,1)>.5?'#2EDDA4':'#2B425E';
+  // Woche
+  var g=cl((t-23.2*B)/0.35,0,1)*cl((28.3*B-t)/0.35,0,1);grid.style.opacity=g;
+  // Hinweis unten: in der Woche hervorheben, dass das Gespräch zwischen die Vorlesungen passt
+  var hw=cl((t-24.2*B)/0.3,0,1)*cl((28.2*B-t)/0.3,0,1);$('h1').style.opacity=1-hw;$('h2').style.opacity=hw;
+  // Rückfrage: „Ja, abgeschickt“ wird beim Klick grün
+  var fy=step(t-16.7*B,24,.9);$('fy').style.background=fy>.5?'#2EDDA4':'#0C1A2C';$('fy').style.color=fy>.5?'#05301F':'#fff';
+  // Kopf-Pille
+  var ci=0;KICK.forEach(function(k,i){if(t>=k[0])ci=i});
+  var sw=step(t-KICK[ci][0],20,.95);
+  KICK.forEach(function(k,i){var y2=60,o=0;
+    if(i===ci){y2=40*(1-sw);o=1}else if(i===ci-1){y2=-40*sw;o=1-sw}
+    k.el.style.transform='translateY('+y2.toFixed(1)+'px)';k.el.style.opacity=o.toFixed(3)});
+  kw.style.width=spr(KICK.map(function(k){return[k[0],k.w]}),t,18,.9)+'px';
+  // Mauszeiger
+  var p=lin(CUR,t),pr=0;
+  if(t>=DRAG[0]&&t<=DRAG[1])p=[276+(hv-4)/16*888,874];   // beim Ziehen hält die Maus den Knauf
+CLICK.forEach(function(c){var d=t-c;if(d>-0.08&&d<0.14)pr=Math.max(pr,1-Math.abs(d)/0.14)});
+  if(t>DRAG[0]-0.05&&t<DRAG[1]+0.05)pr=Math.max(pr,0.7);
+  cur.style.transform='translate('+(p[0]-10)+'px,'+(p[1]-6)+'px) scale('+(1-0.16*pr)+')';
+  // Klick-Welle
+  var rp=0,rc=null;CLICK.forEach(function(c){var d=t-c;if(d>=0&&d<0.45){rp=d/0.45;rc=c}});
+  if(rc!==null){var pp=lin(CUR,rc),rr=20+70*ease(rp);rip.style.left=(pp[0]-rr)+'px';rip.style.top=(pp[1]-rr)+'px';rip.style.width=rip.style.height=(2*rr)+'px';rip.style.opacity=(1-rp)*0.5}else rip.style.opacity=0;
+};
+// Ziehen: der Knauf folgt dem Zeiger direkt, die Federn holen nach
+var _sk=null;function sampleKeys(){ if(_sk)return _sk; _sk=[];var trackW=888;for(var i=0;i<=20;i++){var tt=DRAG[0]+(DRAG[1]-DRAG[0])*i/20;var hv=12+6*ease(i/20);_sk.push([tt,(hv-4)/16*trackW])}return _sk; }
+
+//  Standbild bei „Bewegung reduzieren“: die Stellenkarte mit allen drei Passung-Schildchen und gemerktem Stern.
+//  (Vorher 10,5*B+1,2 = 6,45 s – genau nach dem Ausblenden der Karte, man sah nur einen leeren Kasten; P1, 28.11.2026)
+var stillT=12.4*B;
+function los(){
+  if(window.__render)return;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){seek(stillT);return}
+  var __st=0,__l=null;(function f(n){if(window.__wsNeu){window.__wsNeu=0;__st=0}if(window.__wsSicht&&!document.hidden&&__l!==null)__st+=Math.min(.1,(n-__l)/1000);__l=n;seek(__st);requestAnimationFrame(f)})(performance.now());
+}
+(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(function(){KICK.forEach(function(k){k.w=k.el.offsetWidth});seek(0);los()});
+window.DAUER=D;
+})();
+</script>
+</body>
+</html>

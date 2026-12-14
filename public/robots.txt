@@ -1,0 +1,61 @@
+#  Werkstudia - was Suchmaschinen sehen duerfen
+#
+#  Oeffentlich ist alles, was auch ohne Anmeldung nuetzlich ist:
+#  Startseite, Stellenliste, Preise, FAQ und die Rechtstexte.
+#
+#  Nicht oeffentlich ist der angemeldete Bereich. Dort stehen keine
+#  Inhalte, die jemand suchen wuerde - nur Konten, Bewerbungen und
+#  Unterlagen. Ein Suchergebnis, das auf eine Anmeldemaske fuehrt,
+#  ist fuer den Suchenden wertlos und fuer uns schaedlich.
+#
+#  Wichtig: Seit dem 15.09.2026 liefert der Server jede Seite ohne
+#  die Endung ".html" aus und leitet die alte Schreibweise dorthin
+#  um. Eine Regel, die nur auf "/login.html" zeigt, greift seitdem
+#  ins Leere. Deshalb steht hier jede Seite in beiden Schreibweisen.
+
+User-agent: *
+#  "/app" sperrt als Wortanfang alles, was so beginnt - auch
+#  Dateien, die nichts mit der Konto-Seite zu tun haben. Die
+#  genauere Regel gewinnt, deshalb stehen die Ausnahmen hier.
+#
+#    apple-touch-icon.png  Symbol fuers Handy
+#    appfenster.js         baut das App-Fenster auf der Startseite;
+#                          gesperrt wuerde Google die Startseite
+#                          ohne dieses Stueck darstellen (06.10.2026)
+Allow: /apple-touch-icon.png
+Allow: /appfenster.js
+Disallow: /app
+Disallow: /app.html
+Disallow: /bewerbungen
+Disallow: /bewerbungen.html
+Disallow: /lebenslauf
+Disallow: /lebenslauf.html
+Disallow: /anschreiben
+Disallow: /anschreiben.html
+Disallow: /profil
+Disallow: /profil.html
+Disallow: /onboarding
+Disallow: /onboarding.html
+Disallow: /login
+Disallow: /login.html
+Disallow: /passwort-neu
+Disallow: /passwort-neu.html
+Disallow: /bestaetigen
+Disallow: /bestaetigen.html
+Disallow: /abmelden
+Disallow: /abmelden.html
+Disallow: /willkommen-pro
+Disallow: /willkommen-pro.html
+#  Der Career Atlas hat seit dem 09.09.2026 eine oeffentliche
+#  Fassung unter /beruf/ - die darf und soll gefunden werden.
+#  Die beiden Seiten hier sind die Fassung fuer Angemeldete und
+#  zeigen ohne Anmeldung nur eine leere Ladeanzeige.
+Disallow: /atlas
+Disallow: /atlas.html
+Disallow: /atlas-beruf
+Disallow: /atlas-beruf.html
+#  ---- Alles andere ist frei ----
+Allow: /
+Allow: /beruf/
+
+Sitemap: https://werkstudia.de/sitemap.xml

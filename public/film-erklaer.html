@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Werkstudia in 25 Sekunden · Werkstudia</title>
+<!--
+  Film (01.11.2026), läuft als iframe auf der Startseite (statt des langen
+  Scroll-Abschnitts „Suchen kostet dich mehr Zeit als der Job selbst.“).
+  Eigenes Aussehen, deshalb in design-einbauen.py ausgenommen.
+  Umsetzung des Fliki-Prompts „30-second business explainer“ (@alex_prompter):
+  Problem, was wir tun (die drei Schritte nur als ein Takt – ausführlich
+  zeigt sie die Vorführung darunter), ein Beleg, Name. 25 s.
+  Nur Zeichenfläche (canvas), keine Bibliotheken, jedes Bild eine reine
+  Funktion der Zeit (seek(t)).
+  Beleg (Szene 4): „Geprüft statt gesammelt“ – jede Anzeige wird regelmäßig
+  beim Arbeitgeber nachgeprüft, ist sie dort weg, ist sie hier auch weg
+  (Aussage aus dem Bestand-Abschnitt der Startseite). Bewusst keine
+  Bestandszahlen, die stehen direkt darüber auf der Startseite.
+  Schriftgrößen: breit mindestens 28, hoch mindestens 40 Einheiten.
+-->
+<style>
+@font-face{font-family:"BG";src:url("/schrift/bricolage.woff") format("woff");font-weight:200 800;font-stretch:75% 100%}
+@font-face{font-family:"FT";src:url("/schrift/figtree.woff") format("woff");font-weight:300 900}
+html,body{margin:0;height:100%;background:#0C1A2C;overflow:hidden}
+canvas{position:absolute;left:0;top:0;transform-origin:0 0}
+</style>
+<script>/* 05.12.2026 (Jans Fund): Film läuft erst, wenn er zur Hälfte im Bild ist; war er über 3 s weg, beginnt er von vorn. Zurück: dieses Skript löschen und die Uhr in los() zurücksetzen (Git). */
+window.__wsSicht=false;(function(){var weg=0;if(window.parent===window||!('IntersectionObserver' in window)){window.__wsSicht=true;return}
+new IntersectionObserver(function(e){var an=e[e.length-1].intersectionRatio>=.45;if(an&&!window.__wsSicht&&weg&&Date.now()-weg>3000)window.__wsNeu=1;if(!an&&window.__wsSicht)weg=Date.now();window.__wsSicht=an},{threshold:[0,.45,.6]}).observe(document.documentElement)})();</script>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080" role="img" aria-label="Erklärfilm ohne Ton, 25 Sekunden: Suchen kostet dich mehr Zeit als der Job selbst. Erstens: „Werkstudent“ ist nur ein Suchwort, deine Stelle steht zwischen tausend Vollzeitjobs. Zweitens: viele Treffer, keine Reihenfolge, ob eine Stelle zu Studium und Semester passt, steht nirgendwo. Drittens: Nach dem Bewerben wird es still. Werkstudia: Du suchst. Werkstudia macht den Rest. Nur Werkstudentenstellen. Suchen. Bewerben. Dranbleiben. Geprüft statt gesammelt: Jede Anzeige wird regelmäßig beim Arbeitgeber nachgeprüft. Ist sie dort weg, verschwindet sie auch hier. Warteliste ab 25.01.2027, Start am 01.02.2027."></canvas>
+<script>
+(function(){
+var D=25, cv=document.getElementById('c'), x=cv.getContext('2d');
+var C={bg:'#0C1A2C',ink2:'#13243A',ink3:'#1B2F48',line:'#2B425E',white:'#FFFFFF',soft:'#B9C5D3',job:'#2EDDA4',jobInk:'#05301F',limit:'#2350F5',stop:'#C8402F'};
+function cl(v,a,b){return Math.max(a,Math.min(b,v))}
+function pr(t,a,d){return cl((t-a)/d,0,1)}
+function eio(u){u=cl(u,0,1);return u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2}
+function eo(u){u=cl(u,0,1);return 1-Math.pow(1-u,3)}
+function step(dt,w,z){if(dt<=0)return 0;w=w||17;z=Math.min(z||.8,.97);var wd=w*Math.sqrt(1-z*z);return 1-Math.exp(-z*w*dt)*(Math.cos(wd*dt)+(z*w/wd)*Math.sin(wd*dt))}
+function win(t,a,b,f){return Math.min(pr(t,a,f||.35),1-pr(t,b-(f||.35),f||.35))}
+function rr(X,Y,W,H,R){R=Math.min(R,W/2,H/2);x.beginPath();x.moveTo(X+R,Y);x.arcTo(X+W,Y,X+W,Y+H,R);x.arcTo(X+W,Y+H,X,Y+H,R);x.arcTo(X,Y+H,X,Y,R);x.arcTo(X,Y,X+W,Y,R);x.closePath()}
+function schmal(an){try{x.fontStretch=an?'condensed':'normal'}catch(e){}}
+
+var logo=new Image();logo.src='/logo.png';
+
+// --- Zwei Fassungen ---
+var L,P=false;
+var BREIT={w:1920,h:1080,m:180,pY:150,hY:310,hF:84,hL:98,
+  kY:530,kH:420,kGap:40,
+  s2a:440,s2b:690,s2F:190,s2y:800,sTY:960,sTF:64,
+  bY:520,bCW:640,bRow:100,bCap:1010,
+  lgW:720,lgY:280,epY:700};
+var HOCH={w:1080,h:1350,m:80,pY:110,hY:270,hF:80,hL:92,
+  kY:540,kH:244,kGap:22,
+  s2a:560,s2b:740,s2F:170,s2y:760,sTY:1020,sTF:62,
+  bY:520,bCW:400,bRow:118,bCap:1130,
+  lgW:760,lgY:360,epY:820};
+function layout(){var hoch=innerWidth/innerHeight<1.2;if(L&&P===hoch)return;P=hoch;L=hoch?HOCH:BREIT;cv.width=L.w;cv.height=L.h}
+
+// --- Text ---
+function zeilen(s,font,maxW){x.font=font;var ws=s.split(' '),out=[],z='';ws.forEach(function(w){var p=z?z+' '+w:w;if(x.measureText(p).width>maxW&&z){out.push(z);z=w}else z=p});if(z)out.push(z);return out}
+function satz(s,X,Y,font,col,t0,t,lh,maxW,eng){x.save();schmal(eng);x.font=font;var sp=x.measureText(' ').width,i=0,A=x.globalAlpha;
+ zeilen(s,font,maxW||9999).forEach(function(z,zi){var cx=X;z.split(' ').forEach(function(w){var o=step(t-(t0+i*.06),16,.9);i++;x.globalAlpha=A*cl(o*1.4,0,1);x.fillStyle=col;x.textAlign='left';x.fillText(w,cx,Y+zi*(lh||0)+(1-o)*26);cx+=x.measureText(w).width+sp})});schmal(false);x.restore()}
+function txt(s,X,Y,font,col,maxW,lh,align){x.save();x.font=font;x.fillStyle=col;x.textAlign=align||'left';zeilen(s,font,maxW).forEach(function(z,i){x.fillText(z,X,Y+i*lh)});x.restore()}
+function passend(s,gew,max,maxW,eng){schmal(eng);var f=max;x.font=gew+' '+f+'px BG';while(x.measureText(s).width>maxW&&f>40){f-=4;x.font=gew+' '+f+'px BG'}schmal(false);return f}
+function PF(){return P?{f:40,h:76,d:11,px:42,tx:70}:{f:28,h:56,d:8,px:32,tx:54}}
+function pille(s,X,Y,o,dot,mitte){if(o<=0)return;var q=PF();x.save();x.globalAlpha*=o;x.font='700 '+q.f+'px FT';var w=x.measureText(s).width+q.tx+30;if(mitte)X-=w/2;rr(X,Y,w,q.h,q.h/2);x.fillStyle=C.ink2;x.fill();x.lineWidth=2;x.strokeStyle=C.line;x.stroke();
+ x.beginPath();x.arc(X+q.px,Y+q.h/2,q.d,0,7);x.fillStyle=dot||C.job;x.fill();x.fillStyle=C.white;x.textBaseline='middle';x.textAlign='left';x.fillText(s,X+q.tx,Y+q.h/2+1);x.restore();return w}
+function pilleW(s){var q=PF();x.save();x.font='700 '+q.f+'px FT';var w=x.measureText(s).width+q.tx+30;x.restore();return w}
+function mitA(o,dy,f){if(o<=0)return;x.save();x.globalAlpha=o;x.translate(0,dy||0);f();x.restore()}
+// Szene ein/aus: weich, beim Gehen leicht nach oben
+function szene(t,a,b){var i=eo(pr(t,a,.45)),u=eio(pr(t,b-.45,.45));return {o:Math.min(i,1-u),dy:(1-i)*30-u*50}}
+
+// --- Wochen-Raster im Hintergrund (sieben Spalten) ---
+function raster(t){var W=L.w,H=L.h,cw=W/7;x.save();x.strokeStyle='rgba(43,66,94,.55)';x.lineWidth=2;
+ for(var i=1;i<7;i++){x.beginPath();x.moveTo(i*cw,0);x.lineTo(i*cw,H);x.stroke()}
+ // Szene 2: die Woche füllt sich mit Blöcken
+ var o=win(t,9.5,15.5,.5);if(o>0){var BL=[[0,.12,.18],[1,.30,.14],[2,.08,.22],[3,.52,.12],[4,.20,.16],[5,.62,.10],[6,.40,.14],[1,.66,.12],[3,.14,.10],[5,.24,.14]];
+  BL.forEach(function(b,k){var s=step(t-(9.8+k*.12),14,.75);if(s<=0)return;var X=b[0]*cw+14,Y=b[1]*H,Hh=b[2]*H*cl(s,0,1.1);
+   rr(X,Y,cw-28,Hh,16);x.globalAlpha=o*.55*cl(s,0,1);x.fillStyle=k%3===0?'rgba(46,221,164,.35)':C.ink3;x.fill()})}
+ x.restore()}
+
+// --- kleine Bilder in den Problem-Karten ---
+function bildSuchwort(X,Y,w,t,a){// Liste aus Vollzeit-Zeilen, eine grüne dazwischen
+ for(var i=0;i<5;i++){var s=step(t-(a+.3+i*.08),16,.85);if(s<=0)continue;var hl=i===3;rr(X,Y+i*16,(hl?.55:.9-i*.06)*w*cl(s,0,1),9,5);x.fillStyle=hl?C.job:C.line;x.fill()}}
+function bildReihe(X,Y,w,t,a){// Balken ohne Reihenfolge, wackeln
+ var hs=[.5,.9,.3,.7,.4,.8,.6];for(var i=0;i<7;i++){var s=step(t-(a+.3+i*.06),15,.6);var hh=56*hs[(i+Math.floor(t*1.2))%7]*cl(s,0,1.1);rr(X+i*(w/7),Y+72-hh,w/7-10,hh,5);x.fillStyle=C.line;x.fill()}}
+function bildStill(X,Y,w,t,a){// gesendet - danach wird die Linie blass
+ var s=eo(pr(t,a+.3,1.4));x.save();x.beginPath();x.arc(X+8,Y+36,8,0,7);x.fillStyle=C.soft;x.fill();
+ var g=x.createLinearGradient(X+20,0,X+w,0);g.addColorStop(0,C.soft);g.addColorStop(1,'rgba(185,197,211,0)');x.strokeStyle=g;x.lineWidth=4;x.setLineDash([10,12]);
+ x.beginPath();x.moveTo(X+24,Y+36);x.lineTo(X+24+(w-24)*s,Y+36);x.stroke();x.restore()}
+
+window.seek=function(T){
+ layout();
+ var t=((T%D)+D)%D, W=L.w, H=L.h, M=L.m, BW=W-2*M;
+ x.setTransform(1,0,0,1,0,0);x.fillStyle=C.bg;x.fillRect(0,0,W,H);
+ raster(t);
+
+ // ===== 1. Problem (0–9.6) =====
+ var s1=szene(t,0,9.6);
+ mitA(s1.o,s1.dy,function(){
+  pille('Warum das nervt',M,L.pY,1,C.stop);
+  satz('Suchen kostet dich mehr Zeit als der Job selbst.',M,L.hY,'800 '+L.hF+'px BG',C.white,.3,t,L.hL,BW);
+  var K=[['„Werkstudent“ ist nur ein Suchwort','Deine Stelle steht zwischen tausend Vollzeitjobs.',bildSuchwort],
+         ['Viele Treffer, keine Reihenfolge','Ob sie zu Studium und Semester passt, steht nirgendwo.',bildReihe],
+         ['Nach dem Bewerben wird es still','Wer hat geantwortet? Wann war das Gespräch?',bildStill]];
+  var kw=P?BW:(BW-2*L.kGap)/3;
+  K.forEach(function(k,i){var a=2.2+i*1.7,s=step(t-a,13,.78);if(s<=0)return;
+   var X=P?M:M+i*(kw+L.kGap),Y=(P?L.kY+i*(L.kH+L.kGap):L.kY)+(1-cl(s,0,1))*60;
+   x.save();x.globalAlpha*=cl(s*1.5,0,1);
+   rr(X,Y,kw,L.kH,28);x.fillStyle=C.ink2;x.fill();x.lineWidth=2;x.strokeStyle=C.line;x.stroke();
+   // Nummer
+   x.beginPath();x.arc(X+(P?60:56),Y+(P?L.kH/2:62),P?34:26,0,7);x.fillStyle=C.stop;x.fill();
+   x.font='800 '+(P?40:28)+'px FT';x.fillStyle='#fff';x.textAlign='center';x.textBaseline='middle';x.fillText(i+1,X+(P?60:56),Y+(P?L.kH/2+2:63));x.textBaseline='alphabetic';
+   var TX=P?X+124:X+36,TW=P?kw-158:kw-72,tf='800 '+(P?42:36)+'px BG',bf='500 '+(P?40:28)+'px FT',tl=P?48:42,bl=P?48:36;
+   var tz=zeilen(k[0],tf,TW).length,bz=zeilen(k[1],bf,TW).length,TY=P?Y+(L.kH-(tz*tl+8+bz*bl))/2+36:Y+150;
+   txt(k[0],TX,TY,tf,C.white,TW,tl);
+   txt(k[1],TX,TY+tz*tl+(P?8:10),bf,C.soft,TW,bl);
+   if(!P)k[2](X+36,Y+L.kH-100,kw-72,t,a);
+   x.restore()});
+ });
+
+ // ===== 2. Was Werkstudia tut (9.4–15.2) =====
+ var s2=szene(t,9.4,15.4);
+ mitA(s2.o,s2.dy,function(){
+  var f=passend('Werkstudia macht den Rest.','400',L.s2F,BW,true);
+  satz('Du suchst.',M,L.s2a,'800 '+f+'px BG',C.white,9.6,t,0,BW);
+  satz('Werkstudia macht den Rest.',M,L.s2a+f*1.02,'400 '+f+'px BG',C.job,10.3,t,0,BW,true);
+  var o=eo(pr(t,11.4,.5));if(o>0){x.save();x.globalAlpha*=o;x.translate(0,(1-o)*20);
+   var w=pille('Nur Werkstudentenstellen',M,L.s2y-40,1);
+   if(!P)txt('Keine Vollzeitjobs dazwischen. Nur Stellen, die neben dein Studium passen.',M+w+28,L.s2y,'500 30px FT',C.soft,BW-w-28,40);
+   else txt('Keine Vollzeitjobs dazwischen. Nur Stellen, die neben dein Studium passen.',M,L.s2y+110,'500 40px FT',C.soft,BW,54);
+   x.restore()}
+  // Ein Takt: die drei Schritte als eine Zeile (ausführlich zeigt sie die Startseite darunter)
+  var WS=['Suchen.','Bewerben.','Dranbleiben.'],cx=M;x.save();x.font='800 '+L.sTF+'px BG';var sp=x.measureText(' ').width*1.6;
+  WS.forEach(function(w,k){var a=12.7+k*.45,o=step(t-a,15,.75);var ww=x.measureText(w).width;if(o>0){x.save();x.globalAlpha*=cl(o*1.4,0,1);
+    var X=P?M:cx,Y=P?L.sTY+k*80:L.sTY;x.beginPath();x.arc(X+14,Y-L.sTF*.34,12*cl(o,0,1.2),0,7);x.fillStyle=C.job;x.fill();
+    x.fillStyle=C.white;x.textAlign='left';x.fillText(w,X+40,Y+(1-o)*24);x.restore()}cx+=40+ww+sp});
+  x.restore();
+ });
+
+ // ===== 4. Beleg: geprüft statt gesammelt (15.2–20.2) =====
+ var s4=szene(t,15.2,20.2);
+ mitA(s4.o,s4.dy,function(){
+  pille('Geprüft statt gesammelt',M,L.pY,1);
+  satz('Jede Anzeige wird beim Arbeitgeber nachgeprüft.',M,L.hY,'800 '+L.hF+'px BG',C.white,15.4,t,L.hL,BW);
+  var cw=L.bCW,cy=L.bY,rh=L.bRow,kopf=P?110:96,XL=M,XR=W-M-cw,gap=XR-(XL+cw);
+  var weg=eio(pr(t,17.1,.45)),zu=eio(pr(t,17.7,.5));// Anzeige 2: beim Arbeitgeber weg, dann hier weg
+  var ch=kopf+3*rh+24-rh*zu;
+  [['Werkstudia',XL,0],[P?'Arbeitgeber':'Seite des Arbeitgebers',XR,1]].forEach(function(c,ci){
+   var s=step(t-(15.6+ci*.15),13,.8);if(s<=0)return;x.save();x.globalAlpha*=cl(s*1.5,0,1);var Y=cy+(1-cl(s,0,1))*40;
+   var hh=ch;
+   rr(c[1],Y,cw,hh,28);x.fillStyle=C.ink2;x.fill();x.lineWidth=2;x.strokeStyle=C.line;x.stroke();
+   x.font='700 '+(P?40:30)+'px FT';x.fillStyle=C.soft;x.textAlign='left';x.fillText(c[0],c[1]+34,Y+(P?66:58));
+   var ry=Y+kopf;
+   for(var r=0;r<3;r++){var a=1,hgt=rh;
+    if(r===1){a=ci===1?1-weg:1-zu;hgt=rh*(1-zu)}
+    if(a>0.01){x.save();x.globalAlpha*=a;
+     rr(c[1]+24,ry+10,cw-48,Math.max(0,hgt-20),18);x.fillStyle=C.ink3;x.fill();
+     if(r===1&&ci===1&&weg>0){x.lineWidth=3;x.strokeStyle=C.stop;x.stroke()}
+     if(hgt>rh*.6){rr(c[1]+52,ry+rh*.34,(cw-104)*(.78-r*.12),14,7);x.fillStyle=C.soft;x.fill();
+      rr(c[1]+52,ry+rh*.58,(cw-104)*.45,12,6);x.fillStyle=C.line;x.fill();}
+     x.restore()}
+    // Verbindung + Haken in der Mitte (nur einmal zeichnen)
+    if(ci===1){var my=ry+rh/2,mx=XL+cw+gap/2,ok=step(t-(16+r*.3),15,.7),bad=r===1?pr(t,17.25,.3):0;
+     var la=r===1?1-zu:1;
+     if(ok>0&&la>0.01){x.save();x.globalAlpha*=la;x.setLineDash([8,10]);x.lineWidth=3;x.strokeStyle=bad>0?C.stop:C.line;
+      x.beginPath();x.moveTo(XL+cw+10,my);x.lineTo(XR-10,my);x.stroke();x.setLineDash([]);
+      var rad=(P?30:28)*cl(ok,0,1.15);x.beginPath();x.arc(mx,my,rad,0,7);x.fillStyle=bad>0?C.stop:C.job;x.fill();
+      x.lineWidth=6;x.lineCap='round';x.strokeStyle=bad>0?'#fff':C.jobInk;x.beginPath();
+      if(bad>0){var k=10*bad;x.moveTo(mx-k,my-k);x.lineTo(mx+k,my+k);x.moveTo(mx+k,my-k);x.lineTo(mx-k,my+k)}
+      else{x.moveTo(mx-11,my+1);x.lineTo(mx-3,my+9);x.lineTo(mx+12,my-8)}
+      x.stroke();x.restore()}}
+    ry+=hgt}
+   x.restore()});
+  var oc=eo(pr(t,17.9,.5));if(oc>0){x.save();x.globalAlpha*=oc;
+   txt('Ist sie dort weg, verschwindet sie auch hier.',M,L.bCap+(1-oc)*20,'700 '+(P?44:40)+'px FT',C.white,BW,P?56:50);x.restore()}
+ });
+
+ // ===== 5. Name (20–30) =====
+ var s5=szene(t,20,25);
+ var o5=s5.o;// Logo: nur ein- und ausblenden, keine Bewegung
+ if(o5>0){x.save();x.globalAlpha=o5;
+  if(logo.complete&&logo.naturalWidth){var lw=L.lgW,lh=lw*logo.naturalHeight/logo.naturalWidth;x.drawImage(logo,(W-lw)/2,L.lgY,lw,lh)}
+  var p1='Warteliste ab 25.01.2027',p2='Start 01.02.2027',g=24,w1=pilleW(p1),w2=pilleW(p2);
+  var e1=eo(pr(t,20.8,.5)),e2=eo(pr(t,21.2,.5));
+  if(P){x.save();x.globalAlpha*=e1;pille(p1,(W-w1)/2,L.epY+(1-e1)*20,1);x.restore();x.save();x.globalAlpha*=e2;pille(p2,(W-w2)/2,L.epY+100+(1-e2)*20,1,C.limit);x.restore()}
+  else{var X0=(W-(w1+g+w2))/2;x.save();x.globalAlpha*=e1;pille(p1,X0,L.epY+(1-e1)*20,1);x.restore();x.save();x.globalAlpha*=e2;pille(p2,X0+w1+g,L.epY+(1-e2)*20,1,C.limit);x.restore()}
+  x.restore()}
+
+ x.fillStyle=C.job;x.fillRect(0,H-6,W*(t/D),6);
+};
+function fit(){layout();var s=Math.min(innerWidth/L.w,innerHeight/L.h);cv.style.transform='translate('+((innerWidth-L.w*s)/2)+'px,'+((innerHeight-L.h*s)/2)+'px) scale('+s+')'}
+var stand=0,still=false;
+addEventListener('resize',function(){fit();if(window.__render||still)seek(stand)});
+function los(){if(window.__render)return;if(matchMedia('(prefers-reduced-motion: reduce)').matches){still=true;stand=8.6;seek(stand);setInterval(function(){seek(stand)},1500);return}
+ var __st=0,__l=null;(function f(n){if(window.__wsNeu){window.__wsNeu=0;__st=0}if(window.__wsSicht&&!document.hidden&&__l!==null)__st+=Math.min(.1,(n-__l)/1000);__l=n;seek(__st);requestAnimationFrame(f)})(performance.now())}
+Promise.all([document.fonts.load('800 40px BG'),document.fonts.load('400 40px BG'),document.fonts.load('500 40px FT'),document.fonts.load('700 40px FT'),document.fonts.load('800 40px FT'),
+  new Promise(function(r){if(logo.complete)r();else{logo.onload=r;logo.onerror=r}})]).then(function(){fit();seek(0);los()});
+window.DAUER=D;
+})();
+</script>
+</body>
+</html>

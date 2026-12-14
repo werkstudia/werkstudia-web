@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Werkstudia als App auf den Home-Bildschirm holen – ohne App Store. Anleitung für iPhone und Android und alles zu Push-Benachrichtigungen.">
+    <meta name="robots" content="index, follow">
+    <title>Werkstudia als App aufs Handy | Werkstudia</title>
+    <!-- Die eine gueltige Adresse dieser Seite -->
+    <link rel="canonical" href="https://werkstudia.de/handy">
+    <!-- Wie der Link in WhatsApp, Instagram, LinkedIn und Co. aussieht -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Werkstudia">
+    <meta property="og:locale" content="de_DE">
+    <meta property="og:title" content="Werkstudia als App aufs Handy">
+    <meta property="og:description" content="Ohne App Store: Werkstudia liegt als eigenes Symbol auf deinem Startbildschirm.">
+    <meta property="og:url" content="https://werkstudia.de/handy">
+    <meta property="og:image" content="https://werkstudia.de/og.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:alt" content="Werkstudia – Werkstudentenstellen, die wirklich zu dir passen">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Werkstudia als App aufs Handy">
+    <meta name="twitter:description" content="Ohne App Store: Werkstudia liegt als eigenes Symbol auf deinem Startbildschirm.">
+    <meta name="twitter:image" content="https://werkstudia.de/og.jpg">
+
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="96x96" href="favicon-96.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="manifest" href="site.webmanifest">
+    <meta name="theme-color" content="#0C1A2C" data-vorher="#031b26">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Werkstudia">
+    <meta name="mobile-web-app-capable" content="yes">
+    <!-- STARTBILDER: Ohne diese Zeilen zeigt das iPhone beim Start der
+         installierten App eine weisse Flaeche, bis die Seite geladen ist.
+         Apple nimmt genau das Bild, dessen Groesse exakt passt - fehlt
+         sie, bleibt es weiss. Deshalb die lange Liste. Erzeugt von
+         intern/werkzeuge/startbilder-bauen.py -->
+    <link rel="apple-touch-startup-image" href="/start/start-750x1334.png" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
+    <link rel="apple-touch-startup-image" href="/start/start-1242x2208.png" media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+    <link rel="apple-touch-startup-image" href="/start/start-1125x2436.png" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+    <link rel="apple-touch-startup-image" href="/start/start-828x1792.png" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
+    <link rel="apple-touch-startup-image" href="/start/start-1242x2688.png" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+    <link rel="apple-touch-startup-image" href="/start/start-1170x2532.png" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+    <link rel="apple-touch-startup-image" href="/start/start-1284x2778.png" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+    <link rel="apple-touch-startup-image" href="/start/start-1179x2556.png" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+    <link rel="apple-touch-startup-image" href="/start/start-1290x2796.png" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+    <link rel="apple-touch-startup-image" href="/start/start-1206x2622.png" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+    <link rel="apple-touch-startup-image" href="/start/start-1320x2868.png" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+
+    <link rel="stylesheet" href="style.css">
+    <!-- design: Anfang -->
+    <link rel="preload" href="/schrift/bricolage.woff" as="font" type="font/woff" crossorigin>
+    <link rel="preload" href="/schrift/figtree.woff" as="font" type="font/woff" crossorigin>
+    <link rel="stylesheet" href="/design.css">
+    <!-- design: Ende -->
+    <link rel="stylesheet" href="/design-handy.css">
+</head>
+
+<body class="ws-body" id="top">
+
+    <!-- HEADER -->
+    <header class="site-header">
+        <a href="/" class="logo-link" aria-label="Zur Startseite">
+            <img class="logo" src="logo.png" alt="Werkstudia Logo">
+        </a>
+        <button class="menu-button" type="button" aria-label="Menü öffnen">
+            <span></span><span></span><span></span>
+        </button>
+    </header>
+
+    <!-- STICKY HEADER -->
+    <header class="sticky-header">
+        <a href="/" class="logo-link" aria-label="Zur Startseite">
+            <img class="logo" src="logo.png" alt="Werkstudia Logo">
+        </a>
+        <button class="menu-button" type="button" aria-label="Menü öffnen">
+            <span></span><span></span><span></span>
+        </button>
+    </header>
+
+    <!-- SIDE MENU -->
+    <aside class="side-menu" aria-label="Seitennavigation">
+        <div class="menu-header">
+            <a class="menu-logo" href="/" aria-label="Zur Startseite"><img src="logo.png" alt="Werkstudia Logo"></a>
+            <button class="menu-close" type="button" aria-label="Menü schließen">×</button>
+        </div>
+        <nav>
+            <div class="menu-gruppe">
+                <p class="menu-titel">Finden</p>
+                <a href="/stellen?ansicht=gast" data-nav="stellen">Stellen</a>
+                <a href="/beruf/" data-nav="berufe">Berufe</a>
+            </div>
+            <div class="menu-gruppe">
+                <p class="menu-titel">Wissen</p>
+                <a href="/ratgeber" data-nav="ratgeber">Ratgeber</a>
+                <a href="/faq" data-nav="faq" aria-current="page">FAQ</a>
+                <a href="/neuigkeiten" data-nav="neuigkeiten" data-neu="2026-11-30">Neuigkeiten</a>
+            </div>
+            <div class="menu-gruppe">
+                <p class="menu-titel">Werkstudia</p>
+                <a href="/handy" data-nav="handy">App aufs Handy</a>
+                <a href="/studenten" data-nav="studenten">Für Studenten</a>
+                <a href="/preise" data-nav="preise">Preise</a>
+                <a href="/unternehmen" data-nav="unternehmen">Für Unternehmen</a>
+                <a href="/kontakt" data-nav="kontakt">Kontakt</a>
+            </div>
+            <a href="/login" data-nav="login">Anmelden</a>
+        </nav>
+        <div class="menu-footer">
+            <a class="ws-btn ws-btn-primary" href="/warteliste" data-start="vorher">Auf die Warteliste</a>
+            <a class="ws-btn ws-btn-primary" href="/login?zugang=neu" data-start="offen" hidden>Zugang anlegen</a>
+            <p class="menu-meta">
+                <a href="/impressum">Impressum</a> · <a href="/datenschutz">Datenschutz</a>
+                · <a href="/agb">AGB &amp; Nutzung</a> · <a href="/widerruf">Widerruf</a>
+                · <a href="/kuendigen">Verträge hier kündigen</a>
+                · <a href="/widerrufen">Vertrag widerrufen</a>
+                <span data-start="vorher">Kostenlos. Start am 1. Februar 2027.</span>
+                <span data-start="offen" hidden>Kostenlos. In zwei Minuten eingerichtet.</span>
+            </p>
+        </div>
+    </aside>
+
+    <div class="menu-overlay"></div>
+
+    <main class="ws-page">
+
+        <!-- ===== KOPF + ANLEITUNG (seit 01.11.2026) =====
+             Das Handy rechts ist die Anleitung: Es zeigt jeden Schritt,
+             der links grün leuchtet. Alles gezeichnet in unserer Designsprache
+             (kein Bildschirmfoto fremder Oberflächen), nur der letzte Schritt
+             zeigt die echte App. Skript: design-handy-anleitung.js.
+             Vorher: Film aus App-Fotos (design-handy-film.js) und getrennte
+             Abschnitte „Anleitung“ und „QR-Code“ – Git-Stand 35b1717. -->
+        <section class="ws-hero ws-hero-compact hy-kopf" id="anleitung">
+            <div class="ws-shell hy-raster">
+
+                <div class="hy-text">
+                    <p class="ws-kicker">App</p>
+                    <h1>Werkstudia <span>aufs Handy.</span></h1>
+                    <p class="ws-hero-text">
+                        Ohne App Store, ohne Download, ohne Konto bei Apple oder Google.
+                        Werkstudia legt sich als eigenes Symbol auf deinen Startbildschirm
+                        und startet im Vollbild – in 20 Sekunden erledigt.
+                    </p>
+                    <div class="ws-hero-actions hy-installieren">
+                        <button class="ws-btn ws-btn-primary" type="button" data-pwa="installieren" hidden>Jetzt installieren</button>
+                    </div>
+                </div>
+
+                <div class="hy-wahl" role="tablist" aria-label="Dein Gerät">
+                    <button type="button" role="tab" id="hy-tab-ios" aria-controls="hy-weg-ios" aria-selected="true" data-hy-tab="ios">iPhone</button>
+                    <button type="button" role="tab" id="hy-tab-android" aria-controls="hy-weg-android" aria-selected="false" data-hy-tab="android">Android</button>
+                    <button type="button" role="tab" id="hy-tab-rechner" aria-controls="hy-weg-rechner" aria-selected="false" data-hy-tab="rechner">Am Computer</button>
+                </div>
+
+                <div class="hy-wege" id="ws-app-wege">
+
+                    <div class="hy-weg" role="tabpanel" id="hy-weg-ios" aria-labelledby="hy-tab-ios" data-weg="ios">
+                        <ol class="hy-schritte">
+                            <li><button type="button" data-hy-schritt="0"><span class="hy-nr">1</span><span>Diese Seite in <strong>Safari</strong> öffnen</span></button></li>
+                            <li><button type="button" data-hy-schritt="1"><span class="hy-nr">2</span><span>Unten auf das <strong>Teilen-Symbol</strong> tippen – das Quadrat mit dem Pfeil nach oben</span></button></li>
+                            <li><button type="button" data-hy-schritt="2"><span class="hy-nr">3</span><span>Nach unten wischen zu <strong>„Zum Home-Bildschirm“</strong></span></button></li>
+                            <li><button type="button" data-hy-schritt="3"><span class="hy-nr">4</span><span>Oben rechts auf <strong>„Hinzufügen“</strong> tippen</span></button></li>
+                            <li><button type="button" data-hy-schritt="4"><span class="hy-nr hy-nr-fertig"></span><span><strong>Fertig.</strong> Werkstudia startet im Vollbild – und nur so kommen Meldungen aufs iPhone.</span></button></li>
+                        </ol>
+                        <p class="hy-hinweis">Am einfachsten in Safari. In Chrome oder Edge auf dem iPhone geht es auch: Das Teilen-Symbol sitzt dort oben rechts in der Adresszeile, danach wie ab Schritt 3.</p>
+                    </div>
+
+                    <div class="hy-weg" role="tabpanel" id="hy-weg-android" aria-labelledby="hy-tab-android" data-weg="android">
+                        <ol class="hy-schritte">
+                            <li><button type="button" data-hy-schritt="0"><span class="hy-nr">1</span><span>Diese Seite in <strong>Chrome</strong> öffnen</span></button></li>
+                            <li><button type="button" data-hy-schritt="1"><span class="hy-nr">2</span><span>Auf <strong>„Jetzt installieren“</strong> tippen – der Knopf erscheint oben auf dieser Seite</span></button></li>
+                            <li><button type="button" data-hy-schritt="2"><span class="hy-nr">3</span><span>Im Fenster von Chrome <strong>„Installieren“</strong> bestätigen</span></button></li>
+                            <li><button type="button" data-hy-schritt="3"><span class="hy-nr hy-nr-fertig"></span><span><strong>Fertig.</strong> Werkstudia liegt auf deinem Startbildschirm und startet im Vollbild.</span></button></li>
+                        </ol>
+                        <p class="hy-hinweis">Kein Knopf zu sehen? Dann über das Dreipunkt-Menü oben rechts → <strong>„App installieren“</strong> oder <strong>„Zum Startbildschirm hinzufügen“</strong>.</p>
+                    </div>
+
+                    <div class="hy-weg" role="tabpanel" id="hy-weg-rechner" aria-labelledby="hy-tab-rechner" data-weg="rechner">
+                        <div class="hy-qr" id="qr">
+                            <img src="/handy-qr.svg" alt="QR-Code, der auf werkstudia.de/handy führt" width="148" height="148" onerror="this.closest('.hy-qr').hidden = true">
+                            <p>Die App gehört aufs Handy. Halt die Kamera auf den Code – du landest genau hier.<br><span>werkstudia.de/handy</span></p>
+                        </div>
+                        <ol class="hy-schritte">
+                            <li><button type="button" data-hy-schritt="0"><span class="hy-nr">1</span><span>Den Code mit der <strong>Handykamera</strong> aufnehmen</span></button></li>
+                            <li><button type="button" data-hy-schritt="1"><span class="hy-nr">2</span><span>Auf den <strong>Link</strong> tippen, der darüber erscheint</span></button></li>
+                            <li><button type="button" data-hy-schritt="2"><span class="hy-nr">3</span><span>Auf dem Handy der <strong>Anleitung</strong> für iPhone oder Android folgen</span></button></li>
+                        </ol>
+                    </div>
+
+                </div>
+
+                <!-- Das Handy: gezeichnet von design-handy-anleitung.js. Ohne Skript
+                     bleibt das echte App-Bild stehen. Rein schmückend – die Schritte
+                     links sagen dasselbe in Worten. -->
+                <div class="hy-geraet-spalte">
+                    <div class="hy-geraet" aria-hidden="true">
+                        <div class="hy-schirm" data-hy-schirm>
+                            <img class="hy-standbild" src="/bilder/app-stellen.jpg" alt="" width="390" height="844">
+                        </div>
+                    </div>
+                    <div class="hy-leiste">
+                        <button type="button" class="hy-pause" data-hy-pause aria-label="Vorführung anhalten" hidden></button>
+                        <p class="hy-unterschrift">Beispielansicht – Stelle und Firma sind erfunden</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ===== PUSH-STATUS ===== -->
+        <section class="ws-section">
+            <div class="ws-shell">
+                <div class="ws-section-head ws-reveal">
+                    <p class="ws-eyebrow">Benachrichtigungen</p>
+                    <h2>Woran du erkennst, ob es funktioniert</h2>
+                    <p class="ws-section-text">
+                        Damit sich niemand wundert, warum nichts ankommt: Für eine
+                        Push-Benachrichtigung müssen <strong>drei</strong> Dinge erfüllt sein.
+                        Hier steht, wie es bei dir gerade aussieht.
+                    </p>
+                </div>
+
+                <div class="ws-app-status ws-reveal" id="ws-push-status">
+                    <p class="ws-app-hinweis">Wird geprüft …</p>
+                </div>
+
+                <div class="ws-app-klartext ws-reveal">
+                    <h3>Das Wichtigste in einem Satz</h3>
+                    <p>
+                        Auf dem iPhone erlaubt Apple Benachrichtigungen <strong>ausschließlich</strong>
+                        für Web-Apps, die auf dem Home-Bildschirm liegen. Wer Werkstudia nur im
+                        Browser aufruft, bekommt keine – auch mit Pro nicht. Deshalb ist die
+                        Installation kein netter Zusatz, sondern die Voraussetzung.
+                    </p>
+                    <p>
+                        Du verlierst dadurch nichts: Die tägliche Mail mit neuen passenden Stellen
+                        bekommst du weiterhin, ganz ohne App – und mit Pro kommt die sofortige
+                        Meldung dann eben per Mail statt aufs Handy.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== FRAGEN (seit 30.10.2026) =====
+             Vorher stand hier „App geholt – und jetzt?“ mit „Zugang anlegen“ -
+             vor dem Start führte das ins Leere. Den Abschluss übernimmt jetzt
+             das einheitliche Band vor dem Fuß (design.js).  -->
+        <section class="ws-section d-hy-fragen" aria-labelledby="d-hy-fragen-titel">
+            <div class="ws-shell">
+                <div class="ws-section-head ws-reveal">
+                    <p class="ws-eyebrow">Fragen</p>
+                    <h2 id="d-hy-fragen-titel">Kurz geklärt</h2>
+                </div>
+                <div class="d-hy-faq">
+                    <details>
+                        <summary>Was kostet die App?</summary>
+                        <p>Nichts. Die App ist Werkstudia selbst, nur ohne Browser drumherum. Was in Free kostenlos ist, ist es auch in der App. Die sofortige Meldung bei neuen passenden Stellen gehört zu <a href="/pro">Werkstudia&nbsp;Pro</a>.</p>
+                    </details>
+                    <details>
+                        <summary>Auf welchen Geräten geht das?</summary>
+                        <p>Auf dem iPhone und iPad über Safari, auf Android über Chrome. Benachrichtigungen gibt es auf dem iPhone ab iOS&nbsp;16.4 – und nur, wenn Werkstudia auf dem Home-Bildschirm liegt. Am Computer nutzt du Werkstudia einfach im Browser.</p>
+                    </details>
+                    <details>
+                        <summary>Warum gibt es Werkstudia nicht im App Store?</summary>
+                        <p>Weil es nicht nötig ist. Du brauchst kein Konto bei Apple oder Google und musst nichts herunterladen. Neue Versionen kommen von selbst, sobald du die App das nächste Mal öffnest.</p>
+                    </details>
+                    <details>
+                        <summary>Was passiert mit meinen Daten?</summary>
+                        <p>Die App speichert nichts anderes als die Website. Wenn du Benachrichtigungen erlaubst, legt dein Gerät eine Empfangsadresse an, die wir speichern, damit die Meldung ankommt. Abschalten kannst du das jederzeit in den Einstellungen deines Handys. Alles Weitere steht in der <a href="/datenschutz">Datenschutzerklärung</a>.</p>
+                    </details>
+                    <details>
+                        <summary>Wie werde ich die App wieder los?</summary>
+                        <p>Wie jede andere App: Symbol lange drücken und entfernen. Dein Konto bei Werkstudia bleibt davon unberührt.</p>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-brand"><img src="logo.png" alt="Werkstudia Logo"></div>
+            <div class="footer-links">
+                <a href="/ratgeber">Ratgeber</a>
+                <a href="/beruf/">Berufe</a>
+                <a href="/stadt/">Städte</a>
+                <a href="/datenschutz">Datenschutz</a>
+                <a href="/impressum">Impressum</a>
+                <a href="/agb">AGB &amp; Nutzung</a>
+                <a href="/widerruf">Widerruf</a>
+                <a href="/kuendigen">Verträge hier kündigen</a>
+                <a href="/widerrufen">Vertrag widerrufen</a>
+                <a href="/kontakt">Kontakt</a>
+            </div>
+            <div class="footer-copy">© 2026 Werkstudia. Alle Rechte vorbehalten.</div>
+        </div>
+    </footer>
+
+<script src="config.js"></script>
+<script src="zaehler.js"></script>
+<script src="start.js"></script>
+<script src="script.js"></script>
+<script src="pwa.js"></script>
+
+<script src="bewegung.js"></script>
+<script src="/design.js" defer data-design></script>
+<script src="/design-handy.js" defer></script>
+<script src="/design-handy-anleitung.js" defer></script>
+</body>
+</html>

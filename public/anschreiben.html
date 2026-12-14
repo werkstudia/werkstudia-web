@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="96x96" href="favicon-96.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="manifest" href="site.webmanifest">
+    <meta name="theme-color" content="#0C1A2C" data-vorher="#031b26">
+    <link rel="stylesheet" href="style.css">
+    <title>Anschreiben erstellen | Werkstudia</title>
+    <!-- design: Anfang -->
+    <link rel="preload" href="/schrift/bricolage.woff" as="font" type="font/woff" crossorigin>
+    <link rel="preload" href="/schrift/figtree.woff" as="font" type="font/woff" crossorigin>
+    <link rel="stylesheet" href="/design.css">
+    <link rel="stylesheet" href="/design-app.css">
+    <!-- design: Ende -->
+</head>
+
+<body class="ws-body ws-app" id="top" data-seite="anschreiben">
+
+    <!-- Menüleiste: gebaut von konto.js, damit sie nur an einer Stelle steht -->
+    <div id="ws-leiste"></div>
+
+    <main>
+
+        <section class="ws-app-kopf">
+            <div class="ws-shell">
+                <p class="ws-kicker">Anschreiben</p>
+                <h1>Deine Sätze, <span>ordentlich gesetzt.</span></h1>
+                <p id="ws-lage">Wird geladen …</p>
+            </div>
+        </section>
+
+        <div class="ws-flaeche">
+            <div class="ws-shell">
+
+                <div class="ws-brief-liste" id="ws-liste"></div>
+
+                <div class="ws-werkzeug">
+
+                    <div class="ws-werkzeug-form" id="ws-form">
+
+                        <section class="ws-abschnitt">
+                            <h2>An wen geht es?</h2>
+                            <p class="ws-abschnitt-hilfe">
+                                Den Ansprechpartner findest du fast immer in der Stellenanzeige
+                                selbst. Ein Name statt „Sehr geehrte Damen und Herren“ ist der
+                                billigste Vorteil, den du haben kannst.
+                            </p>
+                            <div class="ws-feldgruppe">
+                                <label>Stelle <input type="text" data-feld="stelle_titel"
+                                    placeholder="Werkstudent IT-Support (m/w/d)"></label>
+                            </div>
+                            <div class="ws-feldgruppe">
+                                <label>Unternehmen <input type="text" data-feld="firma"
+                                    placeholder="Bechtle GmbH"></label>
+                                <label>Ansprechpartner <span class="ws-freiwillig">wenn bekannt</span>
+                                    <input type="text" data-feld="ansprechpartner"
+                                    placeholder="Frau Sabine Weber"></label>
+                            </div>
+                            <div class="ws-feldgruppe">
+                                <label>Straße <input type="text" data-feld="firma_strasse"
+                                    placeholder="Bechtle Platz 1"></label>
+                                <label>PLZ und Ort <input type="text" data-feld="firma_ort"
+                                    placeholder="74172 Neckarsulm"></label>
+                            </div>
+                        </section>
+
+                        <section class="ws-abschnitt">
+                            <h2>Fünf Fragen</h2>
+                            <p class="ws-abschnitt-hilfe">
+                                Antworte in ganzen Sätzen und mit deinen eigenen Worten. Was du hier
+                                schreibst, steht später genau so im Brief – wir bauen nur den Rahmen
+                                darum. Bausteine merkt jeder Personaler beim dritten Anschreiben.
+                            </p>
+
+                            <!--  Pro seit 10.10.2026: ein Entwurf passend zur Stelle.
+                                  Er fuellt nur leere Felder und laesst Platzhalter
+                                  in eckigen Klammern - die eigenen Worte bleiben Pflicht.  -->
+                            <div id="ws-vorschlag-box" class="ws-vorschlag-box"></div>
+
+                            <label class="ws-voll ws-frage-feld">
+                                <span class="ws-frage-nr">1</span>
+                                Warum diese Stelle – und nicht irgendeine?
+                                <textarea rows="3" data-antwort="warum_stelle"
+                                    placeholder="Weil ich seit zwei Semestern mit SQL arbeite und endlich sehen will, wie Auswertungen im Betrieb tatsächlich genutzt werden."></textarea>
+                            </label>
+
+                            <label class="ws-voll ws-frage-feld">
+                                <span class="ws-frage-nr">2</span>
+                                Was hast du schon gemacht, das dazu passt?
+                                <textarea rows="3" data-antwort="was_gemacht"
+                                    placeholder="In meinem Nebenjob im IT-Support habe ich Tickets für rund 200 Kolleginnen und Kollegen bearbeitet."></textarea>
+                            </label>
+
+                            <label class="ws-voll ws-frage-feld">
+                                <span class="ws-frage-nr">3</span>
+                                Was kannst du, das in der Anzeige vorkommt?
+                                <textarea rows="3" data-antwort="was_kannst"
+                                    placeholder="SQL und Excel benutze ich täglich, Python für kleinere Auswertungen."></textarea>
+                            </label>
+
+                            <label class="ws-voll ws-frage-feld">
+                                <span class="ws-frage-nr">4</span>
+                                Warum diese Firma?
+                                <textarea rows="3" data-antwort="warum_firma"
+                                    placeholder="Ihr Standort in Heilbronn ist von meiner Hochschule 15 Minuten entfernt, und Sie bilden Werkstudenten nach meinem Eindruck wirklich aus."></textarea>
+                            </label>
+
+                            <label class="ws-voll ws-frage-feld">
+                                <span class="ws-frage-nr">5</span>
+                                Ab wann und wie viele Stunden?
+                                <textarea rows="2" data-antwort="ab_wann"
+                                    placeholder="Ab dem 1. Oktober kann ich 18 Stunden pro Woche arbeiten, vorlesungsfrei auch mehr."></textarea>
+                            </label>
+                        </section>
+
+                    </div>
+
+                    <div class="ws-werkzeug-seite">
+                        <div class="ws-werkzeug-leiste">
+                            <span id="ws-gespeichert" class="ws-gespeichert">Noch nichts geändert</span>
+                            <span class="ws-werkzeug-knoepfe">
+                                <button class="ws-btn ws-btn-quiet" type="button" id="ws-bearbeiten">Text bearbeiten</button>
+                                <button class="ws-btn ws-btn-quiet" type="button" id="ws-word">Word-Datei</button>
+                                <button class="ws-btn ws-btn-primary" type="button" id="ws-pdf">PDF herunterladen</button>
+                            </span>
+                        </div>
+                        <div class="ws-vorlagen" id="ws-vorlagen" role="group" aria-label="Vorlage wählen">
+                            <button class="ws-vorlage" type="button" data-vorlage="klassisch">
+                                <span class="ws-vorlage-bild ws-vb-brief-klassisch" aria-hidden="true">
+                                    <i></i><i></i><i></i><i></i>
+                                </span>
+                                <span class="ws-vorlage-name">Klassisch</span>
+                                <span class="ws-vorlage-text">Schwarz auf weiß. Passt immer und fällt nirgends negativ auf.</span>
+                            </button>
+                            <button class="ws-vorlage" type="button" data-vorlage="modern">
+                                <span class="ws-vorlage-bild ws-vb-brief-modern" aria-hidden="true">
+                                    <i></i><i></i><i></i><i></i>
+                                </span>
+                                <span class="ws-vorlage-name">Modern</span>
+                                <span class="ws-vorlage-text">Ein farbiger Akzent im Namen und im Betreff. Für Agentur und Start-up.</span>
+                            </button>
+                            <button class="ws-vorlage" type="button" data-vorlage="serif">
+                                <span class="ws-vorlage-bild ws-vb-brief-serif" aria-hidden="true">
+                                    <i></i><i></i><i></i><i></i>
+                                </span>
+                                <span class="ws-vorlage-name">Serif</span>
+                                <span class="ws-vorlage-text">Gesetzte Schrift, ruhiger Ton. Für Kanzlei, Bank und Verwaltung.</span>
+                            </button>
+                        </div>
+                        <p class="ws-druck-hinweis">
+                            Ränder, Anschriftfeld und Reihenfolge folgen der DIN 5008 – der Norm, nach
+                            der deutsche Geschäftsbriefe gesetzt werden. Die Vorlage ändert nur die
+                            Schrift, nie den Aufbau – das Anschriftfeld passt in jeden Fensterumschlag.<br>
+                            Die Datei entsteht direkt auf deinem Gerät. <strong>PDF</strong> zum Verschicken,
+                            <strong>Word-Datei</strong>, wenn du noch etwas anpassen willst.
+                            <button class="ws-druck-link" type="button" id="ws-drucken">Lieber ausdrucken</button>
+                        </p>
+                        <div class="ws-blatt ws-blatt-brief ws-brief-klassisch" id="ws-vorschau"></div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+<script src="/vendor/supabase-js-2.117.3.js"></script>
+<script src="config.js"></script>
+<script src="zaehler.js"></script>
+<script src="auth.js"></script>
+<script src="jobs.js"></script>
+<script src="konto.js"></script>
+<script src="dokument.js"></script>
+<script src="anschreiben.js"></script>
+
+<script src="/design.js" defer data-design></script>
+<script src="/design-app.js" defer data-design></script>
+</body>
+</html>

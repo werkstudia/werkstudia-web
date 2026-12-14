@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Werkstudia terms of use – using the service, the Pro subscription, prices, term and cancellation.">
+    <meta name="robots" content="index, follow">
+    <title>Terms of use | Werkstudia</title>
+    <!-- Die eine gueltige Adresse dieser Seite -->
+    <link rel="canonical" href="https://werkstudia.de/terms">
+    <link rel="alternate" hreflang="de" href="https://werkstudia.de/agb">
+    <link rel="alternate" hreflang="en" href="https://werkstudia.de/terms">
+    <link rel="alternate" hreflang="x-default" href="https://werkstudia.de/agb">
+    <!-- Wie der Link in WhatsApp, Instagram, LinkedIn und Co. aussieht -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Werkstudia">
+    <meta property="og:locale" content="en_GB">
+    <meta property="og:title" content="Terms of use | Werkstudia">
+    <meta property="og:description" content="Werkstudia terms of use – using the service, the Pro subscription, prices, term and cancellation.">
+    <meta property="og:url" content="https://werkstudia.de/terms">
+    <meta property="og:image" content="https://werkstudia.de/og.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:alt" content="Werkstudia – Werkstudentenstellen, die wirklich zu dir passen">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Terms of use | Werkstudia">
+    <meta name="twitter:description" content="Werkstudia terms of use – using the service, the Pro subscription, prices, term and cancellation.">
+    <meta name="twitter:image" content="https://werkstudia.de/og.jpg">
+
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="96x96" href="favicon-96.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="manifest" href="site.webmanifest">
+    <meta name="theme-color" content="#0C1A2C" data-vorher="#031b26">
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Seiten-spezifische Optik für Rechtstexte -->
+    <style>
+        .legal-body { background: #f4f8f9; }
+        .legal-body .site-header .logo { width: min(280px, 56vw); height: auto; }
+        .legal-body .sticky-header .logo { width: min(220px, 48vw); }
+        .legal-body .side-menu nav a[aria-current="page"] { color: #43e6a8; }
+
+        .legal-page { color: #06151d; overflow: hidden; }
+
+        /*  Der Kopfbereich benutzt dieselbe Bildsprache wie die
+            Hauptseiten: gleicher Verlauf, die beiden weichen
+            Lichtkreise links und rechts unten, und der Kicker als
+            Pille mit leuchtendem Punkt. Vorher fehlten die Kreise
+            und der Kicker war nackter Text - dadurch wirkte der
+            Kopf flach und wie von einer anderen Seite.  */
+        .legal-hero {
+            position: relative;
+            isolation: isolate;
+            overflow: hidden;
+            display: grid;
+            /*  Ohne diese Zeile darf die Spalte im Raster nicht
+                schmaler werden als der laengste Textbrocken. Auf
+                schmalen Handys wuchs der Block dadurch ueber den
+                Bildschirm hinaus und der Kopf schnitt ihn ab.  */
+            grid-template-columns: minmax(0, 1fr);
+            /*  Oben verankert statt mittig: So bleibt der Abstand zwischen
+                Logo und Ueberschrift bei jeder Fenstergroesse gleich. Bei
+                mittiger Ausrichtung wuchs er auf hohen Bildschirmen mit
+                und der Block sackte unter die Mitte.  */
+            justify-items: center;
+            align-items: start;
+            /*  Der Kopf fuellt den Bildschirm ganz aus. Bei 90vh blitzte
+                am unteren Rand schon die helle Flaeche durch.  */
+            min-height: 100vh;
+            min-height: 100svh;
+            background:
+                radial-gradient(circle at 50% -10%, rgba(57,230,190,.28), transparent 32%),
+                radial-gradient(circle at 14% 88%, rgba(25,211,232,.17), transparent 25%),
+                linear-gradient(145deg, #092d3b 0%, #031b26 58%, #02141d 100%);
+            padding: clamp(160px, 24vh, 300px) 0 clamp(60px, 8vw, 100px);
+            text-align: center;
+            color: #fff;
+        }
+
+        .legal-hero::before,
+        .legal-hero::after {
+            position: absolute;
+            z-index: -1;
+            width: 420px;
+            height: 420px;
+            content: "";
+            border-radius: 50%;
+            filter: blur(22px);
+            opacity: .46;
+        }
+
+        .legal-hero::before { top: 23%; left: -190px; background: rgba(25, 211, 232, .18); }
+        .legal-hero::after { right: -190px; bottom: -185px; background: rgba(67, 230, 168, .18); }
+        .legal-shell { width: min(930px, calc(100% - 48px)); margin: 0 auto; }
+        .legal-kicker {
+            display: inline-flex; align-items: center; gap: 9px;
+            margin: 0 0 26px; padding: 9px 15px;
+            border: 1px solid rgba(219, 255, 249, .25); border-radius: 999px;
+            background: rgba(255, 255, 255, .08);
+            color: #d9fff5; font-size: .84rem; font-weight: 700;
+            letter-spacing: .11em; text-transform: uppercase;
+        }
+
+        .legal-kicker::before {
+            width: 8px; height: 8px; content: ""; border-radius: 50%;
+            background: #43e6a8; box-shadow: 0 0 16px #43e6a8;
+        }
+        /*  Gleiche Schriftgroesse, gleicher Zeilenfall und der gleiche
+            mintgruene zweite Teil wie im Kopf der Startseite.  */
+        .legal-hero h1 {
+            max-width: 890px; margin: 0 auto;
+            font-size: clamp(2.9rem, 6.6vw, 5.8rem); font-weight: 750;
+            letter-spacing: -.065em; line-height: .99;
+            overflow-wrap: break-word; hyphens: auto;
+        }
+
+        .legal-hero h1 span { display: block; margin-top: .11em; color: #a5f6e0; }
+        /*  Gemessen am 09.09.2026: Diese Regel galt auch fuer die
+            Kicker-Pille - sie ist ja ebenfalls ein <p> im Kopf und
+            .legal-hero p sticht .legal-kicker aus. Ergebnis: der
+            Abstand zur Ueberschrift fiel von 26 px auf 0, und die
+            Pille wuchs von 35 px auf 53 px Hoehe. Deshalb sind die
+            beiden Kicker hier ausgenommen.  */
+        .legal-hero p:not(.legal-kicker):not(.ws-kicker) {
+            margin: 30px auto 0; max-width: 660px; color: #c7e4ea;
+            font-size: clamp(1.05rem, 2vw, 1.3rem); line-height: 1.6;
+        }
+
+        .legal-content { padding: clamp(52px, 7vw, 88px) 0 clamp(70px, 9vw, 120px); }
+
+        .legal-card {
+            background: #fff; border: 1px solid rgba(4,48,61,.1);
+            border-radius: 28px; padding: clamp(28px, 4.5vw, 52px);
+            box-shadow: 0 26px 60px -40px rgba(4,48,61,.5);
+        }
+        .legal-card + .legal-card { margin-top: 22px; }
+
+        .legal-card h2 {
+            font-size: clamp(1.35rem, 2.6vw, 1.75rem); font-weight: 750;
+            letter-spacing: -.03em; line-height: 1.2; margin: 0 0 16px; color: #06151d;
+        }
+        .legal-card h3 {
+            font-size: 1.02rem; font-weight: 750; letter-spacing: -.012em;
+            margin: 26px 0 8px; color: #06151d;
+        }
+        .legal-card > h3:first-child { margin-top: 0; }
+        .legal-card p, .legal-card li {
+            color: #526c75; font-size: .99rem; line-height: 1.68; margin: 0;
+        }
+        .legal-card p + p { margin-top: 12px; }
+        .legal-card ul { margin: 12px 0 0; padding-left: 1.25em; }
+        .legal-card li { margin-bottom: 8px; }
+        .legal-card li::marker { color: #0b6f7f; }
+        .legal-card a { color: #0b6f7f; font-weight: 600; }
+        .legal-card strong { color: #06151d; font-weight: 700; }
+
+        .legal-address {
+            background: #f4f8f9; border: 1px solid rgba(4,48,61,.1);
+            border-radius: 18px; padding: 22px 26px; margin-top: 6px;
+        }
+        .legal-address p { color: #06151d; font-weight: 600; }
+
+        .legal-note {
+            border-left: 4px solid #19d3e8; background: rgba(25,211,232,.08);
+            border-radius: 0 16px 16px 0; padding: 18px 24px; margin-top: 20px;
+        }
+        .legal-note p { color: #06151d; }
+
+        .legal-toc {
+            display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px;
+        }
+        .legal-toc a {
+            display: inline-block; padding: 9px 16px; border-radius: 999px;
+            background: #f4f8f9; border: 1px solid rgba(4,48,61,.1);
+            font-size: .86rem; font-weight: 700; color: #0b6f7f; text-decoration: none;
+            transition: transform .25s ease, background .25s ease;
+        }
+        .legal-toc a:hover { transform: translateY(-2px); background: #eaf3f5; }
+
+        .legal-meta {
+            margin-top: 26px; text-align: center;
+            font-size: .86rem; color: #526c75;
+        }
+
+        @media (max-width: 800px) {
+            .legal-shell { width: min(100% - 36px, 820px); }
+            .legal-hero { padding-top: clamp(130px, 26vw, 180px); }
+        }
+        @media (max-width: 520px) {
+            .legal-card { border-radius: 22px; }
+        }
+
+        /*  Lange zusammengesetzte Woerter wie "Werkstudentenvertrag"
+            passen bei 360 Pixeln nicht in eine Zeile. Wo der Browser
+            keine deutsche Silbentrennung mitbringt, bricht er sie
+            mitten im Wort um. Auf schmalen Geraeten faellt die
+            Ueberschrift deshalb eine Stufe kleiner aus - dann passt
+            das laengste Wort wieder in eine Zeile.  */
+        @media (max-width: 420px) {
+            .legal-hero h1 { font-size: clamp(2.05rem, 8.6vw, 2.75rem); }
+        }
+    </style>
+    <!-- design: Anfang -->
+    <link rel="preload" href="/schrift/bricolage.woff" as="font" type="font/woff" crossorigin>
+    <link rel="preload" href="/schrift/figtree.woff" as="font" type="font/woff" crossorigin>
+    <link rel="stylesheet" href="/design.css">
+    <!-- design: Ende -->
+</head>
+
+<body class="legal-body ws-body" id="top">
+
+    <!-- HEADER -->
+    <header class="site-header">
+        <div class="ws-sprache" role="group" aria-label="Sprache / Language">
+            <a class="ws-sprache-wahl" href="/agb" hreflang="de" lang="de">DE</a>
+            <a class="ws-sprache-wahl ist-an" href="/terms" hreflang="en" lang="en">EN</a>
+        </div>
+        <a href="/" class="logo-link" aria-label="To the home page">
+            <img class="logo" src="logo.png" alt="Werkstudia logo">
+        </a>
+        <button class="menu-button" type="button" aria-label="Open menu">
+            <span></span><span></span><span></span>
+        </button>
+    </header>
+
+    <!-- STICKY HEADER -->
+    <header class="sticky-header">
+        <div class="ws-sprache" role="group" aria-label="Sprache / Language">
+            <a class="ws-sprache-wahl" href="/agb" hreflang="de" lang="de">DE</a>
+            <a class="ws-sprache-wahl ist-an" href="/terms" hreflang="en" lang="en">EN</a>
+        </div>
+        <a href="/" class="logo-link" aria-label="To the home page">
+            <img class="logo" src="logo.png" alt="Werkstudia logo">
+        </a>
+        <button class="menu-button" type="button" aria-label="Open menu">
+            <span></span><span></span><span></span>
+        </button>
+    </header>
+
+    <!-- SIDE MENU -->
+    <aside class="side-menu" aria-label="Site navigation">
+        <div class="menu-header">
+            <a class="menu-logo" href="/" aria-label="To the home page"><img src="logo.png" alt="Werkstudia logo"></a>
+            <button class="menu-close" type="button" aria-label="Close menu">×</button>
+        </div>
+        <nav>
+            <div class="menu-gruppe">
+                <p class="menu-titel">Find</p>
+                <a href="/stellen?ansicht=gast" data-nav="stellen">Jobs</a>
+                <a href="/beruf/" data-nav="berufe">Fields</a>
+            </div>
+            <div class="menu-gruppe">
+                <p class="menu-titel">Learn</p>
+                <a href="/ratgeber" data-nav="ratgeber">Guides</a>
+                <a href="/faq" data-nav="faq">FAQ</a>
+                <a href="/neuigkeiten" data-nav="neuigkeiten" data-neu="2026-11-30">News</a>
+            </div>
+            <div class="menu-gruppe">
+                <p class="menu-titel">Werkstudia</p>
+                <a href="/handy" data-nav="handy">App on your phone</a>
+                <a href="/studenten" data-nav="studenten">For students</a>
+                <a href="/preise" data-nav="preise">Pricing</a>
+                <a href="/unternehmen" data-nav="unternehmen">For employers</a>
+                <a href="/kontakt" data-nav="kontakt">Contact</a>
+            </div>
+            <a href="/login" data-nav="login">Sign in</a>
+        </nav>
+        <div class="menu-footer">
+            <a class="ws-btn ws-btn-primary" href="/warteliste" data-start="vorher">Join the waiting list</a>
+            <a class="ws-btn ws-btn-primary" href="/login?zugang=neu" data-start="offen" hidden>Create your account</a>
+            <p class="menu-meta">
+                <a href="/legal-notice">Legal notice</a> · <a href="/privacy">Privacy</a>
+                · <a href="/agb">Terms</a> · <a href="/withdrawal">Right of withdrawal</a>
+                · <a href="/kuendigen">Cancel a contract here</a>
+                · <a href="/withdraw">Withdraw from a contract</a>
+                <span data-start="vorher">Free. Launching on 1 February 2027.</span>
+                <span data-start="offen" hidden>Free. Set up in two minutes.</span>
+            </p>
+        </div>
+    </aside>
+
+    <div class="menu-overlay"></div>
+
+    <main class="legal-page">
+
+        <section class="legal-hero">
+            <div class="legal-shell">
+                <p class="ws-kicker">Legal</p>
+                <h1>Terms of use</h1>
+                <p>What applies when you use Werkstudia – and what applies when you subscribe to Pro.</p>
+            </div>
+        </section>
+
+        <!-- Die deutsche Fassung ist die verbindliche. Das muss oben stehen,
+             nicht im Kleingedruckten. -->
+        <div class="ws-shell">
+            <p class="ws-uebersetzungshinweis">
+                This is an English translation provided for your convenience.
+                The legally binding version is the German one:
+                <a href="/agb" hreflang="de" lang="de">Nutzungsbedingungen</a>.
+            </p>
+        </div>
+
+
+        <section class="legal-content">
+            <div class="legal-shell">
+
+                <div class="legal-card ws-reveal">
+                    <h2>1. Who provides this service and what it is</h2>
+                    <p>These terms of use apply to the use of Werkstudia, available at werkstudia.de. The provider is [Name des Betreibers], [Straße], [PLZ Ort], Germany. The full details are in the <a href="/legal-notice">legal notice</a>.</p>
+                    <p>Werkstudia is a platform that collects working student jobs from publicly accessible sources, includes jobs that employers send us directly, assesses them against the user’s degree programme and available hours, and supports the user through their applications.</p>
+                    <div class="legal-note">
+                        <p><strong>Werkstudia is not an employment agency.</strong> An employment contract is only ever concluded between you and the employer – never with us. We do not hire anyone, we do not conduct interviews and we make no selection among applicants.</p>
+                    </div>
+                    <h3>For employers</h3>
+                    <p>These terms are aimed mainly at students who use Werkstudia. What applies to employers – in particular to founding partners who sign up on the
+                    <a href="/unternehmen">For employers</a> page – is set out in
+                    <a href="#unternehmen">section 13</a>. Signing up alone does not create a contract or any obligation to pay.</p>
+                </div>
+
+                <div class="legal-card ws-reveal">
+                    <h2>2. Your account</h2>
+                    <p>You need an account for the personal features; the guides and the other public pages can be read without one. Registration is open to people aged 16 and over. You provide accurate information when registering and keep your password confidential. One account per person is permitted.</p>
+                    <p>Registration is closed until Werkstudia launches on 1 February 2027: you can join the <a href="/warteliste">waiting list</a>, and until then an account can only be created with a personal invitation to test (see the privacy policy, “Test accounts before launch”).</p>
+                    <p>You can only take out the paid add-on Pro (sections 3 to 6) if you are of legal age. If you are 16 or 17, you use Werkstudia free of charge.</p>
+                    <p>You can delete your account yourself at any time – in your profile under “Konto” (account) – or have it deleted: an informal message to
+                    <a href="mailto:kontakt@werkstudia.de">kontakt@werkstudia.de</a> is enough. Everything that belongs to you is then deleted. If a Pro subscription is still running, it ends immediately on deletion and nothing further is charged; a Pro Pass ends as well. We do not refund periods already paid for in that case – if you still want to use them, cancel first (section 5) and delete your account afterwards. Your statutory right of withdrawal remains unaffected. A founder price is tied to the account and lapses with it. We keep contract and invoice data for as long as the law requires. Further details are set out in the
+                    <a href="/privacy#loeschen">privacy policy</a>.</p>
+                    <p>We may block or delete an account if it is misused – for example for the automated extraction of job data, for reselling content, or for actions that harm other users or us. We will contact you beforehand unless the matter cannot be delayed.</p>
+                    <p><strong>Restrictions and moderation:</strong> We only remove or block content and accounts under the rules of this section and section 13. We review reports manually; we do not make automated decisions about content – a reported job listing also stays visible until we have reviewed it and decided manually. You report listings directly in the listing via “Something wrong?”. We inform those affected with reasons; they can raise objections within two weeks by email to <a href="mailto:kontakt@werkstudia.de">kontakt@werkstudia.de</a>, which we review again. You can report unlawful content to the same address (see <a href="/legal-notice">legal notice</a>).</p>
+                </div>
+
+                <div class="legal-card ws-reveal">
+                    <h2>3. What is free and what Pro costs</h2>
+                    <p>Access to Werkstudia is free of charge. The following remain free permanently: your profile, searching across all jobs, all job details including the reasoning behind the match, saving and tracking applications without limit, saving up to three jobs to your shortlist, a daily email with new matching jobs, and the aids around a job: your commute with a link to a route planner, preparation for a job interview including practice questions, a summary of the listing at a glance, sharing a job, an exam season plan, pausing notifications during exam season, the hours guard (a check of the jobs you enter yourself against the 20-hour limit, for orientation and not legal advice), hiding jobs together with a note on jobs that are new since your last visit, similar jobs for a listing, reporting a listing and downloading your own data as a file.</p>
+                    <p><strong>Werkstudia Pro</strong> is a paid add-on. It currently comprises immediate notification of new matching jobs, reminders to follow up and of deadlines you enter yourself, an assessment before you apply including the employer check, drafts for cover letters (with key points from the listing), follow-up emails and replies to invitations, four additional search filters, the earnings calculator, a classification of a stated hourly wage compared with similar jobs including suggested wording for a pay conversation, a check of your own CV against a job listing, a comparison of your own response rate, a side-by-side comparison of shortlisted jobs, transferring deadlines and follow-up dates into your own calendar (calendar subscription), insights into your own applications (from five recorded applications), an application pack for a job (CV check, cover letter suggestion, checklist of documents), an unlimited shortlist with notes, and any number of saved searches with alerts for new matches.</p>
+                    <div class="legal-note">
+                        <p><strong>Pro does not lock away any jobs.</strong> Even without Pro you see every job we list. Pro helps with sorting and applying – it does not buy access.</p>
+                    </div>
+                    <h3>Technical requirements</h3>
+                    <p>Pro is part of the Werkstudia web application. You need a device with an up-to-date browser and internet access. For notifications on the lock screen, Werkstudia must be installed as an app on the home screen and notifications must be allowed. We do not use any technical protection measures.</p>
+                    <h3>Price</h3>
+                    <p>Pro costs <strong>€9.99 per month</strong>. The first 50 accounts to subscribe to Pro by 31 January 2027 inclusive (founder week) pay
+                    <strong>€4.99 per month permanently</strong>. After that, the founder price is no longer granted, even if places are still free.</p>
+                    <p>This founder price is tied to your account, not to the running subscription: if you cancel and subscribe again later, the founder price still applies to you and your place is not reassigned. We reserve the right to change the price for new subscriptions; for existing subscriptions the price agreed at the time of conclusion continues to apply.</p>
+                    <p>The Pro Pass is the alternative without a subscription: it costs a one-off 24.99 euros, runs for 4 months from activation and then ends automatically. The services are the same as with the subscription. Within the 50 founder places it costs a one-off 14.99 euros.</p>
+                    <p><strong>A free Pro month for invitations.</strong> If you are on the waiting list, you can invite others through your personal invite link. An invited person counts once their waiting list entry was created through this link and confirmed, and they create an account with the same email address from 25 January 2027 and fill in their profile completely (studies, semester, location, hours and at least one area of interest). If three such profiles are complete by 28 February 2027 inclusive, you receive one month of Pro free of charge, once. We add it to your account automatically as soon as you yourself have an account with the same email address as on the waiting list and a complete profile; there is no code. If you do not have Pro, the month starts when it is added and then ends automatically – no subscription is created, no payment details are needed and nothing is charged. If a Pro Pass is running, the month is added to its end. If a Pro subscription is running, the current billing month is paid as agreed and the following charge is skipped once; after that the subscription continues at the agreed price. The month cannot be paid out in money or transferred. Anyone who fakes invitations (for example with addresses or accounts that belong to them) has no claim.</p>
+                    <p>The subscription and the pass share the same 50 founder places. Anyone who buys a pass at the founder price takes up one of these places. The place stays with the account even after the pass has run out: if you take out a subscription later, the founder price of 4.99 euros per month still applies to it. Once all 50 places are taken or the founder week (until 31 January 2027) is over, new contracts cost 9.99 euros per month or 24.99 euros per pass.</p>
+                    <p>How many founder places are still free is shown on the Pro page and is determined continuously from our own records. If you buy another pass while one is still running, the 4 months are added to the remaining term.</p>
+                    <p>All prices are final prices. As a small business within the meaning of Section 19 of the German VAT Act (UStG), we do not charge VAT and therefore do not state it separately.</p>
+                </div>
+
+                <div class="legal-card ws-reveal">
+                    <h2>4. Conclusion of contract and payment</h2>
+                    <p>The contract for Pro is concluded when you press the button for the paid purchase during checkout and we activate Pro in your account; this happens immediately afterwards. If the payment fails later, what is said below under “Payment” applies.</p>
+                    <h3>How the purchase works</h3>
+                    <p>You choose the subscription or the Pro Pass on the Pro page or in your account. We show you the price and ask, with two separate tick boxes, whether Pro should start immediately (section 6) and whether you are of legal age (section 2). You then enter your payment details in Stripe’s checkout form and confirm these terms of use and the withdrawal policy there. Up to the click on the button for the paid purchase you can change any entry or simply abandon the process; no contract is then concluded. The contract language is German.</p>
+                    <p>Right after the purchase we send you a confirmation by email: with the content of your contract, the withdrawal policy and these terms of use in the version applicable at the time of your purchase. We also store this confirmation ourselves (see the
+                    <a href="/privacy#zahlung">privacy policy</a>, section 12). You can access the current version of the terms of use here at any time and save it with your browser’s print function. You can see the type, start and price of your Pro contract in your account under Pro.</p>
+                    <h3>Payment</h3>
+                    <p>Payment is processed by our payment service provider <strong>Stripe Payments Europe, Ltd.</strong>. Payment is made by SEPA direct debit. By completing the purchase, you issue the SEPA direct debit mandate in Stripe’s form. The pre-notification period for the debit is one day. If Stripe offers further payment methods during checkout, such as a card, the information in the checkout form applies to them.</p>
+                    <p>With the Pro Pass the amount is debited once, right after the purchase. There is no recurring debit.</p>
+                    <p>With the subscription, the fee is debited in advance for each billing month. If you subscribe before the official launch on 1 February 2027 (founder week), Pro applies from the purchase; the first debit is made on 1 February 2027 and then on the first of each month. We charge nothing for the days until 1 February 2027. If a direct debit fails for a reason for which you are responsible, we may pass on the resulting costs and suspend Pro until the balance is settled.</p>
+                </div>
+
+                <div class="legal-card ws-reveal">
+                    <h2>5. Term and cancellation</h2>
+                    <p>Pro runs for one month and renews for a further month each time unless cancelled. There is no minimum term.</p>
+                    <p><strong>You can cancel at any time, effective at the end of the current billing month.</strong>
+                    The easiest way is the button
+                    <a href="/kuendigen">Cancel a contract here</a>. An informal message to
+                    <a href="mailto:kontakt@werkstudia.de">kontakt@werkstudia.de</a> is equally sufficient.</p>
+                    <p>You keep all Pro features until the end of the paid period. After that your account automatically becomes a free account – it is not deleted, and your applications, notes and documents are retained. Only the shortlist is limited to three jobs again; entries beyond that remain visible until you remove them yourself.</p>
+                    <p>The Pro Pass has a fixed term of 4 months and does not renew automatically. It therefore does not need to be cancelled and ends by itself. After that, the same applies to your account as described above: it becomes a free account, and nothing is deleted.</p>
+                    <p>The right to terminate for good cause remains unaffected for both parties.</p>
+                </div>
+
+                <div class="legal-card ws-reveal">
+                    <h2>6. Right of withdrawal</h2>
+                    <p>As a consumer you have a right of withdrawal. The full instructions, including the model withdrawal form, can be found under
+                    <a href="/withdrawal">Right of withdrawal</a>.</p>
+                    <div class="legal-note">
+                        <p><strong>Important:</strong> Pro always starts immediately after the purchase. Before payment you must therefore expressly request, with a separate tick box that is not pre-selected, that we begin Pro before the fourteen-day withdrawal period ends, and confirm that you are aware of the consequences. A purchase is not possible without this tick. If you then withdraw within the period, you pay the share for the time used up to that point. Your right of withdrawal expires once we have fully provided the service.</p>
+                    <p>This applies equally to the subscription and the Pro Pass. With the Pro Pass the service is fully provided once the 4 months have elapsed. With a running subscription you keep your right of withdrawal within the fourteen days; if you withdraw, you only pay the share for the time used until then.</p>
+                    </div>
+                </div>
+
+                <div class="legal-card ws-reveal">
+                    <h2>7. Where the jobs come from</h2>
+                    <p>The job ads come from publicly accessible sources: the interface of the German Federal Employment Agency (Bundesagentur für Arbeit), employers’ career pages and their applicant tracking systems. Every job states where it comes from, and a link leads to the original.</p>
+                    <p>In addition, there are jobs that employers send us directly (section 13). We post them based on the employer’s information; the link then leads to the application route the employer specifies. Here too, the employer is responsible for the content.</p>
+                    <p>We aim to keep the data current and accurate, but cannot guarantee it: the information comes from the employers, not from us. Whether a job is still open is for the employer alone to decide.</p>
+                    <p>The match assessment (“fits you”) is a rule-based evaluation using the information you provide. It is an aid to choosing, not a promise, and not an assessment of you as a person. You can read how it is arrived at on every job.</p>
+                    <p>The same applies to the other aids: the assessment before applying, the CV match, the classification of an hourly wage, the job comparison and the commute figure (straight-line distance) are automatic estimates without guarantee. Drafts for cover letters and emails are suggestions – what you send is your own decision and responsibility.</p>
+                    <p>The same applies to the summary of a listing at a glance, the practice questions and key points derived from it, the suggested wording for a pay conversation and the exam season plan: they are rule-based aids without guarantee. They evaluate only the text of the respective listing or your own entries and replace neither reading the listing nor talking to your employer or university. What you take from them or send is your own decision and responsibility.</p>
+                </div>
+
+                <div class="legal-card ws-reveal">
+                    <h2>8. Your content</h2>
+                    <p>Your CV, cover letters, notes and profile details belong to you. We use them solely to provide the platform to you – not to pass on to employers, not for advertising, and not for training models.</p>
+                    <p>So that we can store them and display them to you, you grant us the simple right of use required for this purpose. It ends when you delete the content or your account.</p>
+                </div>
+
+                <div class="legal-card ws-reveal">
+                    <h2>9. Availability</h2>
+                    <p>We aim for continuous operation but do not owe uninterrupted availability. Maintenance, disruptions at service providers or force majeure may temporarily restrict access. In the event of prolonged outages for which we are responsible, we refund the fee on a pro rata basis. Your statutory rights in the event of defects in Pro (Sections 327 et seq. of the German Civil Code, BGB) remain unaffected by this section.</p>
+                </div>
+
+                <div class="legal-card ws-reveal">
+                    <h2>10. Liability</h2>
+                    <p>We are liable without limitation in cases of intent and gross negligence, for injury to life, body or health, and under the German Product Liability Act.</p>
+                    <p>In cases of ordinary negligence we are liable only for the breach of an obligation whose fulfilment is essential to the proper performance of the contract and on whose observance you may regularly rely (a cardinal obligation), and limited to the foreseeable damage typical for this type of contract.</p>
+                    <p>The success of your applications is not covered. Whether you are hired is for the employer to decide.</p>
+                </div>
+
+                <div class="legal-card ws-reveal">
+                    <h2>11. Changes to these terms</h2>
+                    <p>We may change these terms where there is an objective reason to do so – for example a change in the legal situation or new features. We announce changes by email at least six weeks in advance. If you do not object before they take effect, they are deemed accepted; we point this out separately in the announcement. If you do object, Pro ends when the change takes effect.</p>
+                    <p>We do not change the price or the core of the Pro service in this way. Such changes only apply to you if you expressly agree to them; otherwise your contract continues under the previous terms until it ends or you cancel.</p>
+                    <h3>Changes to Pro</h3>
+                    <p>We may develop Pro further and change or replace individual features where there is a valid reason to do so – for example technical adjustments, security, changed data sources or an improvement for the majority of users. This does not result in any additional costs for you. We inform you of a change clearly and comprehensibly. If it impairs your access to Pro or its usability more than insignificantly, we tell you at least 30 days in advance by email; you can then end Pro free of charge within 30 days of receiving the information, and we refund fees already paid on a pro rata basis.</p>
+                </div>
+
+                <div class="legal-card ws-reveal">
+                    <h2>12. Final provisions</h2>
+                    <p>German law applies. Mandatory consumer protection provisions of your country of residence remain unaffected.</p>
+                    <h3>Dispute resolution</h3>
+                    <p>We are neither obliged nor willing to take part in dispute resolution proceedings before a consumer arbitration board (Section 36 VSBG).</p>
+                    <h3>Severability clause</h3>
+                    <p>Should any provision be invalid, the remainder of the contract remains in force.</p>
+                    <h3>Code of conduct</h3>
+                    <p>We have not subscribed to any particular code of conduct.</p>
+                </div>
+
+                <div class="legal-card ws-reveal" id="unternehmen">
+                    <h2>13. For employers and founding partners</h2>
+                    <p>This section applies to companies and other employers that use Werkstudia as businesses, for example to have jobs posted. Sections 3 to 6, 8, 10 and 11 do not apply to them; the following applies instead. Section 2 applies accordingly to company accounts in the partner area (see “Partner area” below).</p>
+                    <h3>Founding partners</h3>
+                    <p>A founding partner is an employer that joins before Werkstudia launches on 1 February 2027 – via the form on the
+                    <a href="/unternehmen">For employers</a> page or by email to
+                    <a href="mailto:kontakt@werkstudia.de">kontakt@werkstudia.de</a>.</p>
+                    <p>Signing up alone does not create a contract. The cooperation comes about when we send the employer these terms by email and the employer then sends us the details of its job or agrees. There is no signature, no written contract document and no fixed term. We may decline a request without giving reasons.</p>
+                    <h3>What we provide</h3>
+                    <p>We post the employer’s jobs ourselves – with hours, field of study and location –, show them to users with a matching profile and link to the employer’s application route. Applications go directly to the employer. We do not select applicants, do not act as an employment agency and do not pass users’ profile data on to employers.</p>
+                    <p>We do not promise any particular placement, reach, number of views or applications, or that the job will be filled. The launch on 1 February 2027 is planned; if it is postponed, we will let you know in good time.</p>
+                    <h3>Costs</h3>
+                    <p>For founding partners, posting their jobs is free of charge. Paid services – such as a highlighted placement, inclusion in the daily email to users or bundled support for several jobs – are only provided if the employer orders them separately and expressly after we have told it the price. The free listing never turns into something paid by itself.</p>
+                    <p>If we change the terms for the free listing, we tell founding partners first and at least four weeks in advance by email. No costs arise for the employer without its express consent; if it does not agree, the cooperation ends on the announced date.</p>
+                    <h3>Ending the cooperation</h3>
+                    <p>Either side can end the cooperation at any time, without notice and without giving reasons; a short email is enough. We then remove the jobs without undue delay, usually within two working days. Please let us know when a job has been filled so that we can remove it.</p>
+                    <p>We may decline a job, ask for changes or remove it if it is not a working student job, contains inaccurate or misleading information or breaks the law, for example the German General Equal Treatment Act (AGG).</p>
+                    <h3>Information and rights</h3>
+                    <p>The employer ensures that its information is accurate, up to date and may lawfully be used. The employer is responsible for the content of the job.</p>
+                    <p>The employer grants us the simple, free-of-charge right to use its company name, job text and – where provided – logo to present the job on Werkstudia and in notifications to users. This right ends when the job is removed. We name an employer as a reference (“These companies are on board”) only with its express consent.</p>
+                    <p>We show the name or contact details of a contact person in the job only if the employer wishes; the employer ensures that the person agrees. How we process the information from the form is explained in the
+                    <a href="/privacy#warteliste-unternehmen">privacy policy</a>.</p>
+                    <p>If third parties make claims against us because the employer’s information infringes their rights, the employer indemnifies us against them to the extent that it is responsible for the infringement.</p>
+                    <h3>Partner area</h3>
+                    <p>At <a href="/partner">werkstudia.de/partner</a> we provide partners with their own area. We activate access; sign-in works via a sign-in link that we send to the registered email address. The employer can invite further people from its team and is responsible for who acts through its accounts. We may block accounts that are misused.</p>
+                    <p>In the partner area the employer can maintain its company details, create and edit jobs and claim an ad from a public source as its own. We review every new or changed job before it goes online; until then an earlier version remains visible or the job stays unpublished. We may decline or hold back a job for the reasons set out under “Ending the cooperation”.</p>
+                    <p>For its jobs the employer sees key figures – for example how often an ad was shown, opened, saved or clicked through to the application. These are exclusively totals per job and day; the employer does not learn who did something. Figures on how many users recorded an application or how quickly they received a reply are only shown from three entries onwards and likewise only as totals.</p>
+                    <h3>Jobs from public sources</h3>
+                    <p>If an employer’s job appears from a public source (section 7), the employer can ask us by email at any time to correct or remove it. We will do so promptly.</p>
+                    <h3>Liability</h3>
+                    <p>Towards employers, we are liable without limitation for intent and gross negligence, for injury to life, body or health and under the German Product Liability Act. In cases of simple negligence, we are only liable for breach of an essential contractual obligation (an obligation whose fulfilment makes the cooperation possible in the first place and on whose observance the employer may regularly rely) and limited to the typical, foreseeable damage. We are not liable for a lack of views, applications or hires.</p>
+                    <h3>Changes and applicable law</h3>
+                    <p>If we change this section, what is said above under “Costs” applies accordingly: we announce it in advance by email, and the employer can end the cooperation. German law applies. If the employer is a merchant (Kaufmann), a legal entity under public law or a special fund under public law, the place of jurisdiction is Heilbronn, Germany.</p>
+                </div>
+
+                <p class="legal-meta">Last updated: November 2026 ·
+                    <a href="/withdrawal" style="color:#0b6f7f;font-weight:600;">Right of withdrawal</a> ·
+                    <a href="/kuendigen" style="color:#0b6f7f;font-weight:600;">Cancel a contract here</a>
+                </p>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-brand"><img src="logo.png" alt="Werkstudia logo"></div>
+            <div class="footer-links">
+                <a href="/ratgeber">Guides</a>
+                <a href="/beruf/">Fields</a>
+                <a href="/stadt/">Cities</a>
+                <a href="/privacy">Privacy</a>
+                <a href="/legal-notice">Legal notice</a>
+                <a href="/agb">Terms</a>
+                <a href="/withdrawal">Right of withdrawal</a>
+                <a href="/kuendigen">Cancel a contract here</a>
+                <a href="/withdraw">Withdraw from a contract</a>
+                <a href="/kontakt">Contact</a>
+            </div>
+            <div class="footer-copy">© 2026 Werkstudia. All rights reserved.</div>
+        </div>
+    </footer>
+
+<script src="config.js"></script>
+<script src="zaehler.js"></script>
+<script src="start.js"></script>
+<script src="script.js"></script>
+
+<script src="/design.js" defer data-design></script>
+</body>
+</html>

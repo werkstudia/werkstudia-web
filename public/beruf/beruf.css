@@ -1,0 +1,444 @@
+/*  Erzeugt von intern/werkzeuge/atlas-seiten-bauen.py
+    Quelle des Rahmens: public/ratgeber.html  */
+.legal-body { background: #f4f8f9; }
+.legal-body .site-header .logo { width: min(280px, 56vw); height: auto; }
+.legal-body .sticky-header .logo { width: min(220px, 48vw); }
+.legal-body .side-menu nav a[aria-current="page"] { color: #43e6a8; }
+
+.legal-page { color: #06151d; overflow: hidden; }
+
+/*  Der Kopfbereich benutzt dieselbe Bildsprache wie die
+    Hauptseiten: gleicher Verlauf, die beiden weichen
+    Lichtkreise links und rechts unten, und der Kicker als
+    Pille mit leuchtendem Punkt. Vorher fehlten die Kreise
+    und der Kicker war nackter Text - dadurch wirkte der
+    Kopf flach und wie von einer anderen Seite.  */
+.legal-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: grid;
+    /*  Ohne diese Zeile darf die Spalte im Raster nicht
+        schmaler werden als der laengste Textbrocken. Auf
+        schmalen Handys wuchs der Block dadurch ueber den
+        Bildschirm hinaus und der Kopf schnitt ihn ab.  */
+    grid-template-columns: minmax(0, 1fr);
+    /*  Oben verankert statt mittig: So bleibt der Abstand zwischen
+        Logo und Ueberschrift bei jeder Fenstergroesse gleich. Bei
+        mittiger Ausrichtung wuchs er auf hohen Bildschirmen mit
+        und der Block sackte unter die Mitte.  */
+    justify-items: center;
+    align-items: start;
+    /*  Der Kopf fuellt den Bildschirm ganz aus. Bei 90vh blitzte
+        am unteren Rand schon die helle Flaeche durch.  */
+    min-height: 100vh;
+    min-height: 100svh;
+    background:
+        radial-gradient(circle at 50% -10%, rgba(57,230,190,.28), transparent 32%),
+        radial-gradient(circle at 14% 88%, rgba(25,211,232,.17), transparent 25%),
+        linear-gradient(145deg, #092d3b 0%, #031b26 58%, #02141d 100%);
+    padding: clamp(160px, 24vh, 300px) 0 clamp(60px, 8vw, 100px);
+    text-align: center;
+    color: #fff;
+}
+
+.legal-hero::before,
+.legal-hero::after {
+    position: absolute;
+    z-index: -1;
+    width: 420px;
+    height: 420px;
+    content: "";
+    border-radius: 50%;
+    filter: blur(22px);
+    opacity: .46;
+}
+
+.legal-hero::before { top: 23%; left: -190px; background: rgba(25, 211, 232, .18); }
+.legal-hero::after { right: -190px; bottom: -185px; background: rgba(67, 230, 168, .18); }
+.legal-shell { width: min(930px, calc(100% - 48px)); margin: 0 auto; }
+.legal-kicker {
+    display: inline-flex; align-items: center; gap: 9px;
+    margin: 0 0 26px; padding: 9px 15px;
+    border: 1px solid rgba(219, 255, 249, .25); border-radius: 999px;
+    background: rgba(255, 255, 255, .08);
+    color: #d9fff5; font-size: .84rem; font-weight: 700;
+    letter-spacing: .11em; text-transform: uppercase;
+}
+
+.legal-kicker::before {
+    width: 8px; height: 8px; content: ""; border-radius: 50%;
+    background: #43e6a8; box-shadow: 0 0 16px #43e6a8;
+}
+/*  Gleiche Schriftgroesse, gleicher Zeilenfall und der gleiche
+    mintgruene zweite Teil wie im Kopf der Startseite.  */
+.legal-hero h1 {
+    max-width: 890px; margin: 0 auto;
+    font-size: clamp(2.9rem, 6.6vw, 5.8rem); font-weight: 750;
+    letter-spacing: -.065em; line-height: .99;
+    overflow-wrap: break-word; hyphens: auto;
+}
+
+.legal-hero h1 span { display: block; margin-top: .11em; color: #a5f6e0; }
+/*  Gemessen am 09.09.2026: Diese Regel galt auch fuer die
+    Kicker-Pille - sie ist ja ebenfalls ein <p> im Kopf und
+    .legal-hero p sticht .legal-kicker aus. Ergebnis: der
+    Abstand zur Ueberschrift fiel von 26 px auf 0, und die
+    Pille wuchs von 35 px auf 53 px Hoehe. Deshalb sind die
+    beiden Kicker hier ausgenommen.  */
+.legal-hero p:not(.legal-kicker):not(.ws-kicker) {
+    margin: 30px auto 0; max-width: 660px; color: #c7e4ea;
+    font-size: clamp(1.05rem, 2vw, 1.3rem); line-height: 1.6;
+}
+
+.legal-content { padding: clamp(52px, 7vw, 88px) 0 clamp(70px, 9vw, 120px); }
+
+.legal-card {
+    background: #fff; border: 1px solid rgba(4,48,61,.1);
+    border-radius: 28px; padding: clamp(28px, 4.5vw, 52px);
+    box-shadow: 0 26px 60px -40px rgba(4,48,61,.5);
+}
+.legal-card + .legal-card { margin-top: 22px; }
+
+.legal-card h2 {
+    font-size: clamp(1.35rem, 2.6vw, 1.75rem); font-weight: 750;
+    letter-spacing: -.03em; line-height: 1.2; margin: 0 0 16px; color: #06151d;
+}
+.legal-card h3 {
+    font-size: 1.02rem; font-weight: 750; letter-spacing: -.012em;
+    margin: 26px 0 8px; color: #06151d;
+}
+.legal-card > h3:first-child { margin-top: 0; }
+.legal-card p, .legal-card li {
+    color: #526c75; font-size: .99rem; line-height: 1.68; margin: 0;
+}
+.legal-card p + p { margin-top: 12px; }
+.legal-card ul { margin: 12px 0 0; padding-left: 1.25em; }
+.legal-card li { margin-bottom: 8px; }
+.legal-card li::marker { color: #0b6f7f; }
+.legal-card a { color: #0b6f7f; font-weight: 600; }
+.legal-card strong { color: #06151d; font-weight: 700; }
+
+.legal-address {
+    background: #f4f8f9; border: 1px solid rgba(4,48,61,.1);
+    border-radius: 18px; padding: 22px 26px; margin-top: 6px;
+}
+.legal-address p { color: #06151d; font-weight: 600; }
+
+.legal-note {
+    border-left: 4px solid #19d3e8; background: rgba(25,211,232,.08);
+    border-radius: 0 16px 16px 0; padding: 18px 24px; margin-top: 20px;
+}
+.legal-note p { color: #06151d; }
+
+.legal-toc {
+    display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px;
+}
+.legal-toc a {
+    display: inline-block; padding: 9px 16px; border-radius: 999px;
+    background: #f4f8f9; border: 1px solid rgba(4,48,61,.1);
+    font-size: .86rem; font-weight: 700; color: #0b6f7f; text-decoration: none;
+    transition: transform .25s ease, background .25s ease;
+}
+.legal-toc a:hover { transform: translateY(-2px); background: #eaf3f5; }
+
+.legal-meta {
+    margin-top: 26px; text-align: center;
+    font-size: .86rem; color: #526c75;
+}
+
+@media (max-width: 800px) {
+    .legal-shell { width: min(100% - 36px, 820px); }
+    .legal-hero { padding-top: clamp(130px, 26vw, 180px); }
+}
+@media (max-width: 520px) {
+    .legal-card { border-radius: 22px; }
+}
+
+/*  Lange zusammengesetzte Woerter wie "Werkstudentenvertrag"
+    passen bei 360 Pixeln nicht in eine Zeile. Wo der Browser
+    keine deutsche Silbentrennung mitbringt, bricht er sie
+    mitten im Wort um. Auf schmalen Geraeten faellt die
+    Ueberschrift deshalb eine Stufe kleiner aus - dann passt
+    das laengste Wort wieder in eine Zeile.  */
+@media (max-width: 420px) {
+    .legal-hero h1 { font-size: clamp(2.05rem, 8.6vw, 2.75rem); }
+}
+
+
+/* ============================================================
+   Berufsseiten - nur die Bausteine, die es sonst nirgends gibt.
+   Alles darueber stammt unveraendert aus ratgeber.html und wird
+   von intern/werkzeuge/atlas-seiten-bauen.py hierher kopiert.
+   Nicht von Hand aendern - beim naechsten Lauf ist es weg.
+   ============================================================ */
+
+.ws-beruf-kacheln {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    margin: 0 0 26px;
+}
+
+.ws-beruf-kachel {
+    padding: 18px 16px;
+    border: 1px solid rgba(4, 48, 61, .1);
+    border-radius: 18px;
+    background: linear-gradient(160deg, rgba(25, 211, 232, .07), rgba(67, 230, 168, .07)), #fff;
+    text-align: center;
+}
+
+.ws-beruf-kachel b {
+    display: block;
+    color: #06151d;
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    font-weight: 800;
+    letter-spacing: -.04em;
+    line-height: 1.05;
+}
+
+.ws-beruf-kachel span {
+    display: block;
+    margin-top: 5px;
+    color: #526c75;
+    font-size: .84rem;
+    line-height: 1.35;
+}
+
+.ws-beruf-ortetitel {
+    margin: 0 0 10px;
+    color: #06151d;
+    font-size: .92rem;
+    font-weight: 700;
+}
+
+.ws-beruf-orte { margin-bottom: 22px; }
+.ws-beruf-orte .ws-tag span { opacity: .6; }
+
+.ws-beruf-fussnote {
+    margin-top: 18px;
+    color: #7e969e;
+    font-size: .88rem;
+    line-height: 1.55;
+}
+
+.ws-beruf-laedt { color: #7e969e; }
+
+/*  Die Lage im Berufsbild: der Abschnitt, der jede dieser 62 Seiten
+    zu einer eigenen Seite macht. Er steht fest in der Seite und wird
+    vom Skript nicht angefasst - die Kacheln darueber schon.  */
+.ws-beruf-lage {
+    margin-top: 26px;
+    padding-top: 22px;
+    border-top: 1px solid rgba(4, 48, 61, .1);
+}
+
+.ws-beruf-lage p {
+    margin: 0 0 14px;
+    color: #37525b;
+    font-size: 1rem;
+    line-height: 1.7;
+}
+
+.ws-beruf-lage p:last-child {
+    margin-bottom: 0;
+    color: #7e969e;
+    font-size: .9rem;
+}
+
+.ws-beruf-frage {
+    margin: 26px 0 8px;
+    color: #06151d;
+    font-size: 1.02rem;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.ws-beruf-frage:first-child { margin-top: 0; }
+
+/*  Berufsnamen wie "Unternehmenskommunikation und Employer
+    Branding" passen auf einem Handy in keine Zeile. Die Marken
+    duerfen hier deshalb umbrechen - gemessen am 09.09.2026:
+    ohne diese Regel ragte die Marke bei 360 px aus dem Bild.  */
+/*  Jede Marke, die ein Verweis ist, sieht gleich aus - egal in
+    welcher Liste sie steht. Ohne diese Regel schlaegt `.legal-card a`
+    durch: blaue, unterstrichene Schrift mitten in einer Pille. Das
+    sah auf den Stadtseiten aus wie ein Fremdkoerper.  */
+.legal-card a.ws-tag {
+    color: #04303d;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.legal-card a.ws-tag:hover {
+    color: #04303d;
+    background: rgba(25, 211, 232, .16);
+    text-decoration: none;
+}
+
+.ws-beruf-orte .ws-tag { text-align: left; }
+
+.ws-beruf-verwandt .ws-tag {
+    max-width: 100%;
+    white-space: normal;
+    text-align: left;
+    text-decoration: none;
+    transition: background .2s ease, color .2s ease;
+}
+
+.ws-beruf-verwandt .ws-tag:hover {
+    color: #04303d;
+    background: rgba(25, 211, 232, .16);
+}
+
+/*  Die Liste auf der Uebersicht: Name gross, Kurzbeschreibung
+    darunter - damit man beim Ueberfliegen den Beruf erkennt und
+    nicht erst klicken muss.  */
+.ws-beruf-liste { margin: 0; padding: 0; list-style: none; }
+
+.ws-beruf-liste li + li { margin-top: 4px; }
+
+/*  .legal-card a gibt jedem Verweis in einer Karte Farbe und
+    font-weight 600. In dieser Liste ist der ganze Eintrag ein
+    Verweis - dadurch stand auch die Kurzbeschreibung halbfett.
+    Hier auf normal zurueckgesetzt.  */
+.ws-beruf-liste a {
+    display: block;
+    padding: 14px 16px;
+    border-radius: 16px;
+    color: inherit;
+    font-weight: 400;
+    text-decoration: none;
+    transition: background .2s ease, transform .2s ease;
+}
+
+.ws-beruf-liste a:hover {
+    background: rgba(25, 211, 232, .08);
+    transform: translateX(3px);
+}
+
+.ws-beruf-liste strong {
+    display: block;
+    color: #06151d;
+    font-size: 1.04rem;
+    font-weight: 700;
+    letter-spacing: -.015em;
+}
+
+.ws-beruf-liste span {
+    display: block;
+    margin-top: 3px;
+    color: #526c75;
+    font-size: .93rem;
+    line-height: 1.5;
+}
+
+.ws-beruf-zurueck {
+    margin: 26px 0 0;
+    text-align: center;
+}
+
+.ws-beruf-zurueck a {
+    /*  Gemessen am 19.09.2026: #168f9f kam auf hellem Grund nur auf
+        3,6:1 und lag damit unter den 4,5:1, die die Barrierefreiheits-
+        regeln fuer Text dieser Groesse verlangen. Der neue Wert liegt
+        bei 5,8:1 auf Weiss.  */
+    color: #0b6f7f;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.ws-beruf-zurueck a:hover { text-decoration: underline; }
+
+@media (max-width: 720px) {
+    .ws-beruf-kacheln { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/*  Der eine Satz zu Pro auf den Stadtseiten.
+    Er steht unter den Frischezahlen und soll als Folgerung daraus
+    lesbar sein - nicht als Werbebanner. Deshalb nur ein ruhiger
+    Streifen an der Seite, keine Flaeche, kein Knopf.
+    Gebaut am 14.10.2026.  */
+.ws-beruf-rat {
+    margin: 18px 0 0;
+    padding: 2px 0 2px 16px;
+    border-left: 3px solid rgba(25, 211, 232, .45);
+    color: #526c75;
+    font-size: .97rem;
+    line-height: 1.65;
+}
+
+.ws-beruf-rat a { color: #0d8093; font-weight: 700; }
+
+/*  Schaubilder je Berufsbild (05.11.2026, wie im Career Atlas).
+    Uebersicht: kleines Bild rechts in jeder Zeile, auch am Handy.
+    Berufsseite: Bild rechts neben der Ueberschrift, nur am Computer -
+    am Handy auf der Seite kein Bild (Jan, 05.11.2026).  */
+.ws-beruf-liste a.hat-bild {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 96px;
+    grid-template-rows: auto 1fr;
+    column-gap: 18px;
+    align-items: start;
+}
+
+.ws-beruf-liste a.hat-bild img {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    align-self: center;
+    display: block;
+    width: 96px;
+    height: 72px;
+    box-sizing: border-box;
+    padding: 5px;
+    border-radius: 14px;
+    background: #F1F3F6;
+    object-fit: contain;
+}
+
+.ws-beruf-liste a.hat-bild strong,
+.ws-beruf-liste a.hat-bild span { grid-column: 1; }
+
+.ws-beruf-kopf {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 40px;
+    align-items: start;
+}
+
+.ws-beruf-kopf > * { grid-column: 1; }
+.ws-beruf-kopf > .legal-kicker { justify-self: start; }
+
+.ws-beruf-bild {
+    grid-column: 2 !important;
+    grid-row: 1 / span 3;
+    align-self: center;
+    margin: 0;
+    width: clamp(190px, 22vw, 280px);
+    aspect-ratio: 4 / 3;
+    box-sizing: border-box;
+    padding: 14px;
+    border-radius: 24px;
+    background: #FFFFFF;
+    box-shadow: inset 0 0 0 1.5px #0C1A2C;
+}
+
+.ws-beruf-bild img { display: block; width: 100%; height: 100%; object-fit: contain; }
+
+@media (max-width: 760px) {
+    .ws-beruf-kopf { display: block; }
+    .ws-beruf-bild { display: none !important; }
+}
+
+@media (max-width: 520px) {
+    /* Einzug aus .legal-card ul weg, sonst bleibt neben dem Bild kaum Platz */
+    .legal-card ul.ws-beruf-liste { padding-left: 0; }
+    .ws-beruf-liste a.hat-bild { grid-template-columns: minmax(0, 1fr) 72px; column-gap: 12px; padding: 12px 10px; }
+    .ws-beruf-liste a.hat-bild img { width: 72px; height: 54px; padding: 4px; border-radius: 12px; }
+}
+
+/* Nur auf sehr schmalen Handys: lange Woerter in der Beschreibung trennen,
+   sonst ragt z. B. „Unterstuetzungsbedarf“ ins Bild */
+@media (max-width: 380px) {
+    .ws-beruf-liste a.hat-bild span { -webkit-hyphens: auto; hyphens: auto; }
+}

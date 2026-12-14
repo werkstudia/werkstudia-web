@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="96x96" href="favicon-96.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="manifest" href="site.webmanifest">
+    <meta name="theme-color" content="#0C1A2C" data-vorher="#031b26">
+    <link rel="stylesheet" href="style.css">
+    <title>Dein Profil | Werkstudia</title>
+    <!-- design: Anfang -->
+    <link rel="preload" href="/schrift/bricolage.woff" as="font" type="font/woff" crossorigin>
+    <link rel="preload" href="/schrift/figtree.woff" as="font" type="font/woff" crossorigin>
+    <link rel="stylesheet" href="/design.css">
+    <link rel="stylesheet" href="/design-app.css">
+    <!-- design: Ende -->
+</head>
+
+<body class="ws-body ws-app" id="top" data-seite="profil">
+
+    <!-- Menüleiste: gebaut von konto.js, damit sie nur an einer Stelle steht -->
+    <div id="ws-leiste"></div>
+
+    <main>
+
+        <section class="ws-app-kopf">
+            <div class="ws-shell">
+                <p class="ws-kicker" id="ws-kicker">Dein Profil</p>
+                <h1>Was Werkstudia <span>über dich weiß.</span></h1>
+                <p>Diese Angaben entscheiden, welche Stellen dir oben angezeigt werden.
+                   Je genauer sie stimmen, desto weniger musst du selbst filtern.</p>
+            </div>
+        </section>
+
+        <div class="ws-flaeche">
+            <div class="ws-shell ws-shell-narrow">
+
+                <div class="ws-form-card ws-form-card-light">
+                    <form class="ws-form-stack" id="ws-form" novalidate>
+
+                        <div class="ws-form-row">
+                            <label class="ws-field-block">
+                                <span class="ws-label">Studiengang</span>
+                                <input class="ws-input" type="text" name="studiengang" required data-studienfach
+                                       maxlength="120" placeholder="z. B. Wirtschaftsinformatik">
+                            </label>
+                            <label class="ws-field-block">
+                                <span class="ws-label">Semester</span>
+                                <select class="ws-select" name="semester" required>
+                                    <option value="">Bitte wählen</option>
+                                </select>
+                            </label>
+                        </div>
+
+                        <div class="ws-form-row">
+                            <label class="ws-field-block">
+                                <span class="ws-label">Wo suchst du?</span>
+                                <input class="ws-input" type="text" name="suchregion" required
+                                       maxlength="120" placeholder="z. B. Heilbronn">
+                                <p class="ws-hint">Stadt oder Region reicht – deine Adresse brauchen wir nicht.</p>
+                            </label>
+                            <label class="ws-field-block">
+                                <span class="ws-label">Wie weit fährst du?</span>
+                                <select class="ws-select" name="umkreis_km">
+                                    <option value="0">nur dieser Ort</option>
+                                    <option value="10">bis 10 km</option>
+                                    <option value="25" selected>bis 25 km</option>
+                                    <option value="50">bis 50 km</option>
+                                    <option value="100">bis 100 km</option>
+                                </select>
+                                <p class="ws-hint">Der Nachbarort zählt mit – sonst übersiehst du Stellen, die zehn Minuten entfernt sind.</p>
+                            </label>
+                            <label class="ws-field-block">
+                                <span class="ws-label">Stunden pro Woche</span>
+                                <select class="ws-select" name="stunden_pro_woche" required>
+                                    <option value="">Bitte wählen</option>
+                                </select>
+                                <p class="ws-hint">In der Vorlesungszeit sind 20 Stunden das Maximum.</p>
+                            </label>
+                        </div>
+
+                        <div class="ws-field-block">
+                            <span class="ws-label">Wie willst du arbeiten? <em>Mehrfachauswahl</em></span>
+                            <div class="ws-chips" id="ws-arbeitsmodell"></div>
+                        </div>
+
+                        <div class="ws-field-block">
+                            <span class="ws-label">Was interessiert dich? <em>Mindestens eins</em></span>
+                            <div class="ws-chips" id="ws-interessen"></div>
+                        </div>
+
+                        <label class="ws-field-block">
+                            <span class="ws-label">Hochschule <em>optional</em></span>
+                            <input class="ws-input" type="text" name="hochschule"
+                                   maxlength="160" placeholder="z. B. Hochschule Heilbronn">
+                        </label>
+
+                        <button class="ws-btn ws-btn-primary ws-btn-full" type="submit" id="ws-absenden">
+                            Änderungen speichern
+                        </button>
+
+                        <p class="ws-form-status" id="ws-status" role="status" aria-live="polite"></p>
+
+                    </form>
+                </div>
+
+                <!-- Stunden-Wächter: Meine Jobs (Free, funktionen.js, 15.11.2026).
+                     Im Browser und seit 15.11. auch im Konto (Tabelle mein_job). -->
+                <div class="ws-block d-fn-block" id="meine-jobs">
+                    <div class="ws-block-kopf">
+                        <h2><span class="ws-zahnrad" aria-hidden="true">⚙</span> Meine Jobs</h2>
+                    </div>
+                    <div class="ws-tabelle d-fn-innen">
+                        <p class="ws-einst-vor">
+                            Wo arbeitest du schon? Werkstudia rechnet daraus deine Woche gegen die
+                            20-Stunden-Grenze und sagt dir bei jeder Stelle, ob sie noch dazupasst.
+                        </p>
+                        <div id="ws-meine-jobs"></div>
+                    </div>
+                </div>
+
+                <!-- Push-Benachrichtigungen. Steht bewusst GANZ OBEN bei den
+                     Einstellungen: Es ist das Einzige hier, das eine Erlaubnis
+                     vom Geraet braucht - und die gibt man nur auf Knopfdruck. -->
+                <div class="ws-block" style="margin-top:34px">
+                    <div class="ws-block-kopf">
+                        <h2><span class="ws-zahnrad" aria-hidden="true">⚙</span> Meldungen auf dem Sperrbildschirm</h2>
+                    </div>
+                    <div class="ws-tabelle" style="padding:22px 26px 26px">
+                        <div id="ws-push" class="ws-einst-liste"></div>
+                    </div>
+                </div>
+
+                <!-- Benachrichtigungen: was Werkstudia von sich aus schickt.
+                     Voreinstellung ist aus - niemand bekommt ungefragt Post. -->
+                <div class="ws-block" style="margin-top:34px">
+                    <div class="ws-block-kopf">
+                        <h2><span class="ws-zahnrad" aria-hidden="true">⚙</span> Benachrichtigungen</h2>
+                    </div>
+                    <div class="ws-tabelle" style="padding:22px 26px 26px">
+                        <p class="ws-einst-vor">
+                            Sag uns, ob und wie oft wir dir schreiben sollen, wenn neue Stellen
+                            dazukommen, die zu deinem Profil passen. Du kannst das jederzeit ändern.
+                        </p>
+                        <div id="ws-benachrichtigung" class="ws-einst-liste"></div>
+                        <p class="ws-form-status" id="ws-benachrichtigung-status" role="status" aria-live="polite"></p>
+
+                        <!--  Die Erinnerung ans Nachfassen ist etwas anderes als die
+                              Stellenmail: Sie ist keine Werbung, sondern die Leistung,
+                              für die jemand Pro bezahlt. Deshalb steht sie hier
+                              getrennt und ist von sich aus an - abschalten kann sie
+                              trotzdem jeder, mit einem Griff.  -->
+                        <div class="ws-einst-trenner"></div>
+                        <p class="ws-einst-vor">
+                            Wenn du eine Bewerbung einträgst, merkt sich Werkstudia das Datum.
+                            Sollen wir dich eine Woche später daran erinnern, dort nachzufassen –
+                            mit einem fertigen Textvorschlag? Und am Abend vor jeder Frist,
+                            die du an einer Stelle einträgst?
+                        </p>
+                        <div id="ws-nachfass" class="ws-einst-liste"></div>
+                        <p class="ws-form-status" id="ws-nachfass-status" role="status" aria-live="polite"></p>
+
+                        <!--  Beobachtete Arbeitgeber. Angeschaltet wird das in der
+                              Stellenansicht - hier steht es nur zum Nachsehen und
+                              Abschalten, damit niemand die Stelle wiederfinden muss.  -->
+                        <div class="ws-einst-trenner"></div>
+                        <p class="ws-einst-vor">
+                            Arbeitgeber, die du beobachtest. Sobald von einem davon eine neue
+                            Stelle dazukommt, bekommst du eine Mail – höchstens eine am Tag,
+                            mit allem Neuen darin.
+                        </p>
+                        <div id="ws-wachliste" class="ws-einst-liste"></div>
+                        <p class="ws-form-status" id="ws-wachliste-status" role="status" aria-live="polite"></p>
+
+                        <!--  Gespeicherte Suchen. Angelegt werden sie auf der
+                              Stellenseite - hier stehen sie zum Wiederaufrufen,
+                              Stummschalten und Loeschen.  -->
+                        <div class="ws-einst-trenner"></div>
+                        <p class="ws-einst-vor" id="ws-suchen-vor">
+                            Deine gespeicherten Suchen. Ein Klick bringt dich mit allen
+                            Einstellungen zurück in die Stellenliste.
+                        </p>
+                        <div id="ws-suchen" class="ws-einst-liste"></div>
+                        <p class="ws-form-status" id="ws-suchen-status" role="status" aria-live="polite"></p>
+
+                        <!--  Ausgeblendete Stellen („Interessiert mich nicht“, funktionen.js,
+                              15.11.2026). Im Browser und im Konto (Tabelle ausgeblendet).  -->
+                        <div class="ws-einst-trenner" id="ausgeblendet"></div>
+                        <p class="ws-einst-vor">
+                            Stellen, die dich nicht interessieren. Sie erscheinen nicht mehr in deinen
+                            Listen – bis du sie hier wieder zeigst.
+                        </p>
+                        <div id="ws-ausgeblendet" class="ws-einst-liste"></div>
+                    </div>
+                </div>
+
+                <!-- Prüfungsphase-Pause (Free, pause.js). Bleibt versteckt, bis die
+                     Datenbank sie kennt (meine_pause) - sonst versprächen wir Ruhe,
+                     die die Mails nicht einhalten. -->
+                <!-- Prüfungsphase planen (Free, pruefungsplan.js, seit 05.11.2026) -->
+                <div class="ws-block" id="ws-pruefplan-block">
+                    <div class="ws-block-kopf">
+                        <h2><span class="ws-zahnrad" aria-hidden="true">⚙</span> Prüfungsphase planen</h2>
+                    </div>
+                    <div class="ws-tabelle" style="padding:22px 26px 26px">
+                        <div id="ws-pruefplan"></div>
+                    </div>
+                </div>
+
+                <div class="ws-block" id="ws-pause-block" style="margin-top:34px;scroll-margin-top:90px" hidden>
+                    <div class="ws-block-kopf">
+                        <h2><span class="ws-zahnrad" aria-hidden="true">⚙</span> Prüfungsphase-Pause</h2>
+                    </div>
+                    <div class="ws-tabelle" style="padding:22px 26px 26px">
+                        <p class="ws-einst-vor">
+                            Klausuren stehen an? Dann hast du Ruhe von uns: keine Mails und Meldungen zu neuen
+                            Stellen und gespeicherten Suchen, keine Erinnerung ans Nachfassen. Fällige Nachfass-Termine
+                            verschieben wir auf die Zeit danach. Danach schalten wir alles wieder so ein, wie es vorher war.
+                            Weiter laufen: Fristen, die du selbst eingetragen hast, und Arbeitgeber, die du beobachtest
+                            (die kannst du oben bei den Benachrichtigungen abschalten).
+                        </p>
+                        <div id="ws-pause"></div>
+                        <p class="ws-form-status" id="ws-pause-status" role="status" aria-live="polite"></p>
+                    </div>
+                </div>
+
+                <!-- Fristen im eigenen Kalender (Pro, kalender.js) -->
+                <div class="ws-block" id="ws-kalender-block" style="margin-top:34px" hidden>
+                    <div class="ws-block-kopf">
+                        <h2><span class="ws-zahnrad" aria-hidden="true">⚙</span> Fristen im Kalender <span class="ws-pro-zeichen">Pro</span></h2>
+                    </div>
+                    <div class="ws-tabelle" style="padding:22px 26px 26px">
+                        <p class="ws-einst-vor">
+                            Bewerbungsschluss, Gespräche und Nachfass-Termine in deinem Kalender – in Google,
+                            Apple oder Outlook, mit Erinnerung am Vorabend.
+                        </p>
+                        <div id="ws-kalender"></div>
+                        <p class="ws-form-status" id="ws-kalender-status" role="status" aria-live="polite"></p>
+                    </div>
+                </div>
+
+                <!-- Einladungen (neue Regel, Jan 28.11.2026 spät; Stand von konto.js aus meine_einladungen) -->
+                <div class="ws-block ws-geschenk-block" id="ws-geschenk-block">
+                    <div class="ws-block-kopf"><h2>Einladungen</h2></div>
+                    <div class="ws-tabelle">
+                        <p class="ws-einst-vor">Lade 3 Leute über deinen Einladelink ein. Sobald alle drei ab dem 25. Januar ein Konto mit derselben Mail-Adresse wie auf der Warteliste angelegt und ihr Profil fertig ausgefüllt haben – bis 28. Februar 2027 –, buchen wir dir automatisch 1 Monat Pro. Nichts einzulösen: Ohne Pro beginnt er sofort und endet von selbst, hast du schon Pro, kommt er danach.</p>
+                    </div>
+                </div>
+
+                <div class="ws-block" style="margin-top:34px">
+                    <div class="ws-block-kopf"><h2>Konto</h2></div>
+                    <div class="ws-tabelle" style="padding:24px 26px">
+                        <p style="margin:0 0 8px;color:#4F5D6E;font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase">E-Mail-Adresse</p>
+                        <p style="margin:0 0 22px;color:#06151d;font-size:1.02rem;font-weight:650" id="ws-mail">—</p>
+
+                        <p style="margin:0;color:#4F5D6E;font-size:.92rem;line-height:1.6">
+                            Deine Angaben liegen auf einem Server in der EU und sind nur für dich sichtbar.
+                            <span id="ws-kl-alt">Wenn du dein Konto löschen willst, reicht eine Mail an
+                            <a href="mailto:kontakt@werkstudia.de" style="color:#0b6f7f;font-weight:650">kontakt@werkstudia.de</a> –
+                            wir löschen dann alles, was zu dir gehört.</span>
+                        </p>
+
+                        <!--  Konto selbst löschen (konto-loeschen.js). Bleibt leer,
+                              solange der Server die Funktion nicht anbietet –
+                              dann gilt der Satz mit der Mail darüber.  -->
+                        <div id="ws-kl" hidden></div>
+
+                        <!--  Meine Daten herunterladen (Free, funktionen.js, 15.11.2026)  -->
+                        <div id="ws-daten-laden" class="d-daten-platz"></div>
+                        <!--  Der Kündigungsknopf gehört nach § 312k BGB auch
+                              dorthin, wo der Vertrag verwaltet wird - nicht nur
+                              in den Fuß der öffentlichen Seiten.  -->
+                        <p style="margin:22px 0 0;padding-top:18px;border-top:1px solid rgba(4,48,61,.1);color:#4F5D6E;font-size:.92rem;line-height:1.7">
+                            <a href="/agb" style="color:#0b6f7f;font-weight:650">AGB</a> ·
+                            <a href="/widerruf" style="color:#0b6f7f;font-weight:650">Widerrufsbelehrung</a> ·
+                            <a href="/kuendigen" id="ws-kuendigen-link" style="color:#0b6f7f;font-weight:650">Verträge hier kündigen</a> ·
+                            <a href="/widerrufen" style="color:#0b6f7f;font-weight:650">Vertrag widerrufen</a> ·
+                            <a href="/datenschutz" style="color:#0b6f7f;font-weight:650">Datenschutz</a> ·
+                            <a href="/impressum" style="color:#0b6f7f;font-weight:650">Impressum</a>
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </main>
+
+<script src="/vendor/supabase-js-2.117.3.js"></script>
+<script src="config.js"></script>
+<script src="zaehler.js"></script>
+<script src="auth.js"></script>
+<script src="jobs.js"></script>
+<script src="konto.js"></script>
+<script src="profil.js"></script>
+<script src="funktionen.js"></script>
+<script src="pause.js"></script>
+<script src="konto-loeschen.js"></script>
+<script src="pruefungsplan.js"></script>
+<script src="kalender-ics.js"></script>
+<script src="kalender.js"></script>
+<script src="push.js"></script>
+<script src="studienfach.js"></script>
+
+<script src="/design.js" defer data-design></script>
+<script src="/design-app.js" defer data-design></script>
+</body>
+</html>

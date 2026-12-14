@@ -1,0 +1,26 @@
+@font-face{font-family:"Bricolage Grotesque";src:url("/schrift/bricolage.woff") format("woff");font-weight:200 800;font-stretch:75% 100%;font-display:swap}
+@font-face{font-family:"Figtree";src:url("/schrift/figtree.woff") format("woff");font-weight:300 900;font-display:swap}
+/* ======================================================================
+   Werkstudia · „Willkommen bei Pro“ im Design „Wochenplan“
+   Nur Farben und Schriften – Ablauf und Animation der Seite bleiben.
+   Eingebaut am 30.10.2026.
+   ====================================================================== */
+html,body{background:#0C1A2C!important}
+body{font-family:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif!important;color:#fff!important}
+h1{font-family:"Bricolage Grotesque","Arial Narrow",system-ui,sans-serif!important;letter-spacing:-.03em!important}
+.licht-a{background:radial-gradient(circle,rgba(35,80,245,.32),rgba(35,80,245,0) 68%)!important}
+.licht-b{background:radial-gradient(circle,rgba(46,221,164,.28),rgba(46,221,164,0) 68%)!important}
+.licht-c{background:radial-gradient(circle,rgba(46,221,164,.12),rgba(46,221,164,0) 70%)!important}
+.oben{color:#2EDDA4!important;letter-spacing:.14em!important;font-weight:600!important}
+.marke{background-image:linear-gradient(105deg,#2EDDA4 0%,#2EDDA4 40%,#D8FBEF 55%,#2EDDA4 70%,#2EDDA4 100%)!important}
+.unter{color:#B9C5D3!important}
+.karte{background:#13243A!important;border-color:#2B425E!important;color:#fff!important;border-radius:14px!important}
+.karte svg{color:#2EDDA4!important;stroke:#2EDDA4}
+.weiter{background:#2EDDA4!important;color:#05301F!important;box-shadow:none!important}
+.weiter:hover{box-shadow:0 18px 46px rgba(46,221,164,.3)!important}
+.siegel circle{stroke:#2EDDA4!important}
+.siegel-kern{color:#2EDDA4!important}
+.puls,.puls-2{border-color:rgba(46,221,164,.5)!important}
+.fuss{color:#8D9BAE!important}
+.fuss a{color:#2EDDA4!important}
+.ton{color:#B9C5D3!important;border-color:#2B425E!important}

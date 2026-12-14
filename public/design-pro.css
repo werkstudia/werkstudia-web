@@ -1,0 +1,249 @@
+/* ======================================================================
+   Werkstudia · /pro und /preise – „Pro-Gefühl“ (31.10.2026)
+   Pro hat eine eigene, dunkle Welt (Tinte, Grün leuchtet, feine Linien),
+   Free bleibt hell. Bausteine:
+     dp-held      dunkler Kopf auf /pro mit Pro-Karte (Vorschau)
+     dp-welt      dunkler Abschnitt „Was Pro dazulegt“
+     dw           „Deine Woche – Free oder Pro“ (auch kompakt auf /preise)
+     dp-sym       schlichte Strichsymbole statt Emojis (Fund 96)
+   Bewegung kommt aus design-pro.js; bei „Bewegung reduzieren“ steht
+   alles fertig da.
+   ====================================================================== */
+
+/* ---------- Strichsymbole ---------- */
+.dp-sym{display:block;width:26px;height:26px}
+.dp-sym-klein{display:inline-block;width:1.05em;height:1.05em;vertical-align:-.16em}
+.ws-card-icon .dp-sym{width:28px;height:28px;color:var(--ink)}
+.ws-card-icon{display:inline-grid;place-items:center;width:48px;height:48px;border-radius:14px;background:var(--paper);box-shadow:inset 0 0 0 1px var(--line)}
+
+/* ---------- Kopf: die dunkle Pro-Welt ---------- */
+.dp-held{position:relative;background:var(--ink);color:#fff;isolation:isolate}
+.dp-held::before,.dp-held::after{width:auto;height:auto;border-radius:0;filter:none;opacity:1}
+.dp-held::before{content:"";display:block;position:absolute;inset:0;z-index:-1;background-image:linear-gradient(to right,rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(to bottom,rgba(255,255,255,.045) 1px,transparent 1px);background-size:56px 44px;-webkit-mask:radial-gradient(120% 90% at 75% 20%,#000 10%,transparent 75%);mask:radial-gradient(120% 90% at 75% 20%,#000 10%,transparent 75%)}
+.dp-held::after{content:"";display:block;position:absolute;z-index:-1;left:auto;bottom:auto;right:-10%;top:-30%;width:60%;height:90%;background:radial-gradient(closest-side,rgba(46,221,164,.05),transparent);pointer-events:none}
+.dp-held-raster{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:56px;align-items:center}
+@media (max-width:1000px){.dp-held-raster{grid-template-columns:minmax(0,1fr);gap:44px}}
+.dp-held .ws-kicker{background:rgba(255,255,255,.06);border-color:var(--line-dark);color:#C8D3E0}
+.dp-held h1{color:#fff;max-width:14ch}
+.dp-held h1 span:not(.ws-wort){color:var(--job)}
+.dp-held .ws-hero-text{color:#B9C5D3}
+.dp-held .ws-preis-gross,.dp-held .ws-preis-gross b{color:#fff!important}
+.dp-held .ws-preis-gross > span,.dp-held .ws-preis-danach,.dp-held .ws-hero-note,.dp-held .ws-kaufen-lage{color:#B9C5D3}
+.dp-held .ws-preis-danach{color:var(--job)}
+.dp-held .ws-preiswahl.d-wahl{background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px var(--line-dark)}
+.dp-held .d-wahl .ws-preiswahl-knopf{color:#B9C5D3}
+.dp-held .d-wahl .ws-preiswahl-knopf[aria-pressed="true"]{color:var(--job-ink)}
+.dp-held .d-wahl .d-wahl-ind{background:var(--job)}
+html:not(.d-js) .dp-held .d-wahl .ws-preiswahl-knopf[aria-pressed="true"]{background:var(--job)}
+.dp-held .ws-gruenderzaehler{background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px var(--line-dark);color:#C8D3E0}
+.dp-held .ws-gruenderzaehler b{color:#fff}
+.dp-held .d-wae{color:#B9C5D3}
+.dp-promonat{margin:10px 0 0;color:#C8D3E0;font-size:15px;line-height:1.5}
+.dp-promonat b{color:#fff;font-weight:700;font-variant-numeric:tabular-nums}
+.dp-held .dp-vorstart{margin:26px 0 0;max-width:46ch;font-size:15px;line-height:1.5}
+.dp-held .dp-vorstart + .ws-hero-actions{margin-top:16px}
+.dp-held .ws-btn-primary:disabled{background:rgba(255,255,255,.1);color:#B9C5D3;cursor:default}
+
+/* Fund 101: Vor dem Start verspricht der Hauptknopf nichts. Führt der
+   Kaufknopf nur zur Anmeldung (kaufen.js setzt data-weg="login"), bleibt
+   er aus, bis die Datenbank den Start meldet. Testkonten mit Freigabe
+   (data-weg="kaufen") sehen ihn weiter. */
+html:not([data-anmeldung="offen"]) #ws-kaufen[data-weg="login"]{display:none}
+html:not([data-anmeldung="offen"]):has(#ws-kaufen[data-weg="login"]) #ws-kaufen-unten{display:none}
+html:not([data-anmeldung="offen"]) #ws-kaufen:disabled{display:none}
+html:not([data-anmeldung="offen"]):has(#ws-kaufen:disabled) #ws-kaufen-unten{display:none}
+[data-start][hidden]{display:none!important}
+
+/* ---------- Pro-Karte (Vorschau) ---------- */
+.dp-karte-fig{margin:0;justify-self:center;width:100%;max-width:440px;perspective:900px}
+.dp-karte{position:relative;display:flex;flex-direction:column;justify-content:space-between;aspect-ratio:1.586;padding:clamp(18px,4.5%,26px);border-radius:22px;overflow:hidden;color:#fff;background:linear-gradient(150deg,#16293F 0%,var(--ink) 55%,#0A1625 100%);box-shadow:inset 0 0 0 1px rgba(46,221,164,.35),inset 0 1px 0 rgba(255,255,255,.08),0 40px 80px -36px rgba(0,0,0,.9),0 0 0 1px rgba(0,0,0,.4);transform-style:preserve-3d;transition:transform .5s var(--glide)}
+.dp-karte::before{content:"";position:absolute;inset:0;background-image:linear-gradient(to right,rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(to bottom,rgba(255,255,255,.05) 1px,transparent 1px);background-size:calc(100% / 7) 25%;-webkit-mask:linear-gradient(160deg,transparent 30%,#000 100%);mask:linear-gradient(160deg,transparent 30%,#000 100%);pointer-events:none}
+.dp-karte::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--job);box-shadow:0 0 18px 2px rgba(46,221,164,.55)}
+.dp-karte-glanz{position:absolute;inset:-40%;background:radial-gradient(closest-side,rgba(255,255,255,.12),transparent 70%);transform:translate(var(--gx,30%),var(--gy,-30%));pointer-events:none;transition:transform .5s var(--glide)}
+.dp-karte-oben{position:relative;display:flex;align-items:center;justify-content:space-between}
+.dp-karte-logo{display:block;height:34px;width:auto;max-width:60%;object-fit:contain}
+.dp-karte-pro{padding:6px 11px;border-radius:999px;background:var(--job);color:var(--job-ink);font:800 13px/1 var(--f-body);letter-spacing:.04em;text-transform:uppercase}
+.dp-karte-woche{position:relative;display:grid;grid-template-columns:repeat(7,1fr);gap:6px;align-items:end;height:40px;max-width:58%}
+.dp-karte-woche i{display:block;border-radius:4px;background:rgba(255,255,255,.12);height:40%}
+.dp-karte-woche i:nth-child(2){height:75%;background:var(--job)}
+.dp-karte-woche i:nth-child(3){height:55%}
+.dp-karte-woche i:nth-child(4){height:90%;background:var(--job)}
+.dp-karte-woche i:nth-child(5){height:65%}
+.dp-karte-woche i:nth-child(6),.dp-karte-woche i:nth-child(7){height:22%;background:rgba(255,255,255,.07)}
+.dp-karte-unten{position:relative}
+.dp-karte-name{margin:0 0 10px;font:800 clamp(22px,3.2vw,30px)/1 var(--f-display);letter-spacing:-.02em;color:#fff}
+.dp-karte-zeile{display:flex;justify-content:space-between;gap:12px;padding-top:10px;border-top:1px solid var(--line-dark);font:600 13.5px/1.25 var(--f-body);color:#E6EAF0}
+.dp-karte-zeile span{display:grid;gap:3px;min-width:0}
+.dp-karte-zeile span:last-child{text-align:right;color:var(--job)}
+.dp-karte-zeile small{font:500 11px/1.2 var(--f-body);color:#8FA0B6;letter-spacing:.02em}
+.dp-karte-fig figcaption{margin:16px 2px 0;color:#8FA0B6;font-size:13.5px;line-height:1.5}
+@media (max-width:420px){.dp-karte-zeile{font-size:12.5px}.dp-karte{border-radius:18px}}
+
+/* ---------- „Was Pro dazulegt“ in der Pro-Welt ---------- */
+.dp-welt{position:relative;background:var(--ink);color:#fff;isolation:isolate}
+.dp-welt::before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(to right,rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(to bottom,rgba(255,255,255,.035) 1px,transparent 1px);background-size:56px 44px;-webkit-mask:linear-gradient(180deg,#000,transparent 60%);mask:linear-gradient(180deg,#000,transparent 60%)}
+.dp-welt .ws-section-head h2{color:#fff}
+.dp-welt .ws-section-head p:not(.ws-eyebrow){color:#B9C5D3}
+.dp-welt .ws-grid-2{background:var(--line-dark);border-color:var(--line-dark)}
+.dp-welt .ws-card{background:var(--ink-2);transition:background .25s}
+.dp-welt .ws-card:hover{background:#16293F}
+.dp-welt .ws-card h3{color:#fff}
+.dp-welt .ws-card p{color:#B9C5D3}
+.dp-welt .ws-card-icon{background:rgba(46,221,164,.1);box-shadow:inset 0 0 0 1px rgba(46,221,164,.3)}
+.dp-welt .ws-card-icon .dp-sym{color:var(--job)}
+
+/* ---------- Deine Woche – Free oder Pro ---------- */
+.dp-woche-band{background:var(--paper)}
+.dw{margin-top:8px}
+.dw-schalter{position:relative;display:inline-flex;gap:0;margin:0 0 20px;padding:5px;border-radius:999px;background:var(--white);box-shadow:inset 0 0 0 1px var(--line)}
+.dw-schalter[hidden]{display:none}
+.dw-tab{position:relative;z-index:1;min-height:44px;min-width:96px;padding:0 22px;border:0;border-radius:999px;background:none;font:600 15px var(--f-body);color:var(--muted);cursor:pointer;transition:color .3s,background .3s}
+.dw-tab[aria-selected="true"]{background:var(--paper-2);color:var(--ink)}
+.dw-tab[data-dw-tab="pro"][aria-selected="true"]{background:var(--ink);color:var(--job)}
+.dw-buehne{display:grid;gap:18px}
+
+.dw-woche{position:relative;padding:24px;border-radius:24px;background:var(--white);box-shadow:inset 0 0 0 1px var(--line);overflow:hidden;isolation:isolate}
+.dw-woche-kopf{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 18px}
+.dw-woche-kopf h3{margin:0;font:750 20px/1.15 var(--f-display);letter-spacing:-.015em;color:var(--ink)}
+.dw-beispiel{flex:none;padding:5px 10px;border-radius:999px;font:600 12px/1 var(--f-body);color:var(--muted);box-shadow:inset 0 0 0 1px var(--line)}
+.dw-tage{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.dw-tag{display:flex;flex-direction:column;min-height:196px;padding:10px 6px 12px;border-left:1px solid var(--line)}
+.dw-tag:first-child{border-left:0;padding-left:0}
+.dw-tag:last-child{padding-right:0}
+.dw-tagname{display:block;margin:0 0 10px;font:700 13px/1 var(--f-display);color:var(--muted);letter-spacing:.02em}
+.dw-bloecke{display:grid;gap:8px}
+.dw-nichts{display:block;height:6px;border-radius:3px;background:var(--paper)}
+.dw-block{position:relative;margin:0;padding:10px 10px 11px;border-radius:12px;font:500 12.5px/1.35 var(--f-body);overflow-wrap:anywhere;hyphens:auto;-webkit-hyphens:auto}
+.dw-block b{display:block;font-weight:700;font-size:13px}
+.dw-block span{display:block;margin-top:3px}
+.dw-ic{display:block;width:18px;height:18px;margin:0 0 6px}
+.dw-ic .dp-sym{width:18px;height:18px}
+.dw-fazit{margin:18px 0 0;padding-top:14px;border-top:1px solid var(--line);font:600 15px/1.45 var(--f-body);color:var(--ink)}
+.dw-fuss{margin:16px 0 0;max-width:72ch;color:var(--muted);font-size:13.5px;line-height:1.55}
+
+/* Free: hell, ruhig, grau. Eine Frist rot, sparsam. */
+.dw-grau{background:var(--paper);color:var(--muted)}
+.dw-grau b{color:#3A4757}
+.dw-offen{background:transparent;color:var(--muted);box-shadow:inset 0 0 0 1.5px var(--line);border:0;outline:1.5px dashed #AEB9C6;outline-offset:-1.5px}
+.dw-rot{background:#FBEDEA;color:var(--stop);box-shadow:inset 3px 0 0 var(--stop)}
+.dw-rot b{color:var(--stop)}
+
+/* Pro: dunkle Welt, Grün leuchtet. */
+.dw-pro{background:var(--ink);box-shadow:inset 0 0 0 1px var(--line-dark),0 30px 60px -40px rgba(12,26,44,.8)}
+.dw-pro::before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(to bottom,rgba(255,255,255,.04) 1px,transparent 1px);background-size:100% 28px;-webkit-mask:linear-gradient(180deg,transparent 20%,#000 60%,transparent);mask:linear-gradient(180deg,transparent 20%,#000 60%,transparent)}
+.dw-pro .dw-woche-kopf h3{color:#fff}
+.dw-pro .dw-beispiel{color:#B9C5D3;box-shadow:inset 0 0 0 1px var(--line-dark)}
+.dw-pro .dw-tage{border-top-color:var(--line-dark)}
+.dw-pro .dw-tag{border-left-color:var(--line-dark)}
+.dw-pro .dw-tagname{color:#8FA0B6}
+.dw-pro .dw-nichts{background:rgba(255,255,255,.05)}
+.dw-pro .dw-fazit{border-top-color:var(--line-dark);color:#fff}
+.dw-tinte{background:var(--ink-3);color:#B9C5D3;box-shadow:inset 0 0 0 1px var(--line-dark)}
+.dw-tinte b{color:#fff}
+.dw-gruen{background:rgba(46,221,164,.12);color:#C8F5E5;box-shadow:inset 0 0 0 1px rgba(46,221,164,.7),0 0 22px -6px rgba(46,221,164,.45)}
+.dw-gruen b{color:#fff}
+.dw-gruen .dw-ic{color:var(--job)}
+
+/* Mit Schalter (nur mit Skript und normaler Bewegung): beide Wochen
+   liegen übereinander, sichtbar ist eine. Keine Höhe springt. */
+.dw.dw-an .dw-buehne{grid-template-columns:minmax(0,1fr);gap:0}
+.dw.dw-an .dw-woche{grid-area:1/1;transition:opacity .45s var(--glide),visibility 0s linear .45s}
+.dw.dw-an .dw-woche[data-aus]{opacity:0;visibility:hidden}
+.dw.dw-an .dw-woche:not([data-aus]){transition:opacity .45s var(--glide),visibility 0s}
+.dw.dw-an .dw-pro .dw-block{transition:opacity .5s var(--glide),transform .6s var(--spring);transition-delay:calc(var(--i,0) * 90ms + 120ms)}
+.dw.dw-an .dw-pro[data-aus] .dw-block{opacity:0;transform:translateY(10px);transition-delay:0s}
+.dw.dw-an .dw-free .dw-rot{transition:box-shadow .4s}
+
+/* Ohne Schalter: beide fertig untereinander. */
+@media (max-width:760px){
+  .dw-woche{padding:18px 16px;border-radius:20px}
+  .dw-tage{grid-template-columns:1fr;border-top:0}
+  .dw-tag{display:grid;grid-template-columns:42px minmax(0,1fr);gap:10px;min-height:0;padding:9px 0;border-left:0;border-top:1px solid var(--line)}
+  .dw-pro .dw-tag{border-top-color:var(--line-dark)}
+  .dw-tag:first-child{border-top:0}
+  .dw-tagname{margin:2px 0 0}
+  .dw-leer{padding:6px 0}
+  .dw-leer .dw-nichts{height:4px;margin-top:5px}
+  .dw-block{font-size:13.5px;padding:10px 12px}
+  .dw-block b{font-size:14px}
+  .dw-ic{float:left;margin:0 8px 0 0}
+  .dw-tab{min-width:0;flex:1 1 50%}
+  .dw-schalter{display:flex;width:100%;max-width:320px}
+  .dw-schalter[hidden]{display:none}
+}
+
+/* Kompakt (Preisseite): weniger Höhe, gleiche Woche */
+.dw-kompakt .dw-tag{min-height:150px}
+.dw-kompakt .dw-block span{font-size:12px}
+@media (min-width:761px){.dw-kompakt .dw-woche{padding:20px 22px}}
+@media (max-width:760px){.dw-kompakt .dw-tag{min-height:0}}
+
+@media (prefers-reduced-motion:reduce){
+  .dp-karte,.dp-karte-glanz,.dw-woche,.dw-block,.dw-tab{transition:none!important}
+}
+
+/* Kontrast (01.11.2026): Rot auf hellrotem Feld 4,35 → 6,4:1; graue „nein“-Punkte 2,8 → 4,9:1 */
+.dw-rot,.dw-rot b{color:#A8382A}
+
+/* Fund 66–68 (02.11.2026): kurze Einschränkung unter einer Tabellenzeile */
+.d-tarif tbody th small { display: block; font-size: .82em; font-weight: 500; opacity: .72; margin-top: 2px; }
+
+/* Kopf auf /pro, Aufbau seit 02.11.2026 (Jan: „zu gequetscht, edler“).
+   HTML: links .dp-held-links (Text + Warteliste), rechts .dp-held-rechts
+   (Pro-Karte + Preis). Handy/schmale Fenster: Reihenfolge wie vorher -
+   Text, Preis, Warteliste, Karte (Wrapper werden durchlässig). */
+.dp-held-marken{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+@media (max-width:1000px){
+  .dp-held-raster{gap:0}
+  .dp-held-links,.dp-held-rechts{display:contents}
+  .dp-held-text{order:1}
+  .dp-preisfeld{order:2}
+  .dp-held-weiter{order:3}
+  .dp-karte-fig{order:4;margin-top:44px}
+  .dp-held-marken{display:block}
+}
+
+/* Computer: alles auf einen Bildschirm (Jan, 02.11.2026), aber mit Luft.
+   Links die Botschaft groß, rechts ein ruhiger Glas-Kasten mit Karte und
+   Preis. Größen nach Fensterhöhe, wie bei /handy. Geprüft 1280×680 bis
+   1920×1080. */
+@media (min-width:1001px){
+  .dp-held.ws-hero{display:flex;align-items:center;min-height:calc(100svh - 88px);padding:clamp(20px,5vh,64px) 0}
+  .dp-held .dp-held-raster{width:100%;grid-template-columns:minmax(0,1fr) minmax(360px,440px);align-items:center;gap:clamp(56px,7vw,128px)}
+  .dp-held-links{display:flex;flex-direction:column;align-items:flex-start}
+  .dp-held .ws-kicker,.dp-held .ws-gruenderzaehler{margin:0}
+  .dp-held h1{max-width:none;margin:clamp(22px,4vh,44px) 0 0;font-size:clamp(44px,min(7.4vh,4.6vw),84px);line-height:1}
+  .dp-held h1 span:not(.ws-wort){display:block;margin-top:clamp(8px,1.4vh,16px)}
+  .dp-held .ws-hero-text{max-width:50ch;margin:clamp(18px,3.2vh,34px) 0 0;font-size:clamp(16px,2.3vh,19px);line-height:1.6}
+  .dp-held-weiter{margin-top:clamp(26px,4.6vh,52px);padding-top:clamp(20px,3.4vh,34px);border-top:1px solid var(--line-dark);max-width:50ch}
+  .dp-held .dp-vorstart{margin:0;max-width:46ch;font-size:14.5px;line-height:1.55}
+  .dp-held .dp-vorstart + .ws-hero-actions,.dp-held .ws-hero-actions{margin-top:clamp(14px,2.4vh,22px)}
+  .dp-held-weiter > .ws-hero-note.ws-nur-pass{margin-top:12px}
+
+  /* Rechts: ein Kasten aus Glas */
+  .dp-held-rechts{position:relative;padding:clamp(18px,2.8vh,28px);border-radius:28px;background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.02));box-shadow:inset 0 0 0 1px rgba(255,255,255,.09),inset 0 1px 0 rgba(255,255,255,.07),0 50px 90px -50px rgba(0,0,0,.8);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+  .dp-held .dp-karte-fig{max-width:none;width:clamp(320px,calc((100svh - 470px) * 1.586),100%)}
+  .dp-held .dp-karte-fig{justify-self:auto;margin:0 auto}
+  .dp-held .dp-karte-name{font-size:clamp(22px,3.4vh,30px)}
+  .dp-held .dp-karte-fig figcaption{margin:clamp(8px,1.4vh,14px) 2px 0;font-size:12.5px;line-height:1.45;text-align:center}
+  .dp-held .dp-karte-woche{height:clamp(28px,4.4vh,40px)}
+  .dp-held .dp-karte-logo{height:clamp(26px,3.8vh,34px)}
+  .dp-preisfeld{margin-top:clamp(12px,2.2vh,24px);padding-top:clamp(12px,2.2vh,24px);border-top:1px solid var(--line-dark)}
+  .dp-held .ws-preiswahl.d-wahl{margin:0}
+  .dp-held .d-wahl .ws-preiswahl-knopf{min-height:clamp(38px,5.6vh,46px)}
+  .dp-held .ws-preis-gross{margin:clamp(10px,1.8vh,20px) 0 0;gap:10px}
+  .dp-held .ws-preis-gross b{font-size:clamp(38px,6vh,58px)!important}
+  .dp-held .ws-preis-gross > span{font-size:14.5px}
+  .dp-held .ws-preis-danach{max-width:none;margin:clamp(6px,1.1vh,12px) 0 0;font-size:13.5px;line-height:1.45}
+  .dp-held .dp-promonat{margin:4px 0 0;font-size:13px;line-height:1.45}
+  /* Währung: Nebensache - schmal statt weißer Kasten */
+  .dp-held .d-wae{margin-top:clamp(8px,1.4vh,16px);padding:0;background:none;box-shadow:none;color:#8FA0B6}
+  .dp-held .d-wae label{font-size:13px;font-weight:500;color:#8FA0B6}
+  .dp-held .d-wae select{min-height:32px;font-size:13.5px}
+  .dp-held .d-wae-ergebnis{margin-top:6px;font-size:14px;color:#C8D3E0}
+}
+/* Niedrige Laptop-Fenster: Bildunterschrift weg (die Karte zeigt mit „Dein Name“
+   selbst, dass sie eine Vorschau ist; Vorlesen sagt es über aria-label). */
+@media (min-width:1001px) and (max-height:740px){
+  .dp-held .dp-karte-fig figcaption{display:none}
+}

@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Für Unternehmen · Werkstudia</title>
+<!--
+  Film (01.11.2026), läuft als iframe auf /unternehmen. Eigenes Aussehen,
+  deshalb in design-einbauen.py ausgenommen.
+  Umsetzung des Fliki-Prompts „Wholesale pitch to a brand“ (@ceowinkz):
+  ein schneller 15-Sekunden-Pitch – warum ein Unternehmen seine
+  Werkstudentenstellen über Werkstudia besetzen sollte. Kinetische Schrift,
+  harte Takte, unsere Farben. Alle Aussagen wörtlich oder sinngemäß aus
+  /unternehmen (Stand 01.11.2026), keine Zahlen außer 0 € und Startdatum.
+  Nur Zeichenfläche (canvas), jedes Bild eine reine Funktion der Zeit (seek(t)).
+  Logo am Schluss unverändert und ohne eigene Bewegung.
+-->
+<style>
+@font-face{font-family:"BG";src:url("/schrift/bricolage.woff") format("woff");font-weight:200 800;font-stretch:75% 100%}
+@font-face{font-family:"FT";src:url("/schrift/figtree.woff") format("woff");font-weight:300 900}
+html,body{margin:0;height:100%;background:#F1F3F6;overflow:hidden}
+canvas{position:absolute;left:0;top:0;transform-origin:0 0}
+</style>
+<script>/* 05.12.2026 (Jans Fund): Film läuft erst, wenn er zur Hälfte im Bild ist; war er über 3 s weg, beginnt er von vorn. Zurück: dieses Skript löschen und die Uhr in los() zurücksetzen (Git). */
+window.__wsSicht=false;(function(){var weg=0;if(window.parent===window||!('IntersectionObserver' in window)){window.__wsSicht=true;return}
+new IntersectionObserver(function(e){var an=e[e.length-1].intersectionRatio>=.45;if(an&&!window.__wsSicht&&weg&&Date.now()-weg>3000)window.__wsNeu=1;if(!an&&window.__wsSicht)weg=Date.now();window.__wsSicht=an},{threshold:[0,.45,.6]}).observe(document.documentElement)})();</script>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080" role="img" aria-label="Film ohne Ton, 15 Sekunden, für Unternehmen: Nicht zu wenige Bewerbungen – die falschen. Auf allgemeinen Portalen steht eure Werkstudentenstelle zwischen Vollzeitstellen: sichtbar bei allen, gebraucht bei wenigen. Werkstudia: eine Zielgruppe statt aller. 1. Sichtbar, wo gesucht wird – nicht zwischen Vollzeitangeboten. 2. Gezeigt, wem sie passt – Studiengang, Semester, Stunden und Ort. 3. Die Bewerbung bleibt bei euch – nichts umstellen, nichts anbinden. Ein Gespräch, kein Vertragswerk: Ihr tragt euch ein, wir stellen die Stelle ein, wir bleiben im Gespräch. Gründungspartner werden: 0 Euro vor dem Start, keine Laufzeit, keine Unterschrift. Start am 1. Februar 2027."></canvas>
+<script>
+(function(){
+var D=15, cv=document.getElementById('c'), x=cv.getContext('2d');
+var C={paper:'#F1F3F6',paper2:'#E6EAF0',white:'#FFFFFF',ink:'#0C1A2C',ink3:'#1B2F48',muted:'#4F5D6E',line:'#CDD5DF',lineD:'#2B425E',job:'#2EDDA4',jobInk:'#05301F',limit:'#2350F5',stop:'#C8402F'};
+var logo=new Image();logo.src='/logo.png';
+function cl(v,a,b){return Math.max(a,Math.min(b,v))}
+function pr(t,a,d){return cl((t-a)/d,0,1)}
+function eio(u){u=cl(u,0,1);return u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2}
+function eo(u){u=cl(u,0,1);return 1-Math.pow(1-u,3)}
+function step(dt,w,z){if(dt<=0)return 0;w=w||17;z=Math.min(z||.8,.97);var wd=w*Math.sqrt(1-z*z);return 1-Math.exp(-z*w*dt)*(Math.cos(wd*dt)+(z*w/wd)*Math.sin(wd*dt))}
+function win(t,a,b,f){return Math.min(pr(t,a,f||.3),1-pr(t,b-(f||.3),f||.3))}
+function lerp(a,b,u){return a+(b-a)*u}
+function rr(X,Y,W,H,R){R=Math.max(0,Math.min(R,W/2,H/2));x.beginPath();x.moveTo(X+R,Y);x.arcTo(X+W,Y,X+W,Y+H,R);x.arcTo(X+W,Y+H,X,Y+H,R);x.arcTo(X,Y+H,X,Y,R);x.arcTo(X,Y,X+W,Y,R);x.closePath()}
+// Schriftgröße so wählen, dass die Zeile in die Breite passt
+function passt(s,gew,str,max,bw){var f=max;x.font=gew+' '+str+f+'px BG';while(x.measureText(s).width>bw&&f>40){f-=4;x.font=gew+' '+str+f+'px BG'}return x.font=gew+' '+str+f+'px BG'}
+
+var L,P=false;
+var BREIT={w:1920,h:1080,m:150,tW:820,pY:200,lY:[400,520,640],tF:114,subY:820,
+  grid:{x:1080,y:150,cols:3,rows:5,cw:226,ch:128,g:22},fs:30,big:{x:1030,y:250,w:760,h:560},
+  numY:430,hY:560,hF:84,sbY:690,stepsY:470,stepH:118,endLogoY:250,endT:560,endP:760};
+var HOCH={w:1080,h:1350,m:70,tW:940,pY:110,lY:[290,410,530],tF:112,subY:640,
+  grid:{x:70,y:700,cols:3,rows:4,cw:300,ch:130,g:20},fs:40,big:{x:70,y:690,w:940,h:610},
+  numY:340,hY:450,hF:68,sbY:500,stepsY:420,stepH:120,endLogoY:300,endT:640,endP:860};
+function layout(){var hoch=innerWidth/innerHeight<1.2;if(L&&P===hoch)return;P=hoch;L=hoch?HOCH:BREIT;cv.width=L.w;cv.height=L.h}
+
+function zeilen(s,font,maxW){x.font=font;var ws=s.split(' '),out=[],z='';ws.forEach(function(w){var p=z?z+' '+w:w;if(x.measureText(p).width>maxW&&z){out.push(z);z=w}else z=p});if(z)out.push(z);return out}
+// Wort für Wort, federnd von unten
+function satz(s,X,Y,font,col,t0,t,lh,maxW,ab){x.save();x.font=font;var sp=x.measureText(' ').width,i=0;
+ zeilen(s,font,maxW||9999).forEach(function(z,zi){var cx=X;z.split(' ').forEach(function(w){var o=step(t-(t0+i*(ab||.06)),18,.82);i++;
+  x.globalAlpha=cl(o*1.6,0,1)*(x.__a==null?1:x.__a);x.fillStyle=col;x.textAlign='left';x.fillText(w,cx,Y+zi*(lh||0)+(1-o)*40);cx+=x.measureText(w).width+sp})});x.restore()}
+function mitA(o,f){if(o<=0)return;x.save();x.globalAlpha=o;x.__a=o;f();x.__a=null;x.restore()}
+function pille(s,X,Y,o,dot,dunkel){if(o<=0)return;var f=L.fs,h=Math.round(f*1.9);x.save();x.globalAlpha=o;x.font='700 '+f+'px FT';var w=x.measureText(s).width+f*2.6+20;rr(X,Y,w,h,h/2);
+ x.fillStyle=dunkel?'rgba(255,255,255,0)':C.white;x.fill();x.lineWidth=2;x.strokeStyle=dunkel?C.lineD:C.line;x.stroke();
+ x.beginPath();x.arc(X+30,Y+26,8,0,7);x.fillStyle=dot||C.job;x.fill();x.fillStyle=dunkel?'#fff':C.ink;x.textBaseline='middle';x.fillText(s,X+50,Y+27);x.restore();return w}
+function haken(X,Y,s,col){x.save();x.strokeStyle=col;x.lineWidth=s*.16;x.lineCap='round';x.lineJoin='round';x.beginPath();x.moveTo(X-s*.32,Y);x.lineTo(X-s*.08,Y+s*.24);x.lineTo(X+s*.36,Y-s*.26);x.stroke();x.restore()}
+
+// kleine Anzeigen-Karte im Raster
+function miniKarte(X,Y,W,H,o,ws,gruen){if(o<=0)return;x.save();x.globalAlpha=o;rr(X,Y,W,H,18);x.fillStyle=C.white;x.fill();
+ x.lineWidth=gruen?4:1.5;x.strokeStyle=gruen?C.job:C.line;x.stroke();
+ x.fillStyle=ws?C.ink:C.paper2;rr(X+18,Y+22,W*.62,16,8);x.fill();
+ x.fillStyle=C.paper2;rr(X+18,Y+50,W*.42,12,6);x.fill();
+ x.font='700 '+L.fs+'px FT';x.textBaseline='alphabetic';x.fillStyle=ws?C.ink:'#7D8A99';x.fillText(ws?'Werkstudent':'Vollzeit',X+18,Y+H-20);
+ x.restore()}
+
+var MERK=['Studiengang','Semester','Stunden','Ort'];
+
+window.seek=function(T){
+ layout();
+ var t=((T%D)+D)%D, W=L.w, H=L.h, M=L.m, G=L.grid, B=L.big;
+ x.setTransform(1,0,0,1,0,0);x.fillStyle=C.paper;x.fillRect(0,0,W,H);
+
+ // ---------- Szene 1+2: Raster aus Anzeigen, eure Stelle mittendrin ----------
+ var wsC=1,wsR=P?1:2; // Position der Werkstudentenstelle im Raster
+ var gx=function(c){return G.x+c*(G.cw+G.g)}, gy=function(r){return G.y+r*(G.ch+G.g)};
+
+ if(t<5.6){
+  for(var r=0;r<G.rows;r++)for(var c=0;c<G.cols;c++){
+   if(c===wsC&&r===wsR)continue;
+   var k=r*G.cols+c, inn=step(t-(.15+k*.035),16,.75);
+   // ab 4.4 s fliegen sie weg
+   var weg=eio(pr(t,4.3+((k*7)%11)*.025,.7)), dx=(P?(c-(G.cols-1)/2)*300:(c+.6)*320)*weg, dy=(P?(r-1)*120*weg+420*weg*weg:(r-2)*160*weg+260*weg*weg);
+   var s=cl(inn,0,1.2);
+   x.save();x.translate(gx(c)+G.cw/2+dx,gy(r)+G.ch/2+dy+(1-cl(inn,0,1))*60);x.rotate((c-(G.cols-1)/2)*.2*weg);x.scale(s,s);
+   miniKarte(-G.cw/2,-G.ch/2,G.cw,G.ch,cl(inn*1.5,0,1)*(1-weg),false,false);x.restore();
+  }
+ }
+ // eure Stelle: klein im Raster, dann groß
+ var auf=eio(pr(t,4.6,.85));
+ var kX=lerp(gx(wsC),B.x,auf),kY=lerp(gy(wsR),B.y,auf),kW=lerp(G.cw,B.w,auf),kH=lerp(G.ch,B.h,auf);
+ var oK=cl(step(t-.5,16,.75)*1.5,0,1)*(1-eio(pr(t,10.0,.45)));
+ // Puls um eure Stelle (Szene 2: „gebraucht bei wenigen“)
+ if(t>3.0&&t<4.6&&oK>0){var pu=((t-3.0)%0.8)/0.8;x.save();x.globalAlpha=(1-pu)*.8;rr(kX-pu*30,kY-pu*30,kW+pu*60,kH+pu*60,18+pu*20);x.lineWidth=3;x.strokeStyle=C.limit;x.stroke();x.restore()}
+ if(oK>0){
+  if(auf<.02){miniKarte(kX,kY,kW,kH,oK,true,t>3.0)}
+  else{
+   x.save();x.globalAlpha=oK;
+   var sh=1-eio(pr(t,9.6,.5));
+   rr(kX,kY,kW,kH,lerp(18,32,auf));x.fillStyle=C.white;x.fill();x.lineWidth=lerp(4,3,auf);x.strokeStyle=C.ink;x.stroke();
+   var ia=pr(t,5.15,.3);x.globalAlpha=oK*ia;
+   var px=kX+48,py=kY+56;
+   // Kopf der Anzeige
+   x.font='600 '+L.fs+'px FT';x.fillStyle=C.muted;x.textBaseline='alphabetic';x.fillText('Eure Anzeige bei Werkstudia',px,py+12);
+   x.font='800 '+(P?60:52)+'px BG';x.fillStyle=C.ink;x.fillText('Werkstudentenstelle',px,py+(P?86:76));
+   // Takt 1: Schild „Nur Werkstudentenstellen“
+   var b1=step(t-5.6,17,.7);
+   if(b1>0){x.save();x.globalAlpha=oK*cl(b1*1.4,0,1);x.translate(px,py+(P?118:110));x.scale(cl(b1,0,1.15),cl(b1,0,1.15));
+    var sf=L.fs,sh2=Math.round(sf*1.7);x.font='700 '+sf+'px FT';var tw=x.measureText('Nur Werkstudentenstellen').width+sf*2.4+14;rr(0,0,tw,sh2,sh2/2);x.fillStyle=C.ink;x.fill();
+    x.beginPath();x.arc(sf*.95,sh2/2,sf*.27,0,7);x.fillStyle=C.job;x.fill();x.fillStyle='#fff';x.textBaseline='middle';x.fillText('Nur Werkstudentenstellen',sf*1.6,sh2/2+1);x.restore()}
+   // Takt 2: vier Merkmale rasten ein
+   var mY=py+(P?212:196), mW=(kW-96-18)/2, mH=P?88:80;
+   MERK.forEach(function(m,i){var s=step(t-(7.05+i*.14),18,.72);if(s<=0)return;
+    var col=i%2,row=Math.floor(i/2),X0=px+col*(mW+18),Y0=mY+row*(mH+16);
+    var vonX=(col?1:-1)*260,vonY=-120;
+    x.save();x.globalAlpha=oK*cl(s*1.5,0,1);x.translate(X0+(1-cl(s,0,1))*vonX,Y0+(1-cl(s,0,1))*vonY);
+    rr(0,0,mW,mH,18);x.fillStyle=C.paper;x.fill();x.lineWidth=1.5;x.strokeStyle=C.line;x.stroke();
+    var hs=step(t-(7.45+i*.14),20,.6);x.beginPath();x.arc(40,mH/2,22*cl(hs,0,1.2),0,7);x.fillStyle=C.job;x.fill();if(hs>.4)haken(40,mH/2,26,C.jobInk);
+    x.font='700 '+(P?40:30)+'px FT';x.fillStyle=C.ink;x.textBaseline='middle';x.fillText(m,78,mH/2+1);x.restore()});
+   // Takt 3: Knopf zum eigenen Bewerbungsweg
+   var b3=step(t-8.55,16,.72);
+   if(b3>0){var bY=kY+kH-(P?110:118),bW=P?660:540,bH=P?80:68;x.save();x.globalAlpha=oK*cl(b3*1.4,0,1);x.translate(px,bY+(1-cl(b3,0,1))*40);
+    var dr=t>9.0&&t<9.25?.96:1;x.translate(bW/2,bH/2);x.scale(dr,dr);x.translate(-bW/2,-bH/2);
+    rr(0,0,bW,bH,bH/2);x.fillStyle=C.ink;x.fill();x.font='700 '+L.fs+'px FT';x.fillStyle='#fff';x.textBaseline='middle';x.fillText('Zu eurem Bewerbungsweg',34,bH/2+1);
+    // Pfeil läuft hinaus
+    var ar=eio(pr(t,9.05,.5));x.strokeStyle=C.job;x.lineWidth=5;x.lineCap='round';var ax=bW-70+ar*30,ay=bH/2;x.beginPath();x.moveTo(ax-26,ay);x.lineTo(ax+8,ay);x.moveTo(ax-6,ay-14);x.lineTo(ax+8,ay);x.lineTo(ax-6,ay+14);x.stroke();x.restore()}
+   x.restore();
+  }
+ }
+
+ // ---------- Texte ----------
+ var tw=P?L.tW:L.tW;
+ // Szene 1
+ var o1=Math.min(pr(t,0,.2),1-pr(t,2.75,.15));
+ if(o1>0){pille('Für Unternehmen',M,L.pY,o1);
+  mitA(o1,function(){satz('Nicht zu wenige',M,L.lY[0],'800 '+L.tF+'px BG',C.ink,.25,t);satz('Bewerbungen.',M,L.lY[1],'800 '+L.tF+'px BG',C.ink,.55,t);
+   satz('Die falschen.',M,L.lY[2],'400 condensed '+L.tF+'px BG',C.stop,1.15,t)})}
+ // Szene 2
+ var o2=Math.min(pr(t,2.95,.12),1-pr(t,4.95,.2));
+ if(o2>0){pille('Das eigentliche Problem',M,L.pY,o2,C.limit);
+  mitA(o2,function(){var f=passt('Sichtbar bei allen.',800,'',L.tF,tw);satz('Sichtbar bei allen.',M,L.lY[0],f,C.ink,3.0,t);
+   var g=passt('Gebraucht bei wenigen.',400,'condensed ',L.tF,tw);satz('Gebraucht bei wenigen.',M,L.lY[1]+10,g,C.limit,3.45,t);
+   if(!P)satz('Eure Stelle steht zwischen Vollzeitstellen.',M,L.subY,'600 36px FT',C.muted,3.9,t,46,tw)})}
+ // Szene 3: drei Takte, harte Wechsel
+ var TK=[[5.2,7.0,'01','Sichtbar, wo gesucht wird.','Nicht zwischen Vollzeitangeboten.'],
+         [7.0,8.5,'02','Gezeigt, wem sie passt.','Studiengang, Semester, Stunden, Ort.'],
+         [8.5,10.1,'03','Bewerbung bleibt bei euch.','Nichts umstellen, nichts anbinden.']];
+ var o3=win(t,5.15,10.1,.25);
+ if(o3>0)pille('Eine Zielgruppe statt aller',M,L.pY,o3);
+ TK.forEach(function(k,i){var o=Math.min(i?pr(t,k[0],.12):pr(t,k[0],.25),i<2?1-pr(t,k[1]-.12,.12):1-pr(t,k[1]-.25,.25));if(o<=0)return;
+  mitA(o,function(){
+   var n=step(t-k[0],15,.7);x.save();x.font='800 '+(P?150:190)+'px BG';x.fillStyle=C.ink;x.globalAlpha=o*cl(n*1.4,0,1);
+   x.fillText(k[2],M,L.numY+(1-cl(n,0,1))*80);var nw=x.measureText(k[2]).width;
+   x.fillStyle=C.job;rr(M+4,L.numY+24,nw*eo(pr(t,k[0]+.15,.5)),14,7);x.fill();x.restore();
+   if(P)satz(k[3],M,L.hY,'800 '+L.hF+'px BG',C.ink,k[0]+.1,t,L.hF*1.02,W-2*M);
+   else satz(k[3],M,L.hY+40,'800 '+L.hF+'px BG',C.ink,k[0]+.1,t,L.hF*1.02,tw-20);
+   if(!P)satz(k[4],M,L.sbY+120,'600 36px FT',C.muted,k[0]+.35,t,46,tw);
+   else satz(k[4],M,L.sbY+70,'600 40px FT',C.muted,k[0]+.35,t,50,W-2*M);
+  })});
+ // Szene 4: Ein Gespräch, kein Vertragswerk
+ var o4=win(t,10.1,12.55,.25);
+ if(o4>0){pille('So fangen wir an',M,L.pY,o4);
+  mitA(o4,function(){satz('Ein Gespräch,',M,P?L.lY[0]:L.lY[0]-10,'800 '+(L.tF-24)+'px BG',C.ink,10.15,t);satz('kein Vertragswerk.',M,(P?L.lY[0]:L.lY[0]-10)+(L.tF-14),'400 condensed '+(L.tF-24)+'px BG',C.ink,10.4,t)});
+  var ST=['Ihr tragt euch ein.','Wir stellen die Stelle ein.','Wir bleiben im Gespräch.'];
+  var sx=P?M:1030, sy=P?L.stepsY+260:L.stepsY-150, sw=P?W-2*M:760;
+  ST.forEach(function(s,i){var a=step(t-(10.55+i*.38),17,.72);if(a<=0)return;x.save();x.globalAlpha=o4*cl(a*1.5,0,1);
+   var Y0=sy+i*(L.stepH+22);x.translate(sx+(1-cl(a,0,1))*180,Y0);
+   rr(0,0,sw,L.stepH,28);x.fillStyle=i===2?C.ink:C.white;x.fill();x.lineWidth=1.5;x.strokeStyle=C.line;x.stroke();
+   x.beginPath();x.arc(62,L.stepH/2,32,0,7);x.fillStyle=i===2?C.job:C.ink;x.fill();
+   x.font='800 '+(P?40:34)+'px BG';x.fillStyle=i===2?C.jobInk:'#fff';x.textAlign='center';x.textBaseline='middle';x.fillText(String(i+1),62,L.stepH/2+2);
+   x.textAlign='left';x.font='700 '+(P?40:36)+'px FT';x.fillStyle=i===2?'#fff':C.ink;x.fillText(s,120,L.stepH/2+2);x.restore()});
+ }
+
+ // ---------- Szene 5: dunkles Schlussbild ----------
+ var wi=eio(pr(t,12.5,.6));
+ if(wi>0){var cx=P?W/2:W*.72,cy=P?H*.62:H*.5,R=Math.hypot(W,H)*wi;
+  x.save();x.beginPath();x.arc(cx,cy,R,0,7);x.clip();x.fillStyle=C.ink;x.fillRect(0,0,W,H);
+  // feines Wochenraster im Hintergrund
+  x.globalAlpha=.5;x.strokeStyle=C.lineD;x.lineWidth=1.5;var cw=W/7;for(var i=1;i<7;i++){x.beginPath();x.moveTo(i*cw,0);x.lineTo(i*cw,H);x.stroke()}x.globalAlpha=1;
+  // Logo: unverändert, ohne eigene Bewegung
+  if(logo.complete&&logo.naturalWidth){var lh=P?190:200,lw=lh*logo.naturalWidth/logo.naturalHeight;x.drawImage(logo,(W-lw)/2,L.endLogoY,lw,lh)}
+  var oe=pr(t,12.9,.3);
+  x.__a=oe;x.textAlign='left';
+  var f1='800 '+(P?104:128)+'px BG';x.font=f1;var s1='Gründungspartner';var w1=x.measureText(s1).width;
+  satz(s1,(W-w1)/2,L.endT,f1,'#fff',12.95,t);
+  var f2='400 condensed '+(P?110:136)+'px BG';x.font=f2;var w2=x.measureText('werden.').width;satz('werden.',(W-w2)/2,L.endT+(P?110:130),f2,C.job,13.2,t);
+  x.__a=null;
+  var PI=['0 € vor dem Start','Keine Laufzeit, keine Unterschrift','Start 01.02.2027'];
+  x.font='700 '+L.fs+'px FT';var ws=PI.map(function(s){return x.measureText(s).width+L.fs*2.6+20}),gap=18;
+  if(P){PI.forEach(function(s,i){var a=step(t-(13.5+i*.15),17,.75);var X0=(W-ws[i])/2;pille(s,X0,L.endP+i*92+(1-cl(a,0,1))*30,cl(a*1.4,0,1),i===2?C.limit:C.job,true)})}
+  else{var tot=ws.reduce(function(a,b){return a+b},0)+gap*2,X0=(W-tot)/2;PI.forEach(function(s,i){var a=step(t-(13.5+i*.15),17,.75);pille(s,X0,L.endP+(1-cl(a,0,1))*30,cl(a*1.4,0,1),i===2?C.limit:C.job,true);X0+=ws[i]+gap})}
+  x.restore();
+ }
+ // Übergang zur Schleife
+ var ou=pr(t,D-.35,.35);if(ou>0){x.globalAlpha=ou;x.fillStyle=C.paper;x.fillRect(0,0,W,H);x.globalAlpha=1}
+};
+function fit(){layout();var s=Math.min(innerWidth/L.w,innerHeight/L.h);cv.style.transform='translate('+((innerWidth-L.w*s)/2)+'px,'+((innerHeight-L.h*s)/2)+'px) scale('+s+')'}
+var stand=0;
+addEventListener('resize',function(){fit();if(window.__render||stand)seek(stand||0)});
+function los(){if(window.__render)return;if(matchMedia('(prefers-reduced-motion: reduce)').matches){stand=14.4;seek(stand);return}
+ var __st=0,__l=null;(function f(n){if(window.__wsNeu){window.__wsNeu=0;__st=0}if(window.__wsSicht&&!document.hidden&&__l!==null)__st+=Math.min(.1,(n-__l)/1000);__l=n;seek(__st);requestAnimationFrame(f)})(performance.now())}
+var bild=new Promise(function(r){if(logo.complete)r();else{logo.onload=r;logo.onerror=r}});
+Promise.all([document.fonts.load('800 40px BG'),document.fonts.load('400 40px BG'),document.fonts.load('600 40px FT'),document.fonts.load('700 40px FT'),bild]).then(function(){fit();seek(0);los()});
+window.DAUER=D;
+})();
+</script>
+</body>
+</html>

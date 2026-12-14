@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Werkstudent und Steuern · Werkstudia</title>
+<!--
+  Film (01.11.2026), läuft als iframe auf /werkstudent-steuern.
+  Eigenes Aussehen, deshalb in design-einbauen.py ausgenommen (film-*).
+  Umsetzung des Fliki-Prompts „Article turned tutorial“ („make educational
+  video out of article.“): der Ratgeber-Artikel als kurzes Tutorial mit
+  animierten Kernpunkten. Aufbau wie film-stunden.html: nur Zeichenfläche,
+  keine Bibliotheken, jedes Bild eine reine Funktion der Zeit (seek(t)).
+  Alle Aussagen und Zahlen aus /werkstudent-steuern (Stand September 2026).
+  Monatswerte im Diagramm sind als „Beispiel“ markiert. Bei der jährlichen
+  Aktualisierung (Grundfreibetrag, Pauschbetrag) hier mitziehen.
+-->
+<style>
+@font-face{font-family:"BG";src:url("/schrift/bricolage.woff") format("woff");font-weight:200 800;font-stretch:75% 100%}
+@font-face{font-family:"FT";src:url("/schrift/figtree.woff") format("woff");font-weight:300 900}
+html,body{margin:0;height:100%;background:#F1F3F6;overflow:hidden}
+canvas{position:absolute;left:0;top:0;transform-origin:0 0}
+</style>
+<script>/* 05.12.2026 (Jans Fund): Film läuft erst, wenn er zur Hälfte im Bild ist; war er über 3 s weg, beginnt er von vorn. Zurück: dieses Skript löschen und die Uhr in los() zurücksetzen (Git). */
+window.__wsSicht=false;(function(){var weg=0;if(window.parent===window||!('IntersectionObserver' in window)){window.__wsSicht=true;return}
+new IntersectionObserver(function(e){var an=e[e.length-1].intersectionRatio>=.45;if(an&&!window.__wsSicht&&weg&&Date.now()-weg>3000)window.__wsNeu=1;if(!an&&window.__wsSicht)weg=Date.now();window.__wsSicht=an},{threshold:[0,.45,.6]}).observe(document.documentElement)})();</script>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080" role="img" aria-label="Erklärfilm ohne Ton zu Steuern als Werkstudent. Steuern zahlst du selten, du bekommst sie nur oft zu spät zurück. Vom Bruttolohn gehen nur zwei Dinge weg: die Rentenversicherung mit bis zu 9,3 Prozent, die als Beitragszeit für deine Rente zählt, und je nach Verdienst die Lohnsteuer. Kranken-, Pflege- und Arbeitslosenversicherung entfallen, das ist das Werkstudentenprivileg. Bis 12.348 Euro im Jahr zahlst du keine Einkommensteuer, rund 1.029 Euro im Monat bei gleichmäßiger Arbeit. Dazu kommt automatisch der Arbeitnehmer-Pauschbetrag von 1.230 Euro, steuerfrei bist du also faktisch bis etwa 13.578 Euro. Mit 20 Stunden das ganze Jahr kannst du darüber liegen: bei 13,90 Euro rund 14.500 Euro, bei 15 Euro etwa 15.600 Euro. Trotzdem wird oft Lohnsteuer abgezogen, weil die Lohnabrechnung jeden Monat für sich rechnet: Ein Ferienmonat mit 2.000 Euro sieht dort aus wie 24.000 Euro im Jahr. Die Steuererklärung holt das zurück. Sie ist freiwillig (Antragsveranlagung), geht kostenlos über ELSTER, und du hast vier Jahre rückwirkend Zeit: Die Erklärung für 2026 kannst du bis Ende 2030 abgeben. Stand September 2026, Orientierung, keine Steuerberatung."></canvas>
+<script>
+(function(){
+var D=35, cv=document.getElementById('c'), x=cv.getContext('2d');
+var C={paper:'#F1F3F6',white:'#FFFFFF',ink:'#0C1A2C',muted:'#4F5D6E',line:'#CDD5DF',lect:'#DCE2EA',hell:'#B9C5D3',job:'#2EDDA4',jobInk:'#05301F',limit:'#2350F5',stop:'#C8402F'};
+function cl(v,a,b){return Math.max(a,Math.min(b,v))}
+function pr(t,a,d){return cl((t-a)/d,0,1)}
+function eio(u){u=cl(u,0,1);return u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2}
+function step(dt,w,z){if(dt<=0)return 0;w=w||17;z=Math.min(z||.8,.97);var wd=w*Math.sqrt(1-z*z);return 1-Math.exp(-z*w*dt)*(Math.cos(wd*dt)+(z*w/wd)*Math.sin(wd*dt))}
+function win(t,a,b,f){return Math.min(pr(t,a,f||.35),1-pr(t,b-(f||.35),f||.35))}
+function rr(X,Y,W,H,R){W=Math.max(W,0);H=Math.max(H,0);R=Math.max(0,Math.min(R,W/2,H/2));x.beginPath();x.moveTo(X+R,Y);x.arcTo(X+W,Y,X+W,Y+H,R);x.arcTo(X+W,Y+H,X,Y+H,R);x.arcTo(X,Y+H,X,Y,R);x.arcTo(X,Y,X+W,Y,R);x.closePath()}
+
+// Zwei Fassungen: breit (1920x1080) und hoch fürs Handy (1080x1350)
+var L,P=false;
+var BREIT={w:1920,h:1080,m:200,top:140,head:300,hf:72,lh:84,cY:450,sY:930,sF:40,fY:960,fF:34,
+  t1:'800 120px BG',t2:'400 120px BG',tY:[500,630],tTxt:['Steuern zahlst du selten.','Du kriegst sie nur spät zurück.']};
+var HOCH={w:1080,h:1350,m:70,top:110,head:260,hf:66,lh:78,cY:480,sY:1200,sF:40,fY:1180,fF:40,
+  t1:'800 104px BG',t2:'400 104px BG',tY:[560,670,780],tTxt:['Steuern zahlst','du selten.','Nur: oft zu früh.']};
+function layout(){var hoch=innerWidth/innerHeight<1.2;if(L&&P===hoch)return;P=hoch;L=hoch?HOCH:BREIT;cv.width=L.w;cv.height=L.h}
+
+function zeilen(s,font,maxW){x.font=font;var ws=s.split(' '),out=[],z='';ws.forEach(function(w){var p=z?z+' '+w:w;if(x.measureText(p).width>maxW&&z){out.push(z);z=w}else z=p});if(z)out.push(z);return out}
+function satz(s,X,Y,font,col,t0,t,lh,maxW){x.save();x.font=font;var sp=x.measureText(' ').width,i=0,a=x.globalAlpha;
+ zeilen(s,font,maxW||9999).forEach(function(z,zi){var cx=X;z.split(' ').forEach(function(w){var o=step(t-(t0+i*.07),16,.9);i++;x.globalAlpha=cl(o*1.4,0,1)*a;x.fillStyle=col;x.textAlign='left';x.fillText(w,cx,Y+zi*(lh||0)+(1-o)*22);cx+=x.measureText(w).width+sp})});x.restore()}
+function txt(s,X,Y,font,col,o,maxW,lh){if(o<=0)return;x.save();x.globalAlpha*=o;x.font=font;x.fillStyle=col;x.textAlign='left';zeilen(s,font,maxW).forEach(function(z,i){x.fillText(z,X,Y+i*lh+(1-o)*18)});x.restore()}
+function pilleB(s){x.font='700 '+(P?40:34)+'px FT';return x.measureText(s).width+(P?104:92)}
+function pille(s,X,Y,o,dot){if(o<=0)return;x.save();x.globalAlpha*=o;var h=P?72:62,w=pilleB(s);rr(X,Y,w,h,h/2);x.fillStyle=C.white;x.fill();x.lineWidth=2;x.strokeStyle=C.line;x.stroke();
+ x.beginPath();x.arc(X+h/2,Y+h/2,P?11:10,0,7);x.fillStyle=dot||C.job;x.fill();x.fillStyle=C.ink;x.textBaseline='middle';x.textAlign='left';x.fillText(s,X+h/2+(P?24:22),Y+h/2+2);x.restore()}
+function marke(s,X,Y,bg,fg,size){x.save();size=size||(P?40:34);x.font='800 '+size+'px FT';var w=x.measureText(s).width+40,h=size+22;rr(X-w,Y,w,h,h/2);x.fillStyle=bg;x.fill();x.fillStyle=fg;x.textBaseline='middle';x.textAlign='center';x.fillText(s,X-w/2,Y+h/2+1);x.restore();return w}
+function haken(X,Y,r,col,fg){x.save();x.beginPath();x.arc(X,Y,r,0,7);x.fillStyle=col;x.fill();x.strokeStyle=fg||C.jobInk;x.lineWidth=r*.24;x.lineCap='round';x.lineJoin='round';x.beginPath();x.moveTo(X-r*.45,Y+r*.02);x.lineTo(X-r*.1,Y+r*.36);x.lineTo(X+r*.48,Y-r*.34);x.stroke();x.restore()}
+function passend(s,gew,max,fam,maxW){x.font=gew+' '+max+'px '+fam;var w=x.measureText(s).width;var g=w>maxW?Math.floor(max*maxW/w):max;return gew+' '+g+'px '+fam}
+function mitA(o,f){if(o<=0)return;x.save();x.globalAlpha*=o;f();x.restore()}
+
+var MON=['Jan','Feb','Mär','Apr','Mai','Jun','Jul','Aug','Sep','Okt','Nov','Dez'];
+function eur(v){return Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g,'.')+' €'}
+
+window.seek=function(T){
+ layout();
+ var t=((T%D)+D)%D, W=L.w, H=L.h, M=L.m, BW=W-2*M, FS=P?40:34;
+ x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.fillStyle=C.paper;x.fillRect(0,0,W,H);
+ function kopf(a,b,pil,dot,satzT){var o=win(t,a,b,.4);if(o<=0)return o;pille(pil,M,L.top,o,dot);mitA(o,function(){satz(satzT,M,L.head,'800 '+L.hf+'px BG',C.ink,a+.15,t,L.lh,BW)});return o}
+ function unter(s,a,b,col){var o=win(t,a,b,.3);if(o<=0)return;mitA(o,function(){satz(s,M,L.sY,'600 '+L.sF+'px FT',col,a,t,L.sF*1.3,BW)})}
+
+ // --- Titel ---
+ var o0=win(t,0,3.4,.4);
+ if(o0>0){pille('Ratgeber · Steuern',M,L.tY[0]-170,o0);
+   L.tTxt.forEach(function(z,i){mitA(o0,function(){satz(z,M,L.tY[i],i===L.tTxt.length-1?L.t2:L.t1,C.ink,.2+i*.4,t)})});
+   if(t>2.9){x.fillStyle=C.paper;x.globalAlpha=pr(t,2.9,.5);x.fillRect(0,0,W,H);x.globalAlpha=1}}
+
+ // --- 1. Was abgezogen wird ---
+ var o1=kopf(3.2,9.9,'Was abgezogen wird',C.job,'Vom Lohn gehen nur zwei Dinge weg.');
+ if(o1>0){x.save();x.globalAlpha=o1;
+  var zX=M,zY=P?L.cY:L.cY-20,zW=BW,rh=P?136:100,zH=96+3*rh+16;
+  rr(zX,zY,zW,zH,28);x.fillStyle=C.white;x.fill();x.lineWidth=2;x.strokeStyle=C.line;x.stroke();
+  x.font='700 '+FS+'px FT';x.fillStyle=C.muted;x.textAlign='left';x.fillText('Abzüge von deinem Bruttolohn',zX+40,zY+64);
+  var R=[['Rentenversicherung','zählt später für deine Rente','bis 9,3 %',C.ink,'#fff'],
+         ['Lohnsteuer','oft zu viel – dazu gleich mehr','je nach Verdienst',C.limit,'#fff'],
+         [P?'Kranken-, Pflegeversicherung':'Kranken-, Pflege- und Arbeitslosenversicherung',P?'und Arbeitslosenvers.: Privileg':'Werkstudentenprivileg','0 €',C.job,C.jobInk]];
+  R.forEach(function(r,i){var s=step(t-(3.9+i*.5),15,.8);if(s<=0)return;var Y=zY+96+i*rh;x.save();x.globalAlpha=o1*cl(s*1.4,0,1);
+   x.fillStyle=C.line;x.fillRect(zX+40,Y,zW-80,2);
+   x.font='600 '+(P?42:36)+'px FT';x.fillStyle=C.ink;x.textAlign='left';x.fillText(r[0],zX+40+(1-s)*30,Y+(P?58:46));
+   x.font='500 '+FS+'px FT';x.fillStyle=C.muted;x.fillText(r[1],zX+40+(1-s)*30,Y+(P?112:86));
+   marke(r[2],zX+zW-40,Y+(P?18:22),r[3],r[4],FS);x.restore()});
+  x.restore();
+  unter('Mehr geht nicht weg. Das ist das Werkstudentenprivileg.',4.9,7.1,C.jobInk);
+  unter('Die Rente ist kein verlorenes Geld: Sie zählt als Beitragszeit.',7.3,9.8,C.muted);
+ }
+
+ // --- 2. Der Grundfreibetrag ---
+ var o2=kopf(9.9,17.1,'Der Grundfreibetrag',C.job,'Bis 12.348 € im Jahr: keine Einkommensteuer.');
+ if(o2>0){x.save();x.globalAlpha=o2;
+  var MAX=16000,tX=M,tW=BW,tH=P?100:110,tY=P?L.cY+120:L.cY+150;
+  function tx(v){return tX+v/MAX*tW}
+  var ob=pr(t,10.1,.4);x.globalAlpha=o2*ob;
+  rr(tX,tY,tW,tH,22);x.fillStyle=C.white;x.fill();x.lineWidth=2;x.strokeStyle=C.line;x.stroke();
+  x.font='600 '+FS+'px FT';x.fillStyle=C.muted;var st=P?8000:4000;
+  for(var v=0;v<=MAX;v+=2000){x.fillRect(tx(v)-1,tY+tH+10,2,v%st?8:16);if(v%st===0){x.textAlign=v===0?'left':(v===MAX?'right':'center');x.fillText(eur(v),tx(v),tY+tH+(P?60:56))}}
+  var g=eio(pr(t,10.3,1.3)),fv=12348*g;
+  if(fv>0){rr(tX+4,tY+8,tx(fv)-tX-8,tH-16,16);x.fillStyle=C.job;x.fill();
+   x.font='800 '+(P?42:44)+'px BG';x.fillStyle=C.jobInk;x.textAlign='left';var lab=eur(fv)+(P?'':'  Grundfreibetrag');
+   if(tx(fv)-tX>x.measureText(lab).width+60)x.fillText(lab,tX+30,tY+tH/2+(P?15:15))}
+  var sp=step(t-13.6,14,.8);
+  if(sp>0){var pw=(tx(13578)-tx(12348))*cl(sp,0,1.05);rr(tx(12348)-2,tY+8,pw,tH-16,12);x.fillStyle=C.limit;x.fill();
+   x.globalAlpha=o2*cl(sp*1.4,0,1);x.font='700 '+FS+'px FT';x.fillStyle=C.limit;x.textAlign='right';
+   x.fillText('+ 1.230 € Pauschbetrag',tX+tW,tY+tH+(P?120:110));x.globalAlpha=o2}
+  // Beispiele als Punkte auf der Leiste, Text als eigene Zeilen
+  var BSP=[[14500,'20 Std. × 13,90 € ≈ 14.500 €',15.0],[15600,'20 Std. × 15 € ≈ 15.600 €',15.4]];
+  BSP.forEach(function(p,i){var s=step(t-p[2],15,.8);if(s<=0)return;x.save();x.globalAlpha=o2*cl(s*1.4,0,1);
+   var px=tx(p[0]);x.fillStyle=C.ink;x.beginPath();x.arc(px,tY+tH/2,P?11:10,0,7);x.fill();x.lineWidth=4;x.strokeStyle=C.white;x.stroke();
+   x.font='700 '+FS+'px FT';x.fillStyle=C.ink;x.textAlign=P?'left':'right';
+   var ly=P?tY+tH+280+i*56:tY-96+i*50;x.beginPath();x.arc(P?M+12:tX+tW-x.measureText(p[1]).width-26,ly-FS*.34,P?11:10,0,7);x.fill();
+   x.fillText(p[1],P?M+36:tX+tW,ly+(1-s)*14);x.restore()});
+  var oc=step(t-14.2,14,.8);
+  if(oc>0){x.globalAlpha=o2*cl(oc*1.4,0,1);x.font='800 '+(P?50:48)+'px BG';x.fillStyle=C.ink;x.textAlign='left';
+   var cy=P?tY+tH+200:tY-46;x.fillText('≈ 13.578 € faktisch steuerfrei',tX,cy+(1-oc)*20);x.globalAlpha=o2}
+  x.restore();
+  unter('Das sind rund 1.029 € im Monat – bei gleichmäßiger Arbeit.',11.6,13.4,C.jobInk);
+  unter('Dazu kommt der Arbeitnehmer-Pauschbetrag, ganz automatisch.',13.6,15.0,C.limit);
+  unter('20 Stunden das ganze Jahr? Dann kannst du darüber liegen.',15.1,17.0,C.ink);
+ }
+
+ // --- 3. Warum trotzdem Lohnsteuer abgezogen wird ---
+ var o3=kopf(17.1,23.7,P?'Warum trotzdem?':'Warum trotzdem abgezogen wird',C.limit,'Die Lohnabrechnung rechnet jeden Monat für sich.');
+ if(o3>0){x.save();x.globalAlpha=o3;
+  var gX=M,gY=L.cY+(P?60:40),gW=BW,gH=P?520:300,gap=P?10:18,bw=(gW-11*gap)/12,MX=2400;
+  function gy(v){return gY+gH-v/MX*gH}
+  x.font='600 '+FS+'px FT';x.fillStyle=C.muted;x.textAlign='left';x.fillText(P?'Beispiel':'Beispiel · Verdienst je Monat',gX,gY-24);
+  var augX=gX+7*(bw+gap);
+  for(var i=0;i<12;i++){var g=step(t-(17.5+i*.06),14,.8);if(g<=0)continue;var v=(i===7?2000:700)*cl(g,0,1.1),X=gX+i*(bw+gap),top=gy(v);
+   rr(X,top,bw,gY+gH-top,P?10:14);x.fillStyle=i===7?C.ink:C.lect;x.fill();
+   x.font='600 '+FS+'px FT';x.fillStyle=C.muted;x.textAlign='center';x.fillText(P?MON[i].charAt(0):MON[i],X+bw/2,gY+gH+(P?52:46))}
+  var sr=step(t-19.4,15,.8);
+  if(sr>0){var top7=gy(2000),sh=gH*0.16;x.save();rr(augX,top7,bw,gY+gH-top7,P?10:14);x.clip();x.fillStyle=C.stop;x.fillRect(augX,top7,bw,sh*cl(sr,0,1.05));x.restore();
+   x.globalAlpha=o3*cl(sr*1.4,0,1);x.font='800 '+FS+'px FT';x.fillStyle=C.stop;x.textAlign='left';
+   x.fillText(P?'zu viel':'zu viel Lohnsteuer',augX+bw+16,top7+sh/2+12);x.globalAlpha=o3}
+  var ob=step(t-18.3,14,.8);
+  if(ob>0){var bW2=P?450:470,bH=P?136:130,bX=augX-24-bW2,bY=gY+(P?10:6)+(1-ob)*30;x.globalAlpha=o3*cl(ob*1.4,0,1);
+   rr(bX,bY,bW2,bH,24);x.fillStyle=C.ink;x.fill();
+   x.font='800 '+(P?46:46)+'px BG';x.fillStyle='#fff';x.textAlign='left';x.fillText('2.000 € × 12',bX+30,bY+(P?60:60));
+   x.font='600 '+FS+'px FT';x.fillStyle=C.hell;x.fillText('= 24.000 € im Jahr?',bX+30,bY+(P?112:106));x.globalAlpha=o3}
+  var om=pr(t,20.7,.4);if(om>0){x.globalAlpha=o3*om;x.font='600 '+FS+'px FT';x.fillStyle=C.muted;x.textAlign='left';
+   x.fillText(P?'Andere Monate: weniger':'Die anderen Monate: viel weniger',gX,gy(700)-22);x.globalAlpha=o3}
+  x.restore();
+  unter('Ein Ferienmonat mit 2.000 € sieht dort aus wie 24.000 € im Jahr.',17.7,20.4,C.ink);
+  unter('Dass die übrigen Monate weniger bringen, kann sie nicht wissen.',20.6,23.6,C.muted);
+ }
+
+ // --- 4. Die Steuererklärung ---
+ var o4=kopf(23.7,29.6,'Die Steuererklärung',C.job,'Freiwillig – aber sie holt es zurück.');
+ if(o4>0){x.save();x.globalAlpha=o4;
+  var n=5,gp=P?12:24,yw=(BW-(n-1)*gp)/n,yh=P?120:140,yY=L.cY+(P?20:20);
+  for(var i=0;i<n;i++){var s=step(t-(24.1+i*.25),15,.8);if(s<=0)continue;var X=M+i*(yw+gp),Y=yY+(1-s)*30;x.save();x.globalAlpha=o4*cl(s*1.4,0,1);
+   rr(X,Y,yw,yh,24);x.fillStyle=i===0?C.ink:C.white;x.fill();if(i){x.lineWidth=i===4?4:2;x.strokeStyle=i===4?C.limit:C.line;x.stroke()}
+   x.font='800 '+(P?44:52)+'px BG';x.fillStyle=i===0?'#fff':(i===4?C.limit:C.ink);x.textAlign='center';x.fillText(String(2026+i),X+yw/2,Y+yh/2+(P?16:18));
+   x.restore()}
+  var ol=eio(pr(t,25.0,1.3));if(ol>0){var lY=yY+yh+40,x0=M+yw/2,x1=M+4*(yw+gp)+yw/2;x.fillStyle=C.limit;x.fillRect(x0,lY-3,(x1-x0)*ol,6);
+   x.beginPath();x.arc(x0,lY,10,0,7);x.fill();if(ol>.98){x.beginPath();x.arc(x1,lY,10,0,7);x.fill()}
+   x.globalAlpha=o4*pr(t,25.6,.4);x.font='800 '+FS+'px FT';x.textAlign='center';x.fillText('4 Jahre rückwirkend',(x0+x1)/2,lY+(P?62:56));x.globalAlpha=o4}
+  var CH=['Antragsveranlagung: freiwillig','Über ELSTER, kostenlos'],cx=M,cyy=yY+yh+(P?150:130);
+  CH.forEach(function(c,i){var s=step(t-(26.4+i*.3),15,.8);if(s<=0)return;var w=pilleB(c);
+   var Y=P?cyy+i*88:cyy;pille(c,P?M:cx,Y+(1-s)*20,o4*cl(s*1.4,0,1),C.job);cx+=w+20});
+  x.restore();
+  unter('Die Erklärung für 2026 kannst du bis Ende 2030 abgeben.',24.4,26.6,C.ink);
+  unter('Kein Geschenk: Du bekommst zurück, was du nie geschuldet hast.',26.8,29.5,C.jobInk);
+ }
+
+ // --- Schluss ---
+ var oe=kopf(29.6,35,'Kurz gesagt',C.job,'Hol dir dein Geld zurück.');
+ if(oe>0){x.save();x.globalAlpha=oe;
+  var eW=P?BW:480,items=[['Steuerfrei, faktisch','bis etwa 13.578 € im Jahr'],['Zu viel einbehalten?','zurück mit der Steuererklärung'],['Zeit dafür','4 Jahre rückwirkend']];
+  var vf='800 '+(P?46:38)+'px BG',yC=L.cY+(P?0:20),yEnd=yC;
+  items.forEach(function(it,i){var zl=zeilen(it[1],vf,eW-68),eH=P?96+zl.length*56:250;var s=step(t-(30.0+i*.35),15,.8);var X=P?M:M+i*520,Y=yC+(1-s)*40;x.globalAlpha=oe*cl(s*1.4,0,1);
+    rr(X,Y,eW,eH,28);x.fillStyle=i===2?C.ink:C.white;x.fill();if(i<2){x.lineWidth=2;x.strokeStyle=C.line;x.stroke()}
+    x.font='700 '+FS+'px FT';x.fillStyle=i===2?C.hell:C.muted;x.textAlign='left';x.fillText(it[0],X+34,Y+62);
+    zl.forEach(function(z,k){x.font=vf;x.fillStyle=i===2?'#fff':C.ink;x.fillText(z,X+34,Y+(P?124:128)+k*(P?56:48))});
+    if(P)yC+=eH+20;yEnd=Math.max(yEnd,(P?yC:yC+eH+20))});
+  x.restore();
+  txt('Stand: September 2026 · Orientierung, keine Steuerberatung. Mehr unter werkstudia.de/werkstudent-steuern',M,yEnd+(P?60:70),'500 '+L.fF+'px FT',C.muted,oe*pr(t,30.9,.5),BW,L.fF*1.35);
+ }
+};
+function fit(){layout();var s=Math.min(innerWidth/L.w,innerHeight/L.h);cv.style.transform='translate('+((innerWidth-L.w*s)/2)+'px,'+((innerHeight-L.h*s)/2)+'px) scale('+s+')'}
+addEventListener('resize',function(){fit();if(window.__render||stand)seek(stand||0)});
+var stand=0;
+function los(){if(window.__render)return;if(matchMedia('(prefers-reduced-motion: reduce)').matches){stand=33.5;seek(stand);return}
+ var __st=0,__l=null;(function f(n){if(window.__wsNeu){window.__wsNeu=0;__st=0}if(window.__wsSicht&&!document.hidden&&__l!==null)__st+=Math.min(.1,(n-__l)/1000);__l=n;seek(__st);requestAnimationFrame(f)})(performance.now())}
+Promise.all([document.fonts.load('800 40px BG'),document.fonts.load('400 40px BG'),document.fonts.load('600 40px FT'),document.fonts.load('800 40px FT')]).then(function(){fit();seek(0);los()});
+window.DAUER=D;
+})();
+</script>
+</body>
+</html>

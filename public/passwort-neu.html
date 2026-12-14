@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Neues Passwort für dein Werkstudia-Konto festlegen.">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Neues Passwort | Werkstudia</title>
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="96x96" href="favicon-96.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="manifest" href="site.webmanifest">
+    <meta name="theme-color" content="#0C1A2C" data-vorher="#031b26">
+    <link rel="stylesheet" href="style.css">
+    <!-- design: Anfang -->
+    <link rel="preload" href="/schrift/bricolage.woff" as="font" type="font/woff" crossorigin>
+    <link rel="preload" href="/schrift/figtree.woff" as="font" type="font/woff" crossorigin>
+    <link rel="stylesheet" href="/design.css">
+    <!-- design: Ende -->
+</head>
+
+<body class="ws-body" id="top">
+
+    <header class="site-header">
+        <a href="/" class="logo-link" aria-label="Zur Startseite">
+            <img class="logo" src="logo.png" alt="Werkstudia Logo">
+        </a>
+    </header>
+
+    <main class="ws-page">
+
+        <section class="ws-auth">
+            <div class="ws-auth-box">
+
+                <p class="ws-kicker">Zugang</p>
+                <h1 id="ws-titel">Neues Passwort <span>festlegen.</span></h1>
+                <p class="ws-auth-lead" id="ws-lead">
+                    Einen Moment – wir prüfen deinen Link.
+                </p>
+
+                <div class="ws-form-card" id="ws-karte" hidden>
+                    <form class="ws-form-stack" id="ws-form" novalidate>
+
+                        <label class="ws-field-block">
+                            <span class="ws-label">Neues Passwort</span>
+                            <input class="ws-input" type="password" name="passwort" required
+                                   autocomplete="new-password" placeholder="••••••••" minlength="10">
+                            <div id="ws-pwmesser"></div>
+                        </label>
+
+                        <label class="ws-field-block">
+                            <span class="ws-label">Noch einmal zur Sicherheit</span>
+                            <input class="ws-input" type="password" name="wiederholung" required
+                                   autocomplete="new-password" placeholder="••••••••" minlength="8">
+                        </label>
+
+                        <button class="ws-btn ws-btn-primary ws-btn-full" type="submit" id="ws-absenden">
+                            Passwort speichern
+                        </button>
+
+                        <p class="ws-form-status" id="ws-status" role="status" aria-live="polite"></p>
+
+                    </form>
+                </div>
+
+                <div class="ws-form-card" id="ws-neuanfrage" hidden>
+                    <form class="ws-form-stack" id="ws-form-mail" novalidate>
+
+                        <label class="ws-field-block">
+                            <span class="ws-label">E-Mail-Adresse</span>
+                            <input class="ws-input" type="email" name="email" required
+                                   autocomplete="email" placeholder="deine@mail.de" spellcheck="false">
+                        </label>
+
+                        <div class="ws-captcha" id="ws-captcha-mail" data-zweck="passwort" hidden></div>
+
+                        <button class="ws-btn ws-btn-primary ws-btn-full" type="submit" id="ws-absenden-mail">
+                            Neuen Link schicken
+                        </button>
+
+                        <p class="ws-form-status" id="ws-status-mail" role="status" aria-live="polite"></p>
+
+                    </form>
+                </div>
+
+                <a class="ws-auth-back" href="/login">← Zur Anmeldung</a>
+
+            </div>
+        </section>
+
+    </main>
+
+<script src="/vendor/supabase-js-2.117.3.js"></script>
+<script src="config.js"></script>
+<script src="zaehler.js"></script>
+<script src="auth.js"></script>
+<script src="captcha.js"></script>
+<script>
+(function () {
+
+    var lead       = document.getElementById('ws-lead');
+    var karte      = document.getElementById('ws-karte');
+    var neuanfrage = document.getElementById('ws-neuanfrage');
+    var form       = document.getElementById('ws-form');
+    var formMail   = document.getElementById('ws-form-mail');
+    var status     = document.getElementById('ws-status');
+    var statusMail = document.getElementById('ws-status-mail');
+    var knopf      = document.getElementById('ws-absenden');
+    var knopfMail  = document.getElementById('ws-absenden-mail');
+    var pruefung   = WSCaptcha.anhaengen(document.getElementById('ws-captcha-mail'));
+
+    /*  Der Regler unter dem Feld. Er urteilt, während getippt wird –
+        nicht erst beim Abschicken, wenn es ärgerlich ist.  */
+    var messer = WS.passwortMesser(form.passwort, document.getElementById('ws-pwmesser'),
+                                   function () { return ''; });
+
+    /*  Der Link aus der Mail trägt die Anmeldung im Adressfeld mit
+        sich. Sie darf dort nicht stehen bleiben - sonst landet sie
+        im Verlauf des Browsers. Deshalb räumen wir sie sofort weg,
+        sobald supabase-js sie gelesen hat.  */
+    function adresseAufraeumen() {
+        if (window.history && window.history.replaceState) {
+            window.history.replaceState(null, '', window.location.pathname);
+        }
+    }
+
+    function linkAbgelaufen(text) {
+        lead.textContent = text || 'Dieser Link ist abgelaufen oder wurde schon benutzt. ' +
+            'Fordere hier einen neuen an – er gilt eine Stunde.';
+        karte.hidden = true;
+        neuanfrage.hidden = false;
+    }
+
+    /*  Erst prüfen, ob wir wirklich aus einer Passwort-Mail kommen. */
+    WS.wiederherstellung().then(function (bereit) {
+        adresseAufraeumen();
+
+        if (!bereit) { linkAbgelaufen(); return; }
+
+        lead.textContent = 'Denk dir ein neues Passwort aus. Danach meldest du dich damit an.';
+        karte.hidden = false;
+        form.passwort.focus();
+
+    }).catch(function () {
+        adresseAufraeumen();
+        linkAbgelaufen();
+    });
+
+    /* ---------- Neues Passwort speichern ---------- */
+
+    form.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        WS.melde(status, '', 'info');
+
+        var pw  = form.passwort.value;
+        var pw2 = form.wiederholung.value;
+
+        var urteil = WS.passwortStaerke(pw, '');
+        if (!urteil.erlaubt) {
+            WS.melde(status, urteil.hinweis || 'Dieses Passwort geht so nicht.', 'error');
+            messer.pruefen();
+            form.passwort.focus();
+            return;
+        }
+        if (pw !== pw2) {
+            WS.melde(status, 'Die beiden Passwörter sind nicht gleich.', 'error');
+            form.wiederholung.focus();
+            return;
+        }
+
+        WS.laedt(knopf, true, 'Wird gespeichert …', 'Passwort speichern');
+
+        try {
+            await WS.passwortNeuSetzen(pw);
+            WS.melde(status, 'Passwort geändert. Du wirst zur Anmeldung gebracht.', 'success');
+            setTimeout(function () { location.replace('login.html?geaendert=1'); }, 1200);
+        } catch (err) {
+            WS.melde(status, err.message, 'error');
+            WS.laedt(knopf, false, 'Wird gespeichert …', 'Passwort speichern');
+        }
+    });
+
+    /* ---------- Neuen Link anfordern ---------- */
+
+    formMail.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        WS.melde(statusMail, '', 'info');
+
+        var email = formMail.email.value.trim();
+        if (!WS.istEmail(email)) {
+            WS.melde(statusMail, 'Bitte gib eine gültige E-Mail-Adresse ein.', 'error');
+            return;
+        }
+
+        var kennung = WSCaptcha.token(pruefung);
+        if (WSCaptcha.an() && !kennung) {
+            WS.melde(statusMail, 'Die Sicherheitsprüfung läuft noch. Einen Moment, bitte.', 'info');
+            return;
+        }
+
+        WS.laedt(knopfMail, true, 'Wird geschickt …', 'Neuen Link schicken');
+        try {
+            await WS.passwortVergessen(email, kennung);
+            WS.melde(statusMail,
+                'Falls es ein Konto mit dieser Adresse gibt, ist der Link unterwegs.', 'success');
+        } catch (err) {
+            WS.melde(statusMail, err.message, 'error');
+        }
+        WSCaptcha.zuruecksetzen(pruefung);
+        WS.laedt(knopfMail, false, 'Wird geschickt …', 'Neuen Link schicken');
+    });
+
+})();
+</script>
+
+<script src="/design.js" defer data-design></script>
+</body>
+</html>

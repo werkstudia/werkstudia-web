@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Werkstudia hilft Studenten dabei, passende Werkstudentenstellen zu finden und den Bewerbungsprozess intelligenter zu gestalten.">
+    <title>Werkstudia für Studenten: dein Weg zur passenden Stelle</title>
+    <!-- Die eine gueltige Adresse dieser Seite -->
+    <link rel="canonical" href="https://werkstudia.de/studenten">
+    <!-- Wie der Link in WhatsApp, Instagram, LinkedIn und Co. aussieht -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Werkstudia">
+    <meta property="og:locale" content="de_DE">
+    <meta property="og:title" content="Werkstudia für Studenten: dein Weg zur passenden Stelle">
+    <meta property="og:description" content="Werkstudia hilft Studenten dabei, passende Werkstudentenstellen zu finden und den Bewerbungsprozess intelligenter zu gestalten.">
+    <meta property="og:url" content="https://werkstudia.de/studenten">
+    <meta property="og:image" content="https://werkstudia.de/og.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:alt" content="Werkstudia – Werkstudentenstellen, die wirklich zu dir passen">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Werkstudia für Studenten: dein Weg zur passenden Stelle">
+    <meta name="twitter:description" content="Werkstudia hilft Studenten dabei, passende Werkstudentenstellen zu finden und den Bewerbungsprozess intelligenter zu gestalten.">
+    <meta name="twitter:image" content="https://werkstudia.de/og.jpg">
+
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="96x96" href="favicon-96.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="manifest" href="site.webmanifest">
+    <!-- Damit die installierte App auf dem iPhone im Vollbild startet
+         und oben nicht weiss blitzt. Ohne diese Zeilen sieht die App
+         auf dem Home-Bildschirm aus wie ein Lesezeichen. -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Werkstudia">
+    <meta name="mobile-web-app-capable" content="yes">
+    <!-- STARTBILDER: Ohne diese Zeilen zeigt das iPhone beim Start der
+         installierten App eine weisse Flaeche. Apple nimmt genau das
+         Bild, dessen Groesse exakt passt - fehlt sie, bleibt es weiss.
+         Erzeugt von intern/werkzeuge/startbilder-bauen.py -->
+    <link rel="apple-touch-startup-image" href="/start/start-750x1334.png" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
+    <link rel="apple-touch-startup-image" href="/start/start-1242x2208.png" media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+    <link rel="apple-touch-startup-image" href="/start/start-1125x2436.png" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+    <link rel="apple-touch-startup-image" href="/start/start-828x1792.png" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
+    <link rel="apple-touch-startup-image" href="/start/start-1242x2688.png" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+    <link rel="apple-touch-startup-image" href="/start/start-1170x2532.png" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+    <link rel="apple-touch-startup-image" href="/start/start-1284x2778.png" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+    <link rel="apple-touch-startup-image" href="/start/start-1179x2556.png" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+    <link rel="apple-touch-startup-image" href="/start/start-1290x2796.png" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+    <link rel="apple-touch-startup-image" href="/start/start-1206x2622.png" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+    <link rel="apple-touch-startup-image" href="/start/start-1320x2868.png" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+    <meta name="theme-color" content="#0C1A2C" data-vorher="#031b26">
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Seiten-spezifische Premium-Optik für Studenten -->
+    <style>
+        .student-premium-body { background: #f4f8f9; }
+
+        .student-premium-body .site-header .logo {
+            width: min(280px, 56vw); height: auto; animation: logoAppear 1s ease both;
+        }
+
+        .student-premium-body .sticky-header .logo { width: min(220px, 48vw); }
+        .student-premium-body .side-menu nav a[aria-current="page"] { color: #43e6a8; }
+
+        .student-premium-body .menu-footer .student-premium-button {
+            width: 100%; min-height: 52px; margin: 0;
+        }
+
+        .student-premium-page { overflow: hidden; color: #06151d; }
+
+        .student-premium-shell {
+            width: min(1180px, calc(100% - 48px)); margin: 0 auto;
+        }
+
+        .student-premium-hero {
+            position: relative; isolation: isolate; min-height: min(820px, 100vh);
+            display: grid; place-items: center; padding: 190px 0 115px; overflow: hidden;
+            text-align: center; color: #fff;
+            background:
+                radial-gradient(circle at 50% -10%, rgba(57, 230, 190, .28), transparent 32%),
+                radial-gradient(circle at 14% 88%, rgba(25, 211, 232, .17), transparent 25%),
+                linear-gradient(145deg, #092d3b 0%, #031b26 58%, #02141d 100%);
+        }
+
+        .student-premium-hero::before,
+        .student-premium-hero::after {
+            position: absolute; z-index: -1; width: 420px; height: 420px; content: "";
+            border-radius: 50%; filter: blur(22px); opacity: .46;
+        }
+
+        .student-premium-hero::before { top: 23%; left: -190px; background: rgba(25, 211, 232, .18); }
+        .student-premium-hero::after { right: -190px; bottom: -185px; background: rgba(67, 230, 168, .18); }
+
+        .student-premium-hero-content { max-width: 1020px; animation: heroAppear 1.2s ease both; }
+
+        .student-premium-kicker {
+            display: inline-flex; align-items: center; gap: 9px; margin-bottom: 26px; padding: 9px 15px;
+            border: 1px solid rgba(219, 255, 249, .25); border-radius: 999px; background: rgba(255, 255, 255, .08);
+            color: #d9fff5; font-size: .84rem; font-weight: 700; letter-spacing: .11em; text-transform: uppercase;
+        }
+
+        .student-premium-kicker::before {
+            width: 8px; height: 8px; content: ""; border-radius: 50%; background: #43e6a8; box-shadow: 0 0 16px #43e6a8;
+        }
+
+        .student-premium-hero h1 {
+            max-width: 1000px; margin: 0 auto; font-size: clamp(2.2rem, 7.2vw, 6.5rem);
+            font-weight: 750; letter-spacing: -.065em; line-height: .99;
+        }
+
+        .student-premium-hero h1 span { display: block; margin-top: .11em; color: #a5f6e0; }
+
+        .student-premium-hero-text {
+            max-width: 680px; margin: 30px auto 0; color: #c7e4ea;
+            font-size: clamp(1.05rem, 2vw, 1.3rem); line-height: 1.6;
+        }
+
+        .student-premium-actions {
+            display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 38px;
+        }
+
+        .student-premium-button {
+            display: inline-flex; align-items: center; justify-content: center; min-height: 54px; padding: 14px 25px;
+            border: 1px solid transparent; border-radius: 999px; font-weight: 750; line-height: 1;
+            text-decoration: none; transition: transform .25s ease, box-shadow .25s ease, background .25s ease;
+        }
+
+        .student-premium-button:hover { transform: translateY(-4px); }
+
+        .student-premium-button-primary {
+            color: #031923; background: linear-gradient(135deg, #19d3e8, #43e6a8); box-shadow: 0 15px 32px rgba(25, 211, 232, .2);
+        }
+
+        .student-premium-button-primary:hover { box-shadow: 0 20px 38px rgba(25, 211, 232, .32); }
+
+        .student-premium-button-secondary {
+            border-color: rgba(255, 255, 255, .28); color: #fff; background: rgba(255, 255, 255, .07);
+        }
+
+        .student-premium-button-secondary:hover { background: rgba(255, 255, 255, .14); }
+        .student-premium-hero-note { margin-top: 22px; color: rgba(218, 247, 245, .68); font-size: .9rem; }
+
+        .student-value-section { padding: clamp(82px, 11vw, 145px) 0; background: #f4f8f9; }
+
+        .student-section-heading { max-width: 750px; margin: 0 auto 55px; text-align: center; }
+
+        .student-section-heading p {
+            max-width: 650px; margin: 20px auto 0; color: #526c75;
+            font-size: clamp(1rem, 2vw, 1.14rem); line-height: 1.6;
+        }
+
+        .student-section-heading h2 {
+            font-size: clamp(2.25rem, 5vw, 4.15rem); letter-spacing: -.055em; line-height: 1.04;
+        }
+
+        .student-value-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+
+        .student-value-card {
+            min-height: 310px; padding: clamp(28px, 3vw, 38px); border: 1px solid rgba(4, 48, 61, .1);
+            border-radius: 28px; background: #fff; box-shadow: 0 18px 44px rgba(10, 48, 58, .07);
+            transition: transform .3s ease, box-shadow .3s ease;
+        }
+
+        .student-value-card:hover { transform: translateY(-9px); box-shadow: 0 25px 52px rgba(10, 48, 58, .13); }
+
+        .student-value-number {
+            display: grid; width: 47px; height: 47px; place-items: center; border-radius: 15px;
+            color: #063642; background: linear-gradient(135deg, #b8f4f0, #a0ebcb); font-size: .88rem; font-weight: 850; letter-spacing: .05em;
+        }
+
+        .student-value-card h3 {
+            margin: 36px 0 14px; font-size: clamp(1.45rem, 2.4vw, 1.83rem); letter-spacing: -.045em; line-height: 1.1;
+        }
+
+        .student-value-card p { margin: 0; color: #526c75; font-size: 1rem; line-height: 1.6; }
+
+        .student-journey-section { padding: 0 0 clamp(90px, 11vw, 135px); background: #f4f8f9; }
+
+        .student-journey-panel {
+            display: grid; grid-template-columns: .9fr 1.1fr; gap: 54px; align-items: center; padding: clamp(34px, 6vw, 66px);
+            border-radius: 32px; color: #ecfbfb;
+            background: radial-gradient(circle at 85% 10%, rgba(67, 230, 168, .16), transparent 28%), #082c37;
+        }
+
+        .student-journey-copy p {
+            color: #74e4c4; font-size: .82rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase;
+        }
+
+        .student-journey-copy h2 {
+            margin: 14px 0 0; color: #fff; font-size: clamp(2rem, 4vw, 3.45rem); letter-spacing: -.06em; line-height: 1.04;
+        }
+
+        .student-journey-list { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
+
+        .student-journey-list li {
+            display: grid; grid-template-columns: 43px 1fr; gap: 17px; padding: 20px 0;
+            border-bottom: 1px solid rgba(225, 255, 251, .14); color: #c6e1e4; line-height: 1.55;
+        }
+
+        .student-journey-list li:first-child { padding-top: 0; }
+        .student-journey-list li:last-child { padding-bottom: 0; border-bottom: 0; }
+
+        .student-journey-step {
+            display: grid; width: 39px; height: 39px; place-items: center; border: 1px solid rgba(139, 245, 215, .3);
+            border-radius: 50%; color: #93f4d8; font-size: .75rem; font-weight: 800;
+        }
+
+        .student-journey-list strong { display: block; margin-bottom: 3px; color: #fff; font-size: 1.04rem; }
+
+        .student-pro-section {
+            padding: clamp(88px, 11vw, 140px) 0;
+            background: radial-gradient(circle at 50% 0%, rgba(25, 211, 232, .11), transparent 30%), #fff;
+        }
+
+        .student-pro-card {
+            position: relative; display: grid; grid-template-columns: 1fr auto; gap: 48px; align-items: center;
+            padding: clamp(34px, 6vw, 64px); overflow: hidden; border-radius: 32px; color: #fff;
+            background: radial-gradient(circle at 94% 4%, rgba(25, 211, 232, .32), transparent 30%), linear-gradient(145deg, #103c4b, #031b26 69%);
+            box-shadow: 0 28px 65px rgba(3, 27, 38, .23);
+        }
+
+        .student-pro-card::after {
+            position: absolute; right: -105px; bottom: -150px; width: 300px; height: 300px; content: "";
+            border: 1px solid rgba(146, 255, 228, .18); border-radius: 50%;
+        }
+
+        .student-pro-copy { position: relative; z-index: 1; max-width: 690px; }
+
+        .student-pro-label {
+            margin: 0 0 15px; color: #92efd3; font-size: .84rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase;
+        }
+
+        .student-pro-copy h2 {
+            margin: 0; font-size: clamp(2.25rem, 4.5vw, 4rem); letter-spacing: -.06em; line-height: 1.02;
+        }
+
+        .student-pro-copy > p:last-of-type {
+            max-width: 620px; margin: 20px 0 0; color: #c6e1e4; font-size: 1.05rem; line-height: 1.6;
+        }
+
+        .student-pro-meta {
+            position: relative; z-index: 1; min-width: 195px; padding: 24px 0 24px 32px;
+            border-left: 1px solid rgba(225, 255, 251, .17);
+        }
+
+        .student-pro-price { margin: 0; font-size: clamp(2.5rem, 4.4vw, 3.5rem); font-weight: 800; letter-spacing: -.075em; line-height: .9; }
+
+        .student-pro-price span {
+            display: block; margin-top: 8px; color: #b7d5d9; font-size: .9rem; font-weight: 600; letter-spacing: 0;
+        }
+
+        .student-pro-meta .student-premium-button { margin-top: 25px; white-space: nowrap; }
+
+        .student-final-section {
+            padding: clamp(90px, 12vw, 155px) 0; text-align: center; color: #fff;
+            background: radial-gradient(circle at 50% 0%, rgba(25, 211, 232, .22), transparent 34%), #031b26;
+        }
+
+        .student-final-content { max-width: 740px; }
+
+        .student-final-content h2 {
+            margin: 0; font-size: clamp(2.45rem, 5.5vw, 4.9rem); letter-spacing: -.065em; line-height: 1.01;
+        }
+
+        .student-final-content p {
+            max-width: 590px; margin: 25px auto 0; color: #c8e4e8; font-size: clamp(1rem, 2vw, 1.18rem); line-height: 1.6;
+        }
+
+        .student-final-content .student-premium-button { margin-top: 33px; }
+
+        @media (max-width: 900px) {
+            .student-value-grid { grid-template-columns: 1fr; }
+            .student-value-card { min-height: 0; }
+            .student-journey-panel, .student-pro-card { grid-template-columns: 1fr; }
+            .student-journey-panel { gap: 34px; }
+            .student-pro-card { gap: 22px; }
+            .student-pro-meta {
+                display: flex; align-items: center; justify-content: space-between; gap: 24px; min-width: 0;
+                padding: 24px 0 0; border-top: 1px solid rgba(225, 255, 251, .17); border-left: 0;
+            }
+            .student-pro-meta .student-premium-button { margin-top: 0; }
+        }
+
+        @media (max-width: 800px) {
+            .student-premium-shell { width: min(100% - 36px, 1180px); }
+            .student-premium-hero { min-height: 690px; padding: 170px 0 90px; }
+        }
+
+        /*  Der Kopfbereich ist ein Raster mit zentriertem Inhalt.
+            Ein Rasterfeld darf von sich aus nie schmaler werden als
+            sein laengstes unteilbares Wort - und "Werkstudentenstelle."
+            ist bei 6,5 rem breiter als ein Handy. Dadurch wuchs der
+            ganze Kasten ueber den Bildrand hinaus und wurde rechts
+            abgeschnitten: aus der Ueberschrift wurde "Werkstudentenste",
+            der Fliesstext und der Knopf standen halb im Nichts.
+            min-width: 0 hebt diese Sperre auf, der Umbruch erlaubt
+            dem langen Wort zu brechen.                              */
+        .student-premium-hero > .student-premium-shell {
+            min-width: 0;
+            max-width: 100%;
+        }
+
+        .student-premium-hero h1,
+        .student-premium-hero h1 span,
+        .student-premium-hero-text {
+            overflow-wrap: break-word;
+            hyphens: auto;
+        }
+
+        @media (max-width: 520px) {
+            .student-premium-actions { flex-direction: column; align-items: stretch; }
+            .student-premium-actions .student-premium-button { width: 100%; }
+            .student-value-card, .student-journey-panel, .student-pro-card { padding: 31px 25px; border-radius: 24px; }
+            .student-pro-meta { align-items: flex-start; flex-direction: column; gap: 22px; }
+            .student-pro-meta .student-premium-button { width: 100%; }
+        }
+    </style>
+    <!-- design: Anfang -->
+    <link rel="preload" href="/schrift/bricolage.woff" as="font" type="font/woff" crossorigin>
+    <link rel="preload" href="/schrift/figtree.woff" as="font" type="font/woff" crossorigin>
+    <link rel="stylesheet" href="/design.css">
+    <!-- design: Ende -->
+    <link rel="stylesheet" href="/design-seiten.css">
+</head>
+
+<body class="student-premium-body" id="top">
+    <!-- HEADER -->
+    <header class="site-header">
+        <a href="/" class="logo-link" aria-label="Zur Startseite">
+            <img class="logo" src="logo.png" alt="Werkstudia Logo">
+        </a>
+        <button class="menu-button" type="button" aria-label="Menü öffnen">
+            <span></span><span></span><span></span>
+        </button>
+    </header>
+
+    <!-- STICKY HEADER -->
+    <header class="sticky-header">
+        <a href="/" class="logo-link" aria-label="Zur Startseite">
+            <img class="logo" src="logo.png" alt="Werkstudia Logo">
+        </a>
+        <button class="menu-button" type="button" aria-label="Menü öffnen">
+            <span></span><span></span><span></span>
+        </button>
+    </header>
+
+    <!-- SIDE MENU -->
+    <aside class="side-menu" aria-label="Seitennavigation">
+        <div class="menu-header">
+            <a class="menu-logo" href="/" aria-label="Zur Startseite"><img src="logo.png" alt="Werkstudia Logo"></a>
+            <button class="menu-close" type="button" aria-label="Menü schließen">×</button>
+        </div>
+        <nav>
+            <div class="menu-gruppe">
+                <p class="menu-titel">Finden</p>
+                <a href="/stellen?ansicht=gast" data-nav="stellen">Stellen</a>
+                <a href="/beruf/" data-nav="berufe">Berufe</a>
+            </div>
+            <div class="menu-gruppe">
+                <p class="menu-titel">Wissen</p>
+                <a href="/ratgeber" data-nav="ratgeber">Ratgeber</a>
+                <a href="/faq" data-nav="faq">FAQ</a>
+                <a href="/neuigkeiten" data-nav="neuigkeiten" data-neu="2026-11-30">Neuigkeiten</a>
+            </div>
+            <div class="menu-gruppe">
+                <p class="menu-titel">Werkstudia</p>
+                <a href="/handy" data-nav="handy">App aufs Handy</a>
+                <a href="/studenten" data-nav="studenten" aria-current="page">Für Studenten</a>
+                <a href="/preise" data-nav="preise">Preise</a>
+                <a href="/unternehmen" data-nav="unternehmen">Für Unternehmen</a>
+                <a href="/kontakt" data-nav="kontakt">Kontakt</a>
+            </div>
+            <a href="/login" data-nav="login">Anmelden</a>
+        </nav>
+        <div class="menu-footer">
+            <a class="student-premium-button student-premium-button-primary" href="#warteliste" data-start="vorher">Auf die Warteliste</a>
+            <a class="student-premium-button student-premium-button-primary" href="/login?zugang=neu" data-start="offen" hidden>Zugang anlegen</a>
+            <p class="menu-meta">
+                <a href="/impressum">Impressum</a> · <a href="/datenschutz">Datenschutz</a>
+                · <a href="/agb">AGB &amp; Nutzung</a> · <a href="/widerruf">Widerruf</a>
+                · <a href="/kuendigen">Verträge hier kündigen</a>
+                · <a href="/widerrufen">Vertrag widerrufen</a>
+                <span data-start="vorher">Kostenlos. Start am 1. Februar 2027.</span>
+                <span data-start="offen" hidden>Kostenlos. In zwei Minuten eingerichtet.</span>
+            </p>
+        </div>
+    </aside>
+
+    <div class="menu-overlay"></div>
+
+    <main class="ws-page d-seite d-studenten">
+
+        <!-- ===== Held mit Launch-Film =====
+             Der Film ist aus nachgebauten Bausteinen der App mit
+             Beispieldaten (design-studenten.js). Jede Einstellung ist
+             eine Funktion der Zeit, Pause und Szenenwahl gehen per Knopf. -->
+        <section class="d-held">
+            <div class="d-wrap">
+                <p class="ws-kicker">Für Studenten</p>
+                <h1 class="d-h1 d-h1-breit" data-d-worte="120">Dein Weg zur passenden Stelle.</h1>
+                <div class="d-held-zeile">
+                    <p class="d-lede" data-bestand>
+                        <b data-bestand-zahl="stellen">5.500+</b> Werkstudentenstellen an einem Ort – und keine einzige Vollzeitanzeige
+                        dazwischen. Werkstudia sortiert sie nach deinem Studiengang, deinem Stundenplan
+                        und deiner Stadt. Und bleibt an deiner Seite, wenn du dich beworben hast.
+                    </p>
+                    <div class="d-knoepfe">
+                        <a class="ws-btn ws-btn-primary d-magnet" href="#warteliste" data-start="vorher">Auf die Warteliste</a>
+                        <a class="ws-btn ws-btn-primary d-magnet" href="/login?zugang=neu" data-start="offen" hidden>Zugang anlegen</a>
+                        <a class="ws-btn ws-btn-secondary d-magnet" href="#dein-weg">So funktioniert Werkstudia</a>
+                    </div>
+                </div>
+                <!-- Live-Suche zum Anfassen (05.12.2026, Jans OK „GTA 6“-Upgrade, Vorbild Framer).
+                     Ersetzt den Film film-suche im Kopf (Datei bleibt liegen). Stellen sind Beispiele,
+                     weil echte Stellen hinter der Anmeldung liegen. Code: design-studenten.js „Live-Suche“. -->
+                <div class="d-ls" id="d-ls">
+                    <div class="d-ls-steuer">
+                        <label for="d-ls-std">Wie viele Stunden pro Woche?</label>
+                        <div class="d-ls-zahl"><span id="d-ls-wert">16</span><small>Std.</small></div>
+                        <input type="range" id="d-ls-std" min="8" max="20" step="1" value="16">
+                        <p class="d-ls-titel" id="d-ls-fach-t">Was studierst du?</p>
+                        <div class="d-ls-faecher" id="d-ls-faecher" role="group" aria-labelledby="d-ls-fach-t"></div>
+                        <div class="d-ls-treffer"><b id="d-ls-anzahl">0</b><span>passende Beispielstellen</span></div>
+                    </div>
+                    <div class="d-ls-liste" id="d-ls-liste" aria-live="polite"></div>
+                </div>
+                <p class="fine" style="margin-top:8px">Zum Ausprobieren mit Beispielstellen. Die echten <b data-bestand-zahl="stellen">5.500+</b> Stellen siehst du nach der Anmeldung.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- APP-BAND: wird von pwa.js gefuellt, passend zum Geraet.
+             Steht bewusst NACH dem ersten Bildschirm - davor schiebt es
+             auf dem Handy den eigentlichen Einstieg nach unten. Unsichtbar,
+             wenn die Seite als App vom Home-Bildschirm laeuft.
+             Gesetzt von intern/werkzeuge/band-einbauen.py -->
+        <section class="ws-app-band" id="ws-app-band" hidden></section>
+
+        <section class="d-band d-hell">
+            <div class="d-wrap">
+                <div class="d-kopf">
+                    <div><p class="ws-eyebrow">Der Unterschied</p><h2>Warum Werkstudia?</h2></div>
+                    <p>Weil Suchen mehr Zeit frisst als der Job selbst – und weil nach dem Klick auf
+                       „Bewerben" bisher niemand mehr da war.</p>
+                </div>
+                <div class="d-warum" data-d-rast="fall">
+                    <article>
+                        <span class="d-gross">01</span>
+                        <h3>Nur Werkstudentenstellen</h3>
+                        <p><span data-bestand-zahl="stellen">5.500+</span> Stellen, ausschließlich für Studierende. Keine Vollzeitanzeige,
+                           in der irgendwo „auch als Werkstudent möglich" steht. Jeden Tag kommen neue
+                           dazu, und was nicht mehr online ist, verschwindet wieder.</p>
+                    </article>
+                    <article>
+                        <span class="d-gross">02</span>
+                        <h3>Passung, die sich erklärt</h3>
+                        <p>Sechs Kriterien, und zu jedem steht dabei, warum es passt – oder warum nicht.
+                           „5 km von Heilbronn entfernt." „20 h passen in deine 20 h." „Die Anzeige
+                           verlangt Informatik, Wirtschaftsinformatik fällt darunter." Der Prozentwert steht
+                           nie allein da – die Gründe stehen immer daneben.</p>
+                    </article>
+                    <article>
+                        <span class="d-gross">03</span>
+                        <h3>Es endet nicht beim Bewerben</h3>
+                        <p>Deine Bewerbungen bleiben an einem Ort, mit Stand und Datum. Werkstudia
+                           fragt nach, wie es ausgegangen ist, statt zu raten – und meldet sich,
+                           wenn Nachfassen sinnvoll wird.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!--  Vorher – nachher (30.10.2026): dieselbe Suche zweimal. Oben eine
+              nachgestellte, allgemeine Trefferliste (kein echtes Portal),
+              unten eine Aufnahme der echten Werkstudia-App mit erfundenen
+              Beispielstellen. Keine Zeit- oder Erfolgsversprechen.  -->
+        <section class="d-band d-vn" aria-labelledby="d-vn-titel">
+            <div class="d-wrap d-vn-raster">
+                <div class="d-vn-text">
+                    <p class="ws-eyebrow">Vorher · Nachher</p>
+                    <h2 id="d-vn-titel">Dieselbe Suche. Zweimal.</h2>
+                    <div class="d-vn-satz d-vn-satz-vorher">
+                        <p class="d-vn-marke">Heute</p>
+                        <p>Du suchst „Werkstudent“ in deiner Stadt. Dazwischen stehen Vollzeit, Praktikum und Ausbildung – und ob die Stunden neben die Vorlesungen passen, steht oft gar nicht drin.</p>
+                    </div>
+                    <div class="d-vn-satz d-vn-satz-nachher">
+                        <p class="d-vn-marke d-vn-marke-gut">Mit Werkstudia</p>
+                        <p>Nur Werkstudentenstellen. Die Stunden stehen dran, wenn die Anzeige sie nennt. Und zu jeder Stelle steht, warum sie zu deinem Studium und deiner Woche passt – oder warum nicht.</p>
+                    </div>
+                </div>
+                <div class="d-vn-karte" data-d-vn>
+                    <div class="d-vn-oben" aria-label="Vorher: eine gemischte Trefferliste, nachgestellt">
+                        <p class="d-vn-kopfzeile"><span>„Werkstudent“ · Heilbronn</span><em>nachgestellt</em></p>
+                        <ul>
+                            <li class="d-x"><b>Vertriebsmitarbeiter (m/w/d)</b><i>Vollzeit</i></li>
+                            <li class="d-x"><b>Praktikum Marketing</b><i>6 Monate</i></li>
+                            <li><b>Werkstudent Controlling</b><i>Stunden: keine Angabe</i></li>
+                            <li class="d-x"><b>Ausbildung Industriekaufleute</b><i>ab 2027</i></li>
+                            <li class="d-x"><b>Teamleitung Einkauf</b><i>Vollzeit</i></li>
+                        </ul>
+                    </div>
+                    <p class="d-vn-naht"><span>Mit Werkstudia</span></p>
+                    <div class="d-vn-unten">
+                        <img src="/bilder/studenten-nachher.jpg" alt="Die Stellenliste in der Werkstudia-App: 14 Stellen im Umkreis von 25 km um Heilbronn, für dich sortiert. Erste Stelle: Werkstudent Softwareentwicklung, 15 Stunden pro Woche, 100 Prozent passt sehr gut, mit Begründung." width="390" height="640" loading="lazy">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="d-band" id="dein-weg">
+            <div class="d-wrap">
+                <div class="d-kopf"><div><p class="ws-eyebrow">Ablauf</p><h2>So funktioniert Werkstudia</h2></div></div>
+                <ol class="d-zeilen" data-d-rast="steig">
+                    <li><span class="d-t">01</span><div><b>Zwei Minuten Profil</b><p>Studiengang, Semester, wo du suchst und
+                        wie viele Stunden realistisch drin sind. Mehr fragen wir nicht.</p></div></li>
+                    <li><span class="d-t">02</span><div><b>Sofort passende Stellen</b><p>Keine leere Oberfläche, kein
+                        „bitte warten". Direkt danach stehen die Stellen da, die zu dir passen –
+                        die beste zuerst.</p></div></li>
+                    <li><span class="d-t">03</span><div><b>Den Überblick behalten</b><p>Du bewirbst dich beim Unternehmen
+                        selbst. Werkstudia merkt sich, wo du stehst, sagt dir, was als
+                        Nächstes dran ist, und hilft dir, wenn die Einladung zum Gespräch kommt.</p></div></li>
+                </ol>
+            </div>
+        </section>
+
+        <section class="d-band d-hell">
+            <div class="d-wrap">
+                <div class="d-kopf">
+                    <div><p class="ws-eyebrow">Werkzeuge</p><h2>12 Dinge, die du sonst woanders suchst</h2></div>
+                    <p>Alles kostenlos, alles direkt hier – ohne noch ein Konto irgendwo anders.</p>
+                </div>
+                <div class="d-kacheln d-reagiert" data-d-rast="plopp">
+                    <article><span class="d-sym" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg></span>
+                        <h3>Career Atlas</h3>
+                        <p>Was macht ein „Werkstudent SAP Support" eigentlich den ganzen Tag? Der Atlas
+                           erklärt jede Berufsbezeichnung, die in unseren Stellen vorkommt – zum
+                           Nachschlagen, ohne die Seite zu verlassen.</p></article>
+                    <article><span class="d-sym" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l4 4v14H7z"/><path d="M10 12h5M10 16h5"/></svg></span>
+                        <h3>Lebenslauf</h3>
+                        <p>Ein Lebenslauf, direkt hier gebaut. Drei Vorlagen zur Auswahl, fertig als
+                           PDF. Ohne Foto, ohne Familienstand, ohne Konfession – das braucht heute
+                           niemand mehr, und niemand darf es verlangen.</p></article>
+                    <article><span class="d-sym" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></span>
+                        <h3>Anschreiben</h3>
+                        <p>Such dir eine deiner Stellen aus, beantworte ein paar Fragen, und du hast
+                           einen Brief nach DIN 5008. Aus deinen Sätzen – wir setzen nur den Rahmen.
+                           Danach schreibst du ihn um, so viel du willst.</p></article>
+                    <article><span class="d-sym" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/></svg></span>
+                        <h3>Meldet sich diese Firma?</h3>
+                        <p>An jeder Stelle steht, wie viele Bewerbungen über Werkstudia dorthin
+                           gingen, wie viele davon eine Rückmeldung bekamen und nach wie vielen
+                           Tagen. Von Studenten selbst gemeldet – das weiß sonst niemand, weil
+                           kein Portal erfährt, was aus einer Bewerbung wird.</p></article>
+                    <article><span class="d-sym" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="2.5"/></svg></span>
+                        <h3>Arbeitgeber beobachten</h3>
+                        <p>Eine Firma, bei der du gern arbeiten würdest, hat gerade nichts Passendes?
+                           Ein Klick, und du bekommst eine Mail, sobald von dort eine neue
+                           Werkstudentenstelle dazukommt. Höchstens eine am Tag, mit allem Neuen
+                           darin, und mit einem Klick wieder abbestellt.</p></article>
+                    <article><span class="d-sym" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13h6V4H4zM14 20h6v-9h-6zM4 20h6v-4H4zM14 8h6V4h-6z"/></svg></span>
+                        <h3>Deine Bilanz</h3>
+                        <p>Oben im Dashboard: wie viele Bewerbungen laufen, wie viele beantwortet
+                           wurden, wie lange die älteste schon offen ist. Und darunter genau ein
+                           Satz, was jetzt dran ist – nicht allgemein, sondern zu deiner Lage.</p></article>
+                    <article><span class="d-sym" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5"/></svg></span>
+                        <h3>Dein Arbeitsweg</h3>
+                        <p>An jeder Stelle steht, wie weit sie von deiner Suchregion entfernt ist. Trag
+                           ein, wo du losfährst, und ein Klick öffnet die Route für Bus und Bahn, Fahrrad
+                           oder Auto – mit echten Fahrzeiten. Dein Startpunkt bleibt auf deinem Gerät.</p></article>
+                    <article><span class="d-sym" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/><path d="m9.5 15 2 2 3.5-4"/></svg></span>
+                        <h3>Gespräch vorbereiten</h3>
+                        <p>Eingeladen? Dann trägst du den Termin mit einem Klick in deinen Kalender ein,
+                           gehst durch, was Arbeitgeber Werkstudenten typischerweise fragen, findest
+                           gute Fragen für dich selbst und hakst eine Checkliste für den Tag ab.</p></article>
+                    <article><span class="d-sym" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.5M8.2 13.2l7.6 4.5"/></svg></span>
+                        <h3>Stelle teilen</h3>
+                        <p>Eine Stelle, die eher zu deiner Mitbewohnerin passt? Am Handy schickst du sie
+                           direkt weiter, am Rechner kopierst du den Link. Wer ihn öffnet, erfährt, dass du
+                           eine Werkstudentenstelle geschickt hast – mit einem kostenlosen Zugang
+                           steht sie dann offen.</p></article>
+                    <article><span class="d-sym" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="4" height="8" rx="1"/><rect x="9" y="8" width="4" height="8" rx="1"/><path d="M15 8h2a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-2"/><path d="M21 5v14"/></svg></span>
+                        <h3>Stunden-Wächter</h3>
+                        <p>Trag im Profil ein, wo du schon arbeitest. Die Übersicht zeigt deine Woche als
+                           20 Blöcke bis zur Grenze, zählt die Wochen über 20 Stunden der letzten zwölf Monate
+                           mit – und an jeder Stelle steht, ob sie noch dazupasst oder nur in den Ferien.</p></article>
+                    <article><span class="d-sym" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="7" r="2.5"/><path d="M11 7h10M11 17h10M3.5 14.5l5 5M8.5 14.5l-5 5"/></svg></span>
+                        <h3>Neu für dich, der Rest geht weg</h3>
+                        <p>Was seit deinem letzten Besuch dazukam, trägt einen grünen Punkt – ein Klick zeigt
+                           nur das. Was dich nicht interessiert, blendest du mit dem Kreuz aus. Darunter:
+                           ähnliche Stellen, ein Weg, falsche Anzeigen zu melden, und deine Daten als Datei.</p></article>
+                    <article><span class="d-sym" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H6.5A1.5 1.5 0 0 0 5 5.5v13A1.5 1.5 0 0 0 6.5 20H9zM15 4h2.5A1.5 1.5 0 0 1 19 5.5v13a1.5 1.5 0 0 1-1.5 1.5H15z"/></svg></span>
+                        <h3>Prüfungsphase-Pause</h3>
+                        <p>Klausuren stehen an? Dann stellst du im Profil ein, bis wann du Ruhe brauchst –
+                           höchstens zehn Wochen. Bis dahin keine Stellenmails und Suchmeldungen, keine Erinnerung
+                           ans Nachfassen; fällige Termine rutschen auf die Zeit danach. Danach schaltet sich alles
+                           wieder so ein, wie es vorher war. Fristen, die du selbst eingetragen hast, laufen weiter.</p></article>
+                </div>
+            </div>
+        </section>
+
+        <section class="d-band">
+            <div class="d-wrap">
+                <div class="d-streifen d-dunkel" data-d-rast="steig" data-d-selbst>
+                    <div>
+                        <p class="ws-eyebrow">Pro</p>
+                        <h2>Werkstudia Pro</h2>
+                        <p>Free findet die Stellen – mit Antwortquote, Arbeitgeber-Alarm, täglicher Mail und Bilanz.
+                           Pro sorgt dafür, dass du hinkommst: sofort Bescheid, sobald etwas Passendes
+                           dazukommt, Erinnerungen ans Nachfassen und an Fristen, vier Filter speziell für
+                           Werkstudenten, der Verdienst-Rechner in jeder Anzeige, der Lohn im Vergleich zu
+                           ähnlichen Stellen, der Abgleich deines Lebenslaufs mit jeder Anzeige, bis zu drei
+                           gemerkte Stellen im direkten Vergleich, deine Fristen direkt im eigenen Kalender, die
+                           Bewerbungsmappe, die Lebenslauf, Anschreiben und Unterlagen zu einer Stelle in drei
+                           Schritten vorbereitet, die Auswertung, wo deine Bewerbungen zum Gespräch führen – und
+                           die Einschätzung, worauf sich dein nächster Schritt wirklich lohnt. <span data-preis-wert="monat">9,99 €</span> im Monat, monatlich kündbar. <span data-preis-danach hidden></span></p>
+                    </div>
+                    <a class="ws-btn ws-btn-primary d-magnet" href="/pro">Pro entdecken</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Warum es Werkstudia gibt (05.12.2026 von der Startseite hierher, Jans OK; Fuß-Link /studenten#warum) -->
+        <section class="ws-story" id="warum">
+            <div class="d-wrap ws-story-inner">
+                <p class="ws-eyebrow">Warum es Werkstudia gibt</p>
+                <blockquote>
+                    <p>„Die Suche nach dem passenden Werkstudentenjob sollte nicht davon abhängen, wer den Überblick behält oder zufällig die richtigen Chancen findet. Sie sollte davon profitieren, dass Technologie Menschen unterstützt, bessere Entscheidungen zu treffen.“</p>
+                </blockquote>
+                <div class="ws-story-sign">
+                    <span class="ws-story-avatar" aria-hidden="true">JK</span>
+                    <span><strong>[Name des Betreibers]</strong>Gründer von Werkstudia</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="d-band d-ohne-unten" id="starten">
+            <div class="d-wrap">
+                <div class="d-kopf">
+                    <div><h2>Zwei Minuten, dann siehst du etwas.</h2></div>
+                    <p data-start="offen" hidden>Werkstudia ist offen. Leg dir einen Zugang an – kostenlos, und in zwei Minuten erledigt.</p>
+                    <p data-start="vorher">Werkstudia startet am 1. Februar 2027. Trag dich ein, dann bist du beim Start dabei –
+                       kostenlos, und ohne dass wir dir bis dahin schreiben.</p>
+                </div>
+            </div>
+        </section>
+
+<section class="ws-waitlist" id="warteliste">
+
+
+    <div class="ws-waitlist-inner" data-start="bis-einlass">
+
+        <p class="ws-waitlist-kicker">Bald verfügbar</p>
+
+        <h2 id="ws-waitlist-title">
+            Sei dabei, wenn
+            <span>Werkstudia startet.</span>
+        </h2>
+
+        <p class="ws-waitlist-lead">
+            Wir bauen gerade an der Plattform, die dich nicht nur zu Stellen bringt,
+            sondern auch danach begleitet. Trag dich ein und du erfährst als Erstes davon –
+            kostenlos und unverbindlich.
+        </p>
+
+        <!--  Seit 30.10.2026 (Jans Wunsch): Eingetragen wird nur noch auf
+              /warteliste - dort mit Countdown und eigener Herkunft.
+              Hier steht nur noch der Weg dorthin.  -->
+        <div class="d-wl-weiter">
+            <div class="d-mini-uhr" data-d-mini-uhr aria-hidden="true"></div>
+            <a class="ws-btn ws-btn-primary d-magnet" href="/warteliste">Zur Warteliste</a>
+            <span>Einlass für die Warteliste: 25. Januar 2027 · kostenlos</span>
+        </div>
+
+        <p class="ws-waitlist-trust">
+            Kein Newsletter, keine Weitergabe an Dritte. Außer der Bestätigung deiner Adresse nur eine Nachricht: wenn es losgeht – mit Infos zu Werkstudia, zu Pro und zum Gründerangebot.
+        </p>
+
+    </div>
+
+    <!--  Einlass-Woche 25.-31.01.2027 (Fund 862, 28.11.2026): start.js
+          zeigt diesen Block statt der Warteliste, sobald der Schalter
+          "anmeldung_warteliste" in der Datenbank an ist.  -->
+    <div class="ws-waitlist-inner" data-start="einlass" hidden>
+
+        <p class="ws-waitlist-kicker">Einlass läuft</p>
+
+        <h2>
+            Die Warteliste ist drin.
+            <span>Du gleich auch.</span>
+        </h2>
+
+        <p class="ws-waitlist-lead">
+            Stehst du auf der Warteliste, leg dir jetzt deinen Zugang an – mit derselben
+            Mail-Adresse. Noch nicht eingetragen? Trag dich ein und bestätige deine Adresse,
+            dann kannst du dir sofort einen Zugang anlegen. Für alle startet Werkstudia am 1. Februar 2027.
+        </p>
+
+        <div class="d-wl-weiter">
+            <a class="ws-btn ws-btn-primary d-magnet" href="/login?zugang=neu">Zugang anlegen</a>
+            <span>Noch nicht drauf? <a href="/warteliste">Erst eintragen</a> – geht bis 31. Januar · kostenlos</span>
+        </div>
+
+        <p class="ws-waitlist-trust">
+            Gründerwoche: Den Gründerpreis für Pro gibt es nur noch bis 31. Januar. Werkstudia selbst ist kostenlos, ohne Zahlungsdaten.
+        </p>
+
+    </div>
+
+    <!--  Ab dem Starttag steht hier das hier statt der Warteliste.
+          Umgelegt wird es von start.js nach dem Datum in der
+          Datenbank - nicht von Hand.  -->
+    <div class="ws-waitlist-inner" data-start="offen" hidden>
+
+        <p class="ws-waitlist-kicker">Es geht los</p>
+
+        <h2>
+            Werkstudia ist
+            <span>für dich offen.</span>
+        </h2>
+
+        <p class="ws-waitlist-lead">
+            Leg dir einen Zugang an und sag uns kurz, was du studierst. Danach siehst du
+            Werkstudentenstellen, die zu deinem Studiengang und deinem Stundenplan passen –
+            und jede mit einer Begründung, warum sie passt.
+        </p>
+
+        <a class="ws-btn ws-btn-primary" href="/login?zugang=neu">Zugang anlegen</a>
+
+        <p class="ws-waitlist-trust">
+            Kostenlos. Keine Zahlungsdaten. Du kannst dein Konto jederzeit löschen.
+        </p>
+
+    </div>
+
+</section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-brand"><img src="logo.png" alt="Werkstudia Logo"></div>
+            <div class="footer-links">
+                <a href="/ratgeber">Ratgeber</a>
+                <a href="/beruf/">Berufe</a>
+                <a href="/stadt/">Städte</a>
+                <a href="/datenschutz">Datenschutz</a>
+                <a href="/impressum">Impressum</a>
+                <a href="/agb">AGB &amp; Nutzung</a>
+                <a href="/widerruf">Widerruf</a>
+                <a href="/kuendigen">Verträge hier kündigen</a>
+                <a href="/widerrufen">Vertrag widerrufen</a>
+                <a href="/kontakt">Kontakt</a>
+            </div>
+            <div class="footer-copy">© 2026 Werkstudia. Alle Rechte vorbehalten.</div>
+        </div>
+    </footer>
+
+    <script src="config.js"></script>
+    <script src="preis-anzeige.js"></script>
+    <script src="bestand.js"></script>
+    <script src="zaehler.js"></script>
+<script src="start.js"></script>
+<script src="script.js"></script>
+<script src="pwa.js"></script>
+<script src="/design.js" defer data-design></script>
+<script src="/design-studenten.js" defer></script>
+</body>
+
+</html>

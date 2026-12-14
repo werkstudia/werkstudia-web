@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Ein Jahr am Zugfenster · Werkstudia</title>
+<!--
+  Film (01.11.2026), läuft als iframe auf /werkstudent-urlaub (bei
+  „Semesterferien sind kein Urlaub“). Eigenes Aussehen, deshalb in
+  design-einbauen.py ausgenommen.
+  Umsetzung des Fliki-Prompts „Four seasons from a train window“ (Original:
+  „4 seasons passing outside a train window, a cozy carriage, a cup of coffee
+  on the table …“). Bei uns: ein Werkstudenten-Jahr zieht am Zugfenster
+  vorbei, schlicht und flach in unserer Designsprache (kein fremder
+  Filmstil). Draußen wechseln Jahreszeiten und Semesterphasen (Jahresleiste vereinfacht: Okt–Jan und Apr–Jun Vorlesung, Feb und Jul Prüfung, Mär und Aug–Sep Ferien), auf dem Tisch
+  läuft der Urlaubsanspruch als eigene Zahl mit.
+  Aussagen nur aus /werkstudent-urlaub (So wird gerechnet, Die Tabelle,
+  Semesterferien sind kein Urlaub) und /werkstudent-stunden (20 Stunden,
+  bis 40 Stunden in den Semesterferien). Beispiel: 2 Arbeitstage pro Woche
+  → 8 Urlaubstage (gesetzlicher Mindesturlaub, volles Kalenderjahr).
+  Nur Zeichenfläche (canvas), jedes Bild eine reine Funktion der Zeit.
+-->
+<style>
+@font-face{font-family:"BG";src:url("/schrift/bricolage.woff") format("woff");font-weight:200 800;font-stretch:75% 100%}
+@font-face{font-family:"FT";src:url("/schrift/figtree.woff") format("woff");font-weight:300 900}
+html,body{margin:0;height:100%;background:#F1F3F6;overflow:hidden}
+canvas{position:absolute;left:0;top:0;transform-origin:0 0}
+</style>
+<script>/* 05.12.2026 (Jans Fund): Film läuft erst, wenn er zur Hälfte im Bild ist; war er über 3 s weg, beginnt er von vorn. Zurück: dieses Skript löschen und die Uhr in los() zurücksetzen (Git). */
+window.__wsSicht=false;(function(){var weg=0;if(window.parent===window||!('IntersectionObserver' in window)){window.__wsSicht=true;return}
+new IntersectionObserver(function(e){var an=e[e.length-1].intersectionRatio>=.45;if(an&&!window.__wsSicht&&weg&&Date.now()-weg>3000)window.__wsNeu=1;if(!an&&window.__wsSicht)weg=Date.now();window.__wsSicht=an},{threshold:[0,.45,.6]}).observe(document.documentElement)})();</script>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080" role="img" aria-label="Erklärfilm ohne Ton: Ein Werkstudenten-Jahr zieht am Zugfenster vorbei. Beispiel mit 2 Arbeitstagen pro Woche: Urlaubstage sind Arbeitstage pro Woche mal 4, also 8 Urlaubstage im Jahr (gesetzlicher Mindesturlaub). Herbst, Vorlesungszeit: höchstens 20 Stunden pro Woche. Winter, Prüfungsphase: Klausuren sind kein Freistellungsgrund, wer frei braucht, nimmt Urlaub oder vereinbart es vorher. Frühling, Sommersemester: in der Vorlesungszeit wieder höchstens 20 Stunden pro Woche. Sommer, Semesterferien: bis zu 40 Stunden pro Woche sind erlaubt, aber nur nach Absprache mit dem Arbeitgeber. Semesterferien sind kein Urlaub und werden nicht auf deine Urlaubstage angerechnet. Viele Arbeitgeber geben mehr als den gesetzlichen Mindesturlaub."></canvas>
+<script>
+(function(){
+var D=26, cv=document.getElementById('c'), x=cv.getContext('2d');
+var C={paper:'#F1F3F6',paper2:'#E6EAF0',white:'#FFFFFF',ink:'#0C1A2C',ink2:'#13243A',ink3:'#1B2F48',muted:'#4F5D6E',line:'#CDD5DF',lineD:'#2B425E',job:'#2EDDA4',jobInk:'#05301F',limit:'#2350F5',stop:'#C8402F'};
+function cl(v,a,b){return Math.max(a,Math.min(b,v))}
+function pr(t,a,d){return cl((t-a)/d,0,1)}
+function eio(u){u=cl(u,0,1);return u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2}
+function step(dt,w,z){if(dt<=0)return 0;w=w||17;z=Math.min(z||.8,.97);var wd=w*Math.sqrt(1-z*z);return 1-Math.exp(-z*w*dt)*(Math.cos(wd*dt)+(z*w/wd)*Math.sin(wd*dt))}
+function win(t,a,b,f){return Math.min(pr(t,a,f||.35),1-pr(t,b-(f||.35),f||.35))}
+function rr(X,Y,W,H,R){R=Math.min(R,W/2,H/2);x.beginPath();x.moveTo(X+R,Y);x.arcTo(X+W,Y,X+W,Y+H,R);x.arcTo(X+W,Y+H,X,Y+H,R);x.arcTo(X,Y+H,X,Y,R);x.arcTo(X,Y,X+W,Y,R);x.closePath()}
+function zeilen(s,font,maxW){x.font=font;var ws=s.split(' '),out=[],z='';ws.forEach(function(w){var p=z?z+' '+w:w;if(x.measureText(p).width>maxW&&z){out.push(z);z=w}else z=p});if(z)out.push(z);return out}
+function satz(s,X,Y,font,col,t0,t,lh,maxW){x.save();x.font=font;var sp=x.measureText(' ').width,i=0;
+ zeilen(s,font,maxW||9999).forEach(function(z,zi){var cx=X;z.split(' ').forEach(function(w){var o=step(t-(t0+i*.06),16,.9);i++;x.globalAlpha=cl(o*1.4,0,1)*(x.__a||1);x.fillStyle=col;x.textAlign='left';x.fillText(w,cx,Y+zi*(lh||0)+(1-o)*22);cx+=x.measureText(w).width+sp})});x.restore()}
+function mitA(o,f){if(o<=0)return;x.save();x.globalAlpha*=o;x.__a=x.globalAlpha;f();x.__a=1;x.restore()}
+// Kleinste Schrift: im Hochformat 40, breit 34 (Rahmen auf der Seite ist klein)
+function fm(){return P?40:34}
+function pille(s,X,Y,o,dot,hell){if(o<=0)return;var f=fm(),h=f+30;x.save();x.globalAlpha=o;x.font='700 '+f+'px FT';var w=x.measureText(s).width+h+30;rr(X,Y,w,h,h/2);x.fillStyle=C.white;x.fill();x.lineWidth=2;x.strokeStyle=C.line;x.stroke();
+ x.beginPath();x.arc(X+h/2+4,Y+h/2,9,0,7);x.fillStyle=dot||C.job;x.fill();x.fillStyle=C.ink;x.textBaseline='middle';x.fillText(s,X+h+6,Y+h/2+2);x.restore()}
+function hex(h){return [parseInt(h.substr(1,2),16),parseInt(h.substr(3,2),16),parseInt(h.substr(5,2),16)]}
+function mix(a,b,u){var A=hex(a),B=hex(b);return 'rgb('+A.map(function(v,i){return Math.round(v+(B[i]-v)*u)}).join(',')+')'}
+
+// Fassungen: breit (Text links, Fenster rechts) und hoch (Text oben, Fenster darunter)
+var L,P=false;
+var BREIT={w:1920,h:1080,m:100,top:110,head:260,hf:58,lh:70,tw:730,sF:34,
+  win:[920,90,910,560],tisch:700,tY:[400,500,600],tF:92,tTxt:['Ein Jahr','Werkstudent,','vom Zugfenster aus.']};
+var HOCH={w:1080,h:1350,m:64,top:56,head:200,hf:54,lh:64,tw:952,sF:40,
+  win:[64,500,952,450],tisch:990,tY:[260,360],tF:84,tTxt:['Ein Jahr Werkstudent,','vom Zugfenster aus.']};
+function layout(){var hoch=innerWidth/innerHeight<1.2;if(L&&P===hoch)return;P=hoch;L=hoch?HOCH:BREIT;cv.width=L.w;cv.height=L.h}
+
+// Jahreszeiten: [Beginn, Ende, Pille, Satz, Unterzeile, Punktfarbe]
+var K=[[3,8,'Herbst · Vorlesungszeit','Höchstens 20 Stunden pro Woche.','Beispiel mit 2 Arbeitstagen pro Woche: Deine 8 Urlaubstage laufen davon unberührt mit.',C.job],
+       [8,13,'Winter · Prüfungsphase','Klausuren sind kein Freistellungsgrund.','Wer in der Prüfungszeit frei braucht, nimmt Urlaub oder vereinbart es vorher.',C.limit],
+       [13,18,'Frühling · Sommersemester','Neues Semester, gleiche Regel.','In der Vorlesungszeit wieder höchstens 20 Stunden pro Woche.',C.job],
+       [18,22.5,'Sommer · Semesterferien','Bis zu 40 Stunden erlaubt.','Nur nach Absprache. Und Ferien sind kein Urlaub: Sie zählen nicht als Urlaubstage.',C.job]];
+// Farben je Jahreszeit: Himmel, Boden, Laub
+var JZ=[['#E6EAF0','#D9CFC4','#C8402F'],['#F1F3F6','#FFFFFF','#CDD5DF'],['#DCE4FE','#BFEFD9','#2EDDA4'],['#C9D5FD','#8FE6C4','#16A97A']];
+function jz(t){var g=[3,8,13,18],i=0,u=0;for(var k=0;k<4;k++){if(t>=g[k]-.6)i=k}
+ // weicher Übergang 1,2 s vor dem Wechsel
+ var n=Math.min(i+1,3);u=i<3?pr(t,g[n]-.6,1.2):0;if(t<g[0]-.6){i=0;u=0}
+ return JZ[i].map(function(c,j){return mix(c,JZ[n][j],u)})}
+
+window.seek=function(T){
+ layout();
+ var t=((T%D)+D)%D, W=L.w, H=L.h, M=L.m;
+ x.setTransform(1,0,0,1,0,0);x.fillStyle=C.paper;x.fillRect(0,0,W,H);
+ var F=L.win, FX=F[0],FY=F[1],FW=F[2],FH=F[3];
+
+ // --- Abteil: Wand, Fenster, Landschaft ---
+ var col=jz(t);
+ x.save();rr(FX-18,FY-18,FW+36,FH+36,48);x.fillStyle=C.ink;x.fill();
+ rr(FX,FY,FW,FH,34);x.clip();
+ x.fillStyle=col[0];x.fillRect(FX,FY,FW,FH);
+ var fahrt=t*260; // Pixel pro Sekunde
+ // Hügel weit hinten (langsam)
+ function huegel(Y,amp,len,sp,c){x.beginPath();x.moveTo(FX,FY+FH);for(var px=0;px<=FW+20;px+=20){var wxp=px+fahrt*sp;x.lineTo(FX+px,FY+Y+Math.sin(wxp/len)*amp+Math.sin(wxp/(len*.43))*amp*.4)}x.lineTo(FX+FW,FY+FH);x.closePath();x.fillStyle=c;x.fill()}
+ huegel(FH*.55,26,240,.15,mix(col[1],C.line,.55));
+ huegel(FH*.68,18,160,.35,col[1]);
+ // Bäume (mittel)
+ var abst=210,off=(fahrt*.6)%abst;
+ for(var b=-1;b<FW/abst+2;b++){var bx=FX+b*abst-off+((b+Math.floor(fahrt*.6/abst))%3)*30, by=FY+FH*.74;
+  x.fillStyle=C.ink3;x.fillRect(bx-4,by-10,8,50);
+  x.beginPath();x.arc(bx,by-30,34,0,7);x.fillStyle=col[2];x.fill()}
+ // Schnee im Winter
+ var sn=win(t,7.6,13.4,.8);if(sn>0){x.fillStyle='rgba(255,255,255,'+(.9*sn)+')';for(var q=0;q<70;q++){var sx=(q*137.5+fahrt*.9)%FW,sy=((q*71+t*90*(1+q%3*.3))%FH);x.beginPath();x.arc(FX+FW-sx,FY+sy,3+q%3,0,7);x.fill()}}
+ // Masten (schnell) – geben das Tempo
+ var mo=(fahrt*2.4)%700;for(var m=-1;m<FW/700+2;m++){var mx=FX+m*700-mo;x.fillStyle='rgba(19,36,58,.75)';x.fillRect(mx,FY+FH*.08,8,FH);}
+ x.strokeStyle=C.ink2;x.lineWidth=3;x.beginPath();x.moveTo(FX,FY+FH*.3);x.lineTo(FX+FW,FY+FH*.3);x.stroke();
+ // Spiegelung
+ x.fillStyle='rgba(255,255,255,.12)';x.beginPath();x.moveTo(FX+FW*.62,FY);x.lineTo(FX+FW*.74,FY);x.lineTo(FX+FW*.5,FY+FH);x.lineTo(FX+FW*.38,FY+FH);x.closePath();x.fill();
+ x.restore();
+
+ // Jahresleiste im Fenster unten: zwölf Monate, Phasen
+ var JL=[FX+34,FY+30,FW-68,24];
+ (function(){var mo=['O','N','D','J','F','M','A','M','J','J','A','S'];
+  // Phasen (vereinfacht): V = Vorlesung, P = Prüfung, F = Ferien
+  var ph='VVVVPFVVVPFF';var cw=JL[2]/12;x.save();rr(JL[0]-14,JL[1]-14,JL[2]+28,JL[3]+fm()+40,18);x.fillStyle='rgba(12,26,44,.82)';x.fill();
+  var tk=[3,8,13,18,22.5],mk=[0,4,6,10,12],lauf=0;for(var j=0;j<4;j++){if(t>=tk[j])lauf=mk[j]+(mk[j+1]-mk[j])*cl((t-tk[j])/(tk[j+1]-tk[j]),0,1)}
+  for(var i=0;i<12;i++){var c=ph[i]==='V'?C.white:(ph[i]==='P'?C.limit:C.job);x.globalAlpha=i<lauf?1:.28;rr(JL[0]+i*cw+2,JL[1],cw-4,JL[3],6);x.fillStyle=c;x.fill();
+   x.font='700 '+fm()+'px FT';x.fillStyle='#fff';x.textAlign='center';x.fillText(mo[i],JL[0]+i*cw+cw/2,JL[1]+JL[3]+fm()+8)}
+  x.restore()})();
+
+ // --- Tisch mit Becher und Urlaubskarte ---
+ var TY=L.tisch,TX=P?0:FX-60;x.fillStyle=C.paper2;rr(TX,TY,W-TX+40,H-TY+40,P?0:30);x.fill();
+ x.fillStyle=C.ink;rr(TX,TY,W-TX+40,22,P?0:11);x.fill();
+ // Becher
+ var BX=P?W-150:FX+FW-110, BY=TY+(P?110:120);
+ x.save();rr(BX,BY,96,118,18);x.fillStyle=C.white;x.fill();x.lineWidth=4;x.strokeStyle=C.ink;x.stroke();
+ x.beginPath();x.arc(BX+104,BY+56,24,-Math.PI/2,Math.PI/2);x.stroke();
+ x.fillStyle=C.job;x.fillRect(BX+2,BY+40,92,10);
+ // Dampf
+ x.strokeStyle='rgba(79,93,110,.55)';x.lineWidth=4;x.lineCap='round';for(var d=0;d<3;d++){x.beginPath();for(var k=0;k<=20;k++){var yy=BY-12-k*4,ph2=(t*2+d*1.7);x.lineTo(BX+26+d*22+Math.sin(k*.45+ph2)*6,yy)}x.globalAlpha=.4+.3*Math.sin(t*1.3+d);x.stroke()}
+ x.restore();
+ // Urlaubskarte: 8 Tage (2 Arbeitstage × 4)
+ var UK=P?[M,TY+56,790,180]:[FX-40,TY+70,760,180];
+ var ou=pr(t,3.4,.6);
+ if(ou>0){x.save();x.globalAlpha=ou;var uy=UK[1]+(1-eio(ou))*40;
+  rr(UK[0],uy,UK[2],UK[3],26);x.fillStyle=C.white;x.fill();x.lineWidth=3;x.strokeStyle=C.ink;x.stroke();
+  var fh=win(t,18.8,22.4,.3),fp=win(t,9.6,13,.3),f0=1-Math.max(fh,fp);x.font='700 '+fm()+'px FT';x.textAlign='left';
+  x.globalAlpha=ou*f0;x.fillStyle=C.ink;x.fillText('Dein Urlaub',UK[0]+30,uy+56);
+  x.globalAlpha=ou*fp;x.fillStyle=C.limit;x.fillText('2 Tage für Prüfungen',UK[0]+30,uy+56);
+  x.globalAlpha=ou*fh;x.fillStyle=C.limit;x.fillText('Ferien zählen nicht mit',UK[0]+30,uy+56);x.globalAlpha=ou;
+  // genommen: 2 Tage in der Prüfungsphase
+  var gen=t>9.6?(t>10.4?2:1):0;
+  var frei=8-gen;
+  x.font='800 '+(P?54:50)+'px BG';x.textAlign='right';x.fillStyle=C.ink;x.fillText(frei+' von 8',UK[0]+UK[2]-30,uy+60);
+  var bw=(UK[2]-56-7*10)/8;
+  for(var i=0;i<8;i++){var a=step(t-(3.7+i*.08),15,.7);var gi=i>=8-gen;var X=UK[0]+28+i*(bw+10),Y=uy+UK[3]-70;
+   x.save();x.translate(X+bw/2,Y+20);x.scale(cl(a,0,1.2),cl(a,0,1.2));rr(-bw/2,-24,bw,48,12);x.fillStyle=gi?C.limit:C.job;x.fill();x.restore()}
+  x.restore()}
+
+ // Stundenanzeige am Fenster: höchstens 20 / bis 40
+ (function(){var st=(t>=18&&t<22.5)?40:20;var o=pr(t,3.2,.5)*(1-pr(t,22.4,.4));if(o<=0)return;
+  pille(st===40?'bis 40 Std. pro Woche':'höchstens 20 Std. pro Woche',FX+30,FY+FH-30-fm()-30,o,st===40?C.job:C.ink)})();
+
+ // --- Text ---
+ var o0=win(t,0,3.1,.4);
+ if(o0>0){x.save();x.globalAlpha=o0;x.fillStyle=C.paper;if(!P)x.fillRect(0,0,FX-30,H);else x.fillRect(0,0,W,FY-30);x.restore();
+  pille('Ratgeber · Urlaub',M,L.tY[0]-(P?170:180),o0);
+  var maxT=P?W-2*M:FX-60-M;
+  L.tTxt.forEach(function(z,i){var dn=i===L.tTxt.length-1;mitA(o0,function(){var g=(dn?'400 ':'800 ');x.font=g+L.tF+'px BG';var f=Math.min(L.tF,Math.floor(L.tF*maxT/x.measureText(z).width));satz(z,M,L.tY[i],g+f+'px BG',C.ink,.2+i*.35,t,0,9999)})})}
+ K.forEach(function(k){var o=win(t,k[0],k[1],.35);if(o<=0)return;pille(k[2],M,L.top,o,k[5]);
+  mitA(o,function(){satz(k[3],M,L.head,'800 '+L.hf+'px BG',C.ink,k[0]+.15,t,L.lh,L.tw)});
+  var hz=zeilen(k[3],'800 '+L.hf+'px BG',L.tw).length;
+  mitA(o,function(){satz(k[4],M,L.head+hz*L.lh+(P?10:30),'600 '+L.sF+'px FT',C.muted,k[0]+.6,t,L.sF*1.35,L.tw)})});
+ // Schluss: die Formel
+ var oz=win(t,22.5,26,.4);
+ if(oz>0){pille('So wird gerechnet',M,L.top,oz);
+  mitA(oz,function(){satz('Arbeitstage pro Woche × 4 = deine Urlaubstage.',M,L.head,'800 '+L.hf+'px BG',C.ink,22.6,t,L.lh,L.tw)});
+  var hz=zeilen('Arbeitstage pro Woche × 4 = deine Urlaubstage.','800 '+L.hf+'px BG',L.tw).length;
+  mitA(oz,function(){satz('Bei 2 Tagen: 8 Urlaubstage im Jahr. Gesetzlicher Mindesturlaub, viele Arbeitgeber geben mehr.',M,L.head+hz*L.lh+(P?10:30),'600 '+L.sF+'px FT',C.muted,23.1,t,L.sF*1.35,L.tw)})}
+
+ // Schleife
+ var oe=pr(t,25.5,.5);if(oe>0){x.globalAlpha=oe;x.fillStyle=C.paper;x.fillRect(0,0,W,H);x.globalAlpha=1}
+ x.fillStyle=C.job;x.fillRect(0,H-6,W*(t/D),6);
+};
+function fit(){layout();var s=Math.min(innerWidth/L.w,innerHeight/L.h);cv.style.transform='translate('+((innerWidth-L.w*s)/2)+'px,'+((innerHeight-L.h*s)/2)+'px) scale('+s+')'}
+addEventListener('resize',function(){fit();if(window.__render||stand)seek(stand||0)});
+var stand=0;
+function los(){if(window.__render)return;if(matchMedia('(prefers-reduced-motion: reduce)').matches){stand=24.5;seek(stand);return}
+ var __st=0,__l=null;(function f(n){if(window.__wsNeu){window.__wsNeu=0;__st=0}if(window.__wsSicht&&!document.hidden&&__l!==null)__st+=Math.min(.1,(n-__l)/1000);__l=n;seek(__st);requestAnimationFrame(f)})(performance.now())}
+Promise.all([document.fonts.load('800 40px BG'),document.fonts.load('400 40px BG'),document.fonts.load('600 40px FT'),document.fonts.load('800 40px FT')]).then(function(){fit();seek(0);los()});
+window.DAUER=D;
+})();
+</script>
+</body>
+</html>

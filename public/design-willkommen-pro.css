@@ -1,0 +1,176 @@
+/* ============================================================
+   Willkommen bei Pro – der Moment nach dem Kauf (02.11.2026)
+   ------------------------------------------------------------
+   Wochenplan-Sprache: Tinte, sieben Spalten, Grün heißt „passt“.
+   Ablauf und Klang: design-willkommen-pro.js. Jedes Bild wird dort
+   aus der Zeit berechnet (seek), deshalb stehen hier fast keine
+   Animationen – nur Ruhezustand und Endbild.
+   Alte Fassung (Türkis): intern/sicherung/2026-11-02-willkommen-pro/
+   ============================================================ */
+
+@font-face{font-family:"Bricolage Grotesque";src:url("/schrift/bricolage.woff") format("woff");font-weight:200 800;font-stretch:75% 100%;font-display:block}
+@font-face{font-family:"Figtree";src:url("/schrift/figtree.woff") format("woff");font-weight:300 900;font-display:block}
+
+:root{
+  --ink:#0C1A2C; --ink-2:#13243A; --ink-3:#1B2F48; --line-dark:#2B425E;
+  --job:#2EDDA4; --job-ink:#05301F; --limit:#2350F5;
+  --f-display:"Bricolage Grotesque","Arial Narrow",system-ui,sans-serif;
+  --f-body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --fokus:#fff;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;overflow:hidden;background:#07111E}
+body{
+  font-family:var(--f-body);color:#fff;-webkit-font-smoothing:antialiased;
+  display:flex;align-items:center;justify-content:center;
+  padding:max(18px,env(safe-area-inset-top)) 18px max(18px,env(safe-area-inset-bottom));
+}
+:focus-visible{outline:3px solid var(--fokus);outline-offset:3px}
+
+/* ---------- Bühne ---------- */
+.wp-buehne{position:fixed;inset:0;overflow:hidden;z-index:0;pointer-events:none;
+  background:radial-gradient(120% 90% at 50% 40%,var(--ink-2) 0%,var(--ink) 45%,#07111E 100%)}
+/* Der ganze Bildschirm ist ein Wochenplan: sieben feine Spalten. */
+.wp-raster{position:absolute;inset:0;display:grid;grid-template-columns:repeat(7,1fr);opacity:0}
+.wp-raster i{border-left:1px solid rgba(255,255,255,.045)}
+.wp-raster i:first-child{border-left:0}
+.wp-schein{position:absolute;left:50%;top:38%;width:110vmax;height:110vmax;margin:-55vmax 0 0 -55vmax;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(46,221,164,.22),rgba(46,221,164,.06) 45%,transparent 72%);opacity:0}
+.wp-blitz{position:absolute;inset:0;background:radial-gradient(60% 50% at 50% 38%,rgba(46,221,164,.5),transparent 70%);opacity:0;mix-blend-mode:screen}
+.wp-rand{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 50%,rgba(4,10,18,.75) 100%)}
+
+/* ---------- Große Woche (fliegt am Ende in die Karte) ---------- */
+.wp-gw{position:fixed;left:0;top:0;z-index:3;transform-origin:0 0;pointer-events:none;will-change:transform}
+.wp-gw-linie{position:absolute;top:0;bottom:0;width:1px;background:rgba(255,255,255,.16);transform-origin:50% 100%}
+.wp-gw-boden{position:absolute;left:0;right:0;bottom:-1px;height:1.5px;background:rgba(255,255,255,.35);transform-origin:0 50%}
+.wp-seg{position:absolute;border-radius:8px;will-change:transform}
+.wp-tage{position:fixed;z-index:3;display:grid;grid-template-columns:repeat(7,1fr);pointer-events:none;
+  font:700 12px/1 var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:#8FA0B6;text-align:center}
+.wp-scan{position:fixed;z-index:4;width:3px;border-radius:3px;background:var(--job);pointer-events:none;opacity:0;
+  box-shadow:0 0 18px 4px rgba(46,221,164,.7),0 0 70px 18px rgba(46,221,164,.25)}
+.wp-wort{position:fixed;z-index:3;left:0;right:0;height:1.2em;overflow:hidden;pointer-events:none;text-align:center;
+  font:400 clamp(34px,7vw,56px)/1.1 var(--f-display);font-stretch:75%;letter-spacing:-.01em;color:var(--job)}
+.wp-wort span{position:absolute;left:0;right:0;top:0;white-space:nowrap}
+
+/* ---------- Mitte: Karte + Text ---------- */
+.wp-mitte{position:relative;z-index:2;width:min(100%,760px);display:flex;flex-direction:column;align-items:center;text-align:center}
+
+.wp-karte-platz{position:relative;width:min(86vw,420px);perspective:1100px}
+.wp-ring{position:absolute;inset:0;border-radius:24px;border:2px solid var(--job);opacity:0;pointer-events:none}
+.wp-karte{position:relative;display:flex;flex-direction:column;justify-content:space-between;aspect-ratio:1.586;
+  padding:clamp(18px,5%,26px);border-radius:22px;overflow:hidden;color:#fff;text-align:left;opacity:0;
+  background:linear-gradient(150deg,#1A3049 0%,var(--ink) 55%,#08131F 100%);
+  box-shadow:inset 0 0 0 1px rgba(46,221,164,.4),inset 0 1px 0 rgba(255,255,255,.1),0 50px 90px -40px rgba(0,0,0,.95),0 0 0 1px rgba(0,0,0,.4);
+  transform-style:preserve-3d;will-change:transform}
+.wp-karte::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(to right,rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(to bottom,rgba(255,255,255,.05) 1px,transparent 1px);
+  background-size:calc(100% / 7) 25%;-webkit-mask:linear-gradient(160deg,transparent 30%,#000 100%);mask:linear-gradient(160deg,transparent 30%,#000 100%)}
+.wp-karte::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--job);box-shadow:0 0 18px 2px rgba(46,221,164,.6)}
+.wp-glanz{position:absolute;top:-20%;bottom:-20%;width:45%;left:0;pointer-events:none;opacity:0;
+  background:linear-gradient(100deg,transparent 0%,rgba(255,255,255,.06) 35%,rgba(255,255,255,.28) 50%,rgba(255,255,255,.06) 65%,transparent 100%);transform:skewX(-16deg)}
+.wp-karte-oben{position:relative;display:flex;align-items:center;justify-content:space-between}
+.wp-karte-logo{display:block;height:clamp(26px,7.5vw,34px);width:auto;max-width:60%;object-fit:contain}
+.wp-karte-pro{padding:6px 11px;border-radius:999px;background:var(--job);color:var(--job-ink);font:800 13px/1 var(--f-body);letter-spacing:.04em;text-transform:uppercase}
+.wp-karte-woche{position:relative;display:grid;grid-template-columns:repeat(7,1fr);gap:6px;align-items:end;height:clamp(34px,10vw,46px);width:62%;opacity:0}
+.wp-karte-woche i{display:block;border-radius:4px;background:var(--job)}
+.wp-karte-unten{position:relative}
+.wp-karte-name{min-height:1em;margin:0 0 10px;font:800 clamp(22px,6.4vw,30px)/1 var(--f-display);letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wp-karte-name .wp-cursor{display:inline-block;width:2px;height:.85em;margin-left:3px;vertical-align:-.05em;background:var(--job)}
+.wp-karte-zeile{display:flex;justify-content:space-between;gap:12px;padding-top:10px;border-top:1px solid var(--line-dark);font:600 13.5px/1.25 var(--f-body);color:#E6EAF0}
+.wp-karte-zeile span{display:grid;gap:3px;min-width:0}
+.wp-karte-zeile span:last-child{text-align:right;color:var(--job)}
+.wp-karte-zeile small{font:500 11px/1.2 var(--f-body);color:#8FA0B6;letter-spacing:.02em}
+
+.wp-funken{position:fixed;inset:0;z-index:1;pointer-events:none}
+.wp-funken i{position:absolute;left:0;top:0;border-radius:3px;opacity:0;will-change:transform}
+
+/* ---------- Text ---------- */
+.wp-text{display:flex;flex-direction:column;align-items:center;margin-top:clamp(22px,4.4vh,40px)}
+.wp-text > *{opacity:0}
+.wp-kicker{display:inline-flex;align-items:center;gap:9px;padding:7px 14px 7px 12px;border-radius:999px;border:1px solid var(--line-dark);
+  background:rgba(255,255,255,.04);font:700 12.5px/1.2 var(--f-body);letter-spacing:.05em;text-transform:uppercase;color:#E6EAF0}
+.wp-kicker::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--job);box-shadow:0 0 0 4px rgba(46,221,164,.18)}
+.wp-h1{margin-top:clamp(12px,2vh,18px);font-family:var(--f-display);font-weight:800;font-size:min(8.9vw,64px);line-height:.98;letter-spacing:-.035em;opacity:1}
+.wp-h1 > span{display:block;white-space:nowrap}
+.wp-h1 .wp-z2{font-weight:400;font-stretch:75%;letter-spacing:-.01em;color:var(--job)}
+.wp-h1 .w{display:inline-block;opacity:0;will-change:transform}
+.wp-unter{max-width:440px;margin-top:clamp(12px,2vh,18px);font-size:clamp(15px,3.9vw,17px);line-height:1.5;color:#B9C5D3}
+.wp-weiter{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:10px;margin-top:clamp(18px,3vh,28px);
+  padding:16px 30px;border-radius:999px;background:var(--job);color:var(--job-ink);text-decoration:none;font:800 16px/1 var(--f-body);
+  box-shadow:0 14px 40px -12px rgba(46,221,164,.7)}
+.wp-weiter:hover{filter:brightness(1.06)}
+.wp-weiter svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.wp-weiter-fuell{position:absolute;inset:0;background:rgba(5,48,31,.14);transform-origin:0 50%;transform:scaleX(0)}
+.wp-weiter > span:not(.wp-weiter-fuell),.wp-weiter svg{position:relative}
+.wp-fuss{margin-top:14px;font-size:13px;color:#8FA0B6}
+
+/* ---------- Ton-Knopf und Tipp-Hinweis ---------- */
+.wp-ton{position:fixed;z-index:6;top:max(16px,env(safe-area-inset-top));right:16px;width:44px;height:44px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);color:#E6EAF0;display:grid;place-items:center;cursor:pointer;
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.wp-ton svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.wp-ton .aus-strich{display:none}
+.wp-ton.ist-aus .welle{display:none}
+.wp-ton.ist-aus .aus-strich{display:inline}
+.wp-tipp{position:fixed;z-index:6;left:50%;bottom:max(26px,env(safe-area-inset-bottom));transform:translateX(-50%);
+  display:inline-flex;align-items:center;gap:9px;padding:10px 16px;border-radius:999px;border:1px solid rgba(46,221,164,.5);
+  background:rgba(12,26,44,.8);color:#E6EAF0;font:600 14px/1.2 var(--f-body);white-space:nowrap;transition:opacity .4s}
+.wp-tipp::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--job);animation:wpPuls 1.2s ease-in-out infinite}
+.wp-tipp[hidden]{display:none}
+@keyframes wpPuls{50%{transform:scale(1.6);opacity:.5}}
+
+/* ---------- Erster Moment: „Pro freischalten“ (03.11.2026) ---------- */
+.wp-tor{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:0;padding:24px;text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.wp-tor [data-tor]{opacity:0}
+.wp-tor-kicker{display:inline-flex;align-items:center;gap:9px;padding:7px 14px 7px 12px;border-radius:999px;border:1px solid var(--line-dark);
+  background:rgba(255,255,255,.04);font:700 12.5px/1.2 var(--f-body);letter-spacing:.05em;text-transform:uppercase;color:#E6EAF0}
+.wp-tor-kicker::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--job);box-shadow:0 0 0 4px rgba(46,221,164,.18)}
+.wp-tor-satz{margin-top:16px;font:400 clamp(34px,8.6vw,56px)/1.05 var(--f-display);font-stretch:75%;letter-spacing:-.01em;color:#fff}
+.wp-tor-knopf{position:relative;margin-top:clamp(26px,5vh,40px);padding:20px 40px;border:0;border-radius:999px;cursor:pointer;
+  background:var(--job);color:var(--job-ink);font:800 18px/1 var(--f-body);letter-spacing:.01em;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.wp-tor-knopf:focus-visible{outline:3px solid #fff;outline-offset:5px}
+.wp-tor-wort{position:relative}
+.wp-tor-ring{position:absolute;inset:0;border-radius:999px;border:1.5px solid var(--job);opacity:0;pointer-events:none}
+.wp-tor-hinweis{display:inline-flex;align-items:center;gap:7px;margin-top:30px;font:600 13px/1 var(--f-body);color:#8FA0B6}
+.wp-tor-hinweis svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* Aufnahme für die Vorschau: keine Knöpfe oben. */
+.wp-aufnahme .wp-ton,.wp-aufnahme .wp-tipp{display:none}
+
+/* ---------- Bewegung reduzieren: sofort das Endbild ---------- */
+@media (prefers-reduced-motion:reduce){
+  .wp-tipp::before{animation:none}
+}
+
+@media (min-width:600px){.wp-h1 > span{white-space:nowrap}.wp-karte-platz{width:min(86vw,460px)}}
+
+/* Niedrige Fenster (Laptop quer): Karte kleiner, alles bleibt auf einem Bildschirm. */
+@media (max-height:760px) and (min-width:600px){
+  .wp-karte-platz{width:min(86vw,calc((100svh - 400px) * 1.586),420px)}
+  .wp-h1{font-size:clamp(34px,6.4vh,54px)}
+}
+/* Kleine Handys hochkant: Karte und Abstände nach der Höhe. */
+@media (max-width:599px) and (max-height:740px) and (orientation:portrait){
+  .wp-karte-platz{width:min(82vw,calc((100svh - 340px) * 1.586),420px)}
+  .wp-text{margin-top:clamp(14px,3vh,24px)}
+  .wp-unter{font-size:14.5px;line-height:1.45}
+  .wp-weiter{padding:14px 26px;margin-top:16px}
+}
+
+/* Handy quer: Karte links, Text rechts – untereinander passt es nicht. */
+@media (orientation:landscape) and (max-height:520px){
+  .wp-mitte{flex-direction:row;align-items:center;justify-content:center;gap:clamp(20px,4vw,48px);width:min(100%,900px)}
+  .wp-karte-platz{flex:none;width:min(42vw,calc((100svh - 56px) * 1.586),400px)}
+  .wp-text{margin-top:0;align-items:flex-start;text-align:left;min-width:0}
+  .wp-h1{font-size:min(4.6vw,10vh,44px);margin-top:10px}
+  .wp-unter{font-size:14px;line-height:1.45;margin-top:10px}
+  .wp-weiter{margin-top:14px;padding:13px 24px}
+  .wp-fuss{display:none}
+  .wp-tipp{bottom:12px}
+}
+
+@media (max-height:640px){
+  .wp-fuss{display:none}
+}

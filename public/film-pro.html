@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Pro in deiner Woche · Werkstudia</title>
+<!--
+  Film (01.11.2026), läuft als iframe auf /pro. Eigenes Aussehen,
+  deshalb in design-einbauen.py ausgenommen.
+  Umsetzung des Fliki-Prompts „Why a product earns its place“ (@0xnfrith,
+  „make me an animation to explain why celld earns its place.“): bei uns
+  zeigt eine Woche (sieben Spalten), wie Pro an jedem Tag seinen Platz
+  verdient (seit 15.11.2026 mit Sonntag „Vorbereitet.“ – Bewerbungsmappe, Fund 800). Inhalte und Beispieldaten wie im früheren Film
+  „Pro in 24 Sekunden“ (pro.html, design-pro.js). Kein Preis im Film.
+  Zeichenfläche, keine Bibliotheken, jedes Bild aus der Zeit (seek(t)).
+-->
+<style>
+@font-face{font-family:"BG";src:url("/schrift/bricolage.woff") format("woff");font-weight:200 800;font-stretch:75% 100%}
+@font-face{font-family:"FT";src:url("/schrift/figtree.woff") format("woff");font-weight:300 900}
+html,body{margin:0;height:100%;background:#0C1A2C;overflow:hidden}
+canvas{position:absolute;left:0;top:0;transform-origin:0 0}
+</style>
+<script>/* 05.12.2026 (Jans Fund): Film läuft erst, wenn er zur Hälfte im Bild ist; war er über 3 s weg, beginnt er von vorn. Zurück: dieses Skript löschen und die Uhr in los() zurücksetzen (Git). */
+window.__wsSicht=false;(function(){var weg=0;if(window.parent===window||!('IntersectionObserver' in window)){window.__wsSicht=true;return}
+new IntersectionObserver(function(e){var an=e[e.length-1].intersectionRatio>=.45;if(an&&!window.__wsSicht&&weg&&Date.now()-weg>3000)window.__wsNeu=1;if(!an&&window.__wsSicht)weg=Date.now();window.__wsSicht=an},{threshold:[0,.45,.6]}).observe(document.documentElement)})();</script>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080" role="img" aria-label="Film ohne Ton, etwa 27 Sekunden, mit Beispieldaten: Eine Woche, an jedem Tag hilft Werkstudia Pro. Montag um 7:04 meldet Pro sofort eine neue passende Stelle, Werkstudent Datenanalyse in Köln. Dienstag erinnert Pro ans Nachfassen bei der Muster Bank AG und schlägt einen Text vor. Mittwoch gleicht Pro den Lebenslauf mit der Anzeige ab: 3 von 4 Anforderungen stehen drin, Power BI fehlt noch. Donnerstag ordnet Pro den Lohn ein: 16 Euro, im üblichen Rahmen. Freitag vergleicht Pro drei gemerkte Stellen nebeneinander. Samstag stehen Nachfassen, Gespräch und Frist im eigenen Kalender. Sonntag bereitet die Bewerbungsmappe eine Bewerbung in drei Schritten vor: Lebenslauf abgleichen, Anschreiben vorbereiten, Unterlagen zusammenstellen, dann zur Bewerbung. Zum Schluss das Werkstudia-Logo mit Pro: Jeden Tag deiner Woche arbeitet Pro mit."></canvas>
+<script>
+(function(){
+var D=27.2, cv=document.getElementById('c'), x=cv.getContext('2d');
+var C={ink:'#0C1A2C',ink2:'#13243A',ink3:'#1B2F48',lineD:'#2B425E',paper:'#F1F3F6',paper2:'#E6EAF0',white:'#FFFFFF',muted:'#4F5D6E',hell:'#B8C4D3',line:'#CDD5DF',job:'#2EDDA4',jobInk:'#05301F',limit:'#2350F5',stop:'#C8402F'};
+function cl(v,a,b){return Math.max(a,Math.min(b,v))}
+function pr(t,a,d){return cl((t-a)/d,0,1)}
+function lerp(a,b,k){return a+(b-a)*k}
+function eio(u){u=cl(u,0,1);return u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2}
+function step(dt,w,z){if(dt<=0)return 0;w=w||17;z=Math.min(z||.8,.97);var wd=w*Math.sqrt(1-z*z);return 1-Math.exp(-z*w*dt)*(Math.cos(wd*dt)+(z*w/wd)*Math.sin(wd*dt))}
+function win(t,a,b,f){f=f||.35;return Math.min(pr(t,a,f),1-pr(t,b-f,f))}
+function rr(X,Y,W,H,R){R=Math.max(0,Math.min(R,W/2,H/2));x.beginPath();x.moveTo(X+R,Y);x.arcTo(X+W,Y,X+W,Y+H,R);x.arcTo(X+W,Y+H,X,Y+H,R);x.arcTo(X,Y+H,X,Y,R);x.arcTo(X,Y,X+W,Y,R);x.closePath()}
+function zeilen(s,font,maxW){x.font=font;var ws=s.split(' '),out=[],z='';ws.forEach(function(w){var p=z?z+' '+w:w;if(x.measureText(p).width>maxW&&z){out.push(z);z=w}else z=p});if(z)out.push(z);return out}
+function txt(s,X,Y,font,col,o,maxW,lh,al){if(o<=0)return 0;x.save();x.globalAlpha*=o;x.font=font;x.fillStyle=col;x.textAlign=al||'left';x.textBaseline='alphabetic';var zs=zeilen(s,font,maxW||99999);zs.forEach(function(z,i){x.fillText(z,X,Y+i*(lh||0))});x.restore();return zs.length}
+function satz(s,X,Y,font,col,t0,t,lh,maxW){x.save();x.font=font;var sp=x.measureText(' ').width,i=0;
+ zeilen(s,font,maxW||99999).forEach(function(z,zi){var cx=X;z.split(' ').forEach(function(w){var o=step(t-(t0+i*.05),16,.9);i++;x.globalAlpha=cl(o*1.4,0,1);x.fillStyle=col;x.textAlign='left';x.fillText(w,cx,Y+zi*(lh||0)+(1-o)*20);cx+=x.measureText(w).width+sp})});x.restore()}
+function mitA(o,f){if(o<=0)return;x.save();x.globalAlpha*=o;f();x.restore()}
+function pille(s,X,Y,o,dunkel,fz){if(o<=0)return;fz=fz||28;x.save();x.globalAlpha*=o;x.font='700 '+fz+'px FT';var hh=fz*2,w=x.measureText(s).width+fz*3;rr(X,Y,w,hh,hh/2);x.fillStyle=dunkel?C.ink2:C.white;x.fill();x.lineWidth=2;x.strokeStyle=dunkel?C.lineD:C.line;x.stroke();
+ x.beginPath();x.arc(X+fz*1.15,Y+hh/2,fz*.3,0,7);x.fillStyle=C.job;x.fill();x.fillStyle=dunkel?C.white:C.ink;x.textBaseline='middle';x.fillText(s,X+fz*1.9,Y+hh/2+1);x.restore();return w}
+function proZ(X,Y){ // kleine Pro-Pille in Karten (Höhe 40)
+ x.save();x.font='800 28px FT';var w=x.measureText('Pro').width+28;rr(X,Y,w,40,20);x.fillStyle=C.ink;x.fill();x.fillStyle=C.job;x.textBaseline='middle';x.fillText('Pro',X+14,Y+21);x.restore();return w}
+function haken(X,Y,s,col){x.save();x.strokeStyle=col;x.lineWidth=3.2*s;x.lineCap='round';x.lineJoin='round';x.beginPath();x.moveTo(X-7*s,Y);x.lineTo(X-2*s,Y+5*s);x.lineTo(X+8*s,Y-6*s);x.stroke();x.restore()}
+function glocke(X,Y,s,col){x.save();x.translate(X,Y);x.scale(s,s);x.strokeStyle=col;x.lineWidth=2;x.lineCap='round';x.lineJoin='round';x.beginPath();x.moveTo(-6,4.5);x.lineTo(-6,-1);x.arc(0,-1,6,Math.PI,0);x.lineTo(6,4.5);x.lineTo(7.5,6);x.lineTo(-7.5,6);x.closePath();x.stroke();x.beginPath();x.arc(0,8.5,2,0,Math.PI);x.stroke();x.restore()}
+
+var LOGO=new Image(),ICON=new Image();LOGO.src='/logo.png';ICON.src='/icon-192.png';
+function bildOk(i){return new Promise(function(r){if(i.complete&&i.naturalWidth)r();else{i.onload=r;i.onerror=r}})}
+
+// Zwei Fassungen: breit 1920x1080, hoch 1080x1350 (Handy).
+// Lesbarkeit (Regel 01.11.): Schrift breit mind. 28, hoch mind. 40 Einheiten.
+// Karten werden in einer gedachten Breite VW gezeichnet (Schrift dort mind. 28)
+// und auf stW vergrößert – hoch 940/650 ≈ 1,45, also mind. 40.
+var L,P=null;
+var BREIT={w:1920,h:1080,m:140,hoch:false,
+  txX:140,txW:640,dayY:330,dayF:'700 34px FT',wordY:470,wordF:'800 128px BG',subY:560,subF:'500 36px FT',subLh:48,
+  stX:860,stW:920,VW:920,stCy:450,
+  wkY:860,wkH:150,wkF:30,pilleF:28,
+  titelF:['800 112px BG','400 112px BG'],titelY:[500,620],titelTxt:['Wo Pro in deiner Woche','seinen Platz verdient.']};
+var HOCH={w:1080,h:1350,m:70,hoch:true,
+  txX:70,txW:940,dayY:130,dayF:'700 40px FT',wordY:240,wordF:'800 104px BG',subY:0,
+  stX:70,stW:940,VW:650,stCy:730,
+  wkY:1222,wkH:90,wkF:40,pilleF:40,
+  titelF:['800 96px BG','400 96px BG'],titelY:[560,670,780],titelTxt:['Wo Pro in','deiner Woche seinen','Platz verdient.']};
+function layout(){var h=innerWidth/innerHeight<1.2;if(P===h)return;P=h;L=h?HOCH:BREIT;cv.width=L.w;cv.height=L.h}
+
+var TAGE=['Mo','Di','Mi','Do','Fr','Sa','So'];
+var B0=2.4, BD=3.2; // Takte: 2,4 / 5,6 / 8,8 / 12,0 / 15,2 / 18,4 / 21,6 – Schluss ab 24,8
+// h = Kartenhöhe [breit, hoch] in gedachten Einheiten
+var TAKTE=[
+ {tag:'Montag, 7:04',wort:'Sofort.',sub:'Eine neue Stelle, die zu dir passt, meldet Pro sofort.',h:[200,210]},
+ {tag:'Dienstag',wort:'Erinnert.',sub:'Sieben Tage ohne Antwort: Pro erinnert und schlägt einen Text vor.',h:[440,480]},
+ {tag:'Mittwoch',wort:'Abgeglichen.',sub:'Was die Anzeige verlangt, neben dem, was dein Lebenslauf zeigt.',h:[440,540]},
+ {tag:'Donnerstag',wort:'Eingeordnet.',sub:'Wie der Lohn neben vergleichbaren Anzeigen dasteht.',h:[440,490]},
+ {tag:'Freitag',wort:'Verglichen.',sub:'Bis zu drei gemerkte Stellen nebeneinander.',h:[470,520]},
+ {tag:'Samstag',wort:'Eingetragen.',sub:'Nachfassen, Gespräch und Frist stehen in deinem Kalender.',h:[470,560]},
+ {tag:'Sonntag',wort:'Vorbereitet.',sub:'Die Bewerbungsmappe: Lebenslauf, Anschreiben und Unterlagen in drei Schritten.',h:[580,570]}];
+var NT=TAKTE.length;
+function kh(T0){return T0.h[L.hoch?1:0]}
+var DRAFT='Guten Tag, ich hatte mich am 27. Januar als Werkstudent Prozessmanagement beworben und wollte höflich nachfragen, ob es schon einen Stand gibt …';
+
+// ---------- Karteninhalte (gedachte Koordinaten, Breite w, Schrift mind. 28) ----------
+var KP=40;
+function kNote(t,a,w,h){
+ var p=KP,ic=96,k=step(t-a-.35,15,.75),tx=p+ic+28;
+ x.save();x.translate(0,(1-k)*-30);x.globalAlpha*=cl(k*1.5,0,1);
+ rr(p,(h-ic)/2,ic,ic,24);x.save();x.clip();if(ICON.naturalWidth)x.drawImage(ICON,p,(h-ic)/2,ic,ic);x.restore();
+ var sub='Werkstudent Datenanalyse · Köln · 20 Std.',nl=zeilen(sub,'500 30px FT',w-tx-p).length,blk=40+nl*38,ty=(h-blk)/2+30;
+ txt('Neue Stelle für dich',tx,ty,'800 36px FT',C.ink,1);
+ txt('7:04',w-p,ty,'600 28px FT',C.muted,1,0,0,'right');
+ txt(sub,tx,ty+44,'500 30px FT',C.muted,1,w-tx-p,38);
+ x.restore();
+}
+function kRem(t,a,w,h){
+ var p=KP,y=p+28;
+ glocke(p+12,y-10,1.6,C.limit);
+ txt('Erinnerung · vor 7 Tagen beworben',p+36,y,'700 28px FT',C.limit,1);
+ var n1=txt('Bei Muster Bank AG wäre jetzt eine kurze Nachfrage sinnvoll.',p,y+56,'700 34px FT',C.ink,1,w-2*p,42);
+ var by=y+56+(n1-1)*42+34,bh=h-by-p;rr(p,by,w-2*p,bh,20);x.fillStyle=C.paper;x.fill();
+ txt('TEXTVORSCHLAG',p+24,by+44,'800 28px FT',C.muted,1);
+ var n=Math.floor(pr(t,a+.9,1.9)*DRAFT.length),z=DRAFT.slice(0,n);
+ x.save();rr(p,by,w-2*p,bh-14,20);x.clip();
+ txt(z||' ',p+24,by+88,'500 28px FT',C.ink,1,w-2*p-48,38);
+ if(n<DRAFT.length&&Math.floor(t*3)%2===0){x.font='500 28px FT';var zs=zeilen(z||' ',x.font,w-2*p-48),last=zs[zs.length-1]||'';x.fillStyle=C.ink;x.fillRect(p+24+x.measureText(last).width+3,by+88+(zs.length-1)*38-26,3,32)}
+ x.restore();
+}
+function kLL(t,a,w,h){
+ var p=KP,y=p+30;
+ var pw=proZ(p,y-28);
+ txt('Passt dein Lebenslauf?',p+pw+16,y,'800 32px FT',C.ink,1);
+ var n1=txt('3 von 4 Anforderungen stehen in deinem Lebenslauf.',p,y+52,'500 28px FT',C.muted,1,w-2*p,36);
+ var Z=[['SQL','bei Fähigkeiten',1],['Python','bei Fähigkeiten',1],['Excel','bei Erfahrung: Werkstudent Controlling',1],['Power BI','fehlt noch. Kannst du es? Dann eintragen.',0]];
+ var yy=y+52+(n1-1)*36+28;
+ Z.forEach(function(r,i){var k=step(t-a-.6-i*.38,18,.75);
+  x.font='800 28px FT';var bw=x.measureText(r[0]).width,rx=p+52+bw+12,zs=zeilen('– '+r[1],'500 28px FT',w-p-rx-16),rh=zs.length*36+18,top=yy;
+  mitA(cl(k,0,1),function(){x.save();x.translate(0,(1-k)*18);
+   rr(p,top,w-2*p,rh,14);x.fillStyle=r[2]?'rgba(46,221,164,.14)':'rgba(35,80,245,.08)';x.fill();
+   if(r[2])haken(p+26,top+27,1.4,'#0C8A60');else{x.fillStyle=C.limit;x.beginPath();x.arc(p+26,top+27,7,0,7);x.fill()}
+   txt(r[0],p+52,top+37,'800 28px FT',C.ink,1);txt('– '+r[1],rx,top+37,'500 28px FT',r[2]?C.muted:C.limit,1,w-p-rx-16,36);x.restore()});
+  yy+=rh+8});
+}
+function kLohn(t,a,w,h){
+ var p=KP,y=p+30;
+ var pw=proZ(p,y-28);
+ txt('Wie gut ist der Lohn?',p+pw+16,y,'800 32px FT',C.ink,1);
+ txt('Im üblichen Rahmen',p,y+72,'800 50px BG',C.ink,1);
+ var n1=txt('Mehr als bei 64 von 100 vergleichbaren Anzeigen.',p,y+118,'500 28px FT',C.muted,1,w-2*p,36);
+ var bx=p+10,bw=w-2*p-20,by=y+118+(n1-1)*36+104,lo=12.5,hi=18.5;function X(v){return bx+(v-lo)/(hi-lo)*bw}
+ rr(bx,by,bw,18,9);x.fillStyle=C.paper2;x.fill();
+ rr(X(14.5),by,X(17)-X(14.5),18,9);x.fillStyle='rgba(46,221,164,.45)';x.fill();
+ x.fillStyle=C.stop;x.fillRect(X(13.9)-2,by-12,4,42);
+ var k=step(t-a-.7,9,.72),v=lerp(13.9,16,cl(k,0,1.05)),px=X(v);
+ x.beginPath();x.arc(px,by+9,17,0,7);x.fillStyle=C.ink;x.fill();x.beginPath();x.arc(px,by+9,7,0,7);x.fillStyle=C.job;x.fill();
+ var lab=v.toFixed(2).replace('.',',')+' €';x.font='800 28px FT';var lw=x.measureText(lab).width+28;
+ var lx=cl(px-lw/2,p,w-p-lw);rr(lx,by-66,lw,44,22);x.fillStyle=C.ink;x.fill();txt(lab,lx+14,by-35,x.font,C.white,1);
+ var ly=by+74;x.fillStyle='rgba(46,221,164,.6)';rr(p,ly-18,26,14,7);x.fill();
+ txt('übliche Spanne 14,50–17,00 €',p+38,ly,'500 28px FT',C.muted,1);
+ x.font='500 28px FT';var mx=p+38+x.measureText('übliche Spanne 14,50–17,00 €').width+40,my=ly;
+ if(mx+200>w-p){mx=p;my=ly+44}
+ x.fillStyle=C.stop;x.fillRect(mx,my-24,4,28);txt('Mindestlohn',mx+16,my,x.font,C.muted,1);
+}
+function kVer(t,a,w,h){
+ var p=KP,K=['A','B','C'],N=['Datenanalyse','Controlling','Frontend'];
+ // Legende: welche Stelle welcher Buchstabe ist
+ var lx=p,ly=p+36;x.font='800 28px FT';
+ for(var j=0;j<3;j++){var nw=40+12+x.measureText(N[j]).width;if(lx+nw>w-p){lx=p;ly+=50}
+  rr(lx,ly-30,40,40,20);x.fillStyle=C.ink;x.fill();txt(K[j],lx+20,ly-1,'800 28px FT',C.job,1,0,0,'center');txt(N[j],lx+52,ly,'800 28px FT',C.ink,1);x.font='800 28px FT';lx+=nw+30}
+ var R=[['Passung','100 %','80 %','75 %',1],['Stunden','20 h','15–18 h','12–20 h',1],['Lohn','16 €','15 €','17,50 €',3],['Arbeitsweg','2 km','14 km','25 km',1]];
+ var cw0=L.hoch?170:200,cw=(w-2*p-cw0)/3;function cx(j){return p+cw0+(j-1)*cw}
+ var y=ly+62;
+ for(j=1;j<4;j++){rr(cx(j)+10,y-30,40,40,20);x.fillStyle=C.ink;x.fill();txt(K[j-1],cx(j)+30,y-1,'800 28px FT',C.job,1,0,0,'center')}
+ R.forEach(function(r,i){var yy=y+66+i*64;x.fillStyle=C.line;x.fillRect(p,yy-44,w-2*p,2);
+  txt(r[0],p,yy,'600 28px FT',C.muted,1);
+  for(var j=1;j<4;j++){var v=(j===r[4]),on=v?step(t-a-.8-i*.38,16,.75):0;
+   if(on>0)mitA(cl(on,0,1),function(){rr(cx(j),yy-34,cw-10,48,24);x.fillStyle='rgba(46,221,164,.24)';x.fill()});
+   txt(r[j],cx(j)+12,yy,(v&&on>.5?'800 ':'500 ')+'28px FT',C.ink,1);}
+ });
+ mitA(pr(t,a+1.6,.3),function(){var fy=y+66+4*64-10;rr(p,fy-22,26,14,7);x.fillStyle='rgba(46,221,164,.6)';x.fill();txt('vorn',p+38,fy-4,'600 28px FT',C.muted,1)});
+}
+function kKal(t,a,w,h){
+ var p=KP,y=p+30;
+ txt('Dein Kalender · Februar',p,y,'800 32px FT',C.ink,1);
+ var Tg=[['Mo',[['Statistik',0],['Seminar',0]]],['Di',[['Übung',0],['Nachfassen · Muster Bank',1]]],['Mi',[['Statistik',0],['Tutorium',0]]],['Do',[['10:00 Gespräch · Beispiel Medien',2],['Seminar',0]]],['Fr',[['Frist · Werkstudent Controlling',3]]]];
+ var yy=y+30,ev=0,dx=p+64;
+ Tg.forEach(function(d){
+  txt(d[0],p,yy+33,'800 28px FT',C.muted,1);
+  var cx=dx,ry=yy,rowH=46;
+  d[1].forEach(function(e){x.font=(e[1]?'700 ':'500 ')+'28px FT';var cwid=x.measureText(e[0]).width+(e[1]?40:28);
+   if(cx+cwid>w-p&&cx>dx){cx=dx;ry+=rowH+8}
+   var o=1,dy=0;if(e[1]){var k=step(t-a-.7-ev*.42,16,.6);ev++;o=cl(k*1.5,0,1);dy=(1-k)*-26}
+   (function(X0,Y0,W0,ee){mitA(o,function(){x.save();x.translate(0,dy);rr(X0,Y0,W0,rowH,12);
+    if(!ee[1]){x.fillStyle=C.paper2;x.fill()}else{x.fillStyle=ee[1]===3?'rgba(200,64,47,.12)':(ee[1]===2?'rgba(46,221,164,.24)':'rgba(35,80,245,.10)');x.fill();x.fillStyle=ee[1]===3?C.stop:(ee[1]===2?'#0C8A60':C.limit);x.fillRect(X0,Y0+8,5,rowH-16)}
+    txt(ee[0],X0+(ee[1]?22:14),Y0+33,(ee[1]?'700 ':'500 ')+'28px FT',ee[1]?C.ink:C.muted,1);x.restore()})})(cx,ry,cwid,e);
+   cx+=cwid+10});
+  yy=ry+rowH+12});
+ txt('Kommt von selbst in Google, Apple oder Outlook.',p,yy+34,'500 28px FT',C.muted,pr(t,a+1.8,.3),w-2*p,36);
+}
+function kMappe(t,a,w,h){
+ var p=KP,y=p+30;
+ var pw=proZ(p,y-28);
+ txt('Bewerbungsmappe',p+pw+16,y,'800 32px FT',C.ink,1);
+ txt('In drei Schritten zur Bewerbung',p,y+60,'800 34px FT',C.ink,1,w-2*p);
+ var S=[['Lebenslauf abgleichen','SQL und Python hervorheben'],['Anschreiben vorbereiten','Vorschlag aus der Anzeige'],['Unterlagen zusammenstellen','4 von 4 bereit']];
+ var yy=y+92,rh=88;
+ S.forEach(function(r,i){var k=step(t-a-.7-i*.5,16,.75),fertig=cl(k,0,1);
+  rr(p,yy,w-2*p,rh,16);x.fillStyle=C.paper;x.fill();
+  mitA(fertig,function(){rr(p,yy,w-2*p,rh,16);x.fillStyle='rgba(46,221,164,.16)';x.fill()});
+  var cx=p+40,cy=yy+rh/2;x.beginPath();x.arc(cx,cy,22,0,7);x.fillStyle=fertig>.5?C.job:C.white;x.fill();x.lineWidth=2;x.strokeStyle=fertig>.5?C.job:C.line;x.stroke();
+  if(fertig>.5)haken(cx,cy,1.5,C.jobInk);else txt(String(i+1),cx,cy+10,'800 28px FT',C.ink,1,0,0,'center');
+  txt(r[0],p+84,yy+40,'800 28px FT',C.ink,1);
+  txt(r[1],p+84,yy+76,'500 28px FT',C.muted,cl(fertig*1.6,0,1));
+  yy+=rh+12});
+ var kb=step(t-a-2.3,15,.75);
+ mitA(cl(kb*1.5,0,1),function(){x.save();x.translate(0,(1-kb)*16);x.font='800 28px FT';var bw=x.measureText('Zur Bewerbung').width+64;
+  rr(p,yy+8,bw,60,30);x.fillStyle=C.ink;x.fill();txt('Zur Bewerbung',p+32,yy+48,'800 28px FT',C.white,1);x.restore()});
+}
+var KARTEN=[kNote,kRem,kLL,kLohn,kVer,kKal,kMappe];
+
+window.seek=function(T){
+ layout();
+ var t=((T%D)+D)%D,W=L.w,H=L.h,M=L.m;
+ x.setTransform(1,0,0,1,0,0);x.fillStyle=C.ink;x.fillRect(0,0,W,H);
+ // feines Raster wie Wochenplan
+ x.strokeStyle='rgba(43,66,94,.35)';x.lineWidth=1;for(var gx=M;gx<=W-M+1;gx+=(W-2*M)/7){x.beginPath();x.moveTo(gx,0);x.lineTo(gx,H);x.stroke()}
+ var aus=1-pr(t,D-.45,.45); // Ende → weich in den Anfang
+ x.globalAlpha=aus;
+
+ // ---------- Titel ----------
+ var o0=win(t,0,B0,.35);if(t<.35)o0=1;
+ if(o0>0)mitA(o0,function(){pille('Werkstudia Pro',M,L.titelY[0]-190,1,true,L.pilleF);
+  L.titelTxt.forEach(function(z,i){var last=i===L.titelTxt.length-1;satz(z,M,L.titelY[i],last?L.titelF[1]:L.titelF[0],last?C.job:C.white,.05+i*.18,t,0)})});
+
+ // ---------- Woche unten ----------
+ var wo=pr(t,B0-.5,.5);
+ var cw=(W-2*M)/7,wy=L.wkY,wh=L.wkH;
+ if(wo>0)mitA(wo,function(){TAGE.forEach(function(d,i){var X0=M+i*cw+6,W0=cw-12;
+   var akt=(t>=B0+i*BD&&t<B0+(i+1)*BD);
+   txt(d,X0+6,wy-18,'800 '+L.wkF+'px FT',akt?C.job:C.hell,1);
+   rr(X0,wy,W0,wh,18);x.fillStyle=C.ink2;x.fill();x.lineWidth=akt?3:1.5;x.strokeStyle=akt?C.job:C.lineD;x.stroke();
+   {var k=step(t-(B0+i*BD+.6),14,.7);if(k>0){var ip=L.hoch?10:12,bh=(wh-2*ip)*cl(k,0,1.08);rr(X0+ip,wy+wh-ip-bh,W0-2*ip,bh,12);x.fillStyle=C.job;x.fill();
+     mitA(pr(t,B0+i*BD+.9,.3),function(){x.save();x.beginPath();x.rect(X0+ip,wy+ip,W0-2*ip,wh-2*ip);x.clip();
+      if(L.hoch){haken(X0+W0/2,wy+wh/2,3.2,C.jobInk)} // am Handy statt Wort ein großer Haken
+      else{x.font='800 28px FT';x.fillStyle=C.jobInk;x.textAlign='center';x.fillText(TAKTE[i].wort.replace('.',''),X0+W0/2,wy+wh/2+10)}
+      x.restore()})}}
+ })});
+
+ // ---------- Takte ----------
+ var ti=Math.floor((t-B0)/BD);
+ if(t>=B0&&ti<NT){
+  var a=B0+ti*BD,lt=t-a,ot=win(t,a,a+BD,.3),T0=TAKTE[ti];
+  mitA(ot,function(){
+   txt(T0.tag,L.txX,L.dayY,L.dayF,C.job,1);
+   var fs=L.wordF;x.font=fs;var gr=parseInt(fs.split(' ')[1]);while(x.measureText(T0.wort).width>L.txW-10&&gr>60){gr-=4;fs='800 '+gr+'px BG';x.font=fs}
+   satz(T0.wort,L.txX,L.wordY,fs,C.white,a+.05,t,0);
+   if(L.subY)txt(T0.sub,L.txX,L.subY,L.subF,C.hell,pr(t,a+.35,.35),L.txW,L.subLh);
+  });
+  // eine Karte, die zwischen den Takten ihre Größe ändert (eine Form)
+  var hPrev=ti>0?kh(TAKTE[ti-1]):60,k=step(lt,13,.78),hh=lerp(hPrev,kh(T0),cl(k,0,1.04));
+  var s=L.stW/L.VW,chh=hh*s,cy=L.stCy-chh/2;
+  var oc=ti===0?pr(t,B0,.3):1; if(ti===NT-1)oc=1-pr(t,B0+NT*BD-.3,.3);
+  mitA(oc,function(){
+   x.save();x.shadowColor='rgba(0,0,0,.5)';x.shadowBlur=60;x.shadowOffsetY=30;rr(L.stX,cy,L.stW,chh,30*s);x.fillStyle=C.white;x.fill();x.restore();
+   x.save();rr(L.stX,cy,L.stW,chh,30*s);x.clip();x.translate(L.stX,cy);x.scale(s,s);
+   mitA(win(t,a,a+BD,.25)*(ti===0?1:pr(lt,.12,.2)),function(){KARTEN[ti](t,a,L.VW,kh(T0))});
+   x.restore();
+  });
+ }
+
+ // ---------- Schluss ----------
+ var E=B0+NT*BD;
+ if(t>=E-.1){var oe=pr(t,E,.45);
+  mitA(oe,function(){
+   var lw=L.hoch?520:600,lh=lw*374/1056,ly=L.hoch?400:250,pw=150,ph=60,gap=28,tot=lw+gap+pw,lx=(W-tot)/2;
+   if(LOGO.naturalWidth)x.drawImage(LOGO,lx,ly,lw,lh);
+   var px=lx+lw+gap,py=ly+lh/2-ph/2;rr(px,py,pw,ph,ph/2);x.fillStyle=C.job;x.fill();txt('Pro',px+pw/2,py+44,'800 42px FT',C.jobInk,1,0,0,'center');
+   var sy=ly+lh+(L.hoch?140:120);
+   txt('Jeden Tag deiner Woche',W/2,sy,(L.hoch?'800 64px BG':'800 72px BG'),C.white,1,0,0,'center');
+   txt('arbeitet Pro mit.',W/2,sy+(L.hoch?78:88),(L.hoch?'400 64px BG':'400 72px BG'),C.job,1,0,0,'center');
+  });
+ }
+ x.globalAlpha=1;
+};
+function fit(){layout();var s=Math.min(innerWidth/L.w,innerHeight/L.h);cv.style.transform='translate('+((innerWidth-L.w*s)/2)+'px,'+((innerHeight-L.h*s)/2)+'px) scale('+s+')'}
+var stand=0;
+addEventListener('resize',function(){fit();if(window.__render||stand)seek(stand||0)});
+function los(){if(window.__render)return;if(matchMedia('(prefers-reduced-motion: reduce)').matches){stand=26.4;seek(stand);return}
+ var __st=0,__l=null;(function f(n){if(window.__wsNeu){window.__wsNeu=0;__st=0}if(window.__wsSicht&&!document.hidden&&__l!==null)__st+=Math.min(.1,(n-__l)/1000);__l=n;seek(__st);requestAnimationFrame(f)})(performance.now())}
+Promise.all([document.fonts.load('800 40px BG'),document.fonts.load('400 40px BG'),document.fonts.load('600 40px FT'),document.fonts.load('800 40px FT'),document.fonts.load('500 40px FT'),bildOk(LOGO),bildOk(ICON)]).then(function(){fit();seek(0);los()});
+window.DAUER=D;
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Stell dich in 30 Sekunden vor · Werkstudia</title>
+<!--
+  Film (01.11.2026), läuft als iframe im Ratgeber /werkstudent-vorstellungsgespraech.
+  Eigenes Aussehen, deshalb in design-einbauen.py ausgenommen.
+  Umsetzung des Fliki-Prompts „Self-intro for a recruiter“ (@blushpetal795):
+  eine Selbstvorstellung als kurzer Bewegungsfilm. Bei uns: eine Beispiel-
+  Vorstellung baut sich Baustein für Baustein auf (wer du bist, was du kannst,
+  wann du kannst, warum diese Stelle) und landet auf einer kleinen Karte;
+  unten füllt sich ein 30-Sekunden-Balken. Ratschläge aus dem Artikel
+  (Abschnitt „Die Fragen, die fast immer kommen“, Stand November 2026).
+  Person, Studium und Projekt sind ein Beispiel und als solches markiert.
+  Nur Zeichenfläche (canvas), jedes Bild eine reine Funktion der Zeit (seek(t)).
+-->
+<style>
+@font-face{font-family:"BG";src:url("/schrift/bricolage.woff") format("woff");font-weight:200 800;font-stretch:75% 100%}
+@font-face{font-family:"FT";src:url("/schrift/figtree.woff") format("woff");font-weight:300 900}
+html,body{margin:0;height:100%;background:#F1F3F6;overflow:hidden}
+canvas{position:absolute;left:0;top:0;transform-origin:0 0}
+</style>
+<script>/* 05.12.2026 (Jans Fund): Film läuft erst, wenn er zur Hälfte im Bild ist; war er über 3 s weg, beginnt er von vorn. Zurück: dieses Skript löschen und die Uhr in los() zurücksetzen (Git). */
+window.__wsSicht=false;(function(){var weg=0;if(window.parent===window||!('IntersectionObserver' in window)){window.__wsSicht=true;return}
+new IntersectionObserver(function(e){var an=e[e.length-1].intersectionRatio>=.45;if(an&&!window.__wsSicht&&weg&&Date.now()-weg>3000)window.__wsNeu=1;if(!an&&window.__wsSicht)weg=Date.now();window.__wsSicht=an},{threshold:[0,.45,.6]}).observe(document.documentElement)})();</script>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080" role="img" aria-label="Film ohne Ton, 19 Sekunden: Stell dich in 30 Sekunden vor – ein Beispiel in vier Bausteinen. 1. Wer du bist: „Ich bin Alex, studiere Wirtschaftsinformatik in Köln, im 4. Semester, voraussichtlich bis 2028.“ Tipp: Sag, wie lange du noch studierst. 2. Was du kannst: „Im Uni-Projekt habe ich Umfragedaten mit SQL und Python ausgewertet.“ Tipp: Erzähl konkret, was du gemacht hast, und nenn Werkzeuge aus der Anzeige. 3. Wann du kannst: nicht „flexibel“, sondern „Montag und Donnerstag ganztags, 16 Stunden pro Woche.“ Tipp: Konkrete Tage nennen, die Prüfungsphase offen ansprechen. 4. Warum diese Stelle: „Statistik habe ich gerade im Studium. Das will ich an echten Daten ausprobieren.“ Am Ende steht alles auf einer Karte. Ein konkreter Satz wirkt mehr als drei allgemeine."></canvas>
+<script>
+(function(){
+var D=19, cv=document.getElementById('c'), x=cv.getContext('2d');
+var C={paper:'#F1F3F6',paper2:'#E6EAF0',white:'#FFFFFF',ink:'#0C1A2C',ink3:'#1B2F48',muted:'#4F5D6E',line:'#CDD5DF',lect:'#DCE2EA',job:'#2EDDA4',jobInk:'#05301F',limit:'#2350F5',stop:'#C8402F'};
+function cl(v,a,b){return Math.max(a,Math.min(b,v))}
+function pr(t,a,d){return cl((t-a)/d,0,1)}
+function eio(u){u=cl(u,0,1);return u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2}
+function eo(u){u=cl(u,0,1);return 1-Math.pow(1-u,3)}
+function step(dt,w,z){if(dt<=0)return 0;w=w||17;z=Math.min(z||.8,.97);var wd=w*Math.sqrt(1-z*z);return 1-Math.exp(-z*w*dt)*(Math.cos(wd*dt)+(z*w/wd)*Math.sin(wd*dt))}
+function win(t,a,b,f){return Math.min(pr(t,a,f||.3),1-pr(t,b-(f||.3),f||.3))}
+function rr(X,Y,W,H,R){R=Math.max(0,Math.min(R,W/2,H/2));x.beginPath();x.moveTo(X+R,Y);x.arcTo(X+W,Y,X+W,Y+H,R);x.arcTo(X+W,Y+H,X,Y+H,R);x.arcTo(X,Y+H,X,Y,R);x.arcTo(X,Y,X+W,Y,R);x.closePath()}
+
+var L,P=false;
+var BREIT={w:1920,h:1080,m:150,qW:860,pY:150,tY:[380,500],tF:118,chipY:170,qY:330,qF:66,hintF:34,fs:34,
+  card:{x:1060,y:150,w:710,h:730},barY:960};
+var HOCH={w:1080,h:1350,m:70,qW:940,pY:100,tY:[300,410],tF:104,chipY:90,qY:230,qF:52,hintF:40,fs:40,
+  card:{x:70,y:640,w:940,h:560},barY:1268};
+function layout(){var hoch=innerWidth/innerHeight<1.2;if(L&&P===hoch)return;P=hoch;L=hoch?HOCH:BREIT;cv.width=L.w;cv.height=L.h}
+
+function zeilen(s,font,maxW){x.font=font;var ws=s.split(' '),out=[],z='';ws.forEach(function(w){var p=z?z+' '+w:w;if(x.measureText(p).width>maxW&&z){out.push(z);z=w}else z=p});if(z)out.push(z);return out}
+function satz(s,X,Y,font,col,t0,t,lh,maxW,ab){x.save();x.font=font;var sp=x.measureText(' ').width,i=0,a=x.globalAlpha;
+ zeilen(s,font,maxW||9999).forEach(function(z,zi){var cx=X;z.split(' ').forEach(function(w){var o=step(t-(t0+i*(ab||.07)),17,.85);i++;
+  x.globalAlpha=cl(o*1.5,0,1)*a;x.fillStyle=col;x.textAlign='left';x.fillText(w,cx,Y+zi*(lh||0)+(1-o)*30);cx+=x.measureText(w).width+sp})});x.restore()}
+function mitA(o,f){if(o<=0)return;x.save();x.globalAlpha=o;f();x.restore()}
+function pille(s,X,Y,o,dot,ausr){if(o<=0)return 0;var f=L.fs,h=Math.round(f*1.8);x.save();x.globalAlpha=o;x.font='700 '+f+'px FT';var w=x.measureText(s).width+f*2.4+16;if(ausr==='rechts')X-=w;rr(X,Y,w,h,h/2);x.fillStyle=C.white;x.fill();x.lineWidth=2;x.strokeStyle=C.line;x.stroke();
+ x.beginPath();x.arc(X+f*.9,Y+h/2,f*.25,0,7);x.fillStyle=dot||C.job;x.fill();x.fillStyle=C.ink;x.textBaseline='middle';x.fillText(s,X+f*1.5,Y+h/2+1);x.restore();return w}
+function haken(X,Y,s,col){x.save();x.strokeStyle=col;x.lineWidth=s*.16;x.lineCap='round';x.lineJoin='round';x.beginPath();x.moveTo(X-s*.32,Y);x.lineTo(X-s*.08,Y+s*.24);x.lineTo(X+s*.36,Y-s*.26);x.stroke();x.restore()}
+
+// Die vier Bausteine: Start, Ende, Überschrift, gesprochener Satz, Tipp aus dem Artikel, Zeile auf der Karte
+var B=[
+ [2.8,6.1,'Wer du bist','„Ich bin Alex, studiere Wirtschaftsinformatik in Köln, im 4. Semester – voraussichtlich bis 2028.“','Sag, wie lange du noch studierst.','Studium','Wirtschaftsinformatik · bis 2028'],
+ [6.1,9.4,'Was du kannst','„Im Uni-Projekt habe ich Umfragedaten mit SQL und Python ausgewertet.“','Erzähl konkret, was du gemacht hast. Werkzeuge aus der Anzeige nennen.','Kann','SQL, Python · Uni-Projekt'],
+ [9.4,12.9,'Wann du kannst','„Montag und Donnerstag ganztags – 16 Stunden pro Woche.“','Konkrete Tage statt „flexibel“. Die Prüfungsphase offen ansprechen.','Zeit','Mo + Do · 16 Std.'],
+ [12.9,16.0,'Warum diese Stelle','„Statistik habe ich gerade im Studium. Das will ich an echten Daten ausprobieren.“','Eine Verbindung zu deinem Studium.','Warum','Statistik an echten Daten']];
+
+window.seek=function(T){
+ layout();
+ var t=((T%D)+D)%D, W=L.w, H=L.h, M=L.m, K=L.card;
+ x.setTransform(1,0,0,1,0,0);x.fillStyle=C.paper;x.fillRect(0,0,W,H);
+
+ // ---------- Titel ----------
+ var o0=Math.min(pr(t,0,.25),1-pr(t,2.45,.3));
+ if(o0>0){pille('Ratgeber · Vorstellungsgespräch',M,L.pY,o0);
+  mitA(o0,function(){satz('Stell dich in',M,L.tY[0],'800 '+L.tF+'px BG',C.ink,.2,t);satz('30 Sekunden vor.',M,L.tY[1],'400 condensed '+(L.tF+8)+'px BG',C.ink,.55,t);
+   satz('Ein Beispiel, Baustein für Baustein.',M,L.tY[1]+(P?90:110),'600 '+Math.max(L.hintF,38)+'px FT',C.muted,1.0,t,0,L.qW)})}
+
+ // ---------- Karte (Beispiel) ----------
+ var oc=step(t-.6,14,.8), ocA=cl(oc*1.5,0,1)*(1-pr(t,D-.4,.4));
+ var endF=eio(pr(t,16.0,.6)); // am Schluss rückt die Karte nach vorn
+ if(ocA>0){
+  x.save();x.globalAlpha=ocA;
+  var kx=K.x,ky=K.y+(1-cl(oc,0,1))*60,kw=K.w,kh=K.h;
+  // leichte Hebung am Schluss
+  var lift=endF*14;
+  x.save();x.shadowColor='rgba(12,26,44,'+(.10+.12*endF)+')';x.shadowBlur=40+20*endF;x.shadowOffsetY=20+lift;
+  rr(kx,ky-lift,kw,kh,32);x.fillStyle=C.white;x.fill();x.restore();
+  rr(kx,ky-lift,kw,kh,32);x.lineWidth=endF>0?2+endF:2;x.strokeStyle=endF>.5?C.ink:C.line;x.stroke();
+  var px=kx+40,py=ky-lift+40;
+  // Kopf
+  var hy=py, FS=L.fs;
+  pille('Beispiel',kx+kw-40,hy+36-FS*.9,1,C.limit,'rechts');
+  x.beginPath();x.arc(px+36,hy+36,36,0,7);x.fillStyle=C.ink;x.fill();x.font='800 42px BG';x.fillStyle=C.job;x.textAlign='center';x.textBaseline='middle';x.fillText('A',px+36,hy+39);
+  x.textAlign='left';x.font='800 54px BG';x.fillStyle=C.ink;x.textBaseline='alphabetic';x.fillText('Alex',px+92,hy+56);
+  x.font='600 '+FS+'px FT';x.fillStyle=C.muted;x.fillText('für Werkstudent Datenanalyse · Köln',px,hy+72+FS+16);
+  // Zeilen (nur der Inhalt; die Überschrift steht links beim Baustein)
+  var rY=hy+72+FS+40, rH=(kh-(rY-ky+lift)-(P?24:30))/4;
+  B.forEach(function(b,i){
+   var s=step(t-(b[0]+1.15),15,.72);var Y0=rY+i*rH;
+   // leerer Platz
+   x.save();x.setLineDash([8,8]);x.lineWidth=1.5;x.strokeStyle=C.line;rr(px,Y0+6,kw-80,rH-14,18);x.globalAlpha=ocA*(1-cl(s,0,1));x.stroke();x.restore();
+   if(s<=0)return;
+   x.save();x.globalAlpha=ocA*cl(s*1.6,0,1);x.translate((1-cl(s,0,1))*-140,0);
+   var aktiv=t>=b[0]&&t<b[1];
+   rr(px,Y0+6,kw-80,rH-14,18);x.fillStyle=aktiv?'#E3FBF2':C.paper;x.fill();
+   x.fillStyle=C.job;rr(px,Y0+6,8,rH-14,4);x.fill();
+   var mid=Y0+6+(rH-14)/2;
+   x.font='700 '+FS+'px FT';x.fillStyle=C.ink;x.textBaseline='middle';
+   var vz=zeilen(b[6],x.font,kw-80-60-(i===2?260:0));vz.forEach(function(z,k){x.fillText(z,px+30,mid+(k-(vz.length-1)/2)*FS*1.2+1)});
+   // Zeit-Zeile: kleine Woche mit Mo und Do
+   if(i===2){var cw=28,gap=5,wh=48,wx=kx+kw-40-24-7*cw-6*gap,wy=mid-wh/2;
+    for(var d=0;d<7;d++){var on=d===0||d===3;var f=on?step(t-(b[0]+1.5+(d?0.25:0)),16,.7):1;
+     rr(wx+d*(cw+gap),wy,cw,wh,6);x.fillStyle=C.white;x.fill();x.lineWidth=1.2;x.strokeStyle=C.line;x.stroke();
+     if(on&&f>0){var hh=wh*cl(f,0,1.1);rr(wx+d*(cw+gap),wy+wh-hh,cw,hh,6);x.fillStyle=C.ink;x.fill()}}}
+   x.restore();
+  });
+  x.restore();
+ }
+
+ // ---------- Bausteine links (bzw. oben) ----------
+ B.forEach(function(b,i){
+  var o=Math.min(pr(t,b[0],.2),i<3?1-pr(t,b[1]-.2,.2):1-pr(t,b[1]-.25,.25));if(o<=0)return;
+  mitA(o,function(){
+   // Nummer und Überschrift
+   var n=step(t-b[0],16,.72);x.save();x.globalAlpha=o*cl(n*1.5,0,1);x.translate(0,(1-cl(n,0,1))*30);
+   x.beginPath();x.arc(M+30,L.chipY+30,30,0,7);x.fillStyle=C.ink;x.fill();x.font='800 '+L.fs+'px BG';x.fillStyle=C.job;x.textAlign='center';x.textBaseline='middle';x.fillText(String(i+1),M+30,L.chipY+32);
+   x.textAlign='left';x.font='800 '+(P?40:44)+'px BG';x.fillStyle=C.ink;x.fillText(b[2],M+80,L.chipY+32);x.restore();
+   var qy=L.qY, qf='800 '+L.qF+'px BG';
+   // Baustein 3: erst „flexibel“, durchgestrichen
+   if(i===2){var fo=1-pr(t,b[0]+1.05,.25);
+    if(fo>0){x.save();x.globalAlpha=o*fo*cl(step(t-b[0]-.1,16,.8)*1.5,0,1);x.font=qf;x.fillStyle=C.muted;x.textBaseline='alphabetic';x.fillText('„flexibel“',M,qy);
+     var fw=x.measureText('„flexibel“').width;x.strokeStyle=C.stop;x.lineWidth=7;x.lineCap='round';x.beginPath();x.moveTo(M-6,qy-L.qF*.32);x.lineTo(M-6+(fw+12)*eio(pr(t,b[0]+.5,.35)),qy-L.qF*.32);x.stroke();x.restore()}
+    satz(b[3],M,qy,qf,C.ink,b[0]+1.2,t,L.qF*1.12,L.qW,.06);
+   } else satz(b[3],M,qy,qf,C.ink,b[0]+.2,t,L.qF*1.12,L.qW,.06);
+   // Tipp
+   x.font=qf;var nz=zeilen(b[3],qf,L.qW).length;var hy=qy+nz*L.qF*1.12+(P?30:46);
+   var ht=step(t-(b[0]+(i===2?1.9:1.3)),16,.85);
+   if(ht>0){x.save();x.globalAlpha=o*cl(ht*1.5,0,1);x.translate(0,(1-cl(ht,0,1))*20);
+    x.fillStyle=C.limit;rr(M,hy-L.fs*.4,6,L.fs*1.3+zeilen(b[4],'600 '+L.hintF+'px FT',L.qW-30).length*L.hintF*1.3,3);x.fill();
+    x.font='700 '+L.fs+'px FT';x.fillStyle=C.limit;x.textBaseline='alphabetic';x.fillText('TIPP AUS DEM ARTIKEL',M+26,hy+22);
+    x.font='600 '+L.hintF+'px FT';x.fillStyle=C.muted;zeilen(b[4],x.font,L.qW-30).forEach(function(z,k){x.fillText(z,M+26,hy+22+L.hintF*1.3*(k+1))});x.restore()}
+  });
+ });
+
+ // ---------- Schluss ----------
+ var oe=Math.min(pr(t,16.0,.3),1-pr(t,D-.4,.4));
+ if(oe>0){mitA(oe,function(){
+  var f1='800 '+(P?76:96)+'px BG',f2='400 condensed '+(P?84:104)+'px BG';
+  var Y=P?L.qY-10:L.qY+60;
+  satz('Ein konkreter Satz',M,Y,f1,C.ink,16.05,t);
+  satz('wirkt mehr als drei allgemeine.',M,Y+(P?86:108),f2,C.ink,16.35,t,(P?86:104),L.qW);
+  if(!P)satz('Das ist deine Vorstellung in vier Sätzen.',M,Y+330,'600 36px FT',C.muted,16.9,t,46,L.qW)})}
+
+ // ---------- 30-Sekunden-Balken ----------
+ var ob=Math.min(pr(t,2.6,.3),1-pr(t,D-.4,.4));
+ if(ob>0){x.save();x.globalAlpha=ob;
+  var bx=M,bw=W-2*M,by=L.barY,bh=18;
+  x.font='700 '+L.fs+'px FT';x.fillStyle=C.muted;x.textBaseline='alphabetic';x.fillText('So lange sprichst du',bx,by-18);
+  x.textAlign='right';var fertig=t>=16.0;x.fillStyle=fertig?C.ink:C.muted;x.fillText(fertig?'≈ 30 Sekunden':'≈ '+Math.round(cl((t-2.8)/(16.0-2.8),0,1)*30)+' Sekunden',bx+bw,by-18);x.textAlign='left';
+  rr(bx,by,bw,bh,9);x.fillStyle=C.paper2;x.fill();
+  var sg=bw/4;
+  B.forEach(function(b,i){var u=eio(pr(t,b[0]+.15,b[1]-b[0]-.3));if(u<=0)return;rr(bx+i*sg+(i?3:0),by,(sg-(i?3:0)-(i<3?3:0))*u,bh,9);x.fillStyle=t>=b[1]||fertig?C.ink:C.job;x.fill()});
+  if(fertig){var hs=step(t-16.1,18,.6);x.beginPath();x.arc(bx+bw-26,by+bh/2,26*cl(hs,0,1.2),0,7);x.fillStyle=C.job;x.fill();if(hs>.4)haken(bx+bw-26,by+bh/2,30,C.jobInk)}
+  x.restore()}
+};
+function fit(){layout();var s=Math.min(innerWidth/L.w,innerHeight/L.h);cv.style.transform='translate('+((innerWidth-L.w*s)/2)+'px,'+((innerHeight-L.h*s)/2)+'px) scale('+s+')'}
+var stand=0;
+addEventListener('resize',function(){fit();if(window.__render||stand)seek(stand||0)});
+function los(){if(window.__render)return;if(matchMedia('(prefers-reduced-motion: reduce)').matches){stand=18.0;seek(stand);return}
+ var __st=0,__l=null;(function f(n){if(window.__wsNeu){window.__wsNeu=0;__st=0}if(window.__wsSicht&&!document.hidden&&__l!==null)__st+=Math.min(.1,(n-__l)/1000);__l=n;seek(__st);requestAnimationFrame(f)})(performance.now())}
+Promise.all([document.fonts.load('800 40px BG'),document.fonts.load('400 40px BG'),document.fonts.load('600 40px FT'),document.fonts.load('700 40px FT')]).then(function(){fit();seek(0);los()});
+window.DAUER=D;
+})();
+</script>
+</body>
+</html>

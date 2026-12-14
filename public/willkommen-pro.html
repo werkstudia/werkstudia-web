@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="96x96" href="favicon-96.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <meta name="theme-color" content="#0C1A2C">
+    <title>Willkommen bei Werkstudia Pro</title>
+    <link rel="preload" href="/schrift/bricolage.woff" as="font" type="font/woff" crossorigin>
+    <link rel="preload" href="/schrift/figtree.woff" as="font" type="font/woff" crossorigin>
+    <link rel="stylesheet" href="/design-willkommen-pro.css">
+    <!--  02.11.2026: neu im Wochenplan-Aussehen. Ablauf: Woche baut sich auf →
+          Pro schaltet Spalte für Spalte frei → die Woche fliegt in die Pro-Karte →
+          Willkommen. Ablauf und Klang in design-willkommen-pro.js.
+          Alte Fassung: intern/sicherung/2026-11-02-willkommen-pro/  -->
+</head>
+
+<body>
+
+    <div class="wp-buehne" aria-hidden="true">
+        <div class="wp-raster"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="wp-schein"></div>
+        <div class="wp-blitz"></div>
+        <div class="wp-rand"></div>
+    </div>
+
+    <!-- Große Woche, Spalten-Wort und Lichtstreifen: baut das Skript. -->
+    <div class="wp-gw" id="wp-gw" aria-hidden="true"></div>
+    <div class="wp-tage" id="wp-tage" aria-hidden="true"></div>
+    <div class="wp-scan" id="wp-scan" aria-hidden="true"></div>
+    <div class="wp-wort" id="wp-wort" aria-hidden="true"></div>
+    <div class="wp-funken" id="wp-funken" aria-hidden="true"></div>
+
+    <button class="wp-ton" id="wp-ton" type="button" aria-label="Ton ausschalten" title="Ton aus">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 9.4h3.3L12 5.5v13L7.3 14.6H4z"/>
+            <path class="welle" d="M15.4 9.3a4 4 0 0 1 0 5.4"/>
+            <path class="welle" d="M17.9 6.9a7.5 7.5 0 0 1 0 10.2"/>
+            <path class="aus-strich" d="M15.8 9.6l5 4.8M20.8 9.6l-5 4.8"/>
+        </svg>
+    </button>
+    <!--  03.11.2026: erster Moment. Ohne Tippen gibt kein Browser Ton frei –
+          der Tipp auf „Pro freischalten“ startet Sequenz und Klang.  -->
+    <div class="wp-tor" id="wp-tor">
+        <p class="wp-tor-kicker" data-tor>Kauf abgeschlossen</p>
+        <p class="wp-tor-satz" data-tor>Dein Pro ist bereit.</p>
+        <button class="wp-tor-knopf" id="wp-tor-knopf" type="button" data-tor>
+            <span class="wp-tor-ring" aria-hidden="true"></span>
+            <span class="wp-tor-ring" aria-hidden="true"></span>
+            <span class="wp-tor-wort">Pro freischalten</span>
+        </button>
+        <p class="wp-tor-hinweis" data-tor>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.4h3.3L12 5.5v13L7.3 14.6H4z"/><path d="M15.4 9.3a4 4 0 0 1 0 5.4"/><path d="M17.9 6.9a7.5 7.5 0 0 1 0 10.2"/></svg>
+            <span class="wp-tor-ton">mit Ton</span>
+        </p>
+    </div>
+
+    <main class="wp-mitte">
+
+        <div class="wp-karte-platz">
+            <span class="wp-ring" id="wp-ring" aria-hidden="true"></span>
+            <div class="wp-karte" id="wp-karte" role="img" aria-label="Deine Pro-Karte">
+                <span class="wp-glanz" id="wp-glanz" aria-hidden="true"></span>
+                <div class="wp-karte-oben" aria-hidden="true">
+                    <img class="wp-karte-logo" src="/logo.png" alt="">
+                    <span class="wp-karte-pro">Pro</span>
+                </div>
+                <div class="wp-karte-woche" id="wp-kw" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                <div class="wp-karte-unten" aria-hidden="true">
+                    <p class="wp-karte-name" id="wp-name"></p>
+                    <div class="wp-karte-zeile" id="wp-zeile">
+                        <span><small id="wp-seit-was">Werkstudia Pro</small><b id="wp-seit">Pro seit …</b></span>
+                        <span><small>Zugang</small><b id="wp-art">Abo</b></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="wp-text">
+            <p class="wp-kicker" id="wp-kicker">Dein Zugang ist freigeschaltet</p>
+            <h1 class="wp-h1">
+                <span class="wp-z1" data-worte>Willkommen bei Pro.</span>
+                <span class="wp-z2" data-worte>Ab jetzt bist du vorne dran.</span>
+            </h1>
+            <p class="wp-unter" id="wp-unter">Werkstudia meldet sich, sobald eine passende Stelle auftaucht,
+            erinnert dich ans Nachfassen und gleicht jede Anzeige mit deinem Lebenslauf ab.</p>
+            <a class="wp-weiter" href="/app" id="wp-weiter">
+                <span class="wp-weiter-fuell" id="wp-fuell" aria-hidden="true"></span>
+                <span>Zur Übersicht</span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <p class="wp-fuss" id="wp-fuss">Deine Rechnung kommt per E-Mail. Du wirst gleich weitergeleitet.</p>
+        </div>
+
+    </main>
+
+    <script src="config.js"></script>
+    <script src="zaehler.js"></script>
+    <script src="/design-willkommen-pro.js"></script>
+
+</body>
+
+</html>

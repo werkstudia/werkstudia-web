@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Werkstudia – der Film</title>
+    <meta name="description" content="Werkstudia in einer Minute: Werkstudentenjobs, die in deine Woche passen.">
+    <meta name="robots" content="noindex">
+    <meta name="theme-color" content="#07090D">
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="96x96" href="favicon-96.png">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="preload" href="/schrift/bricolage.woff" as="font" type="font/woff" crossorigin>
+    <link rel="preload" href="/schrift/figtree.woff" as="font" type="font/woff" crossorigin>
+    <link rel="stylesheet" href="film.css">
+</head>
+<body>
+<!-- Website-Film, Fassung 12 (Neubau 14.12.2026 nach Jans Referenzvideo): eigene Bühne, alles aus der Abspielzeit T berechnet. -->
+
+<a class="k-zurueck" id="k-zurueck" href="/" aria-label="Zurück"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
+<div class="k-bedien" id="k-bedien" hidden>
+    <button type="button" class="k-knopf" id="k-pause" aria-label="Pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="k-i-pause" d="M8 5.5v13M16 5.5v13"/><path class="k-i-play" d="M8 5.5v13l11-6.5z"/></svg></button>
+    <button type="button" class="k-knopf" id="k-ton" aria-label="Ton aus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="k-i-welle" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/><path class="k-i-aus" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
+</div>
+
+<div class="k-rahmen" id="k-rahmen">
+<canvas class="k-seide" id="k-seide" aria-hidden="true"></canvas>
+<div class="k-buehne" id="k-buehne" aria-hidden="true">
+
+    <!-- 1 Woche -->
+    <div class="m k-glas k-woche" id="woche">
+        <div class="k-kopf"><b>Deine Woche</b><span>Vorlesungszeit · Wintersemester</span></div>
+        <div class="k-woche-raster" id="woche-raster">
+            <div class="k-uhr"><span>8</span><span>10</span><span>12</span><span>14</span><span>16</span><span>18</span></div>
+        </div>
+    </div>
+
+    <!-- 2 Anzeigen-Flut -->
+    <div class="m k-glas k-suchfeld" id="flut-feld"><i class="k-lupe"></i><span>Werkstudent</span><em id="flut-zahl">0 Anzeigen</em></div>
+    <div class="k-flut" id="flut"></div>
+    <div class="m k-glas k-anzeige-gross" id="flut-fokus">
+        <div class="k-fenster-leiste"><i></i><i></i><i></i><span>stellenportal · Anzeige</span></div>
+        <h3>Werkstudent Controlling (m/w/d)</h3>
+        <p class="k-firma">Beispiel Handels AG · Köln</p>
+        <div class="k-zeilen">
+            <p data-z="0"><span>Arbeitszeit:</span> flexibel nach Absprache <em class="k-frage">Stunden?</em></p>
+            <p data-z="1"><span>Vergütung:</span> attraktiv <em class="k-frage">Lohn?</em></p>
+            <p data-z="2"><span>Wir bieten:</span> ein dynamisches Team <em class="k-frage">Prüfungsphase?</em></p>
+        </div>
+        <div class="k-text-grau"><i></i><i></i><i></i></div>
+    </div>
+
+    <!-- 3 Mails -->
+    <div class="m k-glas k-mail" id="mail">
+        <div class="k-fenster-leiste"><i></i><i></i><i></i><span>Neue Nachricht</span></div>
+        <p class="k-mail-zeile"><span>An</span>bewerbung@beispiel-handels.ag</p>
+        <p class="k-mail-zeile"><span>Betreff</span>Frage zu den Arbeitszeiten</p>
+        <p class="k-mail-text" id="mail-text"></p>
+        <div class="k-mail-fuss"><b class="k-senden" id="mail-senden">Senden</b></div>
+    </div>
+    <div class="m k-glas k-postfach" id="postfach">
+        <div class="k-kopf"><b>Posteingang</b><span id="postfach-tag">Tag 1</span></div>
+        <p class="k-leer">Keine neuen Nachrichten</p>
+    </div>
+    <div class="k-stapel" id="stapel"></div>
+
+    <!-- 4 Wende -->
+    <img class="m k-logo" id="logo" src="logo.png" alt="" width="1056" height="374">
+    <p class="m k-unterzeile" id="unterzeile">Werkstudentenjobs · ganz Deutschland</p>
+
+    <!-- 5 Suche -->
+    <div class="m k-glas k-zeile" id="zeile">
+        <span class="k-chip k-chip-marke" id="chip-marke">Werkstudia</span>
+        <span class="k-chip" id="chip-1"><small>Studium</small>Wirtschaftsinformatik</span>
+        <span class="k-chip" id="chip-2"><small>Ort</small>Köln</span>
+        <span class="k-chip" id="chip-3"><small>Stunden</small>bis 16 h/Woche</span>
+        <span class="k-tippen" id="zeile-tippen"></span>
+        <b class="k-senden-rund" id="zeile-knopf"><svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></b>
+    </div>
+    <div class="m k-status" id="status"><p class="k-schimmer" id="status-arbeit"></p><p class="k-fertig" id="status-fertig"><i class="k-haken"></i><span id="status-fertig-text"></span></p><p class="k-zweig" id="status-zweig"></p></div>
+    <div class="m k-taste" id="taste"><span id="taste-text">Suchen</span><b>↵</b></div>
+    <div class="m k-glas k-treffer" id="treffer-1"></div>
+    <div class="m k-glas k-treffer" id="treffer-2"></div>
+    <div class="m k-glas k-treffer" id="treffer-3"></div>
+
+    <!-- 6 Anzeige auf einen Blick -->
+    <div class="m k-glas k-blick" id="blick">
+        <div class="k-fenster-leiste"><i></i><i></i><i></i><span>Werkstudia · Anzeige</span></div>
+        <div class="k-blick-innen">
+            <div class="k-blick-text" id="blick-text">
+                <h3>Werkstudent Datenanalyse (m/w/d)</h3>
+                <p class="k-firma">Beispiel Logistik GmbH · Köln</p>
+                <p>Du unterstützt unser Team bei Auswertungen und Berichten. <mark data-k="0">16 Stunden pro Woche</mark>, Arbeitszeit frei einteilbar.</p>
+                <p>Vergütung: <mark data-k="1">15 € pro Stunde</mark>. Start <mark data-k="2">ab 1. März</mark>.</p>
+                <p>Büro in Köln-Deutz, <mark data-k="3">zwei Tage Homeoffice</mark>. Studium in Informatik, Wirtschaft oder ähnlich.</p>
+                <i class="k-lesen" id="blick-lesen"></i>
+            </div>
+            <div class="k-kacheln">
+                <div class="k-kachel" data-k="0"><small>Stunden</small><b>16 h/Woche</b></div>
+                <div class="k-kachel" data-k="1"><small>Lohn</small><b>15 €/Std.</b></div>
+                <div class="k-kachel" data-k="2"><small>Start</small><b>1. März</b></div>
+                <div class="k-kachel" data-k="3"><small>Arbeitsort</small><b>Köln · 2 Tage Homeoffice</b></div>
+                <div class="k-kachel k-fehlt" data-k="4"><small>Prüfungsphase</small><b>steht nicht drin</b></div>
+                <div class="k-kachel k-fehlt" data-k="5"><small>Befristung</small><b>steht nicht drin</b></div>
+            </div>
+        </div>
+        <div class="k-blick-status" id="blick-status"><p class="k-schimmer">Liest die Anzeige …</p><p class="k-fertig"><i class="k-haken"></i>Gelesen · 4 von 6 Punkten</p></div>
+    </div>
+    <div class="m k-glas k-nachricht" id="nachricht"><small>Deine Frage an Beispiel Logistik GmbH</small><p>Kann ich in der Prüfungsphase weniger Stunden arbeiten?</p></div>
+    <div class="k-flieger" id="flieger"></div>
+
+    <!-- 7 Schreibtisch (Totale) und Bewerbungen -->
+    <div class="m k-raum" id="raum">
+        <div class="k-fensterwand"><div class="k-stadt" id="stadt"></div></div>
+        <div class="k-tisch"></div>
+        <div class="k-lampe"></div>
+        <div class="k-monitor" id="monitor">
+            <div class="k-schirm" id="schirm">
+                <div class="k-app-kopf"><b>Bewerbungen</b><span>4 Stellen</span></div>
+                <div class="k-app-liste" id="liste">
+                    <div class="k-app-zeile" id="zeile-neu"><div><b>Werkstudent Datenanalyse</b><small>Beispiel Logistik GmbH · Köln</small></div><span class="k-st" id="st-neu">Gemerkt</span><span class="k-naechster" id="nx-neu">Nachfassen am 21.02.</span></div>
+                    <div class="k-app-zeile"><div><b>Werkstudent Controlling</b><small>Beispiel Handels AG · Köln</small></div><span class="k-st k-st-b">Beworben</span><span class="k-naechster">Antwort abwarten</span></div>
+                    <div class="k-app-zeile"><div><b>Werkstudent Marketing</b><small>Beispiel Medien GmbH · Köln</small></div><span class="k-st k-st-g">Gespräch</span><span class="k-naechster">Gespräch am 12.02.</span></div>
+                    <div class="k-app-zeile"><div><b>Werkstudent IT-Support</b><small>Beispiel Kliniken · Bonn</small></div><span class="k-st">Gemerkt</span><span class="k-naechster">Bewerbung schreiben</span></div>
+                </div>
+                <div class="k-dialog" id="dialog">
+                    <p><b>Als beworben eintragen?</b>Werkstudent Datenanalyse · Beispiel Logistik GmbH</p>
+                    <div><span class="k-d-nein">Abbrechen</span><span class="k-d-ja" id="dialog-ja">Eintragen</span></div>
+                </div>
+            </div>
+            <div class="k-fuss"></div>
+        </div>
+    </div>
+
+    <!-- 8 Satz -->
+    <p class="m k-satz" id="satz"><span id="satz-1">Du suchst.</span><span id="satz-2">Werkstudia macht den Rest.</span></p>
+
+    <!-- 9 Ticket und Knopf -->
+    <div class="m k-ticket" id="ticket">
+        <div class="k-flip"><span class="k-kachel-f"><b class="k-alt">01</b><b class="k-neu">25</b></span><span class="k-kachel-f"><b class="k-alt">FEB</b><b class="k-neu">JAN</b></span></div>
+        <div class="k-ticket-text">
+            <p class="k-alt">Start für alle<small>1. Februar 2027</small></p>
+            <p class="k-neu">Dein Einlass über die Warteliste<small>25. Januar 2027 · eine Woche früher</small></p>
+            <span class="k-gratis" id="gratis">kostenlos</span>
+        </div>
+    </div>
+
+    <!-- Bauteile für alle Szenen -->
+    <div class="m k-glas k-meldung" id="meldung"><i class="k-haken"></i><span id="meldung-text"></span></div>
+    <div class="k-zeiger" id="zeiger"><i></i><svg viewBox="0 0 24 24"><path d="M5 3.2v15.6l4.3-4.1 2.7 6.1 2.6-1.1-2.7-6h6z"/></svg></div>
+</div>
+<div class="k-blitz" id="k-blitz" aria-hidden="true"></div>
+
+<!-- Oberste Ebene: Start, Schluss-Knöpfe, Untertitel (bedienbar) -->
+<div class="k-oben" id="k-oben">
+    <section class="k-start" id="k-start" aria-label="Start">
+        <img class="k-start-logo" src="logo.png" alt="Werkstudia" width="1056" height="374">
+        <h1 class="k-start-titel">Werkstudentenjobs, die in deine Woche passen.</h1>
+        <button type="button" class="k-taste-knopf" id="k-play"><span>Abspielen</span><b aria-hidden="true">↵</b></button>
+        <p class="k-start-hinweis" id="k-start-hinweis">Etwa eine Minute · mit Ton</p>
+    </section>
+    <div class="k-ende" id="k-ende">
+        <a class="k-taste-knopf k-cta" id="k-cta" href="/warteliste?von=film"><span>Auf die Warteliste</span><b aria-hidden="true">↵</b></a>
+        <button type="button" class="k-nochmal" id="k-nochmal">Nochmal ansehen</button>
+    </div>
+    <p class="k-ut" id="k-ut" aria-hidden="true"></p>
+    <p class="k-pausiert" id="k-pausiert" hidden>Pausiert · tippen zum Weiterspielen</p>
+</div>
+</div>
+
+<section class="k-nur-leser" aria-label="Textfassung des Films"><h2>Textfassung</h2><p>Stell dir vor: Montag um acht Vorlesung. Dienstag Seminar, Mittwoch Lerngruppe. Und irgendwo dazwischen soll ein Job passen. Du suchst. Hunderte Anzeigen – aber keine sagt dir, ob die Stunden in deine Woche passen, was du verdienst oder ob du in der Prüfungsphase weniger arbeiten kannst. Also schreibst du Mails, wartest, fragst nach. Und verlierst den Überblick. Genau dafür ist Werkstudia da. Du sagst, was du studierst, wo du wohnst und wie viele Stunden du hast. Werkstudia prüft die Stellen gegen deine Woche – und zeigt dir die, die wirklich passen. Jede Anzeige auf einen Blick. Was fehlt, fragst du gezielt nach. Und deine Bewerbungen liegen an einem Ort, mit dem nächsten Schritt. Du suchst. Werkstudia macht den Rest. Start ist am 1. Februar 2027, kostenlos. Trag dich jetzt in die Warteliste ein – dann bist du schon ab dem 25. Januar dabei.</p><p><a href="/warteliste?von=film">Auf die Warteliste</a></p></section>
+<script src="film.js"></script>
+</body>
+</html>

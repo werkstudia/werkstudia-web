@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Legal notice for Werkstudia – provider identification under Section 5 DDG.">
+    <meta name="robots" content="index, follow">
+    <title>Legal notice | Werkstudia</title>
+    <!-- Die eine gueltige Adresse dieser Seite -->
+    <link rel="canonical" href="https://werkstudia.de/legal-notice">
+    <link rel="alternate" hreflang="de" href="https://werkstudia.de/impressum">
+    <link rel="alternate" hreflang="en" href="https://werkstudia.de/legal-notice">
+    <link rel="alternate" hreflang="x-default" href="https://werkstudia.de/impressum">
+    <!-- Wie der Link in WhatsApp, Instagram, LinkedIn und Co. aussieht -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Werkstudia">
+    <meta property="og:locale" content="en_GB">
+    <meta property="og:title" content="Legal notice | Werkstudia">
+    <meta property="og:description" content="Legal notice for Werkstudia – provider identification under Section 5 DDG.">
+    <meta property="og:url" content="https://werkstudia.de/legal-notice">
+    <meta property="og:image" content="https://werkstudia.de/og.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:alt" content="Werkstudia – Werkstudentenstellen, die wirklich zu dir passen">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Legal notice | Werkstudia">
+    <meta name="twitter:description" content="Legal notice for Werkstudia – provider identification under Section 5 DDG.">
+    <meta name="twitter:image" content="https://werkstudia.de/og.jpg">
+
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="96x96" href="favicon-96.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="manifest" href="site.webmanifest">
+    <meta name="theme-color" content="#0C1A2C" data-vorher="#031b26">
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Seiten-spezifische Optik für Rechtstexte -->
+    <style>
+        .legal-body { background: #f4f8f9; }
+        .legal-body .site-header .logo { width: min(280px, 56vw); height: auto; }
+        .legal-body .sticky-header .logo { width: min(220px, 48vw); }
+        .legal-body .side-menu nav a[aria-current="page"] { color: #43e6a8; }
+
+        .legal-page { color: #06151d; overflow: hidden; }
+
+        /*  Der Kopfbereich benutzt dieselbe Bildsprache wie die
+            Hauptseiten: gleicher Verlauf, die beiden weichen
+            Lichtkreise links und rechts unten, und der Kicker als
+            Pille mit leuchtendem Punkt. Vorher fehlten die Kreise
+            und der Kicker war nackter Text - dadurch wirkte der
+            Kopf flach und wie von einer anderen Seite.  */
+        .legal-hero {
+            position: relative;
+            isolation: isolate;
+            overflow: hidden;
+            display: grid;
+            /*  Ohne diese Zeile darf die Spalte im Raster nicht
+                schmaler werden als der laengste Textbrocken. Auf
+                schmalen Handys wuchs der Block dadurch ueber den
+                Bildschirm hinaus und der Kopf schnitt ihn ab.  */
+            grid-template-columns: minmax(0, 1fr);
+            /*  Oben verankert statt mittig: So bleibt der Abstand zwischen
+                Logo und Ueberschrift bei jeder Fenstergroesse gleich. Bei
+                mittiger Ausrichtung wuchs er auf hohen Bildschirmen mit
+                und der Block sackte unter die Mitte.  */
+            justify-items: center;
+            align-items: start;
+            /*  Der Kopf fuellt den Bildschirm ganz aus. Bei 90vh blitzte
+                am unteren Rand schon die helle Flaeche durch.  */
+            min-height: 100vh;
+            min-height: 100svh;
+            background:
+                radial-gradient(circle at 50% -10%, rgba(57,230,190,.28), transparent 32%),
+                radial-gradient(circle at 14% 88%, rgba(25,211,232,.17), transparent 25%),
+                linear-gradient(145deg, #092d3b 0%, #031b26 58%, #02141d 100%);
+            padding: clamp(160px, 24vh, 300px) 0 clamp(60px, 8vw, 100px);
+            text-align: center;
+            color: #fff;
+        }
+
+        .legal-hero::before,
+        .legal-hero::after {
+            position: absolute;
+            z-index: -1;
+            width: 420px;
+            height: 420px;
+            content: "";
+            border-radius: 50%;
+            filter: blur(22px);
+            opacity: .46;
+        }
+
+        .legal-hero::before { top: 23%; left: -190px; background: rgba(25, 211, 232, .18); }
+        .legal-hero::after { right: -190px; bottom: -185px; background: rgba(67, 230, 168, .18); }
+        .legal-shell { width: min(930px, calc(100% - 48px)); margin: 0 auto; }
+        .legal-kicker {
+            display: inline-flex; align-items: center; gap: 9px;
+            margin: 0 0 26px; padding: 9px 15px;
+            border: 1px solid rgba(219, 255, 249, .25); border-radius: 999px;
+            background: rgba(255, 255, 255, .08);
+            color: #d9fff5; font-size: .84rem; font-weight: 700;
+            letter-spacing: .11em; text-transform: uppercase;
+        }
+
+        .legal-kicker::before {
+            width: 8px; height: 8px; content: ""; border-radius: 50%;
+            background: #43e6a8; box-shadow: 0 0 16px #43e6a8;
+        }
+        /*  Gleiche Schriftgroesse, gleicher Zeilenfall und der gleiche
+            mintgruene zweite Teil wie im Kopf der Startseite.  */
+        .legal-hero h1 {
+            max-width: 890px; margin: 0 auto;
+            font-size: clamp(2.9rem, 6.6vw, 5.8rem); font-weight: 750;
+            letter-spacing: -.065em; line-height: .99;
+            overflow-wrap: break-word; hyphens: auto;
+        }
+
+        .legal-hero h1 span { display: block; margin-top: .11em; color: #a5f6e0; }
+        /*  Gemessen am 09.09.2026: Diese Regel galt auch fuer die
+            Kicker-Pille - sie ist ja ebenfalls ein <p> im Kopf und
+            .legal-hero p sticht .legal-kicker aus. Ergebnis: der
+            Abstand zur Ueberschrift fiel von 26 px auf 0, und die
+            Pille wuchs von 35 px auf 53 px Hoehe. Deshalb sind die
+            beiden Kicker hier ausgenommen.  */
+        .legal-hero p:not(.legal-kicker):not(.ws-kicker) {
+            margin: 30px auto 0; max-width: 660px; color: #c7e4ea;
+            font-size: clamp(1.05rem, 2vw, 1.3rem); line-height: 1.6;
+        }
+
+        .legal-content { padding: clamp(52px, 7vw, 88px) 0 clamp(70px, 9vw, 120px); }
+
+        .legal-card {
+            background: #fff; border: 1px solid rgba(4,48,61,.1);
+            border-radius: 28px; padding: clamp(28px, 4.5vw, 52px);
+            box-shadow: 0 26px 60px -40px rgba(4,48,61,.5);
+        }
+        .legal-card + .legal-card { margin-top: 22px; }
+
+        .legal-card h2 {
+            font-size: clamp(1.35rem, 2.6vw, 1.75rem); font-weight: 750;
+            letter-spacing: -.03em; line-height: 1.2; margin: 0 0 16px; color: #06151d;
+        }
+        .legal-card h3 {
+            font-size: 1.02rem; font-weight: 750; letter-spacing: -.012em;
+            margin: 26px 0 8px; color: #06151d;
+        }
+        .legal-card > h3:first-child { margin-top: 0; }
+        .legal-card p, .legal-card li {
+            color: #526c75; font-size: .99rem; line-height: 1.68; margin: 0;
+        }
+        .legal-card p + p { margin-top: 12px; }
+        .legal-card ul { margin: 12px 0 0; padding-left: 1.25em; }
+        .legal-card li { margin-bottom: 8px; }
+        .legal-card li::marker { color: #0b6f7f; }
+        .legal-card a { color: #0b6f7f; font-weight: 600; }
+        .legal-card strong { color: #06151d; font-weight: 700; }
+
+        .legal-address {
+            background: #f4f8f9; border: 1px solid rgba(4,48,61,.1);
+            border-radius: 18px; padding: 22px 26px; margin-top: 6px;
+        }
+        .legal-address p { color: #06151d; font-weight: 600; }
+
+        .legal-note {
+            border-left: 4px solid #19d3e8; background: rgba(25,211,232,.08);
+            border-radius: 0 16px 16px 0; padding: 18px 24px; margin-top: 20px;
+        }
+        .legal-note p { color: #06151d; }
+
+        .legal-toc {
+            display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px;
+        }
+        .legal-toc a {
+            display: inline-block; padding: 9px 16px; border-radius: 999px;
+            background: #f4f8f9; border: 1px solid rgba(4,48,61,.1);
+            font-size: .86rem; font-weight: 700; color: #0b6f7f; text-decoration: none;
+            transition: transform .25s ease, background .25s ease;
+        }
+        .legal-toc a:hover { transform: translateY(-2px); background: #eaf3f5; }
+
+        .legal-meta {
+            margin-top: 26px; text-align: center;
+            font-size: .86rem; color: #526c75;
+        }
+
+        @media (max-width: 800px) {
+            .legal-shell { width: min(100% - 36px, 820px); }
+            .legal-hero { padding-top: clamp(130px, 26vw, 180px); }
+        }
+        @media (max-width: 520px) {
+            .legal-card { border-radius: 22px; }
+        }
+
+        /*  Lange zusammengesetzte Woerter wie "Werkstudentenvertrag"
+            passen bei 360 Pixeln nicht in eine Zeile. Wo der Browser
+            keine deutsche Silbentrennung mitbringt, bricht er sie
+            mitten im Wort um. Auf schmalen Geraeten faellt die
+            Ueberschrift deshalb eine Stufe kleiner aus - dann passt
+            das laengste Wort wieder in eine Zeile.  */
+        @media (max-width: 420px) {
+            .legal-hero h1 { font-size: clamp(2.05rem, 8.6vw, 2.75rem); }
+        }
+    </style>
+    <!-- design: Anfang -->
+    <link rel="preload" href="/schrift/bricolage.woff" as="font" type="font/woff" crossorigin>
+    <link rel="preload" href="/schrift/figtree.woff" as="font" type="font/woff" crossorigin>
+    <link rel="stylesheet" href="/design.css">
+    <!-- design: Ende -->
+</head>
+
+<body class="legal-body ws-body" id="top">
+
+    <!-- HEADER -->
+    <header class="site-header">
+        <div class="ws-sprache" role="group" aria-label="Sprache / Language">
+            <a class="ws-sprache-wahl" href="/impressum" hreflang="de" lang="de">DE</a>
+            <a class="ws-sprache-wahl ist-an" href="/legal-notice" hreflang="en" lang="en">EN</a>
+        </div>
+        <a href="/" class="logo-link" aria-label="To the home page">
+            <img class="logo" src="logo.png" alt="Werkstudia logo">
+        </a>
+        <button class="menu-button" type="button" aria-label="Open menu">
+            <span></span><span></span><span></span>
+        </button>
+    </header>
+
+    <!-- STICKY HEADER -->
+    <header class="sticky-header">
+        <div class="ws-sprache" role="group" aria-label="Sprache / Language">
+            <a class="ws-sprache-wahl" href="/impressum" hreflang="de" lang="de">DE</a>
+            <a class="ws-sprache-wahl ist-an" href="/legal-notice" hreflang="en" lang="en">EN</a>
+        </div>
+        <a href="/" class="logo-link" aria-label="To the home page">
+            <img class="logo" src="logo.png" alt="Werkstudia logo">
+        </a>
+        <button class="menu-button" type="button" aria-label="Open menu">
+            <span></span><span></span><span></span>
+        </button>
+    </header>
+
+    <!-- SIDE MENU -->
+    <aside class="side-menu" aria-label="Site navigation">
+        <div class="menu-header">
+            <a class="menu-logo" href="/" aria-label="To the home page"><img src="logo.png" alt="Werkstudia logo"></a>
+            <button class="menu-close" type="button" aria-label="Close menu">×</button>
+        </div>
+        <nav>
+            <div class="menu-gruppe">
+                <p class="menu-titel">Find</p>
+                <a href="/stellen?ansicht=gast" data-nav="stellen">Jobs</a>
+                <a href="/beruf/" data-nav="berufe">Fields</a>
+            </div>
+            <div class="menu-gruppe">
+                <p class="menu-titel">Learn</p>
+                <a href="/ratgeber" data-nav="ratgeber">Guides</a>
+                <a href="/faq" data-nav="faq">FAQ</a>
+                <a href="/neuigkeiten" data-nav="neuigkeiten" data-neu="2026-11-30">News</a>
+            </div>
+            <div class="menu-gruppe">
+                <p class="menu-titel">Werkstudia</p>
+                <a href="/handy" data-nav="handy">App on your phone</a>
+                <a href="/studenten" data-nav="studenten">For students</a>
+                <a href="/preise" data-nav="preise">Pricing</a>
+                <a href="/unternehmen" data-nav="unternehmen">For employers</a>
+                <a href="/kontakt" data-nav="kontakt">Contact</a>
+            </div>
+            <a href="/login" data-nav="login">Sign in</a>
+        </nav>
+        <div class="menu-footer">
+            <a class="ws-btn ws-btn-primary" href="/warteliste" data-start="vorher">Join the waiting list</a>
+            <a class="ws-btn ws-btn-primary" href="/login?zugang=neu" data-start="offen" hidden>Create your account</a>
+            <p class="menu-meta">
+                <a href="/impressum">Legal notice</a> · <a href="/privacy">Privacy</a>
+                · <a href="/terms">Terms</a> · <a href="/withdrawal">Right of withdrawal</a>
+                · <a href="/kuendigen">Cancel a contract here</a>
+                · <a href="/withdraw">Withdraw from a contract</a>
+                <span data-start="vorher">Free. Launching on 1 February 2027.</span>
+                <span data-start="offen" hidden>Free. Set up in two minutes.</span>
+            </p>
+        </div>
+    </aside>
+
+    <div class="menu-overlay"></div>
+
+    <main class="legal-page">
+
+        <section class="legal-hero">
+            <div class="legal-shell">
+                <p class="ws-kicker">Legal</p>
+                <h1>Legal notice</h1>
+                <p>Information pursuant to Section 5 of the German Digital Services Act (DDG) and Section 18 of the German Interstate Media Treaty (MStV).</p>
+            </div>
+        </section>
+
+        <!-- Die deutsche Fassung ist die verbindliche. Das muss oben stehen,
+             nicht im Kleingedruckten. -->
+        <div class="ws-shell">
+            <p class="ws-uebersetzungshinweis">
+                This is an English translation provided for your convenience.
+                The legally binding version is the German one:
+                <a href="/impressum" hreflang="de" lang="de">Impressum</a>.
+            </p>
+        </div>
+
+
+        <section class="legal-content">
+            <div class="legal-shell">
+
+                <div class="legal-card ws-reveal">
+                    <h2>Service provider</h2>
+                    <div class="legal-address">
+                        <p>
+                            [Name des Betreibers]<br>
+                            Werkstudia<br>
+                            [Straße]<br>
+                            [PLZ Ort]<br>
+                            Germany
+                        </p>
+                    </div>
+                    <p style="margin-top:16px;">Werkstudia is run by [Name des Betreibers] as a sole trader. Small business within the meaning of Section 19 of the German VAT Act (UStG); no VAT identification number exists.</p>
+                </div>
+
+                <div class="legal-card ws-reveal">
+                    <h2>Contact</h2>
+                    <p>
+                        Email: <a href="mailto:kontakt@werkstudia.de">kontakt@werkstudia.de</a><br>
+                        Phone: <a href="tel:[Telefon]">[Telefon]</a><br>
+                        Website: <a href="https://werkstudia.de">werkstudia.de</a>
+                    </p>
+                    <p>We usually answer emails within two working days. By phone, you can best reach us on working days; otherwise please leave a voicemail and we will call you back.</p>
+                </div>
+
+                <div class="legal-card ws-reveal">
+                    <h2>Responsible for the content</h2>
+                    <p>Responsible for journalistic and editorial content pursuant to Section 18 (2) MStV:</p>
+                    <div class="legal-address">
+                        <p>
+                            [Name des Betreibers]<br>
+                            [Straße]<br>
+                            [PLZ Ort]
+                        </p>
+                    </div>
+                </div>
+
+                <div class="legal-card ws-reveal">
+                    <h2>Dispute resolution</h2>
+                    <h3>Consumer arbitration board</h3>
+                    <p>We are neither willing nor obliged to take part in dispute resolution proceedings before a consumer arbitration board.</p>
+                </div>
+
+                <div class="legal-card ws-reveal">
+                    <h2>Point of contact and reports (Digital Services Act)</h2>
+                    <p>Single point of contact for Member State authorities, the European Commission and the European Board for Digital Services (Art. 11 DSA) and for users (Art. 12 DSA): <a href="mailto:kontakt@werkstudia.de">kontakt@werkstudia.de</a>, in German and English. You can report unlawful content – for example a job ad that breaks the law – to this address (Art. 16 DSA); please include the link to the ad and the reason. We review every report manually and let you know our decision.</p>
+                </div>
+
+                <div class="legal-card ws-reveal">
+                    <h2>Liability for content</h2>
+                    <p>We are responsible for our own content on these pages under general law. For content that companies or other third parties post with us, the rules of the Digital Services Act (Regulation (EU) 2022/2065) apply: we are not obliged to monitor such content generally, and we are only liable for it once we become aware of a specific infringement and fail to act without undue delay.</p>
+                    <p>Obligations to remove or block information under general law remain unaffected. If we become aware of infringements, we will remove the content concerned immediately.</p>
+                </div>
+
+                <div class="legal-card ws-reveal">
+                    <h2>Liability for links</h2>
+                    <p>Our service contains links to external third-party websites over whose content we have no influence. We therefore cannot accept any responsibility for this third-party content. The respective provider or operator of the linked pages is always responsible for their content.</p>
+                    <p>The linked pages were checked for possible legal violations at the time they were linked. No unlawful content was apparent at that time. Permanent monitoring of the content of linked pages is not reasonable without concrete indications of an infringement. If we become aware of infringements, we will remove such links immediately.</p>
+                </div>
+
+                <div class="legal-card ws-reveal">
+                    <h2>Copyright</h2>
+                    <p>The content and works created by the site operator on these pages are subject to German copyright law. Reproduction, adaptation, distribution and any kind of exploitation beyond the limits of copyright law require the written consent of the respective author or creator.</p>
+                    <p>Downloads and copies of this page are permitted for private, non-commercial use only. Where the content on this page was not created by the operator, the copyrights of third parties are respected. Should you nevertheless become aware of a copyright infringement, please let us know. If we become aware of infringements, we will remove such content immediately.</p>
+
+                    <h2>Data sources</h2>
+                    <p>The job ads listed on Werkstudia come from employers’ own career pages, from applicant tracking systems that employers operate themselves to distribute their ads, and from the official job search interface of the German Federal Employment Agency (Bundesagentur für Arbeit). In addition, there are jobs that partner companies send us directly; the respective company is responsible for their content (<a href="/terms#unternehmen">section 13 of the terms of use</a>).</p>
+                    <p>To determine employers’ web addresses we use data from OpenStreetMap. © OpenStreetMap contributors, available under the Open Database License (ODbL).</p>
+                </div>
+
+                <p class="legal-meta">Last updated: November 2026 · <a href="/privacy" style="color:#0b6f7f;font-weight:600;">To the privacy policy</a></p>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-brand"><img src="logo.png" alt="Werkstudia logo"></div>
+            <div class="footer-links">
+                <a href="/ratgeber">Guides</a>
+                <a href="/beruf/">Fields</a>
+                <a href="/stadt/">Cities</a>
+                <a href="/privacy">Privacy</a>
+                <a href="/impressum">Legal notice</a>
+                <a href="/terms">Terms</a>
+                <a href="/withdrawal">Right of withdrawal</a>
+                <a href="/kuendigen">Cancel a contract here</a>
+                <a href="/withdraw">Withdraw from a contract</a>
+                <a href="/kontakt">Contact</a>
+            </div>
+            <div class="footer-copy">© 2026 Werkstudia. All rights reserved.</div>
+        </div>
+    </footer>
+
+<script src="config.js"></script>
+<script src="zaehler.js"></script>
+<script src="start.js"></script>
+<script src="script.js"></script>
+
+<script src="/design.js" defer data-design></script>
+</body>
+</html>

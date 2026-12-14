@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Werkstudentenstellen, gefiltert nach Stunden, Ort und Bereich. Angemeldet sortiert Werkstudia nach deinem Studiengang und deinem Stundenplan.">
+    <meta name="robots" content="index, follow">
+    <title>Werkstudentenstellen | Werkstudia</title>
+    <!-- Die eine gueltige Adresse dieser Seite -->
+    <link rel="canonical" href="https://werkstudia.de/stellen">
+    <!-- Wie der Link in WhatsApp, Instagram, LinkedIn und Co. aussieht -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Werkstudia">
+    <meta property="og:locale" content="de_DE">
+    <meta property="og:title" content="Werkstudentenstellen | Werkstudia">
+    <meta property="og:description" content="Werkstudentenstellen, gefiltert nach Stunden, Ort und Bereich. Angemeldet sortiert Werkstudia nach deinem Studiengang und deinem Stundenplan.">
+    <meta property="og:url" content="https://werkstudia.de/stellen">
+    <meta property="og:image" content="https://werkstudia.de/og.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:alt" content="Werkstudia – Werkstudentenstellen, die wirklich zu dir passen">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Werkstudentenstellen | Werkstudia">
+    <meta name="twitter:description" content="Werkstudentenstellen, gefiltert nach Stunden, Ort und Bereich. Angemeldet sortiert Werkstudia nach deinem Studiengang und deinem Stundenplan.">
+    <meta name="twitter:image" content="https://werkstudia.de/og.jpg">
+
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="96x96" href="favicon-96.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="manifest" href="site.webmanifest">
+    <!-- Damit die installierte App auf dem iPhone im Vollbild startet
+         und oben nicht weiss blitzt. Ohne diese Zeilen sieht die App
+         auf dem Home-Bildschirm aus wie ein Lesezeichen. -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Werkstudia">
+    <meta name="mobile-web-app-capable" content="yes">
+    <!-- STARTBILDER: Ohne diese Zeilen zeigt das iPhone beim Start der
+         installierten App eine weisse Flaeche. Apple nimmt genau das
+         Bild, dessen Groesse exakt passt - fehlt sie, bleibt es weiss.
+         Erzeugt von intern/werkzeuge/startbilder-bauen.py -->
+    <link rel="apple-touch-startup-image" href="/start/start-750x1334.png" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
+    <link rel="apple-touch-startup-image" href="/start/start-1242x2208.png" media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+    <link rel="apple-touch-startup-image" href="/start/start-1125x2436.png" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+    <link rel="apple-touch-startup-image" href="/start/start-828x1792.png" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
+    <link rel="apple-touch-startup-image" href="/start/start-1242x2688.png" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+    <link rel="apple-touch-startup-image" href="/start/start-1170x2532.png" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+    <link rel="apple-touch-startup-image" href="/start/start-1284x2778.png" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+    <link rel="apple-touch-startup-image" href="/start/start-1179x2556.png" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+    <link rel="apple-touch-startup-image" href="/start/start-1290x2796.png" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+    <link rel="apple-touch-startup-image" href="/start/start-1206x2622.png" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+    <link rel="apple-touch-startup-image" href="/start/start-1320x2868.png" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+    <meta name="theme-color" content="#0C1A2C" data-vorher="#031b26">
+    <link rel="stylesheet" href="style.css">
+    <!-- design: Anfang -->
+    <link rel="preload" href="/schrift/bricolage.woff" as="font" type="font/woff" crossorigin>
+    <link rel="preload" href="/schrift/figtree.woff" as="font" type="font/woff" crossorigin>
+    <link rel="stylesheet" href="/design.css">
+    <link rel="stylesheet" href="/design-app.css">
+    <link rel="stylesheet" href="/design-stellen.css">
+    <!-- design: Ende -->
+    <script src="/vorab-app.js"></script>
+</head>
+
+<body class="ws-body ws-body-stellen" id="top" data-seite="stellen">
+
+    <!-- HEADER -->
+    <header class="site-header">
+        <a href="/" class="logo-link" aria-label="Zur Startseite">
+            <img class="logo" src="logo.png" alt="Werkstudia Logo">
+        </a>
+        <button class="menu-button" type="button" aria-label="Menü öffnen">
+            <span></span><span></span><span></span>
+        </button>
+    </header>
+
+    <!-- STICKY HEADER -->
+    <header class="sticky-header">
+        <a href="/" class="logo-link" aria-label="Zur Startseite">
+            <img class="logo" src="logo.png" alt="Werkstudia Logo">
+        </a>
+        <button class="menu-button" type="button" aria-label="Menü öffnen">
+            <span></span><span></span><span></span>
+        </button>
+    </header>
+
+    <!-- SIDE MENU -->
+    <aside class="side-menu" aria-label="Seitennavigation">
+        <div class="menu-header">
+            <a class="menu-logo" href="/" aria-label="Zur Startseite"><img src="logo.png" alt="Werkstudia Logo"></a>
+            <button class="menu-close" type="button" aria-label="Menü schließen">×</button>
+        </div>
+        <nav>
+            <div class="menu-gruppe">
+                <p class="menu-titel">Finden</p>
+                <a href="/stellen?ansicht=gast" data-nav="stellen" aria-current="page">Stellen</a>
+                <a href="/beruf/" data-nav="berufe">Berufe</a>
+            </div>
+            <div class="menu-gruppe">
+                <p class="menu-titel">Wissen</p>
+                <a href="/ratgeber" data-nav="ratgeber">Ratgeber</a>
+                <a href="/faq" data-nav="faq">FAQ</a>
+                <a href="/neuigkeiten" data-nav="neuigkeiten" data-neu="2026-11-30">Neuigkeiten</a>
+            </div>
+            <div class="menu-gruppe">
+                <p class="menu-titel">Werkstudia</p>
+                <a href="/handy" data-nav="handy">App aufs Handy</a>
+                <a href="/studenten" data-nav="studenten">Für Studenten</a>
+                <a href="/preise" data-nav="preise">Preise</a>
+                <a href="/unternehmen" data-nav="unternehmen">Für Unternehmen</a>
+                <a href="/kontakt" data-nav="kontakt">Kontakt</a>
+            </div>
+            <a href="/login" data-nav="login">Anmelden</a>
+        </nav>
+        <div class="menu-footer">
+            <a class="ws-btn ws-btn-primary" href="/warteliste" data-start="vorher">Auf die Warteliste</a>
+            <a class="ws-btn ws-btn-primary" href="/login?zugang=neu" data-start="offen" hidden>Zugang anlegen</a>
+            <p class="menu-meta">
+                <a href="/impressum">Impressum</a> · <a href="/datenschutz">Datenschutz</a>
+                · <a href="/agb">AGB &amp; Nutzung</a> · <a href="/widerruf">Widerruf</a>
+                · <a href="/kuendigen">Verträge hier kündigen</a>
+                · <a href="/widerrufen">Vertrag widerrufen</a>
+                <span data-start="vorher">Kostenlos. Start am 1. Februar 2027.</span>
+                <span data-start="offen" hidden>Kostenlos. In zwei Minuten eingerichtet.</span>
+            </p>
+        </div>
+    </aside>
+
+    <div class="menu-overlay"></div>
+
+    <!-- Menüleiste: gebaut von konto.js, damit sie nur an einer Stelle steht -->
+    <div id="ws-leiste"></div>
+
+    <main class="ws-page">
+
+        <!-- HERO -->
+        <section class="ws-hero ws-hero-compact">
+            <div class="ws-shell ws-hero-content">
+                <p class="ws-kicker">Werkstudentenstellen</p>
+                <h1>Nur Stellen, <span>die du auch machen kannst.</span></h1>
+                <p class="ws-hero-text">
+                    Keine Praktika, keine Vollzeitstellen, keine Abschlussarbeiten dazwischen.
+                    Werkstudentenstellen – mit den Stunden pro Woche gleich sichtbar,
+                    damit du nicht erst die halbe Ausschreibung lesen musst.
+                </p>
+            </div>
+        </section>
+
+        <!-- KOPF FUER ANGEMELDETE -->
+        <section class="ws-app-kopf" data-nur-angemeldet>
+            <div class="ws-shell">
+                <p class="ws-kicker">Stellen</p>
+                <h1>Werkstudenten&shy;stellen, <span>sortiert nach dir.</span></h1>
+                <p id="ws-kopf-lage">Wird geladen …</p>
+            </div>
+        </section>
+
+        <!-- APP-BAND: wird von pwa.js gefuellt, passend zum Geraet.
+             Steht bewusst NACH dem ersten Bildschirm - davor schiebt es
+             auf dem Handy den eigentlichen Einstieg nach unten. Unsichtbar,
+             wenn die Seite als App vom Home-Bildschirm laeuft.
+             Gesetzt von intern/werkzeuge/band-einbauen.py -->
+        <section class="ws-app-band" id="ws-app-band" hidden></section>
+
+        <!-- FILTER -->
+        <div class="ws-filter">
+            <form class="ws-shell ws-filter-inner" id="ws-filter" role="search">
+
+                <label class="ws-trap" for="f-suche">Suchbegriff</label>
+                <input class="ws-input" type="search" id="f-suche" name="suche"
+                       placeholder="Titel oder Arbeitgeber" autocomplete="off" spellcheck="false">
+
+                <label class="ws-trap" for="f-ort">Ort</label>
+                <input class="ws-input" type="text" id="f-ort" name="ort"
+                       placeholder="Ort" autocomplete="address-level2" spellcheck="false">
+
+                <label class="ws-trap" for="f-umkreis">Umkreis</label>
+                <select class="ws-select" id="f-umkreis" name="umkreis">
+                    <option value="">nur dieser Ort</option>
+                    <option value="10">+ 10 km</option>
+                    <option value="25" selected>+ 25 km</option>
+                    <option value="50">+ 50 km</option>
+                    <option value="100">+ 100 km</option>
+                </select>
+
+                <label class="ws-trap" for="f-stunden">Stunden pro Woche</label>
+                <select class="ws-select" id="f-stunden" name="stunden">
+                    <option value="">Stunden: alle</option>
+                    <option value="10">ich habe 10 h</option>
+                    <option value="15">ich habe 15 h</option>
+                    <option value="20">ich habe 20 h</option>
+                </select>
+
+                <label class="ws-trap" for="f-bereich">Bereich</label>
+                <select class="ws-select" id="f-bereich" name="bereich">
+                    <option value="">Bereich: alle</option>
+                </select>
+
+                <button class="ws-filter-reset" type="button" id="ws-reset" hidden>Filter zurücksetzen</button>
+                <button class="ws-filter-reset ws-ort-umschalter" type="button" id="ws-ort-umschalter" hidden></button>
+
+            </form>
+
+            <!-- Die vier Filter, die es sonst nirgends gibt.
+                 Für Free sichtbar, aber verschlossen - verstecken wäre unehrlich. -->
+            <div class="ws-shell ws-profilter" id="ws-profilter" hidden>
+                <div class="ws-profilter-kopf">
+                    <span class="ws-pro-zeichen">Pro</span>
+                    <span class="ws-profilter-titel">Feiner suchen</span>
+                    <span class="ws-profilter-lage" id="ws-profilter-lage"></span>
+                </div>
+                <div class="ws-profilter-reihe">
+                    <label class="ws-profilter-schalter">
+                        <input type="checkbox" id="f-nurstunden">
+                        <span>Nur mit ausdrücklicher Stundenzahl</span>
+                    </label>
+
+                    <label class="ws-profilter-schalter">
+                        <input type="checkbox" id="f-meinfach">
+                        <span id="f-meinfach-text">Passt zu meinem Fach</span>
+                    </label>
+
+                    <label class="ws-profilter-schalter">
+                        <input type="checkbox" id="f-ohnegesehene">
+                        <span>Schon Gesehenes ausblenden</span>
+                    </label>
+
+                    <label class="ws-trap" for="f-neutage">Nur neue Stellen</label>
+                    <select class="ws-select ws-profilter-wahl" id="f-neutage">
+                        <option value="">egal wie alt</option>
+                        <option value="3">neu seit 3 Tagen</option>
+                        <option value="7">neu seit einer Woche</option>
+                        <option value="14">neu seit zwei Wochen</option>
+                    </select>
+                </div>
+                <button class="ws-profilter-sperre" type="button" id="ws-profilter-sperre" hidden>
+                    <span>Mit Pro freischalten</span>
+                </button>
+            </div>
+
+            <!-- Diese Suche merken. Free darf eine speichern, Pro beliebig viele
+                 und bekommt zusätzlich täglich Bescheid, wenn etwas Neues passt. -->
+            <div class="ws-shell ws-suchmerk" id="ws-suchmerk" hidden>
+                <button class="ws-suchmerk-knopf" type="button" id="ws-suchmerk-knopf">
+                    <span class="ws-suchmerk-zeichen" aria-hidden="true">☆</span>
+                    <span>Diese Suche speichern</span>
+                </button>
+                <p class="ws-suchmerk-vor" id="ws-suchmerk-vor"></p>
+
+                <form class="ws-suchmerk-form" id="ws-suchmerk-form" hidden>
+                    <label class="ws-trap" for="ws-suchmerk-name">Name der Suche</label>
+                    <input class="ws-input" type="text" id="ws-suchmerk-name"
+                           maxlength="60" autocomplete="off" spellcheck="false"
+                           placeholder="Name der Suche">
+                    <button class="ws-btn ws-btn-primary" type="submit" id="ws-suchmerk-ok">Speichern</button>
+                    <button class="ws-btn ws-btn-quiet" type="button" id="ws-suchmerk-ab">Abbrechen</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- ERGEBNISSE -->
+        <section class="ws-section-tight">
+            <div class="ws-shell">
+
+                <div class="ws-note" id="ws-hinweis" hidden>
+                    <p id="ws-hinweis-text"></p>
+                    <a class="ws-btn ws-btn-primary" id="ws-hinweis-knopf" href="/login">Anmelden</a>
+                </div>
+
+                <div class="ws-artwahl" id="ws-artwahl" role="group" aria-label="Art der Stelle">
+                    <button class="ws-artknopf" type="button" data-art="werkstudent" aria-pressed="true">Werkstudentenstellen</button>
+                    <button class="ws-artknopf" type="button" data-art="hilfskraft" aria-pressed="false">Studentische Hilfskraft</button>
+                    <button class="ws-hilfe" type="button" id="ws-hilfe-art"
+                            aria-label="Was ist der Unterschied zwischen Werkstudent und studentischer Hilfskraft?">?</button>
+                </div>
+
+                <div class="ws-note" id="ws-arthinweis" hidden>
+                    <p>
+                        <strong>Das hier sind keine Werkstudentenstellen.</strong>
+                        Eine studentische Hilfskraft arbeitet meist an einer Hochschule und
+                        unter anderen Regeln – oft weniger Geld, dafür näher am Studium.
+                    </p>
+                    <button class="ws-btn ws-btn-quiet" type="button" data-hilfe-art>Was heißt das genau?</button>
+                </div>
+
+                <div class="ws-jobs-meta">
+                    <p class="ws-jobs-count" id="ws-anzahl">Stellen werden geladen …</p>
+                    <p class="ws-stunden-hinweis" id="ws-stunden-hinweis" hidden></p>
+                </div>
+
+                <div class="ws-joblist" id="ws-liste" aria-live="polite">
+                    <div class="ws-skel"></div>
+                    <div class="ws-skel"></div>
+                    <div class="ws-skel"></div>
+                </div>
+
+                <div class="ws-more" id="ws-mehr" hidden>
+                    <button class="ws-btn ws-btn-quiet" type="button" id="ws-mehr-knopf">Weitere Stellen laden</button>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ERKLAERFENSTER -->
+    <dialog class="ws-erklaer" id="ws-dialog-art" aria-labelledby="ws-dialog-art-titel">
+        <div class="ws-erklaer-kopf">
+            <div>
+                <p class="ws-eyebrow" style="margin:0">Gut zu wissen</p>
+                <h2 id="ws-dialog-art-titel">Werkstudent oder studentische Hilfskraft?</h2>
+            </div>
+            <button class="ws-erklaer-zu" type="button" data-zu aria-label="Schließen">&times;</button>
+        </div>
+
+        <div class="ws-erklaer-inhalt">
+            <p>
+                Beides sind Jobs neben dem Studium – aber rechtlich sind es zwei verschiedene Dinge.
+                Werkstudia zeigt sie deshalb getrennt, statt sie in einen Topf zu werfen.
+            </p>
+
+            <h3>Werkstudentenstelle</h3>
+            <ul class="ws-erklaer-liste">
+                <li><strong>Meist in Unternehmen</strong>
+                    Von der kleinen Agentur bis zum Konzern. Du arbeitest fachlich mit, oft in
+                    genau dem Bereich, in den du später willst.</li>
+                <li><strong>Das Werkstudentenprivileg</strong>
+                    Solange du eingeschrieben bist und in der Vorlesungszeit höchstens 20 Stunden
+                    pro Woche arbeitest, zahlst du keine Beiträge zur Kranken-, Pflege- und
+                    Arbeitslosenversicherung. Nur die Rentenversicherung bleibt. Unterm Strich
+                    bleibt dir deutlich mehr vom Brutto.</li>
+                <li><strong>In der Regel besser bezahlt</strong>
+                    Weil dein Beitrag im Unternehmen zählt, nicht deine Anwesenheit.</li>
+            </ul>
+
+            <h3>Studentische Hilfskraft</h3>
+            <ul class="ws-erklaer-liste">
+                <li><strong>Meist an Hochschulen</strong>
+                    An einem Lehrstuhl, in der Bibliothek, im Labor. Oft „HiWi“ genannt.</li>
+                <li><strong>Andere Regeln</strong>
+                    Der Vertrag läuft häufig über Landesrecht statt über den normalen
+                    Arbeitsvertrag. Das Werkstudentenprivileg greift hier nicht automatisch –
+                    ob Beiträge fällig werden, hängt vom Einzelfall ab.</li>
+                <li><strong>Meist niedriger bezahlt</strong>
+                    Dafür: nah an deinem Fach, sehr flexibel, und ein Fuß in der Tür, wenn du
+                    über eine Abschlussarbeit oder Promotion nachdenkst.</li>
+            </ul>
+
+            <h3>Was heißt das für dich?</h3>
+            <p>
+                Wenn es dir ums Geld und um Berufserfahrung im Unternehmen geht, ist eine
+                <strong>Werkstudentenstelle</strong> fast immer die bessere Wahl. Wenn du in die
+                Forschung willst oder deine Woche extrem flexibel bleiben muss, kann eine
+                <strong>Hilfskraftstelle</strong> mehr bringen, als das Gehalt vermuten lässt.
+            </p>
+            <p style="color:#4F5D6E;font-size:.9rem">
+                Das ist eine Orientierung, keine Rechtsberatung. Was in deinem Fall
+                versicherungsrechtlich gilt, sagt dir deine Krankenkasse verbindlich – ein
+                Anruf, fünf Minuten.
+            </p>
+        </div>
+    </dialog>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-brand"><img src="logo.png" alt="Werkstudia Logo"></div>
+            <div class="footer-links">
+                <a href="/ratgeber">Ratgeber</a>
+                <a href="/beruf/">Berufe</a>
+                <a href="/stadt/">Städte</a>
+                <a href="/datenschutz">Datenschutz</a>
+                <a href="/impressum">Impressum</a>
+                <a href="/agb">AGB &amp; Nutzung</a>
+                <a href="/widerruf">Widerruf</a>
+                <a href="/kuendigen">Verträge hier kündigen</a>
+                <a href="/widerrufen">Vertrag widerrufen</a>
+                <a href="/kontakt">Kontakt</a>
+            </div>
+            <div class="footer-copy">© 2026 Werkstudia. Alle Rechte vorbehalten.</div>
+        </div>
+    </footer>
+
+<script src="/vendor/supabase-js-2.117.3.js"></script>
+<script src="config.js"></script>
+<script src="zaehler.js"></script>
+<script src="start.js"></script>
+<script src="auth.js"></script>
+<script src="jobs.js"></script>
+<script src="konto.js"></script>
+<script src="script.js"></script>
+<script src="pwa.js"></script>
+<script src="stellen.js"></script>
+<script src="funktionen.js"></script>
+
+<script src="bewegung.js"></script>
+<script src="push.js"></script>
+<script src="/design.js" defer data-design></script>
+<script src="/design-app.js" defer data-design></script>
+<script src="/design-stellen.js" defer data-design></script>
+</body>
+</html>

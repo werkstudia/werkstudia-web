@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="96x96" href="favicon-96.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="manifest" href="site.webmanifest">
+    <meta name="theme-color" content="#0C1A2C" data-vorher="#031b26">
+    <link rel="stylesheet" href="style.css">
+    <title>Lebenslauf erstellen | Werkstudia</title>
+    <!-- design: Anfang -->
+    <link rel="preload" href="/schrift/bricolage.woff" as="font" type="font/woff" crossorigin>
+    <link rel="preload" href="/schrift/figtree.woff" as="font" type="font/woff" crossorigin>
+    <link rel="stylesheet" href="/design.css">
+    <link rel="stylesheet" href="/design-app.css">
+    <!-- design: Ende -->
+</head>
+
+<body class="ws-body ws-app" id="top" data-seite="lebenslauf">
+
+    <!-- Menüleiste: gebaut von konto.js, damit sie nur an einer Stelle steht -->
+    <div id="ws-leiste"></div>
+
+    <main>
+
+        <section class="ws-app-kopf">
+            <div class="ws-shell">
+                <p class="ws-kicker">Lebenslauf</p>
+                <h1>Ein Blatt, <span>das für dich spricht.</span></h1>
+                <p id="ws-lage">Wird geladen …</p>
+            </div>
+        </section>
+
+        <div class="ws-flaeche">
+            <div class="ws-shell">
+
+                <div class="ws-werkzeug">
+
+                    <!-- LINKS: das Formular -->
+                    <div class="ws-werkzeug-form" id="ws-form">
+
+                        <section class="ws-abschnitt">
+                            <h2>Wer du bist</h2>
+                            <p class="ws-abschnitt-hilfe">
+                                Foto, Nationalität, Familienstand und Konfession fehlen hier bewusst.
+                                Das gehört seit dem Allgemeinen Gleichbehandlungsgesetz nicht mehr in
+                                einen Lebenslauf – und niemand darf es von dir verlangen.
+                            </p>
+                            <div class="ws-feldgruppe">
+                                <label>Vorname <input type="text" data-feld="vorname" autocomplete="given-name"></label>
+                                <label>Nachname <input type="text" data-feld="nachname" autocomplete="family-name"></label>
+                            </div>
+                            <div class="ws-feldgruppe">
+                                <label>E-Mail <input type="email" data-feld="email" autocomplete="email"></label>
+                                <label>Telefon <input type="tel" data-feld="telefon" autocomplete="tel"></label>
+                            </div>
+                            <div class="ws-feldgruppe">
+                                <label>Straße und Hausnummer <input type="text" data-feld="strasse" autocomplete="street-address"></label>
+                            </div>
+                            <div class="ws-feldgruppe">
+                                <label>PLZ <input type="text" data-feld="plz" inputmode="numeric" autocomplete="postal-code"></label>
+                                <label>Ort <input type="text" data-feld="ort" autocomplete="address-level2"></label>
+                            </div>
+                            <div class="ws-feldgruppe">
+                                <label>Geburtsdatum <span class="ws-freiwillig">freiwillig</span>
+                                    <input type="date" data-feld="geburtsdatum"></label>
+                                <label>Geburtsort <span class="ws-freiwillig">freiwillig</span>
+                                    <input type="text" data-feld="geburtsort"></label>
+                            </div>
+                        </section>
+
+                        <section class="ws-abschnitt">
+                            <h2>Kurzprofil</h2>
+                            <p class="ws-abschnitt-hilfe">
+                                Zwei bis drei Sätze: was du studierst, was du kannst, was du suchst.
+                                Wer das gut hinbekommt, wird weitergelesen.
+                            </p>
+                            <label class="ws-voll">
+                                <textarea data-feld="kurzprofil" rows="4" maxlength="600"
+                                    placeholder="Wirtschaftsinformatik im 4. Semester, Schwerpunkt Datenanalyse. Ich suche eine Werkstudentenstelle, in der ich mit SQL und Python arbeiten kann."></textarea>
+                            </label>
+                        </section>
+
+                        <section class="ws-abschnitt" data-liste="ausbildung">
+                            <h2>Ausbildung</h2>
+                            <p class="ws-abschnitt-hilfe">Neueste zuerst. Studium, Abitur, Ausbildung.</p>
+                            <div class="ws-eintraege"></div>
+                            <button class="ws-btn ws-btn-quiet ws-plus" type="button" data-plus>+ Eintrag hinzufügen</button>
+                        </section>
+
+                        <section class="ws-abschnitt" data-liste="erfahrung">
+                            <h2>Erfahrung</h2>
+                            <p class="ws-abschnitt-hilfe">
+                                Auch Nebenjobs zählen. Kellnern zeigt Belastbarkeit, Kasse zeigt
+                                Sorgfalt – schreib dazu, was du dort tatsächlich gemacht hast.
+                            </p>
+                            <div class="ws-eintraege"></div>
+                            <button class="ws-btn ws-btn-quiet ws-plus" type="button" data-plus>+ Eintrag hinzufügen</button>
+                        </section>
+
+                        <section class="ws-abschnitt" data-liste="engagement">
+                            <h2>Engagement</h2>
+                            <p class="ws-abschnitt-hilfe">
+                                Fachschaft, Verein, Ehrenamt, eigene Projekte. Optional – aber es
+                                macht einen Lebenslauf lebendig.
+                            </p>
+                            <div class="ws-eintraege"></div>
+                            <button class="ws-btn ws-btn-quiet ws-plus" type="button" data-plus>+ Eintrag hinzufügen</button>
+                        </section>
+
+                        <section class="ws-abschnitt" data-liste="sprachen">
+                            <h2>Sprachen</h2>
+                            <div class="ws-eintraege"></div>
+                            <button class="ws-btn ws-btn-quiet ws-plus" type="button" data-plus>+ Sprache hinzufügen</button>
+                        </section>
+
+                        <section class="ws-abschnitt">
+                            <h2>Fähigkeiten</h2>
+                            <p class="ws-abschnitt-hilfe">
+                                Eine pro Zeile. Programme, Sprachen, Methoden – alles, was ein
+                                Arbeitgeber suchen könnte.
+                            </p>
+                            <label class="ws-voll">
+                                <textarea id="ws-faehigkeiten" rows="6"
+                                    placeholder="Excel&#10;SQL&#10;Python&#10;Kundenkontakt"></textarea>
+                            </label>
+                        </section>
+
+                        <section class="ws-abschnitt ws-abschnitt-gefahr">
+                            <h2>Daten löschen</h2>
+                            <p class="ws-abschnitt-hilfe">
+                                Lebenslauf und alle Anschreiben verschwinden sofort und vollständig.
+                                Kein Nachfragen, keine Wiederherstellung.
+                            </p>
+                            <button class="ws-btn ws-btn-quiet" type="button" id="ws-loeschen">Unterlagen löschen</button>
+                        </section>
+
+                    </div>
+
+                    <!-- RECHTS: die Vorschau -->
+                    <div class="ws-werkzeug-seite">
+                        <div class="ws-werkzeug-leiste">
+                            <span id="ws-gespeichert" class="ws-gespeichert">Noch nichts geändert</span>
+                            <span class="ws-werkzeug-knoepfe">
+                                <button class="ws-btn ws-btn-quiet" type="button" id="ws-word">Word-Datei</button>
+                                <button class="ws-btn ws-btn-primary" type="button" id="ws-pdf">PDF herunterladen</button>
+                            </span>
+                        </div>
+                        <div class="ws-vorlagen" id="ws-vorlagen" role="group" aria-label="Vorlage wählen">
+                            <button class="ws-vorlage" type="button" data-vorlage="klassisch">
+                                <span class="ws-vorlage-bild ws-vb-klassisch" aria-hidden="true">
+                                    <i></i><i></i><i></i><i></i>
+                                </span>
+                                <span class="ws-vorlage-name">Klassisch</span>
+                                <span class="ws-vorlage-text">Zeitspalte links. Die Form, die deutsche Personaler erwarten.</span>
+                            </button>
+                            <button class="ws-vorlage" type="button" data-vorlage="modern">
+                                <span class="ws-vorlage-bild ws-vb-modern" aria-hidden="true">
+                                    <i></i><i></i><i></i><i></i>
+                                </span>
+                                <span class="ws-vorlage-name">Modern</span>
+                                <span class="ws-vorlage-text">Farbiger Akzent, großer Name. Passt zu Agentur und Start-up.</span>
+                            </button>
+                            <button class="ws-vorlage" type="button" data-vorlage="kompakt">
+                                <span class="ws-vorlage-bild ws-vb-kompakt" aria-hidden="true">
+                                    <i></i><i></i><i></i><i></i>
+                                </span>
+                                <span class="ws-vorlage-name">Kompakt</span>
+                                <span class="ws-vorlage-text">Enger gesetzt. Wenn viel drinsteht und es auf eine Seite soll.</span>
+                            </button>
+                        </div>
+
+                        <p class="ws-druck-hinweis">
+                            Die Datei entsteht direkt auf deinem Gerät – nichts wird hochgeladen.
+                            <strong>PDF</strong> zum Verschicken: A4, echte Schrift, die auch Bewerbersysteme
+                            auslesen können. <strong>Word-Datei</strong>, wenn du noch etwas anpassen willst
+                            oder ein Arbeitgeber ausdrücklich Word verlangt.
+                            <button class="ws-druck-link" type="button" id="ws-drucken">Lieber ausdrucken</button>
+                        </p>
+                        <div class="ws-blatt" id="ws-vorschau"></div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+<script src="/vendor/supabase-js-2.117.3.js"></script>
+<script src="config.js"></script>
+<script src="zaehler.js"></script>
+<script src="auth.js"></script>
+<script src="jobs.js"></script>
+<script src="konto.js"></script>
+<script src="dokument.js"></script>
+<script src="lebenslauf.js"></script>
+
+<script src="/design.js" defer data-design></script>
+<script src="/design-app.js" defer data-design></script>
+</body>
+</html>

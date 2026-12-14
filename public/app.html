@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="96x96" href="favicon-96.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="manifest" href="site.webmanifest">
+    <meta name="theme-color" content="#0C1A2C" data-vorher="#031b26">
+    <link rel="stylesheet" href="style.css">
+    <title>Übersicht | Werkstudia</title>
+    <!-- design: Anfang -->
+    <link rel="preload" href="/schrift/bricolage.woff" as="font" type="font/woff" crossorigin>
+    <link rel="preload" href="/schrift/figtree.woff" as="font" type="font/woff" crossorigin>
+    <link rel="stylesheet" href="/design.css">
+    <link rel="stylesheet" href="/design-app.css">
+    <!-- design: Ende -->
+</head>
+
+<body class="ws-body ws-app" id="top" data-seite="app">
+
+    <!-- Menüleiste: gebaut von konto.js, damit sie nur an einer Stelle steht -->
+    <div id="ws-leiste"></div>
+
+    <main>
+
+        <!--  Neu geordnet am 02.11.2026 (Analyse angemeldeter Bereich, Fund 206):
+              Begrüßung → Zahlen (am Handy mit Woche) → Das ist jetzt dran → Bilanz
+              → Bewerbungen (nur die dringendsten) → Passend für dich ganz unten.
+              Jan (02.11.): erst die eigenen Daten und die Bilanz, Stellenvorschläge
+              zuletzt - für Stellen gibt es den eigenen Reiter.
+              Vorher-Stand: Commit 8cc78e0.  -->
+
+        <!-- BEGRÜSSUNG (am Computer mit „Deine Woche“ rechts daneben) -->
+        <section class="ws-app-kopf">
+            <div class="ws-shell">
+                <div class="ws-app-kopf-raster">
+                    <div class="ws-app-kopf-text">
+                        <p class="ws-kicker" id="ws-kicker">Deine Übersicht</p>
+                        <h1 id="ws-gruss">Hallo.</h1>
+                        <p id="ws-lage">
+                            <span class="ws-visuell-versteckt">Einen Moment, deine Übersicht wird geladen.</span>
+                            <span class="ws-geruest-strich" aria-hidden="true"></span>
+                        </p>
+                    </div>
+                    <!--  Deine Woche: sieben Spalten, ein Block je Schritt, den du
+                          an dem Tag gemacht hast (gemerkt, beworben ...). Nur echte
+                          Daten aus meine_aktivitaeten - gebaut von app.js. Am Handy
+                          setzt app.js sie über die Zahlen.  -->
+                    <figure class="ws-woche" id="ws-woche" hidden></figure>
+                </div>
+            </div>
+        </section>
+
+        <div class="ws-flaeche">
+            <div class="ws-shell">
+
+                <!--  Prüfungsphase-Pause (pause.js): nur sichtbar, solange sie läuft.  -->
+                <div id="ws-pause-hinweis" role="status" hidden></div>
+
+                <!--  Hier erscheint die Frage nach der Erlaubnis fuer Meldungen -
+                      direkt nach dem Pro-Abschluss landet man auf dieser Seite.  -->
+                <div id="ws-pushfrage-platz" hidden></div>
+
+                <!-- WOCHE (nur Handy) UND ZAHLEN -->
+                <section class="ws-block ws-ueberblick">
+                    <div id="ws-woche-platz"></div>
+                    <!--  Die Umrisse stehen fest im HTML, damit sie im ersten
+                          Augenblick da sind; app.js beschreibt sie neu.  -->
+                    <div class="ws-zahlen" id="ws-zahlen">
+                        <span class="ws-zahl ws-geruest" aria-hidden="true"><b>&nbsp;</b><span>&nbsp;</span></span>
+                        <span class="ws-zahl ws-geruest" aria-hidden="true"><b>&nbsp;</b><span>&nbsp;</span></span>
+                        <span class="ws-zahl ws-geruest" aria-hidden="true"><b>&nbsp;</b><span>&nbsp;</span></span>
+                        <span class="ws-zahl ws-geruest" aria-hidden="true"><b>&nbsp;</b><span>&nbsp;</span></span>
+                    </div>
+                </section>
+
+                <!-- WAS JETZT DRAN IST -->
+                <section class="ws-block" id="ws-dran-block" hidden>
+                    <div class="ws-block-kopf">
+                        <h2>Das ist jetzt dran</h2>
+                    </div>
+                    <div id="ws-dran"></div>
+                </section>
+
+                <!-- DEINE BILANZ: Rat zur Lage, eigene Zahlen, Vergleich (Pro) -->
+                <section class="ws-block" id="ws-bilanz-block" hidden>
+                    <div class="ws-block-kopf">
+                        <h2>Deine Bilanz</h2>
+                    </div>
+                    <div id="ws-bilanz"></div>
+                </section>
+
+                <!-- STUNDEN-WÄCHTER (Free, funktionen.js, 15.11.2026): Band mit 20 Blöcken
+                     aus „Meine Jobs“ im Profil, darunter die 26-Wochen-Grenze. -->
+                <section class="ws-block" id="ws-stunden-block" hidden>
+                    <div class="ws-block-kopf">
+                        <h2>Deine Stunden</h2>
+                        <a href="profil.html#meine-jobs">Jobs bearbeiten →</a>
+                    </div>
+                    <div id="ws-stunden"></div>
+                </section>
+
+                <!-- DEINE BEWERBUNGEN: nur die dringendsten, je ein nächster Schritt -->
+                <section class="ws-block">
+                    <div class="ws-block-kopf">
+                        <h2>Deine Bewerbungen</h2>
+                        <a href="/bewerbungen" id="ws-alle-bew">Alle ansehen und bearbeiten →</a>
+                    </div>
+                    <div id="ws-tabelle">
+                        <div class="ws-geruest-liste">
+                            <span class="ws-geruest-zeile" aria-hidden="true"></span>
+                            <span class="ws-geruest-zeile" aria-hidden="true"></span>
+                            <span class="ws-geruest-zeile" aria-hidden="true"></span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- FRISCHE TREFFER -->
+                <section class="ws-block">
+                    <div class="ws-block-kopf">
+                        <h2>Passend für dich</h2>
+                        <a href="/stellen">Alle Stellen →</a>
+                    </div>
+                    <div class="ws-joblist" id="ws-neu">
+                        <article class="ws-job ws-geruest" aria-hidden="true">
+                            <div>
+                                <h3>&nbsp;</h3>
+                                <p>&nbsp;</p>
+                                <ul class="ws-job-tags"><li>&nbsp;</li><li>&nbsp;</li></ul>
+                            </div>
+                            <div class="ws-job-seite"><span>&nbsp;</span></div>
+                        </article>
+                        <article class="ws-job ws-geruest" aria-hidden="true">
+                            <div>
+                                <h3>&nbsp;</h3>
+                                <p>&nbsp;</p>
+                                <ul class="ws-job-tags"><li>&nbsp;</li><li>&nbsp;</li></ul>
+                            </div>
+                            <div class="ws-job-seite"><span>&nbsp;</span></div>
+                        </article>
+                        <article class="ws-job ws-geruest" aria-hidden="true">
+                            <div>
+                                <h3>&nbsp;</h3>
+                                <p>&nbsp;</p>
+                                <ul class="ws-job-tags"><li>&nbsp;</li><li>&nbsp;</li></ul>
+                            </div>
+                            <div class="ws-job-seite"><span>&nbsp;</span></div>
+                        </article>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </main>
+
+<script src="/vendor/supabase-js-2.117.3.js"></script>
+<script src="config.js"></script>
+<script src="zaehler.js"></script>
+<script src="auth.js"></script>
+<script src="jobs.js"></script>
+<script src="konto.js"></script>
+<script src="app.js"></script>
+<script src="funktionen.js"></script>
+<script src="pause.js"></script>
+<script src="push.js"></script>
+
+<script src="/design.js" defer data-design></script>
+<script src="/design-app.js" defer data-design></script>
+<script src="/push-ziel.js" defer></script>
+</body>
+</html>

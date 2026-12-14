@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Von brutto zu netto · Werkstudia</title>
+<!--
+  Film (01.11.2026), läuft als iframe auf /werkstudent-verdienst (Karte
+  „Was am Ende übrig bleibt“). Eigenes Aussehen, deshalb in
+  design-einbauen.py ausgenommen.
+  Umsetzung des Fliki-Prompts „A photon's trip from the Sun“ (Original:
+  „make a 20-second video about anything, your call; make it crazy.“):
+  einem Teilchen auf seiner Reise folgen. Bei uns: dein Bruttolohn auf dem
+  Weg zum Konto, Station für Station, mit Kamerafahrt.
+  Zahlen exakt aus der Beispielrechnung in /werkstudent-verdienst
+  (#rechnung, Stand 2026). Ändern sich dort die Zahlen: hier mitziehen
+  (Liste Z unten und aria-label).
+  Nur Zeichenfläche (canvas), keine Bibliotheken, jedes Bild eine reine
+  Funktion der Zeit (seek(t)).
+-->
+<style>
+@font-face{font-family:"BG";src:url("/schrift/bricolage.woff") format("woff");font-weight:200 800;font-stretch:75% 100%}
+@font-face{font-family:"FT";src:url("/schrift/figtree.woff") format("woff");font-weight:300 900}
+html,body{margin:0;height:100%;background:#F1F3F6;overflow:hidden}
+canvas{position:absolute;left:0;top:0;transform-origin:0 0}
+</style>
+<script>/* 05.12.2026 (Jans Fund): Film läuft erst, wenn er zur Hälfte im Bild ist; war er über 3 s weg, beginnt er von vorn. Zurück: dieses Skript löschen und die Uhr in los() zurücksetzen (Git). */
+window.__wsSicht=false;(function(){var weg=0;if(window.parent===window||!('IntersectionObserver' in window)){window.__wsSicht=true;return}
+new IntersectionObserver(function(e){var an=e[e.length-1].intersectionRatio>=.45;if(an&&!window.__wsSicht&&weg&&Date.now()-weg>3000)window.__wsNeu=1;if(!an&&window.__wsSicht)weg=Date.now();window.__wsSicht=an},{threshold:[0,.45,.6]}).observe(document.documentElement)})();</script>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080" role="img" aria-label="Erklärfilm ohne Ton, Beispielrechnung für 20 Stunden pro Woche, Stand 2026: 20 Stunden mal 4,33 Wochen sind 86,7 Stunden im Monat. Bei 15,00 Euro pro Stunde sind das rund 1.300 Euro brutto. Davon gehen etwa 93 Euro in die Rentenversicherung (unter 2.000 Euro weniger als 9,3 Prozent). Kranken-, Pflege- und Arbeitslosenversicherung: 0 Euro, das ist das Werkstudentenprivileg. Lohnsteuer unterhalb des Grundfreibetrags: 0 Euro. Es bleiben ungefähr 1.207 Euro netto. Einem normalen Arbeitnehmer blieben vom gleichen Bruttolohn rund 120 Euro weniger."></canvas>
+<script>
+(function(){
+var D=21, cv=document.getElementById('c'), x=cv.getContext('2d');
+var C={paper:'#F1F3F6',paper2:'#E6EAF0',white:'#FFFFFF',ink:'#0C1A2C',ink2:'#13243A',muted:'#4F5D6E',line:'#CDD5DF',job:'#2EDDA4',jobInk:'#05301F',limit:'#2350F5',stop:'#C8402F'};
+function cl(v,a,b){return Math.max(a,Math.min(b,v))}
+function pr(t,a,d){return cl((t-a)/d,0,1)}
+function eio(u){u=cl(u,0,1);return u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2}
+function step(dt,w,z){if(dt<=0)return 0;w=w||17;z=Math.min(z||.8,.97);var wd=w*Math.sqrt(1-z*z);return 1-Math.exp(-z*w*dt)*(Math.cos(wd*dt)+(z*w/wd)*Math.sin(wd*dt))}
+function win(t,a,b,f){return Math.min(pr(t,a,f||.35),1-pr(t,b-(f||.35),f||.35))}
+function rr(X,Y,W,H,R){R=Math.min(R,W/2,H/2);x.beginPath();x.moveTo(X+R,Y);x.arcTo(X+W,Y,X+W,Y+H,R);x.arcTo(X+W,Y+H,X,Y+H,R);x.arcTo(X,Y+H,X,Y,R);x.arcTo(X,Y,X+W,Y,R);x.closePath()}
+function zeilen(s,font,maxW){x.font=font;var ws=s.split(' '),out=[],z='';ws.forEach(function(w){var p=z?z+' '+w:w;if(x.measureText(p).width>maxW&&z){out.push(z);z=w}else z=p});if(z)out.push(z);return out}
+function satz(s,X,Y,font,col,t0,t,lh,maxW,mitte){x.save();x.font=font;var sp=x.measureText(' ').width,i=0;
+ zeilen(s,font,maxW||9999).forEach(function(z,zi){var cx=mitte?X-x.measureText(z).width/2:X;z.split(' ').forEach(function(w){var o=step(t-(t0+i*.06),16,.9);i++;x.globalAlpha=cl(o*1.4,0,1)*(x.__a||1);x.fillStyle=col;x.textAlign='left';x.fillText(w,cx,Y+zi*(lh||0)+(1-o)*22);cx+=x.measureText(w).width+sp})});x.restore()}
+function mitA(o,f){if(o<=0)return;x.save();x.globalAlpha*=o;x.__a=x.globalAlpha;f();x.__a=1;x.restore()}
+// Kleinste Schrift: im Hochformat 40, breit 34 (Rahmen auf der Seite ist klein)
+function fm(){return P?40:34}
+function pille(s,X,Y,o,dot){if(o<=0)return;var f=fm(),h=f+30;x.save();x.globalAlpha=o;x.font='700 '+f+'px FT';var w=x.measureText(s).width+h+30;rr(X,Y,w,h,h/2);x.fillStyle=C.white;x.fill();x.lineWidth=2;x.strokeStyle=C.line;x.stroke();
+ x.beginPath();x.arc(X+h/2+4,Y+h/2,9,0,7);x.fillStyle=dot||C.job;x.fill();x.fillStyle=C.ink;x.textBaseline='middle';x.fillText(s,X+h+6,Y+h/2+2);x.restore()}
+function euro(v){return Math.round(v).toLocaleString('de-DE')+' €'}
+
+// Zwei Fassungen: breit (1920x1080) und hoch fürs Handy (1080x1350)
+var L,P=false;
+var BREIT={w:1920,h:1080,m:160,top:110,head:290,hf:68,lh:80,hw:1600,cy:620,S:1500,tok:1,sY:910,sF:36,fF:34,
+  tY:[470,600],tTxt:['Wohin gehen deine','1.300 Euro brutto?'],tF:116};
+var HOCH={w:1080,h:1350,m:70,top:100,head:270,hf:60,lh:70,hw:940,cy:770,S:1080,tok:.86,sY:1080,sF:40,fF:40,
+  tY:[520,630,740],tTxt:['Wohin gehen','deine 1.300 Euro','brutto?'],tF:100};
+function layout(){var hoch=innerWidth/innerHeight<1.2;if(L&&P===hoch)return;P=hoch;L=hoch?HOCH:BREIT;cv.width=L.w;cv.height=L.h}
+
+// Stationen: [Start, Ende, Pille, Satz, Unterzeile, Punktfarbe]
+var K=[[3,7,'Station 1 · Deine Stunden','Erst die Stunden.','20\u00A0Std. × 4,33\u00A0Wochen = 86,7\u00A0Std. im Monat. Bei 15,00\u00A0€ pro Stunde: rund 1.300\u00A0€ brutto.',C.job],
+       [7,10.5,'Station 2 · Rentenversicherung','Ein Teil geht in die Rente.','Unter 2.000\u00A0€ weniger als 9,3\u00A0%: etwa 93\u00A0€.',C.limit],
+       [10.5,14,'Station 3 · Werkstudentenprivileg','Hier geht nichts ab.','Kranken-, Pflege- und Arbeitslosenversicherung: 0\u00A0€. Das ist das Werkstudentenprivileg.',C.job],
+       [14,17,'Station 4 · Lohnsteuer','Und die Steuer?','Unterhalb des Grundfreibetrags: 0\u00A0€ Lohnsteuer.',C.limit],
+       [17,21,'Ankunft · Dein Konto','Ungefähr 1.207\u00A0€ netto.','Einem normalen Arbeitnehmer blieben vom gleichen Brutto rund 120\u00A0€ weniger.',C.job]];
+
+// Kamera: fährt von Station zu Station (Welt-x), dazwischen schnelle Fahrt
+function kamera(t){var S=L.S,A=P?560:760;
+ // [Beginn, Dauer, Ziel]; in Station 3 langsam an den drei Toren vorbei
+ var F=[[2.55,.9,S],[6.55,.9,2*S],[10.05,.9,3*S-A/2],[11,2.6,3*S+A/2],[13.55,.9,4*S],[16.55,.9,5*S]];
+ var c=0,v=0;F.forEach(function(f){c+=(f[2]-v)*eio(pr(t,f[0],f[1]));v=f[2]});
+ return c}
+function wert(t){if(t<5.6)return 1300;return 1300-93*eio(pr(t,8.15,1.1))}
+
+window.seek=function(T){
+ layout();
+ var t=((T%D)+D)%D, W=L.w, H=L.h, M=L.m, S=L.S, cy=L.cy, k=L.tok;
+ x.setTransform(1,0,0,1,0,0);x.fillStyle=C.paper;x.fillRect(0,0,W,H);
+ var cam=kamera(t), cv0=kamera(t-1/30), vel=(cam-cv0)*30; // Pixel pro Sekunde
+ var zoom=1-.06*cl(Math.abs(vel)/4000,0,1);
+ function wx(X){return W/2+(X-cam)*zoom}
+
+ // --- Titel ---
+ var o0=win(t,0,3.2,.4);
+ if(o0>0){pille('Ratgeber · Verdienst',M,L.tY[0]-190,o0);
+  L.tTxt.forEach(function(z,i){mitA(o0,function(){satz(z,M,L.tY[i],(i===L.tTxt.length-1?'400 ':'800 ')+L.tF+'px BG',C.ink,.2+i*.35,t)})});
+  mitA(o0*pr(t,1.4,.5),function(){x.font='600 '+L.sF+'px FT';x.fillStyle=C.muted;x.fillText('Eine Reise in fünf Stationen.',M,L.tY[L.tTxt.length-1]+110)})}
+
+ // --- Weg (Welt) ---
+ var ow=pr(t,2.9,.5)*(1-pr(t,20.5,.5));
+ if(ow>0){x.save();x.globalAlpha=ow;
+  x.strokeStyle=C.line;x.lineWidth=4;x.setLineDash([2,18]);x.lineCap='round';x.beginPath();x.moveTo(wx(S*.6),cy);x.lineTo(wx(S*5),cy);x.stroke();x.setLineDash([]);
+  // zurückgelegter Weg grün
+  x.strokeStyle=C.job;x.lineWidth=6;x.beginPath();x.moveTo(wx(S*.6),cy);x.lineTo(Math.max(wx(S*.6),W/2),cy);if(t>5.4)x.stroke();
+  for(var s=1;s<=5;s++){var px=wx(S*s);if(px<-200||px>W+200)continue;x.beginPath();x.arc(px,cy,11,0,7);x.fillStyle=cam>=S*s-(s===3?400:10)?C.job:C.line;x.fill()}
+  x.restore()}
+
+ // --- Station 1: Stunden werden zu Geld ---
+ (function(){var X0=S, o=win(t,2.9,7.6,.4);if(o<=0)return;x.save();x.globalAlpha=o;
+  var bw=P?190:220,bh=110,gap=18,n=[1,1,1,1,.33],tw=0;n.forEach(function(v){tw+=bw*v+gap});tw-=gap;
+  var mer=eio(pr(t,5.0,.6)), sx=wx(X0)-tw/2, cx0=wx(X0);
+  n.forEach(function(v,i){var a=step(t-(3.4+i*.3),15,.7);if(a<=0)return;var w=bw*v,X=sx;for(var j=0;j<i;j++)X+=bw*n[j]+gap;
+   var Xm=X+(cx0-w/2-X)*mer, Y=cy-bh/2+(1-cl(a,0,1))*-160;
+   x.globalAlpha=o*cl(a*1.5,0,1)*(1-pr(t,5.5,.2));rr(Xm,Y,w,bh,16);x.fillStyle=v<1?C.limit:C.ink;x.fill();
+   if(w>100){x.font='700 '+fm()+'px FT';x.fillStyle='#fff';x.textAlign='center';x.fillText('20 Std.',Xm+w/2,Y+bh/2+fm()*.36)}});
+  x.globalAlpha=o*win(t,4.5,5.4,.25);x.font='700 '+(fm()+2)+'px FT';x.fillStyle=C.ink;x.textAlign='center';x.fillText('4,33 Wochen = 86,7 Std. im Monat',cx0,cy-bh/2-44);
+  x.globalAlpha=o*win(t,5.6,7.4,.3);x.font='700 '+(fm()+2)+'px FT';x.fillStyle=C.muted;x.fillText('86,7 Std. × 15,00 €',cx0,cy-(P?150:150));
+  x.restore()})();
+
+ // --- Station 2: Rente (Tor + Kasten) ---
+ (function(){var X0=S*2,px=wx(X0);if(px<-600||px>W+600)return;var o=pr(t,6.2,.5)*(1-pr(t,11,.5));if(o<=0)return;x.save();x.globalAlpha=o;
+  var gh=190,bw=P?480:440,drin=t>9.15;
+  x.fillStyle=C.limit;rr(px-8,cy-gh,16,gh+40,8);x.fill();
+  // Kasten unten
+  var KY=cy+96;rr(px-bw/2,KY,bw,126,26);x.fillStyle=drin?C.limit:C.white;x.fill();x.lineWidth=2;x.strokeStyle=drin?C.limit:C.line;x.stroke();
+  x.font='700 '+(fm()+2)+'px FT';x.fillStyle=drin?'#fff':C.ink;x.textAlign='center';x.fillText('Rentenversicherung',px,KY+52);
+  x.font='600 '+fm()+'px FT';x.fillStyle=drin?'rgba(255,255,255,.9)':C.muted;x.fillText(drin?'etwa 93 €':'unter 9,3 %',px,KY+100);
+  // Abgespaltenes Stück fällt in den Kasten
+  var a=pr(t,8.1,1.05);if(a>0&&a<1){var f=eio(a),XX=px+150*(1-f),YY=cy+(KY+60-cy)*f;
+   x.globalAlpha=o*(1-pr(a,.85,.15));rr(XX-100,YY-34,200,68,34);x.fillStyle=C.limit;x.fill();x.font='800 '+(fm()+2)+'px FT';x.fillStyle='#fff';x.fillText('− 93 €',XX,YY+13)}
+  x.restore()})();
+
+ // --- Station 3: drei Tore, alle grün ---
+ (function(){var X0=S*3;var o=pr(t,9.6,.5)*(1-pr(t,14.4,.5));if(o<=0)return;x.save();x.globalAlpha=o;
+  var off=P?[-280,0,280]:[-380,0,380],nm=['Kranken-','Pflege-','Arbeitslosen-'],gh=P?150:160;
+  off.forEach(function(d,i){var px=wx(X0+d);if(px<-300||px>W+300)return;var an=px<=W/2+4;var g=an?step(t-(10.6+i*.85),14,.6):0;
+   x.fillStyle=an?C.job:C.line;rr(px-7,cy-gh,14,gh*2,7);x.fill();
+   var LY=cy-gh-24;x.textAlign='center';x.font='800 '+(fm()+2)+'px FT';x.fillStyle=C.ink;x.fillText(nm[i],px,LY-fm()-8);
+   x.font='600 '+fm()+'px FT';x.fillStyle=C.muted;x.fillText('versicherung',px,LY-2);
+   if(an){var s=cl(g,0,1.3);x.save();x.translate(px,cy+gh-30);x.scale(s,s);rr(-68,-36,136,72,36);x.fillStyle=C.job;x.fill();x.font='800 '+(fm()+2)+'px FT';x.fillStyle=C.jobInk;x.fillText('0 €',0,14);x.restore()}});
+  x.restore()})();
+
+ // --- Station 4: Grundfreibetrag als blaue Linie ---
+ (function(){var X0=S*4,px=wx(X0);if(px<-900||px>W+900)return;var o=pr(t,13.4,.5)*(1-pr(t,17.6,.5));if(o<=0)return;x.save();x.globalAlpha=o;
+  var LY=cy-(P?175:185),hw=P?420:560;
+  x.strokeStyle=C.limit;x.lineWidth=5;x.setLineDash([22,14]);x.beginPath();x.moveTo(px-hw,LY);x.lineTo(px+hw,LY);x.stroke();x.setLineDash([]);
+  x.font='700 '+fm()+'px FT';x.fillStyle=C.limit;x.textAlign='left';x.fillText('Grundfreibetrag',px-hw,LY-20);
+  if(t>15.6){var g=step(t-15.6,14,.6);x.save();x.translate(px+(P?250:330),cy+(P?150:165));x.scale(cl(g,0,1.3),cl(g,0,1.3));x.font='800 '+fm()+'px FT';var pw=x.measureText('0 € Lohnsteuer').width+60;rr(-pw/2,-36,pw,72,36);x.fillStyle=C.job;x.fill();x.fillStyle=C.jobInk;x.textAlign='center';x.fillText('0 € Lohnsteuer',0,10);x.restore()}
+  x.restore()})();
+
+ // --- Station 5: Konto ---
+ var konto=pr(t,17.3,.7);
+ (function(){var X0=S*5,px=wx(X0);if(px<-900||px>W+900)return;var o=pr(t,16.4,.5)*(1-pr(t,20.5,.5));if(o<=0)return;x.save();x.globalAlpha=o;
+  var kw=(P?620:700),kh=(P?340:360),ky=cy-kh/2;
+  var g=step(t-17.2,12,.75);x.translate(px,cy);x.scale(.9+.1*cl(g,0,1.1),.9+.1*cl(g,0,1.1));x.translate(-px,-cy);
+  rr(px-kw/2,ky,kw,kh,34);x.fillStyle=C.ink;x.fill();
+  x.font='700 '+fm()+'px FT';x.fillStyle='rgba(255,255,255,.75)';x.textAlign='left';x.fillText('Dein Konto · im Monat',px-kw/2+44,ky+72);
+  x.fillStyle=C.job;x.beginPath();x.arc(px+kw/2-56,ky+56,12,0,7);x.fill();
+  if(konto>0){x.globalAlpha=o*konto;x.font='800 '+(P?96:110)+'px BG';x.fillStyle='#fff';x.fillText('≈ 1.207 €',px-kw/2+44,ky+kh/2+44);
+   x.font='700 '+(fm()+2)+'px FT';x.fillStyle=C.job;x.fillText('netto',px-kw/2+44,ky+kh-44)}
+  x.restore()})();
+
+ // --- Der Lohn selbst (bleibt in der Mitte, die Welt zieht vorbei) ---
+ var ot=pr(t,5.5,.25)*(1-pr(t,16.9,.25));
+ if(ot>0){var v=wert(t),g=step(t-5.5,13,.55);
+  var bob=Math.sin(t*5)*6*cl(Math.abs(vel)/1500,0,1);
+  // Spur bei schneller Fahrt
+  var spur=cl(Math.abs(vel)/2500,0,1);
+  for(var q=4;q>=1;q--){if(spur<=0)break;x.save();x.globalAlpha=ot*spur*.12*(5-q);rr(W/2-190*k-q*46*Math.sign(vel),cy-76*k,380*k,152*k,76*k);x.fillStyle=C.job;x.fill();x.restore()}
+  var sc=cl(g,0,1.15)*k*(1+.04*Math.sin(pr(t,8.1,.5)*Math.PI));
+  // Einbiegen in das Konto
+  var ein=eio(pr(t,16.7,.55));sc*=1-ein*.5;
+  x.save();x.globalAlpha=ot;x.translate(W/2,cy+bob);x.scale(sc,sc);
+  rr(-190,-76,380,152,76);x.fillStyle=C.white;x.fill();x.lineWidth=6;x.strokeStyle=C.job;x.stroke();
+  x.font='800 66px BG';x.fillStyle=C.ink;x.textAlign='center';x.fillText(euro(v),0,8);
+  x.font='700 '+Math.ceil(fm()/k)+'px FT';x.fillStyle=C.muted;x.fillText(t<8.1?'brutto':'auf dem Weg',0,52);
+  x.restore()}
+
+ // --- Text oben je Station (Bildschirm) ---
+ K.forEach(function(kk){var o=win(t,kk[0],kk[1],.35);if(o<=0)return;pille(kk[2],M,L.top,o,kk[5]);
+  mitA(o,function(){satz(kk[3],M,L.head,'800 '+L.hf+'px BG',C.ink,kk[0]+.1,t,L.lh,L.hw)});
+  mitA(o,function(){satz(kk[4],M,L.sY,'600 '+L.sF+'px FT',C.muted,kk[0]+.5,t,L.sF*1.3,W-2*M)})});
+
+ // Hinweis Beispielrechnung (immer, unten mittig)
+ mitA(pr(t,2.9,.5),function(){x.font='600 '+L.fF+'px FT';x.fillStyle=C.muted;x.textAlign='center';
+  x.fillText(P?'Beispielrechnung · Stand 2026':'Beispielrechnung · 20 Std. pro Woche · 15,00 € pro Stunde · Stand 2026',W/2,H-(P?40:30))});
+
+ // Schleife: weich ausblenden
+ var oe=pr(t,20.5,.5);if(oe>0){x.globalAlpha=oe;x.fillStyle=C.paper;x.fillRect(0,0,W,H);x.globalAlpha=1}
+ x.fillStyle=C.job;x.fillRect(0,H-6,W*(t/D),6);
+};
+function fit(){layout();var s=Math.min(innerWidth/L.w,innerHeight/L.h);cv.style.transform='translate('+((innerWidth-L.w*s)/2)+'px,'+((innerHeight-L.h*s)/2)+'px) scale('+s+')'}
+addEventListener('resize',function(){fit();if(window.__render||stand)seek(stand||0)});
+var stand=0;
+function los(){if(window.__render)return;if(matchMedia('(prefers-reduced-motion: reduce)').matches){stand=19.5;seek(stand);return}
+ var __st=0,__l=null;(function f(n){if(window.__wsNeu){window.__wsNeu=0;__st=0}if(window.__wsSicht&&!document.hidden&&__l!==null)__st+=Math.min(.1,(n-__l)/1000);__l=n;seek(__st);requestAnimationFrame(f)})(performance.now())}
+Promise.all([document.fonts.load('800 40px BG'),document.fonts.load('400 40px BG'),document.fonts.load('600 40px FT'),document.fonts.load('800 40px FT')]).then(function(){fit();seek(0);los()});
+window.DAUER=D;
+})();
+</script>
+</body>
+</html>

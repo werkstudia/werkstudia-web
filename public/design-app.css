@@ -1,0 +1,1494 @@
+/* ======================================================================
+   Werkstudia · Angemeldeter Bereich im Design „Wochenplan“
+   ----------------------------------------------------------------------
+   Kommt nach style.css und design.css. Ändert nur das Aussehen –
+   Aufbau, Knöpfe und Abläufe bleiben genau wie vorher (konto.js,
+   app.js, stellen.js ...). Die Briefbögen (Lebenslauf, Anschreiben)
+   werden bewusst NICHT angefasst: Sie zeigen, wie das PDF aussieht.
+   Eingebaut am 30.10.2026.
+   ====================================================================== */
+
+/* ---------- Farbwerte des alten Bereichs auf das neue Design legen ---------- */
+:root, body.ws-pro{
+  --ws-flaeche:var(--paper); --ws-flaeche-halb:rgba(241,243,246,.93); --ws-flaeche-schein:none;
+  --ws-kopf:var(--paper);
+  --ws-leiste:var(--ink); --ws-leiste-kante:transparent; --ws-leiste-schein:none;
+  --ws-link:var(--limit);
+  --ws-karte:#fff; --ws-karte-kante:var(--line); --ws-karte-schatten:none;
+  --ws-kachel:#fff; --ws-kachel-kante:var(--line);
+  --ws-problock-kante:var(--line); --ws-problock:#fff;
+}
+body.ws-pro{ --ws-leiste-schein:linear-gradient(90deg,transparent,var(--job) 30%,var(--job) 70%,transparent) }
+.ws-app,body.ws-angemeldet{background:var(--paper)}
+.ws-app{padding-top:68px}
+.ws-flaeche{background:var(--paper)}
+
+/* ---------- Leiste oben (gleich wie der Kopf der öffentlichen Seiten) ---------- */
+.ws-bar{height:68px;background:var(--ink);-webkit-backdrop-filter:none;backdrop-filter:none;border:0;padding:0 clamp(14px,2.4vw,30px);gap:14px}
+.ws-bar-logo img{width:auto;height:82px;margin:-29px -7px;max-width:none}
+.ws-bar-pro{background:var(--job);color:var(--job-ink);border-radius:999px;font:700 11px/1 var(--f-body);letter-spacing:.04em;padding:4px 7px;margin-left:6px;box-shadow:none}
+.ws-bar-nav{gap:2px}
+.ws-bar-nav a,.ws-bar-nav button{gap:8px;padding:9px 13px;border:0;color:#B9C5D3;font:500 15px/1 var(--f-body);transition:background .2s,color .2s}
+.ws-bar-nav a:hover,.ws-bar-nav button:hover{background:rgba(255,255,255,.07);color:#fff}
+.ws-bar-nav a[aria-current="page"]{background:rgba(46,221,164,.14);color:var(--job);border:0}
+.ws-bar-nav a:focus-visible,.ws-bar-nav button:focus-visible{outline:2px solid var(--job);outline-offset:2px}
+.ws-bar-symbol{display:inline-grid;place-items:center;width:18px;height:18px;font-size:0;line-height:0}
+.ws-bar-symbol svg,.ws-tabs svg,.ws-mehr svg{width:18px;height:18px;display:block}
+.ws-bar-knapp{padding:9px!important}
+.ws-bar-hol{border:0!important;background:rgba(46,221,164,.12)!important;color:var(--job)!important}
+.ws-bar-hol:hover{background:rgba(46,221,164,.22)!important}
+.ws-bar-hol-stern{color:var(--job)}
+.ws-bar-hol-mehr{color:#B9C5D3;font-weight:400}
+.ws-bar-zahl{min-width:20px;height:20px;background:var(--job);color:var(--job-ink);font:700 11px/1 var(--f-body)}
+.ws-bar-neu{background:var(--job)!important;color:var(--job-ink)!important;border-radius:999px;font:700 10px/1 var(--f-body)!important;letter-spacing:.04em;padding:3px 6px!important}
+.ws-bar::after{height:2px;bottom:0}
+/* zweite Reihe (fährt beim Verweilen aus): wächst aus derselben Leiste,
+   gleiche Farbe, gleiche Ränder – kein eigener Kasten */
+@media (min-width:901px){
+  .ws-bar{height:auto;min-height:68px;grid-template-rows:68px auto;align-items:center;row-gap:0}
+  .ws-bar:hover,.ws-bar:focus-within{box-shadow:0 30px 60px -30px rgba(12,26,44,.55)}
+}
+.ws-bar-zweite{background:transparent!important;border:0!important;box-shadow:none!important;margin:0!important;padding:0!important;width:auto!important}
+.ws-bar-zweite-innen{background:linear-gradient(var(--line-dark),var(--line-dark)) 0 0/100% 1px no-repeat}
+.ws-bar-zweite a{margin:12px 0 14px!important;padding:8px 13px!important;border:0!important;color:#B9C5D3!important;font:500 14px/1 var(--f-body)!important;border-radius:999px}
+.ws-bar-zweite a:hover{color:#fff!important;background:rgba(255,255,255,.07)!important}
+.ws-bar-zweite .ws-bar-symbol{width:16px;height:16px}
+.ws-bar-zweite .ws-bar-symbol svg{width:16px;height:16px}
+.ws-bar-griff{background:var(--line-dark)!important;bottom:6px}
+body.ws-pro .ws-bar-griff,.ws-bar.hat-neues .ws-bar-griff{background:var(--job)!important}
+/* Handy: Reiter unten und das Fenster „Mehr“ */
+@media (max-width:900px){
+  .ws-app{padding-top:64px}
+  .ws-bar{height:64px}
+  .ws-bar-logo img{height:74px;margin:-26px -6px}
+  .ws-tabs{background:var(--ink);-webkit-backdrop-filter:none;backdrop-filter:none;border-top:1px solid var(--line-dark);padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
+  .ws-tabs a,.ws-tabs button{color:#8D9BAE;font:600 11px/1.1 var(--f-body);border-radius:14px;gap:5px}
+  .ws-tabs a > span:first-child,.ws-tabs button > span:first-child{display:grid;place-items:center;height:22px}
+  .ws-tabs svg{width:22px;height:22px}
+  .ws-tabs a[aria-current="page"]{background:rgba(46,221,164,.12);color:var(--job)}
+}
+@media (max-width:380px){.ws-bar-logo img{height:66px;margin:-23px -5px}}
+dialog.ws-mehr{background:var(--ink)!important;color:#fff!important;border:0!important;border-radius:26px 26px 0 0!important}
+dialog.ws-mehr a,dialog.ws-mehr button{color:#fff!important;border-radius:16px!important;background:transparent!important}
+dialog.ws-mehr a:hover,dialog.ws-mehr button:hover{background:rgba(255,255,255,.06)!important}
+dialog.ws-mehr a > span:first-child,dialog.ws-mehr button > span:first-child{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--ink-3);color:var(--job);font-size:0}
+dialog.ws-mehr small{color:#8D9BAE!important}
+dialog.ws-mehr .ws-mehr-titel{color:#8D9BAE!important;font:600 12px/1 var(--f-body)!important;letter-spacing:.06em}
+dialog.ws-mehr .ws-mehr-pro{background:rgba(46,221,164,.1)!important;box-shadow:inset 0 0 0 1px rgba(46,221,164,.3)}
+dialog.ws-mehr .ws-mehr-griff{background:var(--line-dark)!important}
+dialog.ws-mehr .ws-mehr-zu{background:var(--ink-3)!important;justify-content:center}
+dialog.ws-mehr::backdrop{background:rgba(12,26,44,.55)}
+
+/* ---------- Kopf einer Arbeitsseite ---------- */
+.ws-app-kopf{padding:clamp(36px,5vw,64px) 0 clamp(24px,3vw,36px);background:var(--paper);color:var(--ink)}
+.ws-app-kopf::after{display:none}
+.ws-app-kopf .ws-shell{max-width:var(--wrap)}
+.ws-app-kopf .ws-kicker{margin:0 0 16px;background:var(--white);color:var(--muted);box-shadow:inset 0 0 0 1px var(--line);border:0;font:500 14px/1.2 var(--f-body);letter-spacing:0;text-transform:none;max-width:100%}
+.ws-app-kopf .ws-kicker::before{background:var(--job)}
+.ws-app-kopf h1{margin:0;max-width:20ch;font:800 clamp(38px,5vw,68px)/.96 var(--f-display);letter-spacing:-.035em;color:var(--ink);text-wrap:balance}
+.ws-app-kopf h1 > span:not(.d-wort){display:block;margin-top:.04em;color:var(--ink);font-weight:300;font-stretch:75%;letter-spacing:-.02em}
+.ws-app-kopf p{margin:16px 0 0;max-width:62ch;color:var(--muted);font-size:17px;line-height:1.55}
+.ws-app-kopf .ws-kicker-text{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* Kennzahlen im Kopf: Kacheln wie die Wochentage */
+.ws-zahlen{gap:0;margin-top:32px;border-radius:22px;background:var(--white);box-shadow:inset 0 0 0 1px var(--line);overflow:hidden;grid-template-columns:repeat(4,minmax(0,1fr))}
+.ws-zahl{position:relative;padding:22px 24px 20px;border:0;border-radius:0;background:transparent;color:var(--ink);box-shadow:inset -1px 0 0 var(--line);transition:background .25s}
+.ws-zahl:last-child{box-shadow:none}
+a.ws-zahl:hover{background:var(--paper);transform:none}
+.ws-zahl b{color:var(--ink);font:800 clamp(34px,3.6vw,48px)/1 var(--f-display);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.ws-zahl > span{margin-top:10px;color:var(--muted);font:500 14px/1.3 var(--f-body)}
+.ws-zahl.ws-achtung{background:transparent;border:0}
+.ws-zahl.ws-achtung b{color:var(--limit)}
+.ws-zahl.ws-achtung::after{content:"";position:absolute;top:22px;right:22px;width:9px;height:9px;border-radius:50%;background:var(--limit);box-shadow:0 0 0 5px rgba(35,80,245,.15);animation:d-puls 1.8s ease-in-out infinite}
+.ws-zahl.ws-geruest b,.ws-zahl.ws-geruest span{background:var(--paper-2);border-radius:6px;color:transparent}
+.ws-zahl-frisch{animation:d-app-frisch 1.4s var(--glide)}
+.ws-zahl .ws-zahl-gesamt{display:block;margin-top:4px;color:var(--muted);font:500 12.5px/1.35 var(--f-body)}
+.ws-zahl .ws-zahl-gesamt strong{color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums}
+@keyframes d-app-frisch{0%{background:rgba(46,221,164,.28)}100%{background:transparent}}
+@media (max-width:760px){
+  .ws-zahlen{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ws-zahl{box-shadow:inset -1px -1px 0 var(--line)}
+  .ws-zahl:nth-child(2n){box-shadow:inset 0 -1px 0 var(--line)}
+  .ws-zahl:nth-last-child(-n+2){box-shadow:inset -1px 0 0 var(--line)}
+  .ws-zahl:last-child{box-shadow:none}
+}
+
+/* ---------- Abschnitte ---------- */
+.ws-flaeche > .ws-shell,.ws-app main > .ws-section-tight > .ws-shell{max-width:var(--wrap)}
+.ws-block{margin:0 0 clamp(40px,5vw,64px)}
+.ws-block-kopf{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin:0 0 18px;padding:0 0 12px;border-bottom:1.5px solid var(--ink)}
+.ws-block-kopf h2{margin:0;font:800 clamp(24px,2.4vw,32px)/1.05 var(--f-display);letter-spacing:-.025em;color:var(--ink)}
+.ws-block-kopf a{color:var(--ink);font:600 15px/1 var(--f-body);text-decoration:none;background:linear-gradient(var(--job),var(--job)) 0 100%/0 2px no-repeat;padding-bottom:3px;transition:background-size .35s var(--glide)}
+.ws-block-kopf a:hover{background-size:100% 2px;text-decoration:none}
+
+/* Hinweise, offene Frage */
+.ws-note{border:0;border-radius:20px;background:var(--white);box-shadow:inset 0 0 0 1px var(--line);color:var(--ink);padding:20px 22px}
+.ws-note-frage{position:relative;padding-left:28px!important;box-shadow:inset 0 0 0 1px var(--line),inset 5px 0 0 var(--limit)}
+.ws-note p{color:var(--muted)}
+.ws-note strong{color:var(--ink)}
+.ws-minilist{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.ws-minilist li{position:relative;padding-left:18px;color:var(--ink);font-weight:500}
+.ws-minilist li::before{content:"";position:absolute;left:0;top:.6em;width:8px;height:8px;border-radius:2px;background:var(--limit)}
+
+/* Pro-Blöcke (aufklappbar) */
+.ws-problock{border:0;border-radius:20px;background:var(--white);box-shadow:inset 0 0 0 1px var(--line);overflow:hidden}
+.ws-problock-kopf{padding:16px 20px;color:var(--ink);font:600 16px/1.2 var(--f-body)}
+.ws-problock-titel{font:700 17px/1.2 var(--f-display);letter-spacing:-.01em;color:var(--ink)}
+.ws-problock-inhalt{padding:0 20px 20px;color:var(--muted)}
+.ws-problock.ws-offen{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.ws-pro-zeichen,.ws-pro-mini{display:inline-flex;align-items:center;padding:3px 8px;border-radius:999px;background:var(--ink);color:var(--job);font:700 11px/1.2 var(--f-body);letter-spacing:.05em;text-transform:uppercase;border:0;box-shadow:none}
+.ws-pro-mini{padding:2px 6px;font-size:10px}
+.ws-rat{margin:0!important;padding:16px 0!important;border:0!important;border-top:1px solid var(--line)!important;border-radius:0!important;background:transparent!important}
+.ws-rat:first-child{border-top:0;padding-top:4px}
+.ws-rat-titel{margin:0 0 4px;font:700 17px/1.25 var(--f-display);color:var(--ink)}
+.ws-rat-jetzt .ws-rat-titel::before{content:"";display:inline-block;width:8px;height:8px;margin:0 8px 2px 0;border-radius:50%;background:var(--limit)}
+.ws-rat-stelle{margin:0 0 6px;color:var(--muted);font-size:14px}
+.ws-rat-text{margin:0;color:var(--ink)}
+.ws-rat-wortlaut{margin:12px 0 0;padding:14px 16px;border-radius:14px;background:var(--paper);color:var(--ink);font-style:italic}
+.ws-ag-gesperrt{color:var(--muted)}
+
+/* Bilanz */
+.ws-bilanz-zahlen{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-radius:20px;background:var(--white);box-shadow:inset 0 0 0 1px var(--line);overflow:hidden}
+.ws-bilanz-zahl{padding:18px 20px;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:inset -1px 0 0 var(--line)!important}
+.ws-bilanz-zahl:last-child{box-shadow:none!important}
+.ws-bilanz-zahl b{display:block;font:800 30px/1 var(--f-display);letter-spacing:-.02em;color:var(--ink)}
+.ws-bilanz-zahl > span{display:block;margin-top:8px;color:var(--muted);font-size:14px}
+@media (max-width:760px){.ws-bilanz-zahlen{grid-template-columns:repeat(2,minmax(0,1fr))}.ws-bilanz-zahl{box-shadow:inset -1px -1px 0 var(--line)!important}}
+.ws-bilanz-rat{margin-top:14px;padding:22px 24px!important;border:0!important;border-radius:20px!important;background:var(--ink)!important;color:#fff!important;box-shadow:none!important}
+.ws-bilanz-rat strong{display:block;margin:0 0 6px;font:700 22px/1.2 var(--f-display);color:#fff}
+.ws-bilanz-rat p{color:#B9C5D3!important;margin:0 0 16px}
+.ws-bilanz-rat .ws-btn-quiet{background:var(--job)!important;color:var(--job-ink)!important;box-shadow:none!important}
+.ws-bilanz-vergleich{margin:14px 0 0;padding:14px 18px;border-radius:16px;background:transparent;box-shadow:inset 0 0 0 1px var(--line);color:var(--muted);font-size:15px}
+.ws-bilanz-vergleich a{color:var(--limit)}
+
+/* ---------- Tabelle der Bewerbungen ---------- */
+.ws-tabelle{border:0;border-radius:22px;background:var(--white);box-shadow:inset 0 0 0 1px var(--line)}
+.ws-tabelle thead th{padding:16px 20px 14px;border-bottom:1.5px solid var(--ink);color:var(--muted);font:600 12px/1 var(--f-body);letter-spacing:.06em}
+.ws-tabelle tbody td{padding:18px 20px;color:var(--muted);font-size:15px}
+.ws-tabelle tbody tr:not(:last-child) td{border-bottom:1px solid var(--line)}
+.ws-tabelle tbody tr{transition:background .2s}
+.ws-tabelle tbody tr:hover td{background:#F7F8FA}
+.ws-tabelle .ws-t-titel{color:var(--ink);font:650 16px/1.3 var(--f-body)}
+.ws-tabelle a.ws-t-titel{background:linear-gradient(var(--ink),var(--ink)) 0 100%/0 1.5px no-repeat;transition:background-size .3s var(--glide)}
+.ws-tabelle a.ws-t-titel:hover{color:var(--ink);background-size:100% 1.5px}
+.ws-tabelle .ws-t-firma{color:var(--muted);font-size:14px}
+.ws-t-notiz{display:inline-block;margin-top:8px;padding:5px 10px;border-radius:10px;background:var(--paper);color:var(--ink);font-size:13px}
+.ws-t-offen td:first-child{box-shadow:inset 4px 0 0 var(--limit)}
+.ws-t-offen-text{margin-top:6px;color:var(--limit);font-weight:600;font-size:13px}
+.ws-status{gap:7px;padding:6px 12px;font:600 13px/1 var(--f-body);letter-spacing:0;text-transform:none}
+.ws-status::before{width:7px;height:7px}
+.ws-status-unklar{background:#E7ECFE;color:var(--limit)}
+.ws-status-gemerkt{background:var(--paper);color:var(--muted)}
+.ws-status-beworben{background:#EAF0FF;color:#1E3FBF}
+.ws-status-nachgefasst{background:#DCE5FF;color:#1E3FBF}
+.ws-status-gespraech{background:#FFF1DE;color:#8A4B00}
+.ws-status-zusage{background:var(--job);color:var(--job-ink)}
+.ws-status-absage{background:#FBEDEA;color:#B5382A}
+.ws-status-zurueckgezogen{background:var(--paper-2);color:var(--muted)}
+.ws-faellig{color:var(--limit)}
+.ws-frist-marke{color:var(--ink);font-size:13px;font-weight:600}
+.ws-t-aktion{gap:6px;padding:8px 12px;border:0;border-radius:999px;background:var(--white);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line);font:600 13px/1 var(--f-body);transition:box-shadow .2s,background .2s,transform .3s var(--spring)}
+.ws-t-aktion:hover{background:var(--white);box-shadow:inset 0 0 0 1.5px var(--ink);transform:translateY(-1px)}
+.ws-t-aktion-frage{background:var(--ink);color:#fff;box-shadow:none}
+.ws-t-aktion-frage:hover{background:var(--ink-3);box-shadow:none}
+.ws-t-aktion-ende{color:var(--muted)}
+.ws-t-aktion-ende:hover{box-shadow:inset 0 0 0 1.5px var(--stop);color:var(--stop)}
+.ws-t-aktion:focus-visible{outline:2px solid var(--limit)}
+.ws-t-knoepfe{text-align:right}
+/* Filterreiter über der Tabelle */
+.ws-chips{gap:8px}
+.ws-chip{border:0;border-radius:999px;background:var(--white);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line);font:600 14px/1 var(--f-body);padding:10px 15px;transition:box-shadow .2s,background .2s,color .2s}
+.ws-chip:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.ws-chip[aria-pressed="true"],.ws-chip.ws-chip-an,.ws-chip.is-active,.ws-chip[aria-selected="true"]{background:var(--ink);color:#fff;box-shadow:none}
+.ws-chip span,.ws-chip em{opacity:.65;font-style:normal}
+
+/* ---------- Stellenkarten ---------- */
+.ws-joblist{gap:14px}
+.ws-job{gap:10px 24px;padding:24px 26px;border:0;border-radius:22px;background:var(--white);box-shadow:inset 0 0 0 1px var(--line);transition:transform .45s var(--spring),box-shadow .3s}
+.ws-job:hover{transform:translateY(-3px);border:0;box-shadow:inset 0 0 0 1.5px var(--ink),0 30px 60px -44px rgba(12,26,44,.5)}
+.ws-job h3{font:750 clamp(19px,1.8vw,22px)/1.2 var(--f-display);letter-spacing:-.02em}
+.ws-job h3 a{color:var(--ink)}
+.ws-job h3 a:hover{color:var(--ink)}
+.ws-job-firma{color:var(--muted);font-size:15px}
+.ws-job-firma strong{color:var(--ink);font-weight:600}
+.ws-tag{border:0;background:var(--white);box-shadow:inset 0 0 0 1px var(--line);color:var(--ink);font:500 13.5px/1 var(--f-body);padding:7px 11px}
+.ws-tag-unklar{box-shadow:inset 0 0 0 1px var(--line);border:0;background:repeating-linear-gradient(-45deg,transparent 0 5px,rgba(205,213,223,.35) 5px 7px);color:var(--muted)}
+.ws-tag-neu{background:var(--job);color:var(--job-ink);box-shadow:none;font-weight:600}
+.ws-job-datum{color:var(--muted);font-size:13px}
+.ws-merk{display:grid;place-items:center;width:42px;height:42px;padding:0;border:0;border-radius:50%;background:var(--white);box-shadow:inset 0 0 0 1px var(--line);color:var(--muted);font-size:19px;cursor:pointer;transition:transform .45s var(--spring),box-shadow .2s,background .2s,color .2s;position:relative;z-index:2}
+.ws-merk:hover{box-shadow:inset 0 0 0 1.5px var(--ink);color:var(--ink)}
+.ws-merk[aria-pressed="true"]{background:var(--ink);color:var(--job);box-shadow:none}
+.ws-merk.d-plopp{animation:d-app-plopp .6s var(--spring)}
+@keyframes d-app-plopp{0%{transform:scale(.7)}60%{transform:scale(1.18)}100%{transform:none}}
+
+/* Passung */
+.ws-passung{margin:16px 0 0;padding:16px 18px;border-radius:16px;background:var(--paper)}
+.ws-passung-kopf{gap:4px 10px;margin-bottom:10px}
+.ws-passung-zahl{color:var(--ink);font:800 26px/1 var(--f-display);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.ws-passung-wort{color:var(--ink);font:600 14px/1.2 var(--f-body)}
+.ws-passung-sicher{color:var(--muted);font-size:13px}
+.ws-balken{height:8px;border-radius:8px;background:var(--paper-2)}
+.ws-balken span{border-radius:8px;background:var(--job);transform-origin:left;transition:transform 1s var(--glide),width .5s}
+.ws-passung.ws-stufe-mittel{background:var(--paper)}
+.ws-passung.ws-stufe-mittel .ws-balken span{background:#7FD9BC}
+.ws-passung.ws-stufe-schwach{background:var(--paper)}
+.ws-passung.ws-stufe-schwach .ws-balken span{background:#B4BFCC}
+.ws-passung-gruende{color:var(--muted);font-size:14px}
+.ws-passung-unklar{border:1.5px dashed var(--line);border-radius:16px;color:var(--muted)}
+.d-balken-wartet .ws-balken span{transform:scaleX(0)}
+
+/* ---------- Filter auf der Stellenseite ---------- */
+.ws-filter{background:var(--paper);border:0;box-shadow:none;position:static;z-index:20}
+.ws-filter-inner{max-width:var(--wrap)!important;gap:10px;padding-top:14px;padding-bottom:14px}
+.ws-input,.ws-select,.ws-app textarea,.ws-form-card input,.ws-form-card select,.ws-form-card textarea{border:0!important;border-radius:12px!important;background:var(--white)!important;color:var(--ink)!important;box-shadow:inset 0 0 0 1px var(--line)!important;font:500 15.5px/1.3 var(--f-body)!important;transition:box-shadow .2s!important}
+.ws-input:hover,.ws-select:hover{box-shadow:inset 0 0 0 1px #9AA8B8!important}
+.ws-input:focus,.ws-select:focus,.ws-app textarea:focus,.ws-form-card input:focus,.ws-form-card select:focus,.ws-form-card textarea:focus{outline:0!important;box-shadow:inset 0 0 0 2px var(--ink)!important}
+.ws-input::placeholder,.ws-app textarea::placeholder{color:#8D9BAE}
+.ws-filter-reset{color:var(--limit);font:600 14px/1 var(--f-body)}
+.ws-profilter,.ws-suchmerk{max-width:var(--wrap)!important}
+.ws-profilter{border:0!important;border-radius:20px!important;background:var(--white)!important;box-shadow:inset 0 0 0 1px var(--line)!important}
+.ws-profilter-titel{font:700 16px/1.2 var(--f-display);color:var(--ink)}
+.ws-profilter-lage{color:var(--muted)}
+.ws-profilter-schalter{border:0!important;border-radius:999px!important;background:var(--paper)!important;color:var(--ink)!important;font:500 14px/1.2 var(--f-body)!important;box-shadow:none!important}
+.ws-profilter-schalter input{accent-color:var(--ink)}
+.ws-profilter-sperre{border:1.5px dashed var(--line)!important;border-radius:14px!important;background:transparent!important;color:var(--ink)!important;font:600 14px/1 var(--f-body)!important}
+.ws-profilter.ws-gesperrt .ws-profilter-reihe{opacity:.45}
+.ws-suchmerk-knopf{color:var(--ink)!important;font:600 14px/1 var(--f-body)!important;border-radius:999px;background:var(--white)!important;box-shadow:inset 0 0 0 1px var(--line)!important;border:0!important}
+.ws-suchmerk-vor{color:var(--muted)}
+.ws-artwahl{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:0;background:none;box-shadow:none;border:0}
+.ws-artknopf{border:0!important;border-radius:999px!important;background:var(--white)!important;color:var(--ink)!important;font:600 14px/1 var(--f-body)!important;padding:10px 15px!important;box-shadow:inset 0 0 0 1px var(--line)!important;transition:box-shadow .2s,background .2s,color .2s}
+.ws-artknopf:hover{box-shadow:inset 0 0 0 1.5px var(--ink)!important}
+.ws-artknopf[aria-pressed="true"]{background:var(--ink)!important;color:#fff!important;box-shadow:none!important}
+.ws-artknopf span,.ws-artknopf em{opacity:.65;font-style:normal}
+.ws-hilfe{background:var(--paper-2);color:var(--ink)}
+.ws-hilfe:hover{background:var(--ink);color:#fff}
+.ws-jobs-count{color:var(--muted);font-size:15px}
+.ws-jobs-count strong{color:var(--ink)}
+.ws-stunden-hinweis{color:var(--muted)}
+.ws-more .ws-btn{min-width:240px}
+
+/* Leere Zustände */
+.ws-empty{border:1.5px dashed var(--line);border-radius:22px;background:transparent;color:var(--muted);padding:clamp(28px,4vw,48px)}
+.ws-empty h3{font:800 24px/1.1 var(--f-display);color:var(--ink);letter-spacing:-.02em}
+.ws-empty-icon{display:none}
+.ws-empty .ws-hero-actions{justify-content:center}
+
+/* Gerüst beim Laden */
+.ws-skel,.ws-geruest-zeile,.ws-geruest-strich{background:linear-gradient(90deg,var(--paper-2) 0%,#F6F7F9 50%,var(--paper-2) 100%)!important;background-size:200% 100%!important;animation:d-app-schimmer 1.4s linear infinite!important;border:0!important;box-shadow:none!important}
+@keyframes d-app-schimmer{from{background-position:100% 0}to{background-position:-100% 0}}
+
+/* Kurzmeldung unten */
+.ws-flash{border:0!important;border-radius:16px!important;background:var(--ink)!important;color:#fff!important;font:500 15px/1.4 var(--f-body)!important;box-shadow:0 30px 60px -30px rgba(12,26,44,.6)!important}
+
+/* ---------- Fenster (Erklärung, Rückfrage, Notiz, Frist, Pro) ---------- */
+dialog.ws-erklaer{border:0!important;border-radius:26px!important;background:var(--white)!important;color:var(--ink)!important;box-shadow:0 60px 120px -40px rgba(12,26,44,.55)!important}
+dialog.ws-erklaer::backdrop{background:rgba(12,26,44,.55);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+dialog.ws-erklaer[open]{animation:d-app-fenster .5s var(--spring)}
+@keyframes d-app-fenster{from{transform:translateY(24px) scale(.97);opacity:0}to{transform:none;opacity:1}}
+dialog.ws-erklaer h2,dialog.ws-erklaer h3{font-family:var(--f-display);color:var(--ink);letter-spacing:-.02em}
+dialog.ws-erklaer .ws-eyebrow{color:var(--limit)}
+dialog.ws-erklaer p,dialog.ws-erklaer li{color:var(--muted)}
+dialog.ws-erklaer strong{color:var(--ink)}
+.ws-erklaer-zu{background:var(--paper)!important;color:var(--ink)!important;border:0!important}
+
+/* ---------- Einzelne Stelle (angemeldet) ---------- */
+.ws-detail-main,.ws-detail-seite{border:0!important;border-radius:22px!important;background:var(--white)!important;box-shadow:inset 0 0 0 1px var(--line)!important}
+.ws-detail-seite .ws-detail-fakten{border:0;box-shadow:none;padding:0;background:none}
+.ws-detail-main h2,.ws-detail-main h3{font-family:var(--f-display);color:var(--ink);letter-spacing:-.02em}
+.ws-detail-text{color:var(--ink)}
+.ws-detail-fakten dt,.ws-detail-fakten span{color:var(--muted)}
+.ws-detail-fakten dd,.ws-detail-fakten b{color:var(--ink)}
+.ws-pruefpunkt{border-top:1px solid var(--line)}
+.ws-pruefzeichen{color:var(--job-ink)}
+.ws-pruef-ja .ws-pruefzeichen{background:var(--job);color:var(--job-ink)}
+.ws-pruefname{color:var(--ink);font-weight:600}
+.ws-quote-karte{border:0!important;border-radius:18px!important;background:var(--paper)!important;box-shadow:none!important}
+.ws-quote-kicker{color:var(--limit)!important}
+.ws-quote-titel{font-family:var(--f-display)!important;color:var(--ink)!important}
+
+/* ---------- Formulare: Profil, Einstellungen ---------- */
+.ws-form-card,.ws-form-card-light{border:0!important;border-radius:22px!important;background:var(--white)!important;color:var(--ink)!important;box-shadow:inset 0 0 0 1px var(--line)!important}
+.ws-label,.ws-form-card label{color:var(--ink)!important;font:600 13px/1.2 var(--f-body)!important;letter-spacing:.02em!important;text-transform:none!important}
+.ws-hint{color:var(--muted)!important}
+.ws-freiwillig{background:var(--paper)!important;color:var(--muted)!important;border:0!important}
+.ws-form-status{border-radius:12px}
+.ws-abschnitt h2,.ws-einst-titel{font-family:var(--f-display);color:var(--ink);letter-spacing:-.02em}
+.ws-zahnrad{color:var(--ink)}
+.ws-einst{border:0!important;border-radius:16px!important;background:var(--white)!important;box-shadow:inset 0 0 0 1px var(--line)!important}
+.ws-einst-an{box-shadow:inset 0 0 0 2px var(--ink)!important;background:var(--white)!important}
+.ws-abschnitt-gefahr{border-color:#F1C9C1!important}
+
+/* ---------- Werkzeuge: Lebenslauf, Anschreiben ---------- */
+.ws-werkzeug-form > section{border:0;border-radius:22px;background:var(--white);box-shadow:inset 0 0 0 1px var(--line)}
+.ws-werkzeug-form h2,.ws-werkzeug-form h3{font-family:var(--f-display);color:var(--ink);letter-spacing:-.02em}
+.ws-eintrag{border:0!important;border-radius:16px!important;background:var(--paper)!important;box-shadow:none!important}
+.ws-plus{border:1.5px dashed var(--line)!important;border-radius:14px!important;background:transparent!important;color:var(--ink)!important;font-weight:600!important}
+.ws-plus:hover{border-color:var(--ink)!important}
+.ws-vorlage{border:0!important;border-radius:16px!important;background:var(--white)!important;box-shadow:inset 0 0 0 1px var(--line)!important;transition:box-shadow .2s,transform .4s var(--spring)}
+.ws-vorlage:hover{transform:translateY(-2px)}
+.ws-vorlage[aria-pressed="true"],.ws-vorlage.ws-voll,.ws-vorlage[aria-checked="true"]{box-shadow:inset 0 0 0 2px var(--ink)!important}
+.ws-gespeichert{color:var(--muted)}
+.ws-werkzeug-leiste .ws-btn-primary{background:var(--ink);color:#fff}
+.ws-briefchip{border:0!important;border-radius:999px!important;background:var(--white)!important;box-shadow:inset 0 0 0 1px var(--line)!important;color:var(--ink)!important}
+.ws-frage-nr{background:var(--ink)!important;color:#fff!important}
+.ws-vorschlag-box{border-radius:18px!important;background:var(--paper)!important;border:0!important}
+/* Briefbögen behalten ihre eigene Schrift */
+.ws-blatt{font-family:Arial,"Liberation Sans",Helvetica,sans-serif}
+.ws-blatt h1,.ws-blatt h2,.ws-blatt h3,.ws-blatt h4,.ws-blatt h5{font-family:inherit;letter-spacing:normal}
+.ws-blatt.ws-brief-serif,.ws-blatt.ws-brief-serif h1,.ws-blatt.ws-brief-serif h2,.ws-blatt .ws-brief-serif,.ws-blatt .ws-brief-serif h1,.ws-blatt .ws-brief-serif h2,.ws-blatt .ws-brief-serif h3{font-family:Georgia,"Times New Roman",Times,serif}
+
+/* ---------- Career Atlas ---------- */
+.ws-atlas-suche input{border:0!important;border-radius:14px!important;background:var(--white)!important;box-shadow:inset 0 0 0 1px var(--line)!important}
+/* Ein Berufsbild: der Zahlenkasten ist die Seitenspalte selbst, kein Kasten im Kasten */
+.ws-detail-seite .ws-atlas-zahlen{padding:0!important;border:0!important;background:none!important;box-shadow:none!important}
+.ws-atlas-zahlen .ws-eyebrow{color:var(--muted)!important}
+.ws-atlas-kachel{border:0!important;border-radius:14px!important;background:var(--paper)!important;box-shadow:none!important}
+.ws-atlas-kachel strong{font-family:var(--f-display)!important;color:var(--ink)!important;letter-spacing:-.02em}
+.ws-atlas-orte .ws-tag span{color:var(--ink)!important}
+.ws-atlas-knopf{display:flex!important;align-items:center;justify-content:center;width:100%}
+.ws-detail-main .ws-job-tags{margin-top:12px}
+.ws-detail-quelle a{color:var(--ink);font-weight:600;text-decoration:none}
+.ws-detail-quelle a:hover{text-decoration:underline;text-underline-offset:3px}
+/* „Ehrlich gesagt“: ruhig in den Farben der Seite statt Orange */
+.ws-atlas-ehrlich{border:0!important;border-left:4px solid var(--ink)!important;border-radius:0 16px 16px 0!important;background:var(--paper)!important}
+.ws-atlas-ehrlich .ws-eyebrow{color:var(--muted)!important}
+.ws-atlas-ehrlich p:last-child{color:var(--ink)!important}
+
+/* ---------- Anmelden, Zugang anlegen, Onboarding: Aufbau steht in design.css ---------- */
+.ws-progress span,.ws-progress i{background:var(--paper-2)}
+.ws-progress .ws-voll,.ws-progress [aria-current="step"]{background:var(--ink)}
+.d-wort{display:inline-block}
+
+/* Rollende Ziffern: alte Regeln für <span> dürfen sie nicht verbiegen */
+.d-odo > span{display:inline-block!important;margin:0!important;padding:0!important;font:inherit!important;color:inherit!important;letter-spacing:inherit!important;background:none!important}
+.d-odo .d > span,.d-odo .d > span > span{display:block!important;margin:0!important;padding:0!important;font:inherit!important;color:inherit!important;height:1em!important;line-height:1!important;background:none!important}
+.d-wort{display:inline-block!important;margin:0!important;padding:0!important;font:inherit!important;color:inherit!important;letter-spacing:inherit!important}
+.ws-chip:has(input:checked),.ws-form-card-light .ws-chip:has(input:checked){background:var(--ink)!important;color:#fff!important;box-shadow:none!important;border:0!important}
+.ws-chip,.ws-form-card-light .ws-chip{border:0!important;background:var(--white)!important;color:var(--ink)!important;box-shadow:inset 0 0 0 1px var(--line)!important}
+.ws-chip:hover{transform:translateY(-1px)}
+.ws-chip:has(input:focus-visible){outline:2px solid var(--limit)!important}
+.ws-abschnitt{border:0;border-radius:22px;box-shadow:inset 0 0 0 1px var(--line)}
+.ws-abschnitt h2{font:750 20px/1.2 var(--f-display);color:var(--ink);letter-spacing:-.015em}
+.ws-abschnitt-hilfe{color:var(--muted)}
+.ws-abschnitt-gefahr{background:#FFFBFA;box-shadow:inset 0 0 0 1px #F1C9C1}
+.ws-abschnitt label,.ws-eintrag label{color:var(--ink);font:600 13px/1.3 var(--f-body)}
+.ws-abschnitt input:not([type=checkbox]):not([type=radio]),.ws-abschnitt select,.ws-abschnitt textarea,.ws-eintrag input,.ws-eintrag textarea,.ws-werkzeug input:not([type=checkbox]):not([type=radio]),.ws-werkzeug textarea,.ws-werkzeug select{border:0!important;border-radius:12px!important;background:var(--white)!important;color:var(--ink)!important;box-shadow:inset 0 0 0 1px var(--line)!important;font:500 15px/1.35 var(--f-body)!important}
+.ws-abschnitt input:focus,.ws-abschnitt select:focus,.ws-abschnitt textarea:focus,.ws-eintrag input:focus,.ws-eintrag textarea:focus,.ws-werkzeug input:focus,.ws-werkzeug textarea:focus,.ws-werkzeug select:focus{outline:0!important;box-shadow:inset 0 0 0 2px var(--ink)!important}
+.ws-eintrag-weg{background:var(--white)!important;border:0!important;box-shadow:inset 0 0 0 1px var(--line)!important;color:var(--muted)!important;border-radius:50%!important}
+body.ws-pro .ws-block-kopf h2::before{display:none}
+/* Logo bleibt in der Mitte, auch mit Pro-Abzeichen daneben */
+@media (min-width:901px){.ws-bar-logo{position:relative}.ws-bar-logo .ws-bar-pro{position:absolute;left:100%;top:50%;transform:translateY(-50%);margin-left:4px}}
+
+/* ======================================================================
+   Glas (seit 30.10.2026, Jans Wunsch, angelehnt an Apples „Liquid Glass“)
+   Nur auf der Bedienebene: Leisten, Filter, „Mehr“-Fenster. Inhalte
+   bleiben fest. Bei „Transparenz reduzieren“ alles wieder massiv.
+   ====================================================================== */
+/* Computer: die Leiste schwebt als runde, dunkle Glasleiste */
+@media (min-width:1100px){
+  .ws-app{padding-top:92px}
+  .ws-bar{top:12px;left:16px;right:16px;max-width:1408px;margin:0 auto;min-height:64px;grid-template-rows:64px auto;border-radius:32px;
+    background:rgba(12,26,44,.9);-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.12),inset 0 0 0 1px rgba(255,255,255,.06),0 18px 44px -22px rgba(12,26,44,.6)}
+  .ws-bar:hover,.ws-bar:focus-within{box-shadow:inset 0 1px 0 rgba(255,255,255,.12),inset 0 0 0 1px rgba(255,255,255,.06),0 30px 60px -30px rgba(12,26,44,.6)}
+  .ws-bar::after{left:32px;right:32px}
+}
+/* Die Filterleiste scrollt bewusst mit weg (siehe style.css: als klebender
+   Block verdeckte sie die halbe Liste). Darum hier kein Glas. */
+/* Handy: Reiterleiste schwebt als Glasleiste über dem Inhalt, „Mehr“ als Glasblatt */
+@media (max-width:900px){
+  .ws-app{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+  .ws-tabs{left:10px;right:10px;bottom:calc(8px + env(safe-area-inset-bottom));padding:6px;border:0;border-radius:28px;
+    background:rgba(12,26,44,.88);-webkit-backdrop-filter:blur(28px) saturate(180%);backdrop-filter:blur(28px) saturate(180%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 0 0 1px rgba(255,255,255,.07),0 16px 36px -14px rgba(12,26,44,.55)}
+  .ws-tabs a,.ws-tabs button{border-radius:22px}
+  .ws-tabs a[aria-current="page"]{background:rgba(46,221,164,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+  dialog.ws-mehr{width:calc(100% - 20px)!important;margin:auto auto calc(10px + env(safe-area-inset-bottom))!important;padding-bottom:16px!important;border-radius:30px!important;
+    background:rgba(12,26,44,.84)!important;-webkit-backdrop-filter:blur(30px) saturate(180%);backdrop-filter:blur(30px) saturate(180%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 0 0 1px rgba(255,255,255,.07),0 30px 70px -20px rgba(0,0,0,.5)!important}
+  dialog.ws-mehr::backdrop{background:rgba(12,26,44,.35);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+  dialog.ws-mehr a > span:first-child,dialog.ws-mehr button > span:first-child{background:rgba(255,255,255,.08)}
+}
+@media (prefers-reduced-transparency:reduce){
+  .ws-bar,.ws-tabs,dialog.ws-mehr{background:var(--ink)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+}
+/* Aufleuchten einer geänderten Zeile in den Farben der Seite (vorher Türkis), 30.10.2026 */
+@keyframes ws-t-frisch-licht{0%{background-color:rgba(35,80,245,.12)}100%{background-color:rgba(35,80,245,0)}}
+@keyframes ws-t-frisch-licht-gut{0%{background-color:rgba(46,221,164,.3)}100%{background-color:rgba(46,221,164,0)}}
+
+/* ======================================================================
+   Übersicht und Stellen: Feinschliff „Wochenplan“ (31.10.2026)
+   ====================================================================== */
+
+/* Kopf der Übersicht: links Begrüßung, rechts „Deine Woche“ */
+.ws-app-kopf-raster{display:grid;gap:28px;align-items:center}
+@media (min-width:1000px){
+  .ws-app-kopf-raster{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px}
+}
+.ws-app-kopf-text h1{max-width:14ch}
+
+/* Deine Woche: sieben Spalten, ein Block je Schritt */
+.ws-woche{margin:0;padding:20px 20px 16px;border-radius:24px;background:var(--white);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.ws-woche[hidden]{display:none}
+.ws-woche-kopf{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 14px}
+.ws-woche-kopf strong{font:800 19px/1.1 var(--f-display);letter-spacing:-.015em;color:var(--ink)}
+.ws-woche-kopf span{color:var(--muted);font:500 13.5px/1.2 var(--f-body);font-variant-numeric:tabular-nums}
+.ws-woche-tage{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:0;padding:0;list-style:none}
+.ws-woche-tag{display:grid;gap:8px;min-width:0}
+.ws-woche-name{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;border-radius:12px;color:var(--muted);font:600 11.5px/1 var(--f-body);letter-spacing:.03em;text-transform:uppercase}
+.ws-woche-name b{color:var(--ink);font:700 15px/1 var(--f-display);letter-spacing:0;font-variant-numeric:tabular-nums}
+.ws-woche-heute .ws-woche-name{background:var(--ink);color:#B9C5D3}
+.ws-woche-heute .ws-woche-name b{color:var(--job)}
+.ws-woche-spalte{display:grid;grid-template-rows:repeat(4,14px);gap:5px}
+.ws-woche-block,.ws-woche-leer{display:block;height:14px;border-radius:5px}
+.ws-woche-leer{background:var(--paper-2)}
+.ws-woche-spaeter .ws-woche-leer{background:transparent;box-shadow:inset 0 0 0 1px var(--paper-2)}
+.ws-woche-gemerkt{background:var(--line)}
+.ws-woche-beworben{background:var(--ink)}
+.ws-woche-gespraech,.ws-woche-zusage{background:var(--job)}
+.ws-woche-offen{background:var(--limit)}
+.ws-woche-absage{background:repeating-linear-gradient(-45deg,var(--line) 0 3px,transparent 3px 6px);box-shadow:inset 0 0 0 1px var(--line)}
+.ws-woche-legende{display:flex;flex-wrap:wrap;gap:6px 14px;margin:14px 0 0;padding:12px 0 0;border-top:1px solid var(--paper-2);list-style:none;color:var(--muted);font:500 12.5px/1.2 var(--f-body)}
+.ws-woche-legende li{display:inline-flex;align-items:center;gap:6px}
+.ws-woche-legende .ws-woche-block{width:14px;height:10px;border-radius:3px}
+/* Blöcke rasten von unten ein – mit „Bewegung reduzieren“ sofort fertig */
+@media (prefers-reduced-motion:no-preference){
+  .ws-woche:not([hidden]) .ws-woche-block{animation:d-woche-block .55s var(--spring,cubic-bezier(.3,1.4,.5,1)) backwards}
+  .ws-woche-tag:nth-child(2) .ws-woche-block{animation-delay:.06s}
+  .ws-woche-tag:nth-child(3) .ws-woche-block{animation-delay:.12s}
+  .ws-woche-tag:nth-child(4) .ws-woche-block{animation-delay:.18s}
+  .ws-woche-tag:nth-child(5) .ws-woche-block{animation-delay:.24s}
+  .ws-woche-tag:nth-child(6) .ws-woche-block{animation-delay:.30s}
+  .ws-woche-tag:nth-child(7) .ws-woche-block{animation-delay:.36s}
+  .ws-woche-legende .ws-woche-block{animation:none}
+}
+@keyframes d-woche-block{from{transform:translateY(10px) scaleY(.4);opacity:0}to{transform:none;opacity:1}}
+@media (max-width:420px){
+  .ws-woche{padding:16px 14px 14px;border-radius:20px}
+  .ws-woche-tage{gap:4px}
+  .ws-woche-name{font-size:10.5px}
+}
+
+/* Strichsymbole in Schildchen und Hinweisen (ersetzen die Emojis) */
+.ws-sym{display:inline-block;width:15px;height:15px;flex:none;vertical-align:-3px;color:var(--muted)}
+.ws-tag{display:inline-flex;align-items:center;gap:6px}
+.ws-tag .ws-sym{margin-left:-1px}
+.ws-faellig .ws-sym,.ws-frist-marke .ws-sym{color:currentColor;margin-right:4px}
+.ws-t-notiz .ws-sym{margin-right:4px}
+.ws-t-aktion .ws-sym{color:currentColor;width:14px;height:14px}
+.ws-empty-icon .ws-sym{width:30px;height:30px;color:var(--ink);vertical-align:middle}
+
+/* Lange Wörter in Überschriften nur an gesetzten Trennstellen (&shy;) teilen –
+   sonst bricht „Werkstudentenstellen“ auf dem Handy mitten im Wort. */
+.ws-app-kopf h1{-webkit-hyphens:manual;hyphens:manual}
+
+/* „Feiner suchen“ ist selbst die Breiten-Hülle (ws-shell) – als Karte darf sie
+   trotzdem nicht bis an den Bildschirmrand reichen und braucht Luft nach unten. */
+.ws-profilter{width:calc(100% - 40px)!important;max-width:calc(var(--wrap) - 40px)!important;margin-left:auto!important;margin-right:auto!important;margin-bottom:14px!important;box-sizing:border-box}
+@media (max-width:760px){
+  .ws-profilter{padding:16px 16px 18px!important}
+  .ws-joblist .ws-job{padding:20px 18px}
+}
+
+/* ---------- Bewerbungen am Handy: kompakte Karten (31.10.2026) ----------
+   Vorher stand jede Spalte als eigene Zeile mit Beschriftung untereinander –
+   eine Bewerbung war fast einen ganzen Bildschirm hoch. Jetzt: Titel, darunter
+   Status und Datum in einer Zeile, dann die Knöpfe. Der Bereich steht schon in
+   der Stelle selbst und fällt hier weg. */
+@media (max-width:760px){
+  .ws-tabelle tbody{gap:10px}
+  .ws-tabelle tbody tr{display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px 12px;padding:18px 18px 16px;border:0;border-radius:20px;background:var(--white);box-shadow:inset 0 0 0 1px var(--line)}
+  .ws-tabelle tbody tr.ws-t-offen{box-shadow:inset 0 0 0 1px var(--line),inset 4px 0 0 var(--limit)}
+  .ws-tabelle tbody td{padding:0!important;display:block;border:0!important;background:none!important}
+  .ws-tabelle tbody td::before{display:none}
+  .ws-tabelle tbody td[data-feld="Stelle"]{grid-column:1/-1}
+  .ws-tabelle tbody td[data-feld="Bereich"]{display:none}
+  .ws-tabelle tbody td[data-feld="Status"]{grid-column:1;display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
+  .ws-tabelle tbody td[data-feld="Status"] > div{margin-top:0!important}
+  .ws-tabelle tbody td[data-feld="Seit"]{grid-column:2;color:var(--muted);font:500 13.5px/1 var(--f-body);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .ws-tabelle tbody td[data-feld="Seit"]::before{display:inline;content:"seit ";color:var(--muted);font:inherit;letter-spacing:0;text-transform:none}
+  .ws-tabelle .ws-t-knoepfe{grid-column:1/-1;display:flex!important;flex-wrap:wrap;justify-content:flex-start;gap:8px;margin:0;padding-top:12px!important;border-top:1px solid var(--paper-2)!important}
+  .ws-tabelle .ws-t-firma{display:block;margin-top:4px}
+  .ws-tabelle .ws-t-notiz{margin-top:10px}
+}
+
+/* ---------- Stellenanzeige am Handy: mitlaufende Aktionsleiste (31.10.2026) ---------- */
+.d-aktion{display:none}
+@media (max-width:900px){
+  .d-aktion{position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:40;display:grid;grid-template-columns:auto 1fr;gap:8px;padding:8px;border-radius:999px;background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:inset 0 0 0 1px var(--line),0 18px 40px -18px rgba(12,26,44,.45);transition:transform .35s var(--glide),opacity .25s}
+  .d-aktion[hidden]{display:none}
+  .d-aktion.d-aktion-einzeln{grid-template-columns:1fr}
+  .d-aktion button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 18px;border:0;border-radius:999px;font:700 15px/1 var(--f-body);cursor:pointer}
+  .d-aktion button[hidden]{display:none}
+  .d-aktion-merk{background:var(--paper);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+  .d-aktion-merk[aria-pressed="true"]{color:var(--job-ink);background:rgba(46,221,164,.2);box-shadow:inset 0 0 0 1px rgba(46,221,164,.6)}
+  .d-aktion-merk .ws-sym{width:18px;height:18px;color:currentColor}
+  .d-aktion-bew{background:var(--ink);color:#fff}
+  .d-aktion-weg .d-aktion{transform:translateY(16px);opacity:0;pointer-events:none}
+  body:has(.d-aktion:not([hidden])) .ws-detail{padding-bottom:72px}
+}
+@media (prefers-reduced-motion:reduce){.d-aktion{transition:none}}
+@media (max-width:760px){.ws-tabelle tbody tr.ws-t-offen td{box-shadow:none!important;border-left:0!important;padding-left:0!important}}
+
+/* Restliche alte Türkis-Links im App-Bereich auf die Wochenplan-Farbe (31.10.2026) */
+.ws-app main p a:not(.ws-btn),.ws-app main small a:not(.ws-btn),.ws-app main li > a:not(.ws-btn):not([class]){color:var(--limit)!important}
+.ws-zahnrad .ws-sym{width:20px;height:20px;vertical-align:-3px;color:var(--ink)}
+/* Anmeldeseite: kleine Textlinks bekommen eine fingergerechte Tippfläche (Fund 104) */
+.ws-auth a:not(.ws-btn){display:inline-block;padding:10px 0;margin:-10px 0}
+
+/* ======================================================================
+   Bedienung 31.10.2026 (Funde 109–114) und Pro im App-Bereich
+   ====================================================================== */
+
+/* 109 – Stellenliste am Handy: Filter hinter „Filter“ */
+.d-filter-knopf{display:none}
+@media (max-width:760px){
+  .ws-filter-inner{grid-template-columns:1fr auto!important;display:grid!important}
+  .d-filter-knopf{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 16px;border:0;border-radius:12px;background:var(--ink);color:#fff;font:600 15px/1 var(--f-body);cursor:pointer;position:relative}
+  .d-filter-knopf .ws-sym{color:var(--job);width:18px;height:18px}
+  .d-filter-knopf b{display:inline-grid;place-items:center;min-width:20px;height:20px;border-radius:999px;background:var(--job);color:var(--job-ink);font:700 11px/1 var(--f-body)}
+  .d-filter-knopf small{display:none}
+  .ws-filter:not(.d-filter-offen) #f-ort,.ws-filter:not(.d-filter-offen) #f-umkreis,
+  .ws-filter:not(.d-filter-offen) #f-stunden,.ws-filter:not(.d-filter-offen) #f-bereich,
+  .ws-filter:not(.d-filter-offen) #ws-reset,.ws-filter:not(.d-filter-offen) .ws-profilter,
+  .ws-filter:not(.d-filter-offen) .ws-suchmerk{display:none!important}
+  .ws-filter.d-filter-offen #f-ort,.ws-filter.d-filter-offen #f-umkreis,
+  .ws-filter.d-filter-offen #f-stunden,.ws-filter.d-filter-offen #f-bereich{grid-column:span 1}
+  .ws-filter.d-filter-offen #ws-reset{grid-column:1/-1}
+  .ws-filter.d-filter-offen .d-filter-knopf{background:var(--paper-2);color:var(--ink)}
+  .ws-filter.d-filter-offen .d-filter-knopf .ws-sym{color:var(--ink)}
+  .ws-filter.d-filter-offen{padding-bottom:6px}
+}
+
+/* 110 – Bewerbungen (Free, Handy): gesperrte Pro-Knöpfe hinter „Mehr“ */
+.d-mehr-knopf{display:none}
+@media (max-width:760px){
+  .d-mehr-knopf{display:inline-flex}
+  .ws-t-knoepfe:not(.d-mehr-offen) .d-gesperrt{display:none!important}
+  .ws-t-knoepfe.d-mehr-offen .d-mehr-knopf{background:var(--paper-2)}
+}
+
+/* 112 – Abmelden am Handy nicht oben neben Pro (steht unter „Mehr“) */
+@media (max-width:900px){.ws-bar [data-abmelden]{display:none!important}}
+
+/* 113 – App-Band im angemeldeten Bereich nur auf der Übersicht */
+body.ws-app:not([data-seite="app"]) #ws-app-band,
+body.ws-angemeldet #ws-app-band{display:none!important}
+
+/* 114 – „Passend für dich“ am Handy: drei kompakte Karten */
+@media (max-width:760px){
+  #ws-neu .ws-job:nth-child(n+4){display:none}
+  #ws-neu .ws-job{padding:16px 18px}
+  #ws-neu .ws-job-tags li:nth-child(n+3){display:none}
+  #ws-neu .ws-passung{margin-top:10px;padding:10px 12px}
+  #ws-neu .ws-passung p:not(:first-child),#ws-neu .ws-passung-grund{display:none}
+}
+
+/* Pro im App-Bereich: Profilsymbol mit grünem Ring, Mitgliedskarte im Profil */
+body.ws-pro .ws-bar [data-seite="profil"] .ws-bar-symbol{border-radius:50%;box-shadow:0 0 0 2px var(--job);padding:2px;width:22px;height:22px;color:var(--job)}
+body.ws-pro .ws-bar{box-shadow:inset 0 -2px 0 var(--job)}
+.d-pro-karte{position:relative;overflow:hidden;max-width:420px;margin-top:28px;padding:22px 24px 20px;border-radius:22px;background:radial-gradient(120% 140% at 100% 0,rgba(46,221,164,.22),transparent 55%),var(--ink);color:#fff;box-shadow:inset 0 0 0 1px var(--line-dark),0 30px 60px -36px rgba(12,26,44,.7)}
+.d-pro-karte-oben{display:flex;align-items:center;justify-content:space-between}
+.d-pro-karte-marke{font:700 15px/1 var(--f-display);letter-spacing:.01em;color:#B9C5D3}
+.d-pro-karte-marke b{color:var(--job)}
+.d-pro-karte-oben svg{width:22px;height:22px;color:var(--job)}
+.d-pro-karte-name{margin:26px 0 12px!important;font:700 19px/1.2 var(--f-display)!important;color:#fff!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.d-pro-karte-liste{margin:0;padding:0;list-style:none;display:grid;gap:6px;color:#B9C5D3;font:500 14px/1.3 var(--f-body)}
+.d-pro-karte-liste li{position:relative;padding-left:18px}
+.d-pro-karte-liste li::before{content:"";position:absolute;left:0;top:.45em;width:8px;height:8px;border-radius:2px;background:var(--job)}
+.d-pro-karte-woche{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:18px}
+.d-pro-karte-woche i{height:6px;border-radius:3px;background:var(--line-dark)}
+.d-pro-karte-woche i:nth-child(2),.d-pro-karte-woche i:nth-child(4),.d-pro-karte-woche i:nth-child(5){background:var(--job)}
+@media (prefers-reduced-motion:no-preference){
+  .d-pro-karte::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.08) 50%,transparent 60%) -100% 0/200% 100% no-repeat;animation:d-pro-glanz 2.4s .4s var(--glide) 1 forwards;pointer-events:none}
+}
+@keyframes d-pro-glanz{to{background-position:100% 0}}
+
+/* „Deine Woche“ für Pro: Erinnerungen leuchten mit */
+.ws-woche-erinnerung{background:transparent;box-shadow:inset 0 0 0 2px var(--job)}
+body.ws-pro .ws-woche{box-shadow:inset 0 0 0 1.5px var(--ink),0 0 0 4px rgba(46,221,164,.18)}
+@media (max-width:760px){.ws-filter-inner #f-suche{grid-column:1!important;min-width:0}.d-filter-knopf{grid-column:2}}
+@media (max-width:760px){
+  .ws-filter-inner{grid-template-columns:minmax(0,1fr) auto!important}
+  .ws-filter.d-filter-offen .ws-filter-inner{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}
+  .ws-filter.d-filter-offen #f-suche,.ws-filter.d-filter-offen .d-filter-knopf{grid-column:1/-1!important}
+  .ws-filter.d-filter-offen .d-filter-knopf{justify-content:center}
+}
+
+/* Weg zu "Stellen vergleichen" über der Bewerbungstabelle (31.10.2026) */
+.d-vgl-link{display:inline-flex;align-items:center;gap:10px;margin:0 0 14px;padding:9px 16px 9px 12px;border-radius:999px;background:var(--ink);color:#fff;text-decoration:none;font:600 14.5px/1.2 var(--f-body)}
+.d-vgl-link:hover{background:var(--ink-3);color:#fff}
+.d-vgl-link-bl{display:inline-flex;gap:3px}
+.d-vgl-link-bl i{width:6px;height:16px;border-radius:2px;background:var(--line-dark)}
+.d-vgl-link-bl i:nth-child(2){background:var(--job)}
+.d-vgl-link .ws-pro-mini{background:var(--job);color:var(--job-ink)}
+
+/* ---------- Arbeitsweg auf der Stellenseite (Free, 31.10.2026) ---------- */
+.ws-weg{margin:16px 0;padding:16px;border-radius:16px;background:var(--paper);box-shadow:inset 0 0 0 1px var(--line)}
+.ws-weg-kicker{margin:0 0 6px;font:600 12px/1.2 var(--f-body);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.ws-weg-satz{margin:0;font-size:15px;line-height:1.5;color:var(--ink)}
+.ws-weg-feld{display:block;margin:12px 0 0}
+.ws-weg-feld span{display:block;margin:0 0 6px;font-size:13px;line-height:1.3;color:var(--muted)}
+.ws-weg-feld input{display:block;width:100%;box-sizing:border-box;min-height:44px;padding:10px 12px;border:0;border-radius:12px;background:var(--white);box-shadow:inset 0 0 0 1px var(--line);font:400 16px/1.3 var(--f-body);color:var(--ink)}
+.ws-weg-feld input:focus-visible{outline:2px solid var(--limit);outline-offset:2px}
+.ws-weg-knoepfe{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0 0}
+.ws-weg-knopf:first-child{grid-column:1/-1}
+.ws-weg-knopf{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 12px;text-align:center;border-radius:999px;background:var(--ink);color:#fff!important;font:600 14px/1.15 var(--f-body);text-decoration:none!important;white-space:nowrap;transition:transform .2s var(--glide)}
+.ws-weg-knopf:hover{transform:translateY(-1px)}
+.ws-weg-knopf:focus-visible{outline:2px solid var(--limit);outline-offset:2px}
+.ws-weg-fuss{margin:10px 0 0;font-size:12.5px;line-height:1.5;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){.ws-weg-knopf{transition:none}.ws-weg-knopf:hover{transform:none}}
+
+/* Gespräch vorbereiten (Fenster mit vier Reitern, seit 01.11.2026) */
+.ws-t-aktion-gespraech{background:var(--job);color:var(--job-ink);box-shadow:none}
+.ws-t-aktion-gespraech:hover{background:var(--job);box-shadow:inset 0 0 0 1.5px var(--job-ink)}
+dialog.ws-gespraech{width:min(560px,calc(100% - 24px));max-height:calc(100dvh - 24px);overflow-y:auto;overscroll-behavior:contain}
+.ws-briefchip[aria-pressed="true"]{background:var(--ink)!important;color:#fff!important;box-shadow:none!important}
+.ws-gs-reiter{margin:14px 0 4px}
+.ws-gs-inhalt{min-height:260px}
+.ws-gs-inhalt .ws-frist-felder label{flex:1 1 140px}
+.ws-gs-inhalt select{display:block;width:100%;margin-top:6px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--white);color:var(--ink);font:500 15px/1.3 var(--f-body)}
+.ws-gs-klein{font-size:.8rem!important}
+.ws-gs-fragen{display:grid;gap:8px}
+.ws-gs-frage{border-radius:14px;background:var(--paper);padding:0}
+.ws-gs-frage summary{list-style:none;cursor:pointer;padding:12px 40px 12px 14px;position:relative;font:600 15px/1.35 var(--f-body);color:var(--ink)}
+.ws-gs-frage summary::-webkit-details-marker{display:none}
+.ws-gs-frage summary::after{content:"";position:absolute;right:16px;top:50%;width:8px;height:8px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:translateY(-70%) rotate(45deg);transition:transform .25s}
+.ws-gs-frage[open] summary::after{transform:translateY(-30%) rotate(-135deg)}
+.ws-gs-frage p{margin:0;padding:0 14px 14px;font-size:.93rem!important;line-height:1.55!important}
+.ws-gs-frage a{color:var(--limit);font-weight:600;white-space:nowrap}
+.ws-gs-abschnitt{margin:14px 0 6px!important;font:700 12px/1 var(--f-body)!important;letter-spacing:.08em;text-transform:uppercase;color:var(--limit)!important}
+.ws-gs-haken{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.ws-gs-haken label{display:flex;gap:12px;align-items:flex-start;padding:11px 14px;border-radius:14px;background:var(--paper);cursor:pointer;color:var(--ink);font-size:.95rem;line-height:1.45;transition:background .2s}
+.ws-gs-haken input{flex:none;width:20px;height:20px;margin:1px 0 0;accent-color:var(--job-ink)}
+.ws-gs-haken label.ist-an{background:color-mix(in srgb,var(--job) 22%,var(--white))}
+.ws-gs-haken label.ist-an span{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--job-ink)}
+.ws-gs-fuss{margin-top:18px}
+@media (prefers-reduced-motion:reduce){.ws-gs-frage summary::after,.ws-gs-haken label{transition:none}}
+.ws-gs-reiter{flex-wrap:wrap}
+/* Üben: Karteikarte mit Minuten-Uhr (05.11.2026) */
+.ws-ueben{padding:18px;border-radius:18px;background:var(--ink);color:#fff}
+.ws-ueben-zaehler{margin:0 0 8px!important;font:600 12px/1.3 var(--f-body)!important;letter-spacing:.06em;text-transform:uppercase;color:var(--job)!important}
+.ws-ueben-frage{margin:0 0 14px!important;font:700 19px/1.35 var(--f-display)!important;color:#fff!important;letter-spacing:-.01em}
+.ws-ueben-uhr{display:flex;align-items:center;gap:10px;margin:0 0 12px}
+.ws-ueben-balken{flex:1;height:8px;border-radius:999px;background:var(--line-dark);overflow:hidden}
+.ws-ueben-balken i{display:block;height:100%;border-radius:999px;background:var(--job);transition:width 1s linear}
+.ws-ueben-zeit{min-width:38px;font:700 15px/1 var(--f-body);font-variant-numeric:tabular-nums;color:#fff;text-align:right}
+.ws-ueben .ws-frage-knoepfe{margin:0}
+.ws-ueben .ws-btn-primary{background:var(--job)!important;color:var(--job-ink)!important}
+.ws-ueben .ws-btn-quiet{background:transparent!important;color:#fff!important;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.5)!important}
+.ws-ueben .ws-btn-quiet[disabled]{opacity:.4}
+.ws-ueben-tipp{margin:12px 0 0!important;padding:12px 14px;border-radius:12px;background:var(--ink-3);color:#E6ECF3!important;font-size:.93rem!important;line-height:1.55!important}
+.ws-ueben-weiter{display:flex;justify-content:space-between;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line-dark)}
+@media (prefers-reduced-motion:reduce){.ws-ueben-balken i{transition:none}}
+/* ---------- Prüfungsphase-Pause, Kalender-Abo, Lohn-Einordnung (31.10.2026) ---------- */
+.ws-pause-marke{display:inline-block;padding:4px 10px;border-radius:999px;background:var(--lecture);color:var(--ink);font-size:.78rem;font-weight:700;letter-spacing:.02em;white-space:nowrap}
+.ws-pause-an{display:flex;flex-direction:column;gap:10px;align-items:flex-start;margin-bottom:6px}
+.ws-pause-satz{margin:0;color:var(--ink);line-height:1.5}
+.ws-pause-felder{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin-top:14px}
+.ws-pause-felder label{display:flex;flex-direction:column;gap:6px;font-size:.88rem;color:var(--muted);font-weight:600}
+.ws-pause-felder input[type=date]{font:inherit;color:var(--ink);padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--white);min-height:44px}
+#ws-pause-hinweis{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:0 0 22px;padding:14px 18px;border:1px solid var(--line);border-left:4px solid var(--limit);border-radius:14px;background:var(--white)}
+#ws-pause-hinweis[hidden]{display:none}
+#ws-pause-hinweis .ws-pause-satz{flex:1 1 260px;min-width:0}
+.ws-pause-knoepfe{display:flex;gap:8px;flex-wrap:wrap}
+.ws-kal-knoepfe{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 10px}
+.ws-kal-link{display:flex;flex-direction:column;gap:6px;margin:6px 0 4px;font-size:.88rem;color:var(--muted);font-weight:600}
+.ws-kal-link span{display:flex;gap:8px;min-width:0}
+.ws-kal-link input{flex:1 1 auto;min-width:0;font:inherit;font-size:.86rem;color:var(--ink);padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--paper)}
+.ws-lohn-urteil{display:inline-block;margin:0 0 8px;padding:5px 12px;border-radius:999px;font-weight:750;font-size:.92rem}
+.ws-lohn-gut{background:var(--job);color:var(--job-ink)}
+.ws-lohn-mittel{background:var(--lecture);color:var(--ink)}
+.ws-lohn-mies{background:#F7DCD7;color:#7A2418}
+.ws-lohn-satz{margin:0 0 6px;color:var(--ink);line-height:1.5}
+.ws-lohn-skala{position:relative;height:10px;margin:44px 8px 12px;border-radius:999px;background:var(--paper-2)}
+.ws-lohn-band{position:absolute;top:0;bottom:0;border-radius:999px;background:#B9C8F8}
+.ws-lohn-strich{position:absolute;top:-6px;bottom:-6px;width:2px;margin-left:-1px;background:var(--muted)}
+.ws-lohn-mitte{background:var(--limit)}
+.ws-lohn-ml{background:var(--stop)}
+.ws-lohn-ml em{position:absolute;top:22px;left:50%;transform:translateX(-50%);font-style:normal;font-size:.72rem;color:var(--stop);white-space:nowrap;font-weight:650}
+.ws-lohn-punkt{position:absolute;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 3px var(--white)}
+.ws-lohn-punkt em{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);font-style:normal;font-weight:750;font-size:.86rem;color:var(--ink);white-space:nowrap;background:var(--white);padding:2px 6px;border-radius:6px;box-shadow:inset 0 0 0 1px var(--line)}
+.ws-lohn-legende{display:flex;flex-wrap:wrap;gap:6px 16px;margin:26px 0 10px;font-size:.8rem;color:var(--muted)}
+.ws-lohn-legende span{display:inline-flex;align-items:center;gap:6px}
+.ws-lohn-legende i{display:inline-block;width:14px;height:8px;border-radius:4px}
+.ws-lohn-l-band{background:#B9C8F8}.ws-lohn-l-mitte{background:var(--limit);width:3px!important}
+.ws-lohn-l-ml{background:var(--stop);width:3px!important}.ws-lohn-l-punkt{background:var(--ink);width:10px!important;height:10px!important;border-radius:50%!important}
+
+/* Fund 133 (01.11.2026): kurze Meldungen („Gemerkt“, „Link kopiert“) am Handy
+   über der schwebenden Reiterleiste zeigen statt dahinter. Wo zusätzlich die
+   Aktionsleiste (.d-aktion) unten schwebt, noch eine Stufe höher. */
+@media (max-width:900px){
+  body.ws-angemeldet .ws-flash,body.ws-app .ws-flash{bottom:calc(96px + env(safe-area-inset-bottom));z-index:950}
+  body.ws-angemeldet:has(.d-aktion:not([hidden])) .ws-flash,body.ws-app:has(.d-aktion:not([hidden])) .ws-flash{bottom:calc(150px + env(safe-area-inset-bottom))}
+}
+/* Meldung nicht auf halbe Breite quetschen (left:50% ließ nur die halbe Breite) */
+.ws-flash{width:max-content}
+/* Fund 164 (01.11.2026): leere Bewerbungsseite ohne Filterleiste und Doppel-Hinweis */
+.ws-artwahl[hidden],#ws-lage[hidden]{display:none!important}
+
+/* Fund 114 (01.11.2026, Vorschlag zur Freigabe): „Passend für dich“ am Handy als
+   kompakte Zeilen – Titel, Firma und Prozent; Ort/Stunden und Balken nur in der
+   Stellenliste. Drei Treffer, der Rest über „Alle Stellen →“. Computer unverändert. */
+@media (max-width:600px){
+  #ws-neu .ws-job{position:relative;padding:14px 92px 14px 16px;min-height:0}
+  #ws-neu .ws-job:nth-child(n+4){display:none}
+  #ws-neu .ws-job h3{font-size:16px;line-height:1.3;margin:0}
+  #ws-neu .ws-job-firma{margin:2px 0 0;font-size:13.5px}
+  #ws-neu .ws-job-tags,#ws-neu .ws-balken,#ws-neu .ws-passung-sicher,#ws-neu .ws-passung-gruende,#ws-neu .ws-job-seite{display:none!important}
+  #ws-neu .ws-passung{position:absolute;right:14px;top:50%;transform:translateY(-50%);margin:0;padding:0;background:none!important;box-shadow:none!important;border:0}
+  #ws-neu .ws-passung-kopf{display:flex;flex-direction:column;align-items:flex-end;gap:2px;margin:0}
+  #ws-neu .ws-passung-zahl{font-size:22px;line-height:1}
+  #ws-neu .ws-passung-wort{font-size:11.5px;white-space:nowrap}
+  #ws-neu .ws-job h3 a::after{content:"";position:absolute;inset:0;z-index:2}
+  /* 28.11.2026: Das Ausblenden-Kreuz lag oben rechts genau auf der Prozentzahl.
+     Jetzt rechts außen, mittig; die Prozentzahl rückt daneben. */
+  #ws-neu .ws-job:has(> .d-aus){padding-right:128px}
+  #ws-neu .ws-job > .d-aus{top:50%;right:6px;transform:translateY(-50%)}
+  #ws-neu .ws-job:has(> .d-aus) .ws-passung{right:44px}
+  #ws-neu .ws-job:has(> .d-aus) h3{padding-right:0}
+}
+
+/* ======================================================================
+   Liquid Glass am Handy (Jans Wunsch 01.11.2026, Vorbild WhatsApp/iOS)
+   ----------------------------------------------------------------------
+   Kopf- und Reiterleiste schweben als getöntes Glas über dem Inhalt: der
+   Inhalt scheint verschwommen durch, oben liegt eine Lichtkante, der
+   aktive Reiter ist eine eigene Glas-Pille. Das Glas bleibt dunkel getönt,
+   weil das Logo weiße Schrift hat (Logo wird nicht verändert).
+   Zurück: diesen Block bis zum Ende löschen.
+   ====================================================================== */
+@media (max-width:900px){
+  :root{
+    --glas-ton:rgba(12,26,44,.82);
+    --glas-licht:linear-gradient(180deg,rgba(255,255,255,.12) 0%,rgba(255,255,255,0) 38%),radial-gradient(120% 90% at 50% -30%,rgba(255,255,255,.10),rgba(255,255,255,0) 60%);
+    --glas-filter:blur(20px) saturate(200%);
+    --glas-kante:inset 0 1px 0 rgba(255,255,255,.42),inset 0 -1px 0 rgba(255,255,255,.08),inset 0 0 0 1px rgba(255,255,255,.14),inset 0 10px 18px -12px rgba(255,255,255,.22);
+    --glas-schatten:0 14px 34px -14px rgba(12,26,44,.5),0 2px 6px -2px rgba(12,26,44,.18);
+  }
+  /* Kopf: schwebende Glas-Kapsel */
+  .ws-app{padding-top:78px}
+  .ws-bar{top:8px!important;left:10px!important;right:10px!important;width:auto!important;height:56px!important;border-radius:24px!important;
+    background:var(--glas-licht),var(--glas-ton)!important;-webkit-backdrop-filter:var(--glas-filter)!important;backdrop-filter:var(--glas-filter)!important;
+    box-shadow:var(--glas-kante),var(--glas-schatten)!important;padding:0 8px!important}
+  .ws-bar::after{left:22px!important;right:22px!important;width:auto!important;border-radius:2px}
+  .ws-bar-logo img{height:68px;margin:-24px -6px}
+  /* runde Glas-Knöpfe (Profil) und Glas-Pille (Pro) */
+  .ws-bar .ws-bar-knapp[data-seite="profil"]{width:40px;height:40px;padding:0!important;display:grid;place-items:center;border-radius:50%!important;
+    background:rgba(255,255,255,.10)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),inset 0 0 0 1px rgba(255,255,255,.1)}
+  .ws-bar .ws-bar-hol{height:40px;align-items:center;border-radius:999px!important;
+    background:rgba(46,221,164,.16)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 0 0 1px rgba(46,221,164,.32)}
+  /* Reiterleiste: helleres, durchsichtigeres Glas */
+  .ws-tabs{background:var(--glas-licht),var(--glas-ton)!important;-webkit-backdrop-filter:var(--glas-filter)!important;backdrop-filter:var(--glas-filter)!important;
+    box-shadow:var(--glas-kante),var(--glas-schatten)!important;border-radius:30px!important}
+  .ws-tabs a,.ws-tabs button{color:#C3CDDA!important}
+  .ws-tabs a[aria-current="page"]{color:var(--job)!important;background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.05))!important;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.38),inset 0 0 0 1px rgba(255,255,255,.14),0 6px 14px -8px rgba(0,0,0,.45)!important}
+  /* Aktionsleiste der Stellenanzeige und Fenster „Mehr“ im selben Glas */
+  .d-aktion{background:var(--glas-licht),var(--glas-ton)!important;-webkit-backdrop-filter:var(--glas-filter)!important;backdrop-filter:var(--glas-filter)!important;
+    box-shadow:var(--glas-kante),var(--glas-schatten)!important;border:0!important}
+  dialog.ws-mehr{background:var(--glas-licht),rgba(12,26,44,.7)!important;box-shadow:var(--glas-kante),0 30px 70px -20px rgba(0,0,0,.5)!important}
+}
+/* Fassung B – von Jan gewählt (01.11.2026): unten helles Milchglas wie iOS auf hellen Seiten,
+   Kopf bleibt dunkles Glas (Logo). Zurück zu A: diesen Block löschen. */
+@media (max-width:900px){
+  .ws-tabs,.d-aktion{background:linear-gradient(180deg,rgba(255,255,255,.62),rgba(255,255,255,.34)),rgba(241,243,246,.4)!important;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 0 0 1px rgba(255,255,255,.55),0 0 0 1px rgba(12,26,44,.07),0 14px 34px -14px rgba(12,26,44,.35)!important}
+  .ws-tabs a,.ws-tabs button{color:#3E4B5C!important}
+  .ws-tabs a[aria-current="page"]{color:var(--ink)!important;background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(255,255,255,.55))!important;
+    box-shadow:inset 0 1px 0 #fff,0 0 0 1px rgba(12,26,44,.06),0 6px 14px -8px rgba(12,26,44,.35)!important}
+  .ws-tabs a[aria-current="page"] svg{color:#0E9C70}
+}
+/* Ohne Glas-Unterstützung oder mit „Transparenz reduzieren“: ruhige, deckende Flächen */
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  @media (max-width:900px){.ws-bar,.ws-tabs,.d-aktion,dialog.ws-mehr{background:var(--ink)!important}}
+}
+@media (max-width:900px) and (prefers-reduced-transparency:reduce){
+  .ws-bar,.ws-tabs,.d-aktion,dialog.ws-mehr{background:var(--ink)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+}
+
+/* Reiterleiste minimal höher und etwas eingerückt (Jan, 01.11.2026): die runden
+   Ecken liefen am iPhone in die abgerundeten Bildschirmecken. Alles, was sich an
+   der Leiste ausrichtet, rückt mit. Zurück: diesen Block löschen. */
+@media (max-width:900px){
+  .ws-tabs{left:14px!important;right:14px!important;bottom:calc(16px + env(safe-area-inset-bottom))!important}
+  .ws-app{padding-bottom:calc(106px + env(safe-area-inset-bottom))}
+  .d-aktion{left:16px;right:16px;bottom:calc(94px + env(safe-area-inset-bottom))}
+  body.ws-angemeldet .ws-flash,body.ws-app .ws-flash{bottom:calc(106px + env(safe-area-inset-bottom))}
+  body.ws-angemeldet:has(.d-aktion:not([hidden])) .ws-flash,body.ws-app:has(.d-aktion:not([hidden])) .ws-flash{bottom:calc(160px + env(safe-area-inset-bottom))}
+}
+
+/* Fund 802 (15.11.2026, Jan: „alles umsetzen“): „Merken“ am Handy nur einmal –
+   in der schwebenden Glas-Leiste. Unten in der Knopfliste ausgeblendet, solange
+   die Leiste da ist (design-app.js tippt den versteckten Knopf weiter an).
+   Sind die Knöpfe unten zu sehen, zeigt die Leiste nur noch „Merken“.
+   Zurück: diesen Block und den Fund-802-Teil in design-app.js entfernen. */
+@media (max-width:900px){
+  body:has(.d-aktion:not([hidden]) .d-aktion-merk:not([hidden])) .ws-detail #ws-merken{display:none}
+  .d-aktion-bew-sichtbar .d-aktion .d-aktion-bew{display:none}
+  .d-aktion-bew-sichtbar .d-aktion{grid-template-columns:1fr}
+}
+
+/* Stellenbeschreibung gegliedert (01.11.2026): Absaetze, Zwischenueberschriften
+   und Listen statt eines langen Blocks. Baut WSJobs.beschreibungHtml.
+   Zurueck: diesen Block loeschen und in stelle.js wieder t(job.beschreibung). */
+.ws-detail-text.ws-detail-gegliedert{white-space:normal;overflow-wrap:break-word;max-width:68ch}
+.ws-detail-gegliedert p{margin:0 0 14px}
+.ws-detail-gegliedert h3{margin:26px 0 10px;font-size:1.06rem;font-weight:700;line-height:1.35}
+.ws-detail-gegliedert h3:first-child{margin-top:4px}
+.ws-detail-gegliedert ul{list-style:none;margin:0 0 16px;padding:0}
+.ws-detail-gegliedert li{position:relative;padding:0 0 0 22px;margin:0 0 9px}
+.ws-detail-gegliedert li::before{content:"";position:absolute;left:4px;top:.72em;width:7px;height:7px;border-radius:2px;background:var(--job)}
+.ws-detail-gegliedert li b{color:var(--ink);font-weight:650}
+.ws-detail-gegliedert > :last-child{margin-bottom:0}
+
+/* ======================================================================
+   Kopf neu (02.11.2026, Analyse angemeldeter Bereich, Funde 202–205)
+   Oben vier Arbeitsbereiche, rechts Pro + Konto-Knopf. Das Konto-Fenster
+   (#ws-konto) ersetzt die zweite Reihe und den Abmelde-Knopf.
+   Zurück: diesen Block bis zum Ende löschen (Vorher-Stand 8cc78e0).
+   ====================================================================== */
+.ws-bar-zweite,.ws-bar-griff{display:none!important}
+.ws-bar-konto{display:inline-flex;align-items:center;gap:8px}
+.ws-bar-konto[aria-expanded="true"]{background:rgba(255,255,255,.1)!important;color:#fff!important}
+.ws-bar-konto-wort{font:500 15px/1 var(--f-body)}
+@media (max-width:1180px){.ws-bar-konto-wort{display:none}}
+@media (min-width:1181px){.ws-bar-nav .ws-bar-konto{padding:9px 14px 9px 10px!important}}
+@media (max-width:900px){.ws-bar-nav.ws-rechts [data-konto]{order:1}}
+
+.ws-konto{position:fixed;z-index:950;top:76px;right:12px;width:min(640px,calc(100vw - 24px));
+  display:grid;grid-template-columns:1.2fr 1fr;gap:4px 18px;padding:16px;border-radius:24px;
+  background:var(--ink);color:#fff;box-shadow:inset 0 0 0 1px var(--line-dark),0 30px 70px -24px rgba(12,26,44,.65)}
+.ws-konto[hidden]{display:none}
+@media (min-width:1100px){.ws-konto{top:86px;right:calc(max(16px,(100vw - 1408px) / 2) + 10px)}}
+.ws-konto-teil{min-width:0}
+.ws-konto-ich{padding-left:18px;box-shadow:inset 1px 0 0 var(--line-dark)}
+.ws-konto-titel{margin:8px 10px 6px!important;color:#8D9BAE!important;font:600 12px/1 var(--f-body)!important;letter-spacing:.06em;text-transform:uppercase}
+.ws-konto a,.ws-konto button{display:flex;align-items:center;gap:12px;width:100%;padding:9px 10px;border:0;border-radius:14px;background:transparent;
+  color:#fff;text-align:left;font:inherit;text-decoration:none;cursor:pointer}
+.ws-konto a:hover,.ws-konto button:hover{background:rgba(255,255,255,.06)}
+.ws-konto a:focus-visible,.ws-konto button:focus-visible{outline:2px solid var(--job);outline-offset:1px}
+.ws-konto a[aria-current="page"]{background:rgba(46,221,164,.12)}
+.ws-konto .ws-bar-symbol{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:var(--ink-3);color:var(--job);font-size:0}
+.ws-konto .ws-bar-symbol svg{width:18px;height:18px}
+.ws-konto strong{display:flex;align-items:center;gap:8px;font:600 15px/1.25 var(--f-body)}
+.ws-konto small{display:block;margin-top:2px;color:#8D9BAE;font:400 13px/1.3 var(--f-body)}
+.ws-konto .ws-konto-pro{background:rgba(46,221,164,.08);box-shadow:inset 0 0 0 1px rgba(46,221,164,.25);margin:4px 0}
+.ws-konto .ws-konto-pro strong{color:var(--job)}
+body.ws-pro .ws-konto .ws-nur-free,body:not(.ws-pro) .ws-konto .ws-nur-pro{display:none}
+.ws-konto .ws-pro-mini,dialog.ws-mehr .ws-pro-mini{font-size:10px}
+@media (prefers-reduced-motion:no-preference){.ws-konto:not([hidden]){animation:ws-konto-auf .18s ease-out}}
+@keyframes ws-konto-auf{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+/* Handy: das Konto-Fenster zeigt nur das Konto, es hängt unter dem Profilknopf */
+@media (max-width:900px){
+  .ws-konto{top:72px;left:10px;right:auto;width:min(340px,calc(100vw - 20px));grid-template-columns:1fr;padding:12px}
+  .ws-konto-hilfe{display:none}
+  .ws-konto-ich{padding-left:0;box-shadow:none}
+}
+/* „Mehr“ am Handy: Neu-Schildchen und Pro-Zeichen in der Titelzeile */
+dialog.ws-mehr strong{display:flex;align-items:center;gap:8px}
+
+/* Unterlagen: Umschalter Lebenslauf | Anschreiben */
+.ws-unterlagen-wahl{display:flex;width:max-content;max-width:100%;gap:4px;padding:4px;margin:0 0 18px;border-radius:999px;background:var(--white);box-shadow:inset 0 0 0 1px var(--line)}
+.ws-unterlagen-wahl a{padding:9px 18px;border-radius:999px;color:var(--muted);font:600 14px/1 var(--f-body);text-decoration:none}
+.ws-unterlagen-wahl a:hover{color:var(--ink);background:var(--paper)}
+.ws-unterlagen-wahl a[aria-current="page"]{background:var(--ink);color:#fff}
+
+/* ======================================================================
+   Übersicht neu geordnet (02.11.2026, Fund 206)
+   Zurück: diesen Block bis zum Ende löschen (Vorher-Stand 8cc78e0).
+   ====================================================================== */
+.ws-ueberblick .ws-zahlen{margin-top:0}
+.ws-ueberblick #ws-woche-platz:not(:empty){margin-bottom:16px}
+.ws-ueberblick{margin-bottom:clamp(40px,5vw,56px)}
+/* Bilanz: eine ruhige Zeile statt einer zweiten Kachelreihe */
+.ws-bilanz-zeile{margin:0 0 12px;color:var(--muted);font:500 15px/1.4 var(--f-body)}
+/* Free: der Pro-Rat steht offen und ruhig da (Fund 203) */
+.ws-problock-free .ws-problock-inhalt{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
+.ws-problock-free .ws-ag-gesperrt{flex:1 1 320px;margin:0!important}
+/* Deine Bewerbungen, kurz: drei Zeilen, je ein Schritt */
+.ws-kurzliste{list-style:none;margin:0;padding:0;border-radius:22px;background:var(--white);box-shadow:inset 0 0 0 1.5px var(--ink);overflow:hidden}
+.ws-kurz{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:10px 24px;padding:18px 24px;border-top:1px solid var(--line)}
+.ws-kurz:first-child{border-top:0}
+.ws-kurz-frage{box-shadow:inset 4px 0 0 var(--limit)}
+.ws-kurz-text{min-width:0}
+.ws-kurz-titel{display:block;color:var(--ink);font:700 16px/1.3 var(--f-body);text-decoration:none}
+a.ws-kurz-titel:hover{text-decoration:underline}
+.ws-kurz-firma{display:block;margin-top:3px;color:var(--muted);font:400 14px/1.3 var(--f-body)}
+.ws-kurz-knopf{white-space:nowrap;justify-self:end}
+.ws-btn-gruen{background:var(--job)!important;color:var(--job-ink)!important}
+.ws-kurz-rest{margin:12px 4px 0;color:var(--muted);font:400 14px/1.4 var(--f-body)}
+@media (max-width:640px){
+  .ws-kurz{grid-template-columns:minmax(0,1fr) auto;padding:16px 18px}
+  .ws-kurz-text{grid-column:1/-1}
+  .ws-kurz-knopf{padding:10px 16px!important}
+}
+/* Passend für dich am Computer: zwei Karten nebeneinander */
+@media (min-width:901px){
+  body[data-seite="app"] #ws-neu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  body[data-seite="app"] #ws-neu > .ws-job{margin:0}
+  body[data-seite="app"] #ws-neu > .ws-empty{grid-column:1/-1}
+}
+/* Free (gesperrt): „Feiner suchen“ als eine schmale Zeile statt Kasten (02.11.2026) */
+.ws-profilter.ws-gesperrt{display:flex!important;align-items:center;flex-wrap:wrap;gap:10px 16px;padding:12px 14px 12px 18px!important}
+.ws-profilter.ws-gesperrt[hidden]{display:none!important}
+.ws-profilter.ws-gesperrt .ws-profilter-reihe{display:none!important}
+.ws-profilter.ws-gesperrt .ws-profilter-kopf{flex:1 1 280px;margin:0!important}
+.ws-profilter.ws-gesperrt .ws-profilter-sperre{width:auto!important;margin:0!important;padding:10px 16px!important;border:0!important;border-radius:999px!important;background:var(--paper)!important;cursor:pointer}
+.ws-profilter.ws-gesperrt .ws-profilter-sperre:hover{background:var(--paper-2)!important}
+.ws-problock-free .ws-btn{width:auto!important;flex:none}
+
+
+/* ======================================================================
+   Liquid Glass an mehr Stellen (03.11.2026, Jan: alle 9 Vorschläge)
+   App: 1 Kopf am Computer, 2 Konto-Fenster, 3 Meldungen, 4 Aktionsleiste,
+   5 Umschalter, 6 Vergleichen-Leiste, 7 Pro-Glas.
+   Vorlage: intern/vorschlaege/glas-1-9.css. Zurück: diesen Block bis zum
+   Ende löschen (Vorher-Stand im Protokoll 03.11.).
+   ====================================================================== */
+:root{
+  --mg-grund:linear-gradient(180deg,rgba(255,255,255,.66),rgba(255,255,255,.36)),rgba(241,243,246,.42);
+  --mg-filter:blur(26px) saturate(185%);
+  --mg-kante:inset 0 1px 0 rgba(255,255,255,.95),inset 0 0 0 1px rgba(255,255,255,.55),0 0 0 1px rgba(12,26,44,.07);
+  --mg-schatten:0 16px 38px -16px rgba(12,26,44,.38);
+  --dg-grund:linear-gradient(180deg,rgba(255,255,255,.10) 0%,rgba(255,255,255,0) 40%),rgba(12,26,44,.74);
+  --dg-filter:blur(24px) saturate(190%);
+  --dg-kante:inset 0 1px 0 rgba(255,255,255,.30),inset 0 0 0 1px rgba(255,255,255,.10),inset 0 10px 18px -12px rgba(255,255,255,.18);
+}
+
+/* == 1 App-Kopf am Computer: sichtbares dunkles Glas ===================
+   Bisher fast deckend (90 %). Jetzt scheint der Inhalt beim Scrollen
+   verschwommen durch, oben eine Lichtkante. Logo unverändert. */
+@media (min-width:1100px){
+  .ws-bar{background:var(--dg-grund)!important;-webkit-backdrop-filter:var(--dg-filter)!important;backdrop-filter:var(--dg-filter)!important;
+    box-shadow:var(--dg-kante),0 18px 44px -22px rgba(12,26,44,.6)!important}
+}
+/* == Ende 1 == */
+
+/* == 2 Konto-Fenster als helles Milchglas (Handy und Computer) =========
+   Dasselbe Glas wie die Reiterleiste unten am Handy. */
+.ws-konto{background:var(--mg-grund)!important;-webkit-backdrop-filter:var(--mg-filter);backdrop-filter:var(--mg-filter);
+  color:var(--ink)!important;box-shadow:var(--mg-kante),0 30px 70px -24px rgba(12,26,44,.5)!important}
+.ws-konto-ich{box-shadow:inset 1px 0 0 rgba(12,26,44,.10)!important}
+.ws-konto-titel{color:var(--muted)!important}
+.ws-konto a,.ws-konto button{color:var(--ink)!important}
+.ws-konto a:hover,.ws-konto button:hover{background:rgba(255,255,255,.6)!important}
+.ws-konto a[aria-current="page"]{background:rgba(255,255,255,.85)!important;box-shadow:inset 0 1px 0 #fff,0 0 0 1px rgba(12,26,44,.06)}
+.ws-konto small{color:var(--muted)!important}
+.ws-konto .ws-bar-symbol{background:rgba(255,255,255,.75)!important;color:#0E9C70!important;box-shadow:inset 0 1px 0 #fff,0 0 0 1px rgba(12,26,44,.07)}
+.ws-konto .ws-konto-pro{background:rgba(46,221,164,.16)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.8),inset 0 0 0 1px rgba(46,221,164,.45)!important}
+.ws-konto .ws-konto-pro strong{color:var(--job-ink)!important}
+/* == Ende 2 == */
+
+/* == 3 Kurze Meldungen als Glas-Pille ==================================
+   „Gespeichert“, „Stelle gemerkt“ … schweben kurz ein, mit grünem Punkt. */
+.ws-flash{display:inline-flex!important;align-items:center;gap:10px;border-radius:999px!important;padding:13px 22px 13px 18px!important;
+  background:var(--mg-grund)!important;-webkit-backdrop-filter:var(--mg-filter);backdrop-filter:var(--mg-filter);
+  color:var(--ink)!important;box-shadow:var(--mg-kante),var(--mg-schatten)!important}
+.ws-flash::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--job);box-shadow:0 0 0 4px rgba(46,221,164,.22)}
+/* == Ende 3 == */
+
+/* == 4 Aktionsleiste der Stellenanzeige auch am Computer ===============
+   „Merken“ und „Zur Bewerbung“ schweben unten in der Mitte, sobald die
+   Knöpfe oben aus dem Bild gescrollt sind (wie am Handy). */
+@media (min-width:901px){
+  .d-aktion{position:fixed;left:50%;bottom:24px;z-index:40;display:grid;grid-template-columns:auto auto;gap:8px;padding:8px;border-radius:999px;
+    transform:translateX(-50%);transition:transform .35s var(--glide),opacity .25s;
+    background:var(--mg-grund);-webkit-backdrop-filter:var(--mg-filter);backdrop-filter:var(--mg-filter);box-shadow:var(--mg-kante),var(--mg-schatten)}
+  .d-aktion[hidden]{display:none}
+  .d-aktion.d-aktion-einzeln{grid-template-columns:auto}
+  .d-aktion button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border:0;border-radius:999px;font:700 15px/1 var(--f-body);cursor:pointer}
+  .d-aktion button[hidden]{display:none}
+  .d-aktion-merk{background:rgba(255,255,255,.7);color:var(--ink);box-shadow:inset 0 1px 0 #fff,0 0 0 1px rgba(12,26,44,.07)}
+  .d-aktion-merk[aria-pressed="true"]{color:var(--job-ink);background:rgba(46,221,164,.2);box-shadow:inset 0 0 0 1px rgba(46,221,164,.6)}
+  .d-aktion-merk .ws-sym{width:18px;height:18px;color:currentColor}
+  .d-aktion-bew{background:var(--ink);color:#fff}
+  .d-aktion-weg .d-aktion{transform:translate(-50%,16px);opacity:0;pointer-events:none}
+  body:has(.d-aktion:not([hidden])) .ws-detail{padding-bottom:96px}
+  body.ws-app:has(.d-aktion:not([hidden])) .ws-flash{bottom:96px}
+}
+/* == Ende 4 == */
+
+/* == 5 Umschalter Lebenslauf | Anschreiben als Glas-Schalter ===========
+   Glas-Kapsel, die aktive Seite ist eine hellere Glas-Pille. */
+.ws-unterlagen-wahl{background:var(--mg-grund)!important;-webkit-backdrop-filter:var(--mg-filter);backdrop-filter:var(--mg-filter);
+  box-shadow:var(--mg-kante),0 8px 22px -14px rgba(12,26,44,.35)!important}
+.ws-unterlagen-wahl a:hover{background:rgba(255,255,255,.55)!important}
+.ws-unterlagen-wahl a[aria-current="page"]{background:linear-gradient(180deg,#fff,rgba(255,255,255,.8))!important;color:var(--ink)!important;
+  box-shadow:inset 0 1px 0 #fff,0 0 0 1px rgba(12,26,44,.07),0 6px 14px -8px rgba(12,26,44,.4)}
+/* == Ende 5 == */
+
+/* == 6 Vergleichen: schwebende Glas-Leiste auf „Deine Bewerbungen“ ======
+   Ab zwei gemerkten Stellen schwebt der Weg zum Vergleich unten. */
+.d-vgl-link{position:fixed;z-index:45;left:50%;bottom:24px;transform:translateX(-50%);margin:0!important;padding:12px 20px 12px 16px!important;
+  white-space:nowrap;max-width:calc(100vw - 28px);
+  background:var(--mg-grund)!important;-webkit-backdrop-filter:var(--mg-filter);backdrop-filter:var(--mg-filter);
+  color:var(--ink)!important;box-shadow:var(--mg-kante),var(--mg-schatten)}
+.d-vgl-link:hover{background:linear-gradient(180deg,rgba(255,255,255,.85),rgba(255,255,255,.6))!important;color:var(--ink)!important}
+.d-vgl-link-bl i{background:rgba(12,26,44,.25)}
+.d-vgl-link-bl i:nth-child(2){background:var(--job)}
+.d-vgl-link .ws-pro-mini{background:var(--ink)!important;color:var(--job)!important}
+@media (max-width:900px){
+  .d-vgl-link{left:14px;right:14px;transform:none;white-space:normal;justify-content:center;bottom:calc(98px + env(safe-area-inset-bottom));font-size:14px!important;line-height:1.25!important}
+}
+/* == Ende 6 == */
+
+/* == 7 Pro bekommt sein eigenes Glas ===================================
+   Pro-Pille im Kopf, Pro-Zeile im Konto-Fenster und Pro-Zeichen: grün
+   getöntes Glas mit Lichtkante; die Pille glänzt alle paar Sekunden kurz. */
+.ws-bar-hol{position:relative;overflow:hidden;background:linear-gradient(180deg,rgba(46,221,164,.26),rgba(46,221,164,.10))!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 0 0 1px rgba(46,221,164,.45),0 6px 16px -8px rgba(46,221,164,.45)!important}
+.ws-bar-hol::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.38) 50%,transparent 70%);transform:translateX(-120%)}
+@media (prefers-reduced-motion:no-preference){.ws-bar-hol::after{animation:glas-glanz 6s ease-in-out 1.5s infinite}}
+@keyframes glas-glanz{0%,70%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+.ws-pro-zeichen,.ws-pro-mini{background:linear-gradient(180deg,#22354E,var(--ink))!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 0 0 1px rgba(46,221,164,.35)!important}
+/* == Ende 7 == */
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .ws-konto,.ws-flash,.d-aktion,.ws-unterlagen-wahl,.d-vgl-link{background:var(--white)!important}
+}
+@media (prefers-reduced-transparency:reduce){
+  .ws-konto,.ws-flash,.d-aktion,.ws-unterlagen-wahl,.d-vgl-link{background:var(--white)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+  .ws-bar{background:var(--ink)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+}
+
+/* ---------- Vorab-App (04.11.2026): kein Aufblitzen der Besucher-Fassung ----------
+   vorab-app.js setzt html.ws-vorab-app, wenn eine Anmeldung im Browser liegt.
+   Bis stellen.js/stelle.js body.ws-angemeldet setzt: App-Leiste sofort zeigen,
+   oeffentlichen Kopf weg, Inhalt abdecken (sonst sieht man kurz /stellen der Startseite). */
+html.ws-vorab-app body:not(.ws-angemeldet){background:var(--paper)}
+html.ws-vorab-app body:not(.ws-angemeldet) .site-header,
+html.ws-vorab-app body:not(.ws-angemeldet) .sticky-header,
+html.ws-vorab-app body:not(.ws-angemeldet) .side-menu,
+html.ws-vorab-app body:not(.ws-angemeldet) .menu-overlay,
+html.ws-vorab-app body:not(.ws-angemeldet) #ws-app-band{display:none!important}
+html.ws-vorab-app body:not(.ws-angemeldet) .ws-bar{display:grid}
+@media (max-width:900px){html.ws-vorab-app body:not(.ws-angemeldet) .ws-tabs{display:grid}}
+html.ws-vorab-app body:not(.ws-angemeldet) main,
+html.ws-vorab-app body:not(.ws-angemeldet) footer{visibility:hidden}
+
+/* ======================================================================
+   Career Atlas · Schaubilder (05.11.2026)
+   Ein Bild je Berufsbild (/bilder/atlas/<slug>.svg). Berufsseite: Kasten
+   rechts neben der Überschrift, am Handy keins. Übersicht:
+   Schaubild oben in der Karte, am Handy klein rechts neben dem Namen.
+   Ohne Bild sehen beide Seiten aus wie vorher.
+   ====================================================================== */
+.ws-atlas-kopf{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:40px;align-items:start}
+.ws-atlas-kopf > *{grid-column:1}
+.ws-atlas-kopf > .ws-kicker{justify-self:start}
+.ws-atlas-bild{grid-column:2!important;grid-row:1/span 3;align-self:center;margin:0;width:clamp(200px,24vw,320px);aspect-ratio:4/3;box-sizing:border-box;padding:16px;border-radius:24px;background:var(--white);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.ws-atlas-bild[hidden]{display:none}
+.ws-atlas-bild img{display:block;width:100%;height:100%;object-fit:contain}
+/* Handy: auf der Berufsseite kein Bild – nur in der Übersicht (Jan, 05.11.2026:
+   „innerhalb der Seite sieht es nicht gut, egal wie wir das machen“). */
+@media (max-width:760px){
+  .ws-atlas-kopf{display:block}
+  .ws-atlas-bild{display:none!important}
+}
+.ws-atlas-karte.hat-bild{display:flex;flex-direction:column}
+.ws-atlas-karte.hat-bild .ws-atlas-karte-bild{display:block;margin:-6px -6px 16px;aspect-ratio:2/1;box-sizing:border-box;padding:10px;border-radius:14px;background:var(--paper)}
+.ws-atlas-karte-bild img{display:block;width:100%;height:100%;object-fit:contain}
+.ws-atlas-karte.hat-bild .ws-atlas-zahl{margin-top:auto;align-self:flex-start}
+.ws-atlas-karte.hat-bild .ws-atlas-kurz{margin-bottom:14px}
+@media (max-width:520px){
+  .ws-atlas-karte.hat-bild{display:grid;grid-template-columns:minmax(0,1fr) 76px;grid-template-areas:"name bild" "kurz kurz" "zahl zahl";column-gap:14px}
+  .ws-atlas-karte.hat-bild .ws-atlas-karte-bild{grid-area:bild;margin:0;aspect-ratio:4/3;align-self:start;padding:4px;border-radius:12px}
+  .ws-atlas-karte.hat-bild .ws-atlas-name{grid-area:name;align-self:center}
+  .ws-atlas-karte.hat-bild .ws-atlas-kurz{grid-area:kurz;margin-bottom:0}
+  .ws-atlas-karte.hat-bild .ws-atlas-zahl{grid-area:zahl;margin-top:14px;justify-self:start}
+}
+
+/* ---------- Die Anzeige auf einen Blick (Free, 05.11.2026) ----------
+   Sechs Kacheln mit einem Block als Zeichen: voll = steht drin,
+   halb = nur ungefaehr, gestrichelt blau = steht nicht drin. Zitate
+   klein darunter - jede Aussage mit ihrer Stelle aus der Anzeige. */
+.ws-blick{margin:22px 0 26px;padding:20px;border-radius:20px;background:var(--white);box-shadow:inset 0 0 0 1.5px var(--line)}
+.ws-detail-main .ws-blick h2{margin:0 0 4px;font-size:22px;line-height:1.15}
+.ws-blick-satz{margin:0 0 14px;color:var(--muted);font-size:15px;line-height:1.5}
+.ws-blick-raster{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media (min-width:720px){.ws-blick-raster{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.ws-blick-punkt{position:relative;display:flex;flex-direction:column;gap:2px;min-width:0;padding:12px 12px 12px 34px;border-radius:14px;background:var(--paper)}
+.ws-blick-block{position:absolute;left:12px;top:14px;width:12px;height:16px;border-radius:3px;background:var(--ink)}
+.ws-blick-ja .ws-blick-block{background:var(--job);box-shadow:inset 0 0 0 1.5px var(--job-ink)}
+.ws-blick-vage .ws-blick-block{background:linear-gradient(to top,var(--job) 50%,transparent 50%);box-shadow:inset 0 0 0 1.5px var(--job-ink)}
+.ws-blick-fehlt .ws-blick-block{background:transparent;border:1.5px dashed var(--limit);box-sizing:border-box}
+.ws-blick-titel{font:600 12px/1.25 var(--f-body);letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.ws-blick-wert{font:700 15px/1.3 var(--f-body);color:var(--ink);overflow-wrap:anywhere}
+.ws-blick-fehlt .ws-blick-wert{color:var(--limit)}
+.ws-blick-zitat{display:block;margin-top:4px;font-size:12.5px;line-height:1.45;color:var(--muted);quotes:"„" "“";overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.ws-blick-zitat::before{content:open-quote}.ws-blick-zitat::after{content:close-quote}
+.ws-blick-fragen{margin:14px 0 0;padding:14px 16px;border-radius:14px;background:#EEF2FF;box-shadow:inset 3px 0 0 var(--limit)}
+.ws-blick-fragen ul{margin:0;padding:0;list-style:none}
+.ws-blick-fragen li{margin:0;padding:3px 0;font-size:15px;line-height:1.45;color:var(--ink)}
+.ws-blick-unter{margin:0 0 8px;font:700 13px/1.2 var(--f-body);letter-spacing:.02em;color:var(--ink)}
+.ws-blick-unter span{display:inline-block;min-width:20px;margin-left:6px;padding:1px 7px;border-radius:999px;background:var(--paper-2);font-size:12px;text-align:center}
+.ws-blick-anf{display:grid;grid-template-columns:1fr;gap:14px;margin:18px 0 0}
+@media (min-width:720px){.ws-blick-anf{grid-template-columns:1.25fr 1fr}}
+.ws-blick-liste{margin:0;padding:0;list-style:none}
+.ws-blick-liste li{position:relative;margin:0 0 6px;padding:0 0 0 18px;font-size:14.5px;line-height:1.45;color:var(--ink)}
+.ws-blick-liste li::before{content:"";position:absolute;left:0;top:.42em;width:8px;height:10px;border-radius:2px;background:var(--ink)}
+.ws-blick-plus li::before{background:transparent;box-shadow:inset 0 0 0 1.5px var(--ink)}
+.ws-blick-marke{display:inline-block;margin-left:4px;padding:1px 7px;border-radius:999px;background:var(--ink);color:#fff;font:600 11px/1.5 var(--f-body);vertical-align:1px;white-space:nowrap}
+.ws-blick-marke-plus{background:var(--paper-2);color:var(--ink)}
+.ws-blick-leer{margin:0;color:var(--muted);font-size:14px}
+.ws-blick-fuss{margin:10px 0 0;color:var(--muted);font-size:13.5px;line-height:1.5}
+.ws-blick-recht{margin:10px 0 0;padding-top:10px;border-top:1px solid rgba(15,23,42,.08);color:var(--muted);font-size:13.5px;line-height:1.5}
+.ws-blick-recht b{color:var(--ink);font-weight:600}
+.ws-blick-quelle{margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px;line-height:1.5}
+
+/* ---------- Pro-Block Lohn ansprechen (05.11.2026) ---------- */
+.ws-lg-zahlen{display:grid;gap:6px;margin:4px 0 12px}
+.ws-lg-zahl{display:grid;grid-template-columns:1fr auto;grid-template-areas:"titel zahl" "satz zahl";column-gap:12px;align-items:center;padding:10px 14px;border-radius:12px;background:var(--paper)}
+.ws-lg-zahl strong{grid-area:zahl;font:800 20px/1.1 var(--f-display);color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ws-lg-titel{grid-area:titel;font:700 12px/1.3 var(--f-body);letter-spacing:.04em;text-transform:uppercase;color:var(--ink)}
+.ws-lg-satz{grid-area:satz;font-size:12.5px;line-height:1.4;color:var(--muted)}
+.ws-lg-ziel{background:var(--ink)}.ws-lg-ziel strong{color:var(--job)}.ws-lg-ziel .ws-lg-titel,.ws-lg-ziel .ws-lg-satz{color:#C9D3DF}
+.ws-lg-satzblock{margin:0 0 8px;padding:10px 12px;border-radius:12px;background:var(--white);box-shadow:inset 0 0 0 1px var(--line);font-size:14px;line-height:1.5;color:var(--ink);font-style:italic}
+.ws-lg-satzblock span{display:block;margin:0 0 2px;font:600 12px/1.3 var(--f-body);font-style:normal;color:var(--limit)}
+
+/* ---------- Prüfungsphase planen (Profil, Free, 05.11.2026) ----------
+   Wochenband: je Woche eine Saeule aus Bloecken (ein Block = 2 Std.),
+   Tinte = Job wie sonst, Blau = Job in der Lernzeit, leer = frei. */
+#ws-pruefplan-block{margin-top:34px;scroll-margin-top:90px}
+.ws-pp-liste{display:grid;gap:8px;margin:14px 0 8px}
+.ws-pp-zeile{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;padding:12px;border-radius:14px;background:var(--paper)}
+.ws-pp-zeile label{display:flex;flex-direction:column;gap:6px;flex:1 1 150px;min-width:0;font-size:.88rem;font-weight:600;color:var(--muted)}
+.ws-pp-zeile input,.ws-pp-wahl select{font:500 16px/1.3 var(--f-body);color:var(--ink);min-height:44px;padding:9px 12px;border:1px solid var(--line);border-radius:12px;background:var(--white);box-sizing:border-box;width:100%}
+.ws-pp-zeile .ws-freiwillig{display:inline;margin-left:6px}
+.ws-pp-weg{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:var(--white);box-shadow:inset 0 0 0 1px var(--line);color:var(--ink);font:400 22px/1 var(--f-body);cursor:pointer}
+.ws-pp-neu{margin:0 0 6px}
+.ws-pp-wahl{display:grid;gap:16px;margin:16px 0 4px}
+@media (min-width:760px){.ws-pp-wahl{grid-template-columns:1fr 1fr;align-items:start}}
+.ws-pp-frage{display:flex;flex-direction:column;gap:8px;margin:0 0 8px;font:700 14px/1.3 var(--f-body);color:var(--ink)}
+.ws-pp-klein{display:block;margin:6px 0 0;font:400 13px/1.45 var(--f-body);color:var(--muted)}
+.ws-pp-leer{margin:16px 0 0;color:var(--muted);font-size:15px}
+.ws-pp-satz{margin:20px 0 10px;padding-top:16px;border-top:1px solid var(--line);font-weight:600;color:var(--ink);line-height:1.5}
+.ws-pp-band{display:flex;gap:6px;overflow-x:auto;padding:4px 2px 8px;scrollbar-width:thin}
+.ws-pp-woche{flex:1 0 44px;max-width:72px;display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 4px;border-radius:12px}
+.ws-pp-woche.ist-lern{background:#EEF2FF}
+.ws-pp-marke{min-height:16px;font:700 10.5px/1.5 var(--f-body);color:var(--limit);white-space:nowrap}
+.ws-pp-saeule{display:flex;flex-direction:column-reverse;gap:3px;width:26px}
+.ws-pp-saeule i,.ws-pp-legende i{display:block;height:9px;border-radius:2px}
+.ws-pp-b-job{background:var(--ink)}
+.ws-pp-b-lern{background:var(--limit)}
+.ws-pp-b-frei{background:transparent;box-shadow:inset 0 0 0 1px var(--line)}
+.ws-pp-kw{font:700 11px/1.2 var(--f-body);color:var(--ink)}
+.ws-pp-tag{font:400 11px/1.2 var(--f-body);color:var(--muted);font-variant-numeric:tabular-nums}
+.ws-pp-legende{display:flex;flex-wrap:wrap;gap:6px 16px;margin:6px 0 0;font-size:12.5px;color:var(--muted)}
+.ws-pp-legende span{display:inline-flex;align-items:center;gap:6px}
+.ws-pp-legende i{width:14px}
+.ws-pp-brief{margin:20px 0 0}
+.ws-pp-brief .ws-briefchips{margin:0 0 10px}
+.ws-pp-text{display:block;width:100%;box-sizing:border-box;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--white);font:400 15px/1.55 var(--f-body);color:var(--ink);resize:vertical}
+.ws-pp-knoepfe{flex-wrap:wrap;margin-top:14px}
+
+/* Anschreiben: Aus der Anzeige (Free, 05.11.2026) */
+.ws-anzeige-hilfe{margin:0 0 18px;padding:16px;border-radius:18px;background:var(--white);box-shadow:inset 0 0 0 1.5px var(--line)}
+.ws-ah-kopf{margin:0 0 10px;font:700 12px/1.2 var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--limit)}
+.ws-ah-spalten{display:grid;gap:14px}
+@media (min-width:900px){.ws-ah-spalten{grid-template-columns:1fr 1fr}}
+.ws-ah-titel{display:flex;gap:8px;align-items:baseline;margin:0 0 6px;font:700 14px/1.35 var(--f-body);color:var(--ink)}
+.ws-ah-titel span{flex:none;padding:1px 8px;border-radius:999px;background:var(--ink);color:#fff;font-size:11.5px}
+.ws-anzeige-hilfe ul{margin:0;padding:0 0 0 18px;font-size:14px;line-height:1.5;color:var(--ink)}
+.ws-anzeige-hilfe li{margin:0 0 4px}
+.ws-ah-fuss{margin:10px 0 0;font-size:13px;line-height:1.45;color:var(--muted)}
+
+/* Kontraste (Gesamtprüfung 10.11.2026, Fund 300): alte blasse Grautöne aus style.css auf lesbares Grau (mind. 4,5:1) */
+.ws-detail-quelle,.ws-pruef-unbekannt .ws-pruefname,.ws-label em,.ws-form-card-light .ws-label em,.ws-eintraege-leer,.ws-vorlage-text,.ws-druck-hinweis,.ws-druck-hinweis strong,.ws-blatt-leer p,.ws-atlas-hinweis{color:var(--muted)}
+
+/* ===== Rechtszeile im Konto-Fenster und unter „Mehr“ (10.11.2026, Fund 406) =====
+   Eine kleine Zeile: Impressum · Datenschutz · Kündigen · Widerrufen.
+   Bewusst kein Fuß wie auf der Startseite.  */
+.ws-recht{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:0 2px;
+  margin:8px 0 0!important;padding:8px 6px 0!important;border-top:1px solid rgba(12,26,44,.10);
+  font:500 12.5px/1.2 var(--f-body)!important;color:var(--muted)}
+.ws-recht i{font-style:normal;opacity:.6}
+.ws-konto .ws-recht a,dialog.ws-mehr .ws-recht a{display:inline-block!important;width:auto!important;min-height:0!important;
+  padding:8px 6px!important;border-radius:8px!important;background:transparent!important;box-shadow:none!important;
+  font:inherit!important;color:var(--muted)!important;text-decoration:none!important}
+.ws-konto .ws-recht a:hover,dialog.ws-mehr .ws-recht a:hover,
+.ws-konto .ws-recht a:focus-visible,dialog.ws-mehr .ws-recht a:focus-visible{text-decoration:underline!important;color:var(--ink)!important}
+dialog.ws-mehr .ws-recht{margin:10px 0 6px!important;border-top-color:rgba(255,255,255,.12);color:#A9B5C6}
+dialog.ws-mehr .ws-recht a{color:#A9B5C6!important;border:0!important;margin:0!important;padding:9px 4px!important;gap:0!important}
+dialog.ws-mehr .ws-recht{flex-wrap:nowrap;gap:0 3px}
+dialog.ws-mehr .ws-recht a:hover,dialog.ws-mehr .ws-recht a:focus-visible{color:#fff!important}
+
+/* ---------- Konto selbst löschen (Profil, konto-loeschen.js) ---------- */
+#ws-kl{margin-top:6px}
+.ws-kl-zeile{margin:0;color:var(--muted);font-size:.92rem;line-height:1.6}
+.ws-kl-auf{font:inherit;font-weight:650;color:var(--muted);background:none;border:0;padding:10px 0;margin:-10px 0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.ws-kl-auf:hover,.ws-kl-auf[aria-expanded=true]{color:var(--stop)}
+.ws-kl-bereich{margin-top:16px;padding:22px 22px 20px;border:1px solid var(--line);border-left:4px solid var(--stop);border-radius:14px;background:var(--paper)}
+.ws-kl-bereich[hidden]{display:none}
+.ws-kl-bereich h3{margin:0 0 6px;font:800 1.2rem/1.2 var(--f-display);color:var(--ink);letter-spacing:-.01em}
+.ws-kl-vor{margin:0 0 18px;color:var(--muted);font-size:.95rem;line-height:1.55}
+.ws-kl-spalten{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ws-kl-spalten>div{padding:16px 18px;border-radius:12px;background:var(--white);box-shadow:inset 0 0 0 1px var(--line)}
+.ws-kl-spalten h4{display:flex;align-items:center;gap:8px;margin:0 0 10px;font:700 .95rem/1.3 var(--f-body);color:var(--ink)}
+.ws-kl-block{flex:none;width:14px;height:14px;border-radius:4px}
+.ws-kl-weg{border:2px dashed var(--stop)}
+.ws-kl-bleibt{background:var(--ink)}
+.ws-kl-spalten ul{margin:0;padding:0 0 0 18px;color:var(--ink);font-size:.92rem;line-height:1.55}
+.ws-kl-spalten li+li{margin-top:4px}
+.ws-kl-spalten p{margin:10px 0 0;color:var(--muted);font-size:.88rem;line-height:1.55}
+.ws-kl-spalten h4+p{margin-top:0}
+.ws-kl-pro{margin:14px 0 0;padding:12px 16px;border-left:4px solid var(--limit);border-radius:10px;background:var(--white);color:var(--ink);font-size:.92rem;line-height:1.55}
+.ws-kl-feld{display:flex;flex-direction:column;gap:6px;margin-top:18px;max-width:360px;font-size:.88rem;font-weight:600;color:var(--muted)}
+.ws-kl-feld input{font:inherit;font-weight:400;color:var(--ink);padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--white);min-height:46px}
+.ws-kl-knoepfe{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;align-items:center}
+.ws-kl-los{font:700 .95rem var(--f-body);min-height:46px;padding:11px 22px;border:0;border-radius:999px;background:var(--stop);color:#fff;cursor:pointer}
+.ws-kl-los:hover{background:#a93425}
+.ws-kl-los[disabled]{opacity:.6;cursor:default}
+.ws-kl-knoepfe .ws-btn{min-height:46px;padding:11px 22px;font-size:.95rem}
+.ws-kl-status{margin:12px 0 0;color:var(--stop);font-size:.92rem;font-weight:600;line-height:1.5}
+.ws-kl-status:empty{display:none}
+.ws-kl-klein{margin:14px 0 0;color:var(--muted);font-size:.84rem}
+.ws-kl-ende{max-width:620px;margin:0 auto;padding:clamp(90px,16vh,160px) 22px 120px;text-align:left}
+.ws-kl-ende:focus,.ws-kl-ende:focus-visible{outline:none}
+.ws-kl-heim{display:inline-flex;align-items:center;min-height:48px;padding:12px 26px;border-radius:999px;background:var(--ink);color:#fff!important;font:700 1rem var(--f-body);text-decoration:none}
+.ws-kl-heim:hover{background:var(--ink-3)}
+.ws-kl-ende h1{margin:14px 0 14px;font:800 clamp(2rem,5vw,2.8rem)/1.08 var(--f-display);color:var(--ink);letter-spacing:-.02em}
+.ws-kl-ende p{margin:0 0 26px;color:var(--muted);font-size:1.05rem;line-height:1.6}
+@media (max-width:700px){
+  .ws-kl-spalten{grid-template-columns:1fr}
+  .ws-kl-bereich{padding:18px 16px}
+  .ws-kl-knoepfe>*{flex:1 1 100%;text-align:center}
+  .ws-kl-feld{max-width:none}
+}
+/* ======================================================================
+   Funktionen Strang 2 (15.11.2026, funktionen.js) – Jans Plan vom 02.11.:
+   Stunden-Wächter, Ausblenden/Neu, Ähnliche, Melden, Daten, Auswertung (Pro),
+   Bewerbungsmappe (Pro). Zurück: diesen Block bis zum Ende löschen.
+   ====================================================================== */
+.d-fn-innen{padding:22px 26px 26px}
+.d-fn-block{margin-top:34px;scroll-margin-top:90px}
+#ausgeblendet{scroll-margin-top:110px}
+.d-fn-fuss{margin:12px 0 0;color:var(--muted);font:500 13.5px/1.5 var(--f-body)}
+.d-fn-leer{margin:0 0 14px;padding:16px 18px;border-radius:16px;background:var(--white);box-shadow:inset 0 0 0 1px var(--line);color:var(--muted)}
+.d-fn-leer[hidden]{display:none}
+
+/* 1 Stunden-Wächter: Band mit 20 Blöcken, Grenze blau */
+.d-sw{padding:20px 20px 16px;border-radius:24px;background:var(--white);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.d-sw-kopf{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 14px}
+.d-sw-kopf strong{font:800 19px/1.1 var(--f-display);letter-spacing:-.015em;color:var(--ink)}
+.d-sw-kopf span{color:var(--muted);font:500 14px/1.2 var(--f-body);font-variant-numeric:tabular-nums;white-space:nowrap}
+.d-sw-kopf b{color:var(--ink);font:800 22px/1 var(--f-display)}
+.d-sw-band{display:grid;gap:6px}
+.d-sw-reihe{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:4px;padding-right:8px;box-shadow:inset -3px 0 0 var(--limit)}
+.d-sw-reihe-zu{padding-right:0;box-shadow:none}
+.d-sw-b{display:block;height:22px;border-radius:5px}
+.d-sw-frei{background:var(--paper-2)}
+.d-sw-j0{background:var(--ink)}
+.d-sw-j1{background:var(--muted)}
+.d-sw-j2{background:#93A0B0}
+.d-sw-j3{background:var(--line)}
+.d-sw-zu{background:var(--stop)}
+.d-sw-ferien{background:transparent;box-shadow:inset 0 0 0 1.5px var(--limit);background-image:repeating-linear-gradient(-45deg,rgba(35,80,245,.18) 0 3px,transparent 3px 6px)}
+.d-sw-skala{display:flex;justify-content:space-between;margin:6px 0 0;color:var(--muted);font:600 11.5px/1 var(--f-body);letter-spacing:.04em;text-transform:uppercase}
+.d-sw-skala span:last-child{color:var(--limit)}
+.d-sw-legende{display:flex;flex-wrap:wrap;gap:6px 16px;margin:14px 0 0;padding:12px 0 0;border-top:1px solid var(--paper-2);list-style:none;color:var(--muted);font:500 13px/1.3 var(--f-body)}
+.d-sw-legende li{display:inline-flex;align-items:center;gap:7px;min-width:0}
+.d-sw-legende .d-sw-b{flex:none;width:14px;height:10px;border-radius:3px}
+.d-sw-satz{margin:12px 0 0;color:var(--ink);font:600 15px/1.45 var(--f-body)}
+.d-sw-ueber .d-sw-kopf b{color:var(--stop)}
+.d-sw-jahr{margin:14px 0 0;padding:12px 0 0;border-top:1px solid var(--paper-2)}
+.d-sw-jahr p{margin:0 0 8px;color:var(--muted);font:500 14px/1.4 var(--f-body)}
+.d-sw-jahr b{color:var(--ink);font-variant-numeric:tabular-nums}
+.d-sw-jahr-band{display:grid;grid-template-columns:repeat(26,minmax(0,1fr));gap:3px}
+.d-sw-jahr-band i{display:block;height:8px;border-radius:2px;background:var(--paper-2)}
+.d-sw-jahr-band i.d-an{background:var(--ink)}
+.d-sw-knapp i.d-an{background:var(--stop)}
+@media (prefers-reduced-motion:no-preference){
+  .d-sw-reihe .d-sw-b:not(.d-sw-frei){animation:d-woche-block .5s var(--spring,cubic-bezier(.3,1.4,.5,1)) backwards}
+}
+@media (max-width:420px){
+  .d-sw{padding:16px 14px 14px;border-radius:20px}
+  .d-sw-reihe{gap:3px;padding-right:6px}
+  .d-sw-b{height:18px;border-radius:4px}
+  .d-sw-jahr-band{gap:2px}
+}
+.d-sw-leer{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;align-items:center;padding:20px 22px;border-radius:20px;background:var(--white);box-shadow:inset 0 0 0 1px var(--line)}
+.d-sw-leer p{margin:0;color:var(--muted)}
+.d-sw-leer p strong{color:var(--ink)}
+.d-sw-leer .ws-btn{grid-column:2;justify-self:start;margin-top:8px}
+.d-sw-leer-bl{display:grid;grid-template-columns:repeat(5,10px);gap:3px;align-self:start;margin-top:4px}
+.d-sw-leer-bl i{display:block;height:22px;border-radius:3px;background:var(--paper-2)}
+.d-sw-leer-bl i:nth-child(-n+2){background:var(--ink)}
+@media (max-width:520px){.d-sw-leer{grid-template-columns:1fr}.d-sw-leer .ws-btn{grid-column:1}}
+.d-sw-liste{display:grid;gap:0;margin:0 0 18px;padding:0;list-style:none}
+.d-sw-liste li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.d-sw-liste li:first-child{border-top:0;padding-top:0}
+.d-sw-liste div{display:grid;gap:3px;min-width:0}
+.d-sw-liste strong{color:var(--ink);overflow-wrap:anywhere}
+.d-sw-liste a{color:var(--ink);text-decoration:none}
+.d-sw-liste span{color:var(--muted);font-size:14px}
+.d-sw-liste .ws-btn{flex:none}
+.d-sw-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px;margin-top:18px}
+.d-sw-form .ws-field-block{min-width:0}
+.d-sw-form .ws-input{width:100%;box-sizing:border-box;min-height:46px}
+.d-sw-check{grid-column:1 / -1;display:flex;flex-wrap:wrap;align-items:center;gap:8px;color:var(--ink);font-weight:600}
+.d-sw-check input{width:20px;height:20px;accent-color:var(--ink)}
+.d-sw-check small{color:var(--muted);font-weight:500}
+.d-sw-form .ws-btn{grid-column:1 / -1;justify-self:start}
+@media (max-width:520px){.d-sw-form{grid-template-columns:1fr}}
+.d-sw-stelle{margin:0 0 16px;padding:14px 16px;border-radius:16px;background:var(--paper);box-shadow:inset 4px 0 0 var(--ink)}
+.d-sw-stelle strong{display:block;margin:0 0 4px;color:var(--ink);font:700 14px/1.2 var(--f-body)}
+.d-sw-stelle p{margin:0 0 6px;color:var(--ink);font:500 14.5px/1.45 var(--f-body)}
+.d-sw-stelle a{color:var(--muted);font:600 13px/1 var(--f-body)}
+.d-sw-passt{box-shadow:inset 4px 0 0 var(--job)}
+.d-sw-ferien-satz,.d-sw-offen{box-shadow:inset 4px 0 0 var(--limit)}
+
+/* 2 Interessiert mich nicht / neu für dich */
+.ws-job[hidden]{display:none!important}
+.d-aus{display:grid;place-items:center;width:34px;height:34px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--muted);cursor:pointer;transition:background .2s,color .2s}
+.d-aus svg{width:16px;height:16px}
+.ws-job:has(> .d-aus){position:relative}
+.ws-job > .d-aus{position:absolute;top:12px;right:12px;z-index:2}
+.ws-job:has(> .d-aus) h3,.ws-job:has(> .d-aus) .d-neu-dir{padding-right:34px}
+.d-aus:hover{background:var(--paper-2);color:var(--ink)}
+.d-aus-geht{opacity:0;transform:scale(.97);transition:opacity .2s,transform .2s}
+.d-neu-dir{display:inline-flex;align-items:center;gap:7px;margin:0 0 8px;color:var(--job-ink);font:700 12px/1 var(--f-body);letter-spacing:.06em;text-transform:uppercase}
+.d-neu-dir::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--job);box-shadow:0 0 0 4px rgba(46,221,164,.22)}
+.d-nur-neu{display:inline-flex!important;align-items:center;gap:8px;margin-left:10px}
+.d-nur-neu[hidden]{display:none!important}
+.d-nur-neu i{width:8px;height:8px;border-radius:50%;background:var(--job)}
+.d-nur-neu span{opacity:.6}
+.d-nur-neu-an article.ws-job:not(.d-neu){display:none}
+.d-aus-zeile{margin-left:12px;color:var(--muted);font:600 13.5px/1 var(--f-body);text-decoration:none}
+.d-aus-zeile:hover{color:var(--ink);text-decoration:underline}
+.d-aus-zeile[hidden]{display:none}
+.d-rueck{gap:14px!important}
+.d-rueck button{padding:6px 12px;border:0;border-radius:999px;background:var(--job);color:var(--job-ink);font:700 14px/1 var(--f-body);cursor:pointer}
+
+/* 3 Ähnliche Stellen */
+.d-aehnlich{margin:30px 0 0;padding:22px 0 0;border-top:1.5px solid var(--ink)}
+.d-aehnlich h2{margin:0 0 4px}
+.d-aehnlich-unter{margin:0 0 14px;color:var(--muted);font-size:14.5px}
+.d-aehnlich-liste{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.d-ae-karte{display:grid;gap:4px;align-content:start;padding:16px 16px 14px;border-radius:18px;background:var(--white);box-shadow:inset 0 0 0 1px var(--line);color:var(--ink);text-decoration:none;transition:box-shadow .2s,transform .35s var(--spring)}
+.d-ae-karte:hover{box-shadow:inset 0 0 0 1.5px var(--ink);transform:translateY(-2px);text-decoration:none}
+.d-ae-titel{font:700 16px/1.25 var(--f-display);letter-spacing:-.01em;overflow-wrap:anywhere}
+.d-ae-firma{color:var(--muted);font-size:14px}
+.d-ae-zeile{margin-top:6px;color:var(--ink);font:500 13px/1.3 var(--f-body);font-variant-numeric:tabular-nums}
+.d-ae-geruest{display:block;height:96px;border-radius:18px;background:var(--paper)}
+.d-aehnlich-weg{max-width:var(--wrap);margin:0 auto}
+.d-aehnlich-weg .d-aehnlich{margin-top:10px}
+
+/* 4 Anzeige melden */
+.d-melden{margin:28px 0 0;padding:16px 0 0;border-top:1px solid var(--line)}
+.d-melden-auf{padding:6px 0;border:0;background:none;color:var(--muted);font:500 14.5px/1.3 var(--f-body);cursor:pointer;text-align:left}
+.d-melden-auf span{color:var(--ink);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.d-melden-form{display:grid;gap:14px;margin-top:12px;padding:18px;border-radius:18px;background:var(--paper)}
+.d-melden-form[hidden]{display:none}
+.d-melden-form fieldset{display:grid;gap:8px;margin:0;padding:0;border:0;min-width:0}
+.d-melden-form legend{margin:0 0 6px;color:var(--ink);font:700 15px/1.2 var(--f-body)}
+.d-melden-grund{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 14px;border-radius:12px;background:var(--white);box-shadow:inset 0 0 0 1px var(--line);color:var(--ink);cursor:pointer}
+.d-melden-grund:has(input:checked){box-shadow:inset 0 0 0 1.5px var(--ink)}
+.d-melden-grund input{accent-color:var(--ink);width:18px;height:18px}
+.d-melden-form textarea{width:100%;box-sizing:border-box;resize:vertical}
+.d-melden-knoepfe{display:flex;flex-wrap:wrap;gap:10px}
+.d-melden-fertig p{margin:0;color:var(--muted)}
+.d-melden-fertig strong{color:var(--ink)}
+
+/* 5 Daten herunterladen */
+.d-daten-platz{margin:22px 0 0;padding-top:18px;border-top:1px solid var(--line)}
+.d-daten{display:flex;flex-wrap:wrap;gap:10px}
+
+/* 6 Bewerbungs-Auswertung (Pro): dunkle Tafel wie „Stellen vergleichen“ */
+/* 28.11.2026: Überschrift klebte ohne Abstand an der letzten Bewerbungskarte. */
+.d-ausw-block{margin-top:clamp(32px,5vw,56px)}
+.d-ausw-block .d-ausw{position:relative;overflow:hidden;border-radius:24px;padding:22px 24px 18px;background:radial-gradient(90% 120% at 100% 0,rgba(46,221,164,.14),transparent 55%),var(--ink);color:#fff;box-shadow:inset 0 0 0 1px var(--line-dark),0 30px 60px -40px rgba(12,26,44,.7)}
+.d-ausw-zahlen{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 18px;padding:0 0 18px}
+.d-ausw-zahlen > div{display:grid;gap:8px;align-content:start;min-width:0}
+.d-ausw-zahlen b{font:800 clamp(26px,3vw,36px)/1 var(--f-display);letter-spacing:-.02em;color:var(--job);font-variant-numeric:tabular-nums}
+.d-ausw-zahlen span{color:#B9C5D3;font:500 13.5px/1.35 var(--f-body)}
+.d-ausw-zwischen{margin:0;padding:16px 0 4px;border-top:1px solid var(--line-dark);color:#fff;font:700 17px/1.2 var(--f-display)}
+.d-ausw-teil{padding:12px 0;border-top:1px solid var(--line-dark)}
+.d-ausw-zwischen + .d-ausw-teil{border-top:0}
+.d-ausw-teil-titel{margin:0 0 8px;color:#B9C5D3;font:600 12.5px/1.2 var(--f-body);letter-spacing:.06em;text-transform:uppercase}
+.d-ausw-zeile{display:grid;grid-template-columns:minmax(0,1fr) minmax(80px,200px) auto;align-items:center;gap:12px;padding:5px 0}
+.d-ausw-name{color:#fff;font:600 14.5px/1.3 var(--f-body);min-width:0;overflow-wrap:anywhere}
+.d-ausw-wert{color:#B9C5D3;font:600 13.5px/1 var(--f-body);font-variant-numeric:tabular-nums;white-space:nowrap}
+.d-ausw-block .d-vgl-balken{display:block;height:6px;border-radius:3px;background:var(--line-dark);overflow:hidden}
+.d-ausw-block .d-vgl-balken i{display:block;height:100%;width:var(--w);border-radius:3px;background:#7D8DA1}
+.d-ausw-block .d-vorn .d-vgl-balken i{background:var(--job)}
+.d-ausw-block .d-vorn .d-ausw-wert{color:var(--job)}
+.d-ausw-leer{margin:0;color:#7D8DA1;font:500 14px/1.4 var(--f-body)}
+.d-ausw-kicker{margin:0 0 6px;color:var(--job);font:700 12px/1 var(--f-body);letter-spacing:.08em;text-transform:uppercase}
+.d-ausw-gross{margin:0 0 14px;font:700 20px/1.25 var(--f-display);color:#fff}
+.d-ausw-block .d-vgl-woche,.d-mappe .d-vgl-woche{display:flex;gap:4px}
+.d-ausw-block .d-vgl-woche i,.d-mappe .d-vgl-woche i{flex:1;max-width:44px;height:8px;border-radius:3px;background:var(--line-dark)}
+.d-ausw-block .d-vgl-woche i.d-an,.d-mappe .d-vgl-woche i.d-an{background:var(--job)}
+.d-ausw-block .d-vgl-woche-text{margin:8px 0 0;color:#B9C5D3;font:500 13px/1.2 var(--f-body)}
+.d-ausw-block .d-vgl-fuss{margin:14px 4px 0;max-width:70ch;color:var(--muted);font:500 14px/1.5 var(--f-body)}
+.d-ausw-block .d-vgl-grau{display:block;height:22px;width:min(120px,80%);border-radius:5px;background:var(--line-dark)}
+.d-ausw-block .d-vgl-free{min-height:420px}
+.d-ausw-block .d-vgl-free > :not(.d-vgl-schloss){opacity:.7}
+.d-ausw-block .d-vgl-schloss{position:absolute;left:50%;top:55%;transform:translate(-50%,-50%);width:min(480px,calc(100% - 32px));box-sizing:border-box;padding:24px 24px 22px;border-radius:20px;background:var(--ink-3);box-shadow:inset 0 0 0 1.5px var(--job),0 24px 50px -20px rgba(0,0,0,.6)}
+.d-ausw-block .d-vgl-schloss h3{margin:14px 0 8px;font:800 22px/1.15 var(--f-display);letter-spacing:-.02em;color:#fff}
+.d-ausw-block .d-vgl-schloss p{margin:0 0 18px;color:#B9C5D3;font:500 15px/1.5 var(--f-body)}
+.d-ausw-block .d-vgl-schloss .ws-btn{background:var(--job)!important;color:var(--job-ink)!important;border:0!important;box-shadow:none!important}
+@media (max-width:760px){
+  .d-ausw-block .d-ausw{padding:18px 16px 14px;border-radius:20px}
+  .d-ausw-zahlen{grid-template-columns:1fr;gap:14px}
+  .d-ausw-zeile{grid-template-columns:minmax(0,1fr) auto;gap:6px 12px}
+  .d-ausw-zeile .d-vgl-balken{grid-column:1 / -1;grid-row:2}
+  .d-ausw-block .d-vgl-free{min-height:0;display:flex;flex-direction:column}
+  .d-ausw-block .d-vgl-schloss{position:static;transform:none;width:auto;margin:0 0 14px;padding:20px 18px 18px;order:-1}
+}
+
+/* 7 Bewerbungsmappe (Pro) */
+.d-mappe-knopf{width:100%;justify-content:center;gap:8px}
+.d-mappe[hidden]{display:none}
+.d-mappe{max-width:860px;margin:0 auto;padding:0 0 40px}
+.d-mappe-kopf{position:relative;overflow:hidden;margin:0 0 22px;padding:22px 24px 20px;border-radius:24px;background:radial-gradient(90% 120% at 100% 0,rgba(46,221,164,.14),transparent 55%),var(--ink);color:#fff}
+.d-mappe-kopf .ws-btn-quiet{margin:0 0 14px;background:transparent!important;color:#B9C5D3!important;box-shadow:inset 0 0 0 1px var(--line-dark)!important}
+.d-mappe-kicker{display:flex;align-items:center;gap:10px;margin:0 0 8px;color:#B9C5D3;font:600 13px/1 var(--f-body);letter-spacing:.06em;text-transform:uppercase}
+.d-mappe-kopf h2{margin:0 0 16px;font:800 clamp(24px,3vw,34px)/1.08 var(--f-display);letter-spacing:-.025em;color:#fff;outline:none}
+.d-mappe-schritte{display:grid;gap:14px;margin:0;padding:0;list-style:none}
+.d-mappe-schritt{display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px;padding:20px 22px;border-radius:22px;background:var(--white);box-shadow:inset 0 0 0 1px var(--line)}
+.d-mappe-nr{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--ink);color:var(--job);font:800 20px/1 var(--f-display)}
+.d-mappe-inhalt{min-width:0;color:var(--ink)}
+.d-mappe-inhalt h3{margin:8px 0 12px;font:800 21px/1.15 var(--f-display);letter-spacing:-.02em;color:var(--ink)}
+.d-mappe-inhalt p{color:var(--ink)}
+.d-mappe-tipp{margin:0 0 12px;padding:12px 14px;border-radius:14px;background:rgba(46,221,164,.16);color:var(--job-ink)!important}
+.d-mappe-liste{margin:0 0 14px;padding:0 0 0 18px}
+.d-mappe-liste li{margin:0 0 6px}
+.d-mappe-check{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.d-mappe-check label{display:grid;grid-template-columns:22px minmax(0,1fr) auto;align-items:center;gap:12px;min-height:46px;padding:8px 14px;border-radius:14px;background:var(--paper);cursor:pointer}
+.d-mappe-check input{width:20px;height:20px;accent-color:var(--ink)}
+.d-mappe-check em{color:var(--muted);font:600 12px/1.2 var(--f-body);font-style:normal;text-align:right}
+.d-mappe-check label:has(input:checked) span{text-decoration:line-through;text-decoration-color:var(--job);text-decoration-thickness:2px;color:var(--muted)}
+.d-mappe-ende{margin:18px 0 0;padding:20px 22px;border-radius:22px;background:var(--white);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.d-mappe-ende .ws-btn-primary{min-width:220px;justify-content:center}
+@media (max-width:600px){
+  .d-mappe-kopf{padding:18px 16px 16px;border-radius:20px}
+  .d-mappe-schritt{grid-template-columns:1fr;gap:4px;padding:16px}
+  .d-mappe-nr{width:36px;height:36px;font-size:17px}
+  .d-mappe-check label{grid-template-columns:22px minmax(0,1fr)}
+  .d-mappe-check em{grid-column:2;text-align:left}
+  .d-mappe-ende .ws-btn-primary{width:100%}
+}
+body.d-mappe-offen .d-aktion{display:none!important}
+
+/* Geschenkter Pro-Monat (28.11.2026): Hinweis nach automatischem Einlösen + Code-Feld im Profil */
+.ws-geschenk-hinweis{position:fixed;z-index:1200;left:50%;top:calc(84px + env(safe-area-inset-top,0px));transform:translateX(-50%);width:min(520px,calc(100vw - 32px));box-sizing:border-box;padding:14px 44px 14px 18px;border-radius:18px;background:var(--ink);color:#fff;font:500 14.5px/1.5 var(--f-body);box-shadow:0 24px 50px -24px rgba(12,26,44,.6)}
+.ws-geschenk-hinweis b{color:var(--job)}
+.ws-geschenk-hinweis button{position:absolute;right:8px;top:8px;width:30px;height:30px;border:0;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;font-size:18px;line-height:1;cursor:pointer}
+.ws-geschenk-block{margin-top:34px}
+.ws-geschenk-stand{display:grid;gap:8px;margin:0 0 14px;padding:14px 16px;border-radius:16px;background:var(--paper);border:1px solid var(--line)}
+.ws-geschenk-stand p{margin:0;font-size:14.5px;line-height:1.5;color:var(--ink)}
+.ws-geschenk-laeuft b{color:var(--ink)}
+.ws-geschenk-zahl{display:flex;align-items:center;gap:12px}
+.ws-geschenk-bloecke{display:flex;gap:5px;width:96px;flex:none}
+.ws-geschenk-bloecke i{flex:1;height:10px;border-radius:3px;background:var(--line)}
+.ws-geschenk-bloecke i.an{background:var(--job)}
+.ws-geschenk-dein b{letter-spacing:.12em}
+.ws-geschenk-stand .ws-geschenk-dein a,.ws-tabelle .ws-geschenk-dein a{color:var(--ink);text-decoration:underline}
+.ws-geschenk-block .ws-tabelle{padding:22px 26px 24px}
+.ws-geschenk-form{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:6px}
+.ws-geschenk-label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.ws-geschenk-form input{flex:1 1 200px;min-width:0;font:700 16px/1.2 var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:var(--ink);background:var(--white);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px}
+.ws-geschenk-form input:focus{outline:none;border-color:var(--ink)}
+.ws-geschenk-form input::placeholder{text-transform:none;letter-spacing:0;font-weight:500}

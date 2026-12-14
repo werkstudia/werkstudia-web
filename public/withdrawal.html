@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Instructions on the right of withdrawal and model withdrawal form for Werkstudia Pro.">
+    <meta name="robots" content="index, follow">
+    <title>Right of withdrawal | Werkstudia</title>
+    <!-- Die eine gueltige Adresse dieser Seite -->
+    <link rel="canonical" href="https://werkstudia.de/withdrawal">
+    <link rel="alternate" hreflang="de" href="https://werkstudia.de/widerruf">
+    <link rel="alternate" hreflang="en" href="https://werkstudia.de/withdrawal">
+    <link rel="alternate" hreflang="x-default" href="https://werkstudia.de/widerruf">
+    <!-- Wie der Link in WhatsApp, Instagram, LinkedIn und Co. aussieht -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Werkstudia">
+    <meta property="og:locale" content="en_GB">
+    <meta property="og:title" content="Right of withdrawal | Werkstudia">
+    <meta property="og:description" content="Instructions on the right of withdrawal and model withdrawal form for Werkstudia Pro.">
+    <meta property="og:url" content="https://werkstudia.de/withdrawal">
+    <meta property="og:image" content="https://werkstudia.de/og.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:alt" content="Werkstudia – Werkstudentenstellen, die wirklich zu dir passen">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Right of withdrawal | Werkstudia">
+    <meta name="twitter:description" content="Instructions on the right of withdrawal and model withdrawal form for Werkstudia Pro.">
+    <meta name="twitter:image" content="https://werkstudia.de/og.jpg">
+
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="96x96" href="favicon-96.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="manifest" href="site.webmanifest">
+    <meta name="theme-color" content="#0C1A2C" data-vorher="#031b26">
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Seiten-spezifische Optik für Rechtstexte -->
+    <style>
+        .legal-body { background: #f4f8f9; }
+        .legal-body .site-header .logo { width: min(280px, 56vw); height: auto; }
+        .legal-body .sticky-header .logo { width: min(220px, 48vw); }
+        .legal-body .side-menu nav a[aria-current="page"] { color: #43e6a8; }
+
+        .legal-page { color: #06151d; overflow: hidden; }
+
+        /*  Der Kopfbereich benutzt dieselbe Bildsprache wie die
+            Hauptseiten: gleicher Verlauf, die beiden weichen
+            Lichtkreise links und rechts unten, und der Kicker als
+            Pille mit leuchtendem Punkt. Vorher fehlten die Kreise
+            und der Kicker war nackter Text - dadurch wirkte der
+            Kopf flach und wie von einer anderen Seite.  */
+        .legal-hero {
+            position: relative;
+            isolation: isolate;
+            overflow: hidden;
+            display: grid;
+            /*  Ohne diese Zeile darf die Spalte im Raster nicht
+                schmaler werden als der laengste Textbrocken. Auf
+                schmalen Handys wuchs der Block dadurch ueber den
+                Bildschirm hinaus und der Kopf schnitt ihn ab.  */
+            grid-template-columns: minmax(0, 1fr);
+            /*  Oben verankert statt mittig: So bleibt der Abstand zwischen
+                Logo und Ueberschrift bei jeder Fenstergroesse gleich. Bei
+                mittiger Ausrichtung wuchs er auf hohen Bildschirmen mit
+                und der Block sackte unter die Mitte.  */
+            justify-items: center;
+            align-items: start;
+            /*  Der Kopf fuellt den Bildschirm ganz aus. Bei 90vh blitzte
+                am unteren Rand schon die helle Flaeche durch.  */
+            min-height: 100vh;
+            min-height: 100svh;
+            background:
+                radial-gradient(circle at 50% -10%, rgba(57,230,190,.28), transparent 32%),
+                radial-gradient(circle at 14% 88%, rgba(25,211,232,.17), transparent 25%),
+                linear-gradient(145deg, #092d3b 0%, #031b26 58%, #02141d 100%);
+            padding: clamp(160px, 24vh, 300px) 0 clamp(60px, 8vw, 100px);
+            text-align: center;
+            color: #fff;
+        }
+
+        .legal-hero::before,
+        .legal-hero::after {
+            position: absolute;
+            z-index: -1;
+            width: 420px;
+            height: 420px;
+            content: "";
+            border-radius: 50%;
+            filter: blur(22px);
+            opacity: .46;
+        }
+
+        .legal-hero::before { top: 23%; left: -190px; background: rgba(25, 211, 232, .18); }
+        .legal-hero::after { right: -190px; bottom: -185px; background: rgba(67, 230, 168, .18); }
+        .legal-shell { width: min(930px, calc(100% - 48px)); margin: 0 auto; }
+        .legal-kicker {
+            display: inline-flex; align-items: center; gap: 9px;
+            margin: 0 0 26px; padding: 9px 15px;
+            border: 1px solid rgba(219, 255, 249, .25); border-radius: 999px;
+            background: rgba(255, 255, 255, .08);
+            color: #d9fff5; font-size: .84rem; font-weight: 700;
+            letter-spacing: .11em; text-transform: uppercase;
+        }
+
+        .legal-kicker::before {
+            width: 8px; height: 8px; content: ""; border-radius: 50%;
+            background: #43e6a8; box-shadow: 0 0 16px #43e6a8;
+        }
+        /*  Gleiche Schriftgroesse, gleicher Zeilenfall und der gleiche
+            mintgruene zweite Teil wie im Kopf der Startseite.  */
+        .legal-hero h1 {
+            max-width: 890px; margin: 0 auto;
+            font-size: clamp(2.9rem, 6.6vw, 5.8rem); font-weight: 750;
+            letter-spacing: -.065em; line-height: .99;
+            overflow-wrap: break-word; hyphens: auto;
+        }
+
+        .legal-hero h1 span { display: block; margin-top: .11em; color: #a5f6e0; }
+        /*  Gemessen am 09.09.2026: Diese Regel galt auch fuer die
+            Kicker-Pille - sie ist ja ebenfalls ein <p> im Kopf und
+            .legal-hero p sticht .legal-kicker aus. Ergebnis: der
+            Abstand zur Ueberschrift fiel von 26 px auf 0, und die
+            Pille wuchs von 35 px auf 53 px Hoehe. Deshalb sind die
+            beiden Kicker hier ausgenommen.  */
+        .legal-hero p:not(.legal-kicker):not(.ws-kicker) {
+            margin: 30px auto 0; max-width: 660px; color: #c7e4ea;
+            font-size: clamp(1.05rem, 2vw, 1.3rem); line-height: 1.6;
+        }
+
+        .legal-content { padding: clamp(52px, 7vw, 88px) 0 clamp(70px, 9vw, 120px); }
+
+        .legal-card {
+            background: #fff; border: 1px solid rgba(4,48,61,.1);
+            border-radius: 28px; padding: clamp(28px, 4.5vw, 52px);
+            box-shadow: 0 26px 60px -40px rgba(4,48,61,.5);
+        }
+        .legal-card + .legal-card { margin-top: 22px; }
+
+        .legal-card h2 {
+            font-size: clamp(1.35rem, 2.6vw, 1.75rem); font-weight: 750;
+            letter-spacing: -.03em; line-height: 1.2; margin: 0 0 16px; color: #06151d;
+        }
+        .legal-card h3 {
+            font-size: 1.02rem; font-weight: 750; letter-spacing: -.012em;
+            margin: 26px 0 8px; color: #06151d;
+        }
+        .legal-card > h3:first-child { margin-top: 0; }
+        .legal-card p, .legal-card li {
+            color: #526c75; font-size: .99rem; line-height: 1.68; margin: 0;
+        }
+        .legal-card p + p { margin-top: 12px; }
+        .legal-card ul { margin: 12px 0 0; padding-left: 1.25em; }
+        .legal-card li { margin-bottom: 8px; }
+        .legal-card li::marker { color: #0b6f7f; }
+        .legal-card a { color: #0b6f7f; font-weight: 600; }
+        .legal-card strong { color: #06151d; font-weight: 700; }
+
+        .legal-address {
+            background: #f4f8f9; border: 1px solid rgba(4,48,61,.1);
+            border-radius: 18px; padding: 22px 26px; margin-top: 6px;
+        }
+        .legal-address p { color: #06151d; font-weight: 600; }
+
+        .legal-note {
+            border-left: 4px solid #19d3e8; background: rgba(25,211,232,.08);
+            border-radius: 0 16px 16px 0; padding: 18px 24px; margin-top: 20px;
+        }
+        .legal-note p { color: #06151d; }
+
+        .legal-toc {
+            display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px;
+        }
+        .legal-toc a {
+            display: inline-block; padding: 9px 16px; border-radius: 999px;
+            background: #f4f8f9; border: 1px solid rgba(4,48,61,.1);
+            font-size: .86rem; font-weight: 700; color: #0b6f7f; text-decoration: none;
+            transition: transform .25s ease, background .25s ease;
+        }
+        .legal-toc a:hover { transform: translateY(-2px); background: #eaf3f5; }
+
+        .legal-meta {
+            margin-top: 26px; text-align: center;
+            font-size: .86rem; color: #526c75;
+        }
+
+        @media (max-width: 800px) {
+            .legal-shell { width: min(100% - 36px, 820px); }
+            .legal-hero { padding-top: clamp(130px, 26vw, 180px); }
+        }
+        @media (max-width: 520px) {
+            .legal-card { border-radius: 22px; }
+        }
+
+        /*  Lange zusammengesetzte Woerter wie "Werkstudentenvertrag"
+            passen bei 360 Pixeln nicht in eine Zeile. Wo der Browser
+            keine deutsche Silbentrennung mitbringt, bricht er sie
+            mitten im Wort um. Auf schmalen Geraeten faellt die
+            Ueberschrift deshalb eine Stufe kleiner aus - dann passt
+            das laengste Wort wieder in eine Zeile.  */
+        @media (max-width: 420px) {
+            .legal-hero h1 { font-size: clamp(2.05rem, 8.6vw, 2.75rem); }
+        }
+    </style>
+    <!-- design: Anfang -->
+    <link rel="preload" href="/schrift/bricolage.woff" as="font" type="font/woff" crossorigin>
+    <link rel="preload" href="/schrift/figtree.woff" as="font" type="font/woff" crossorigin>
+    <link rel="stylesheet" href="/design.css">
+    <!-- design: Ende -->
+</head>
+
+<body class="legal-body ws-body" id="top">
+
+    <!-- HEADER -->
+    <header class="site-header">
+        <div class="ws-sprache" role="group" aria-label="Sprache / Language">
+            <a class="ws-sprache-wahl" href="/widerruf" hreflang="de" lang="de">DE</a>
+            <a class="ws-sprache-wahl ist-an" href="/withdrawal" hreflang="en" lang="en">EN</a>
+        </div>
+        <a href="/" class="logo-link" aria-label="To the home page">
+            <img class="logo" src="logo.png" alt="Werkstudia logo">
+        </a>
+        <button class="menu-button" type="button" aria-label="Open menu">
+            <span></span><span></span><span></span>
+        </button>
+    </header>
+
+    <!-- STICKY HEADER -->
+    <header class="sticky-header">
+        <div class="ws-sprache" role="group" aria-label="Sprache / Language">
+            <a class="ws-sprache-wahl" href="/widerruf" hreflang="de" lang="de">DE</a>
+            <a class="ws-sprache-wahl ist-an" href="/withdrawal" hreflang="en" lang="en">EN</a>
+        </div>
+        <a href="/" class="logo-link" aria-label="To the home page">
+            <img class="logo" src="logo.png" alt="Werkstudia logo">
+        </a>
+        <button class="menu-button" type="button" aria-label="Open menu">
+            <span></span><span></span><span></span>
+        </button>
+    </header>
+
+    <!-- SIDE MENU -->
+    <aside class="side-menu" aria-label="Site navigation">
+        <div class="menu-header">
+            <a class="menu-logo" href="/" aria-label="To the home page"><img src="logo.png" alt="Werkstudia logo"></a>
+            <button class="menu-close" type="button" aria-label="Close menu">×</button>
+        </div>
+        <nav>
+            <div class="menu-gruppe">
+                <p class="menu-titel">Find</p>
+                <a href="/stellen?ansicht=gast" data-nav="stellen">Jobs</a>
+                <a href="/beruf/" data-nav="berufe">Fields</a>
+            </div>
+            <div class="menu-gruppe">
+                <p class="menu-titel">Learn</p>
+                <a href="/ratgeber" data-nav="ratgeber">Guides</a>
+                <a href="/faq" data-nav="faq">FAQ</a>
+                <a href="/neuigkeiten" data-nav="neuigkeiten" data-neu="2026-11-30">News</a>
+            </div>
+            <div class="menu-gruppe">
+                <p class="menu-titel">Werkstudia</p>
+                <a href="/handy" data-nav="handy">App on your phone</a>
+                <a href="/studenten" data-nav="studenten">For students</a>
+                <a href="/preise" data-nav="preise">Pricing</a>
+                <a href="/unternehmen" data-nav="unternehmen">For employers</a>
+                <a href="/kontakt" data-nav="kontakt">Contact</a>
+            </div>
+            <a href="/login" data-nav="login">Sign in</a>
+        </nav>
+        <div class="menu-footer">
+            <a class="ws-btn ws-btn-primary" href="/warteliste" data-start="vorher">Join the waiting list</a>
+            <a class="ws-btn ws-btn-primary" href="/login?zugang=neu" data-start="offen" hidden>Create your account</a>
+            <p class="menu-meta">
+                <a href="/legal-notice">Legal notice</a> · <a href="/privacy">Privacy</a>
+                · <a href="/terms">Terms</a> · <a href="/widerruf">Right of withdrawal</a>
+                · <a href="/kuendigen">Cancel a contract here</a>
+                · <a href="/withdraw">Withdraw from a contract</a>
+                <span data-start="vorher">Free. Launching on 1 February 2027.</span>
+                <span data-start="offen" hidden>Free. Set up in two minutes.</span>
+            </p>
+        </div>
+    </aside>
+
+    <div class="menu-overlay"></div>
+
+    <main class="legal-page">
+
+        <section class="legal-hero">
+            <div class="legal-shell">
+                <p class="ws-kicker">Legal</p>
+                <h1>Right of withdrawal</h1>
+                <p>Fourteen days, no reasons needed. And what to watch out for.</p>
+            </div>
+        </section>
+
+        <!-- Die deutsche Fassung ist die verbindliche. Das muss oben stehen,
+             nicht im Kleingedruckten. -->
+        <div class="ws-shell">
+            <p class="ws-uebersetzungshinweis">
+                This is an English translation provided for your convenience.
+                The legally binding version is the German one:
+                <a href="/widerruf" hreflang="de" lang="de">Widerrufsbelehrung</a>.
+            </p>
+        </div>
+
+
+        <section class="legal-content">
+            <div class="legal-shell">
+
+                <div class="legal-card ws-reveal">
+                    <h2>Right of withdrawal</h2>
+                    <p>You have the right to withdraw from this contract within fourteen days without giving any reason. The withdrawal period is fourteen days from the day the contract is concluded.</p>
+                    <p>To exercise your right of withdrawal, you must inform us</p>
+                    <div class="legal-address">
+                        <p>[Name des Betreibers] – Werkstudia<br>
+                        [Straße]<br>
+                        [PLZ Ort]<br>
+                        Phone: <a href="tel:[Telefon]">[Telefon]</a><br>
+                        <a href="mailto:kontakt@werkstudia.de">kontakt@werkstudia.de</a></p>
+                    </div>
+                    <p>of your decision to withdraw from this contract by means of a clear statement (for example an email or a letter). You may use the model withdrawal form below, but it is not mandatory.</p>
+                    <p>You can also declare your withdrawal using the “Withdraw from a contract” button at
+                    <a href="/withdraw">werkstudia.de/withdraw</a> (or the German version at <a href="/widerrufen">werkstudia.de/widerrufen</a>); we will confirm receipt by email immediately.</p>
+                    <p>To meet the withdrawal deadline, it is sufficient that you send your communication concerning the exercise of the right of withdrawal before the withdrawal period has expired.</p>
+                </div>
+
+                <div class="legal-card ws-reveal">
+                    <h2>Effects of withdrawal</h2>
+                    <p>If you withdraw from this contract, we must reimburse all payments received from you without undue delay and at the latest within fourteen days from the day on which we receive notification of your withdrawal.</p>
+                    <p>For this reimbursement we will use the same means of payment that you used for the original transaction, unless expressly agreed otherwise with you. In no event will you be charged any fees for this reimbursement.</p>
+                    <p>If you requested that the service begin during the withdrawal period, you must pay us a reasonable amount corresponding to the proportion of the services already provided up to the point at which you notify us of the exercise of your right of withdrawal, compared with the total scope of the services provided for in the contract.</p>
+                </div>
+
+                <div class="legal-card ws-reveal">
+                    <h2>Early expiry of the right of withdrawal</h2>
+                    <div class="legal-note">
+                        <p>Your right of withdrawal expires once we have <strong>fully provided</strong> the service, provided that you have previously <strong>expressly requested</strong> that we begin performance before the end of the withdrawal period, and
+                        <strong>confirmed that you are aware of this</strong>.</p>
+                    </div>
+                    <p>Pro always starts immediately after the purchase. We therefore ask for this request and confirmation before payment with a separate tick box that is not pre-selected. A purchase is not possible without this tick. This applies to the subscription and the Pro Pass.</p>
+                </div>
+
+                <div class="legal-card ws-reveal">
+                    <h2>Model withdrawal form</h2>
+                    <p>If you wish to withdraw from the contract, you can fill in this form and send it back to us. You are not obliged to use it.</p>
+                    <div class="legal-address">
+                        <p style="font-weight:500;line-height:1.9;">
+                        To [Name des Betreibers] – Werkstudia, [Straße], [PLZ Ort], Germany, kontakt@werkstudia.de<br><br>
+                        I/we (*) hereby give notice that I/we (*) withdraw from my/our (*) contract for the sale of the following goods (*) / for the provision of the following service (*)<br><br>
+                        _______________________________________________<br><br>
+                        Ordered on (*) / received on (*): ____________________<br><br>
+                        Name of consumer(s): ____________________<br><br>
+                        Address of consumer(s): ____________________<br><br>
+                        Signature of consumer(s) (only if this form is notified on paper): ______________<br><br>
+                        Date: ____________________<br><br>
+                        <span style="color:#526c75;font-weight:400;">(*) Delete as appropriate.</span>
+                        </p>
+                    </div>
+                </div>
+
+                <div class="legal-card ws-reveal">
+                    <h2>Not to be confused with cancellation</h2>
+                    <p>Withdrawal unwinds the contract from the outset and is only possible within the first fourteen days. A <strong>cancellation</strong> ends it for the future and is possible at any time, effective at the end of the current billing month.</p>
+                    <p>The Pro Pass does not need to be cancelled – it simply runs out after 4 months. Cancellation only concerns the monthly subscription.</p>
+                    <p>If you simply want to stop, cancellation is the right route:
+                    <a href="/kuendigen">Cancel a contract here</a>.</p>
+                </div>
+
+                <p class="legal-meta">Last updated: November 2026 ·
+                    <a href="/terms" style="color:#0b6f7f;font-weight:600;">Terms of use</a> ·
+                    <a href="/kuendigen" style="color:#0b6f7f;font-weight:600;">Cancel a contract here</a>
+                </p>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-brand"><img src="logo.png" alt="Werkstudia logo"></div>
+            <div class="footer-links">
+                <a href="/ratgeber">Guides</a>
+                <a href="/beruf/">Fields</a>
+                <a href="/stadt/">Cities</a>
+                <a href="/privacy">Privacy</a>
+                <a href="/legal-notice">Legal notice</a>
+                <a href="/terms">Terms</a>
+                <a href="/widerruf">Right of withdrawal</a>
+                <a href="/kuendigen">Cancel a contract here</a>
+                <a href="/withdraw">Withdraw from a contract</a>
+                <a href="/kontakt">Contact</a>
+            </div>
+            <div class="footer-copy">© 2026 Werkstudia. All rights reserved.</div>
+        </div>
+    </footer>
+
+<script src="config.js"></script>
+<script src="zaehler.js"></script>
+<script src="start.js"></script>
+<script src="script.js"></script>
+
+<script src="/design.js" defer data-design></script>
+</body>
+</html>
