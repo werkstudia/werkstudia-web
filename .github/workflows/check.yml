@@ -1,0 +1,25 @@
+name: Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: JavaScript syntax
+        run: for f in worker/index.js public/*.js; do node --check "$f" || exit 1; done
+      - name: Config contains no secret keys
+        run: |
+          if grep -rEn "sb_secret_[A-Za-z0-9]|sk_live_[A-Za-z0-9]|sk_test_[A-Za-z0-9]|eyJhbGciOi" public worker --exclude-dir=vendor; then
+            echo "Possible secret found" && exit 1
+          fi
